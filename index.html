@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Forsado للمناقصات</title>
+<meta name="claude:search" content="نموذج أولي عربي لمنصة مناقصات في الوطن العربي وأوروبا، بواجهة تسويقية. تصفية حسب الدولة والقطاع، تنبيهات على شكل محادثة، ولوحة تحكم لإضافة وحذف الدول والقطاعات. البيانات تجريبية.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* layout: top bar, navy hero holding the filters, card grid below */
+:root{--bg:#f3f5f9;--card:#fff;--fg:#0e1b33;--mut:#5a6780;--line:#dde3ee;--navy:#0b1a38;--navy2:#14336b;--gold:#f2b632;--onh:#fff;--link:#1d4ed8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#080f1e;--card:#111c33;--fg:#e9eef8;--mut:#98a5bf;--line:#22304d;--link:#8fb4ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#080f1e;--card:#111c33;--fg:#e9eef8;--mut:#98a5bf;--line:#22304d;--link:#8fb4ff;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+.app{direction:rtl}
+.w{max-width:960px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,.logo{font-family:Cairo,Tahoma,sans-serif;margin:0;line-height:1.45;text-wrap:balance}
+p{margin:0}
+.top{background:var(--navy);color:var(--onh)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-block:12px}
+.logo{font-size:22px;font-weight:900;color:var(--gold)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+button,select,input{font:inherit;border-radius:12px;padding:9px 14px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+nav button{background:transparent;color:var(--onh);border-color:transparent}
+nav button[aria-selected="true"]{background:var(--onh);color:var(--navy);font-weight:600}
+.gold{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:600}
+.hero{background:linear-gradient(160deg,var(--navy),var(--navy2));color:var(--onh)}
+.hero .w{padding-block:36px 28px;display:grid;gap:14px}
+.hero h1{font-size:clamp(28px,6vw,44px);font-weight:900}
+.hero h1 span{color:var(--gold)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters>*{flex:1 1 180px;min-width:0}
+main{padding-block:22px 40px}
+section{display:grid;gap:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+article,.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:8px;align-content:start;min-width:0}
+article h3{font-size:17px}
+.tag{font-size:12px;font-weight:600;color:var(--link)}
+.m{color:var(--mut);font-size:13px}
+.days{justify-self:start;border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:12px;font-weight:600}
+.days.soon{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.form{display:flex;gap:8px;flex-wrap:wrap}.form>input{flex:1;min-width:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;max-height:220px;overflow:auto}
+.chips button{font-size:13px;padding:4px 10px}
+.why{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+</style>
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="w bar"><div class="logo">Forsado · فرصادو</div>
+<nav><button id="lg" type="button">English</button><button id="t1" aria-selected="true">المناقصات</button><button id="t2" aria-selected="false">تنبيهاتي <span id="n"></span></button><button id="t3" aria-selected="false">لوحة التحكم</button></nav></div></header>
+<div class="hero" id="hero"><div class="w">
+<h1>مناقصات الوطن العربي وأوروبا <span>بمكان واحد</span></h1>
+<p>كل الفرص أمامك، ولا فرصة تفوتك. مجاني حالياً.</p>
+<div class="filters"><select id="c" aria-label="حدد الدولة"></select><select id="k" aria-label="حدد القطاع"></select><input id="q" placeholder="أو اكتب: بناء بالسعودية" aria-label="بحث"></div>
+<div class="filters"><button class="gold" id="f">فعّل تنبيهاتي مجاناً</button></div>
+<p id="msg" role="status"></p>
+<p>نسخة تجريبية: كل المناقصات المعروضة أمثلة وهمية.</p>
+</div></div>
+<main class="w">
+<section id="s1">
+<div class="row"><h2 id="head" aria-live="polite"></h2><button id="all">الصفحة العامة</button></div>
+<div class="grid" id="list"></div>
+<button id="more">عرض المزيد</button>
+<div class="why">
+<div class="box"><h3>وفّر وقت البحث</h3><p class="m">دولتك وقطاعك فقط، مرتبة من الأحدث.</p></div>
+<div class="box"><h3>لا تفوّت موعداً</h3><p class="m">المدة المتبقية للتقديم ظاهرة على كل مناقصة.</p></div>
+<div class="box"><h3>تنبيهات على ذوقك</h3><p class="m">تابع أكثر من دولة وقطاع بنفس الوقت.</p></div>
+</div>
+</section>
+<section id="s2" hidden>
+<h2>تنبيهاتي</h2>
+<div class="chips" id="follows"></div>
+<button id="sim">جرّب: وصول مناقصة جديدة</button>
+<p class="m" id="msg2" role="status"></p>
+<div class="grid" id="feed"></div>
+</section>
+<section id="s3" hidden>
+<h2>لوحة التحكم</h2>
+<p class="m">نموذج: التغييرات تظهر عندك فقط، في هذا المتصفح.</p>
+<div class="box"><h3>الدول</h3><form class="form" id="fc"><input id="nc" placeholder="اسم دولة جديدة" aria-label="اسم دولة جديدة"><select id="rg" aria-label="المنطقة"><option value="0">الوطن العربي</option><option value="1">أوروبا</option><option value="2">مناطق أخرى</option></select><button class="gold">إضافة</button></form><p class="m">اضغط على الدولة لحذفها.</p><div class="chips" id="cc"></div></div>
+<div class="box"><h3>القطاعات</h3><form class="form" id="fk"><input id="nk" placeholder="اسم قطاع جديد" aria-label="اسم قطاع جديد"><button class="gold">إضافة</button></form><p class="m">اضغط على القطاع لحذفه.</p><div class="chips" id="kc"></div></div>
+<div class="box"><h3>لغة الموقع</h3><select id="ml" aria-label="لغة الموقع"><option value="auto">تلقائي حسب لغة الهاتف</option><option value="ar">عربي دائماً</option><option value="en">إنكليزي دائماً</option></select></div>
+<button id="reset">إرجاع القوائم الأصلية</button>
+</section>
+</main>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+const EN={"السعودية": "Saudi Arabia", "سوريا": "Syria", "الإمارات": "UAE", "قطر": "Qatar", "الكويت": "Kuwait", "البحرين": "Bahrain", "عُمان": "Oman", "اليمن": "Yemen", "العراق": "Iraq", "الأردن": "Jordan", "لبنان": "Lebanon", "فلسطين": "Palestine", "مصر": "Egypt", "السودان": "Sudan", "ليبيا": "Libya", "تونس": "Tunisia", "الجزائر": "Algeria", "المغرب": "Morocco", "موريتانيا": "Mauritania", "الصومال": "Somalia", "جيبوتي": "Djibouti", "جزر القمر": "Comoros", "تركيا": "Turkey", "ألمانيا": "Germany", "فرنسا": "France", "إيطاليا": "Italy", "إسبانيا": "Spain", "البرتغال": "Portugal", "هولندا": "Netherlands", "بلجيكا": "Belgium", "لوكسمبورغ": "Luxembourg", "النمسا": "Austria", "سويسرا": "Switzerland", "بريطانيا": "United Kingdom", "أيرلندا": "Ireland", "الدنمارك": "Denmark", "السويد": "Sweden", "النرويج": "Norway", "فنلندا": "Finland", "آيسلندا": "Iceland", "بولندا": "Poland", "التشيك": "Czechia", "سلوفاكيا": "Slovakia", "المجر": "Hungary", "رومانيا": "Romania", "بلغاريا": "Bulgaria", "اليونان": "Greece", "قبرص": "Cyprus", "مالطا": "Malta", "كرواتيا": "Croatia", "سلوفينيا": "Slovenia", "صربيا": "Serbia", "البوسنة والهرسك": "Bosnia and Herzegovina", "الجبل الأسود": "Montenegro", "مقدونيا الشمالية": "North Macedonia", "ألبانيا": "Albania", "كوسوفو": "Kosovo", "إستونيا": "Estonia", "لاتفيا": "Latvia", "ليتوانيا": "Lithuania", "أوكرانيا": "Ukraine", "بيلاروسيا": "Belarus", "مولدوفا": "Moldova", "روسيا": "Russia", "البناء": "Construction", "الصحة": "Health", "التقنية": "Technology", "التعليم": "Education", "الطاقة": "Energy", "المياه": "Water", "النقل": "Transport", "الزراعة": "Agriculture", "إنشاء مبنى خدمي": "Construction of a public building", "توريد أجهزة طبية": "Supply of medical equipment", "توريد وتركيب شبكة حاسوب": "Computer network supply and installation", "تجهيز مدارس بالأثاث": "School furniture supply", "تركيب ألواح طاقة شمسية": "Solar panel installation", "تأهيل شبكة مياه": "Water network rehabilitation", "صيانة طرق": "Road maintenance", "توريد معدات ري": "Supply of irrigation equipment", "الوطن العربي": "Arab world", "أوروبا": "Europe", "مناطق أخرى": "Other regions", "المناقصات": "Tenders", "تنبيهاتي": "My alerts", "لوحة التحكم": "Control panel", "مناقصات الوطن العربي وأوروبا": "Arab and European tenders", "بمكان واحد": "in one place", "كل الفرص أمامك، ولا فرصة تفوتك. مجاني حالياً.": "Every opportunity in front of you. Never miss one. Free for now.", "فعّل تنبيهاتي مجاناً": "Get free alerts", "نسخة تجريبية: كل المناقصات المعروضة أمثلة وهمية.": "Demo version: every tender shown is a made-up example.", "الصفحة العامة": "All tenders", "عرض المزيد": "Show more", "وفّر وقت البحث": "Save search time", "دولتك وقطاعك فقط، مرتبة من الأحدث.": "Only your country and sector, newest first.", "لا تفوّت موعداً": "Never miss a deadline", "المدة المتبقية للتقديم ظاهرة على كل مناقصة.": "Time left to apply is shown on every tender.", "تنبيهات على ذوقك": "Alerts your way", "تابع أكثر من دولة وقطاع بنفس الوقت.": "Follow several countries and sectors at once.", "جرّب: وصول مناقصة جديدة": "Try it: a new tender arrives", "نموذج: التغييرات تظهر عندك فقط، في هذا المتصفح.": "Demo: changes appear only to you, in this browser.", "الدول": "Countries", "القطاعات": "Sectors", "إضافة": "Add", "اضغط على الدولة لحذفها.": "Tap a country to remove it.", "اضغط على القطاع لحذفه.": "Tap a sector to remove it.", "إرجاع القوائم الأصلية": "Restore original lists", "لغة الموقع": "Site language", "تلقائي حسب لغة الهاتف": "Automatic, from phone language", "عربي دائماً": "Always Arabic", "إنكليزي دائماً": "Always English", "أو اكتب: بناء بالسعودية": "Or type: construction in Saudi Arabia", "اسم دولة جديدة": "New country name", "اسم قطاع جديد": "New sector name", "بحث": "Search", "حدد الدولة": "Select country", "حدد القطاع": "Select sector", "المنطقة": "Region", "حدد الدولة (الكل)": "Select country (all)", "حدد القطاع (الكل)": "Select sector (all)", "كل القطاعات": "All sectors", "كل الدول": "All countries", "أحدث المناقصات": "Latest tenders", "لا توجد أمثلة لهذا الاختيار.": "No examples for this choice.", "إلغاء متابعة": "Unfollow", "حذف": "Remove", "لا تتابع شيئاً بعد. اختر دولة وقطاعاً ثم فعّل التنبيهات.": "You are not following anything yet. Choose a country and sector, then turn on alerts.", "حدد دولة أو قطاعاً أولاً.": "Choose a country or sector first.", "أنت تتابع هذا الاختيار من قبل.": "You already follow this.", "تمت المتابعة": "Now following", "تابع اختياراً أولاً.": "Follow something first.", "وصل تنبيه جديد.": "A new alert arrived."};
+let M="auto",U=null;
+try{M=localStorage.getItem("mnl")||"auto";U=localStorage.getItem("mnu")}catch(e){}
+let lang;
+const pick=()=>lang=U||(M!=="auto"?M:(navigator.language||"ar").toLowerCase().startsWith("ar")?"ar":"en");
+pick();
+const L=x=>lang==="en"?EN[x]||x:x;
+const N=[];
+{const w=document.createTreeWalker(document.querySelector(".app"),NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const v=n.nodeValue.trim();if(EN[v])N.push([n,v,n.nodeValue])}}
+const AT=[];document.querySelectorAll("[placeholder],[aria-label]").forEach(e=>["placeholder","aria-label"].forEach(a=>{const v=e.getAttribute(a);if(v)AT.push([e,a,v])}));
+const R=["الوطن العربي","أوروبا","مناطق أخرى"];
+const D=()=>({R:[
+"السعودية,سوريا,الإمارات,قطر,الكويت,البحرين,عُمان,اليمن,العراق,الأردن,لبنان,فلسطين,مصر,السودان,ليبيا,تونس,الجزائر,المغرب,موريتانيا,الصومال,جيبوتي,جزر القمر".split(","),
+"تركيا,ألمانيا,فرنسا,إيطاليا,إسبانيا,البرتغال,هولندا,بلجيكا,لوكسمبورغ,النمسا,سويسرا,بريطانيا,أيرلندا,الدنمارك,السويد,النرويج,فنلندا,آيسلندا,بولندا,التشيك,سلوفاكيا,المجر,رومانيا,بلغاريا,اليونان,قبرص,مالطا,كرواتيا,سلوفينيا,صربيا,البوسنة والهرسك,الجبل الأسود,مقدونيا الشمالية,ألبانيا,كوسوفو,إستونيا,لاتفيا,ليتوانيا,أوكرانيا,بيلاروسيا,مولدوفا,روسيا".split(","),[]],
+K:"البناء,الصحة,التقنية,التعليم,الطاقة,المياه,النقل,الزراعة".split(",")});
+const titles={"البناء":"إنشاء مبنى خدمي","الصحة":"توريد أجهزة طبية","التقنية":"توريد وتركيب شبكة حاسوب","التعليم":"تجهيز مدارس بالأثاث","الطاقة":"تركيب ألواح طاقة شمسية","المياه":"تأهيل شبكة مياه","النقل":"صيانة طرق","الزراعة":"توريد معدات ري"};
+let S=D(),F=[],A=[],T=[],shown=12;
+try{const s=JSON.parse(localStorage.getItem("mn2")||"null");if(s){S=s.S;F=s.F;A=s.A}}catch(e){}
+const save=()=>{try{localStorage.setItem("mn2",JSON.stringify({S,F,A}))}catch(e){}};
+const el=(tag,txt,cls)=>{const e=document.createElement(tag);e.textContent=txt||"";if(cls)e.className=cls;return e};
+const title=k=>titles[k]?L(titles[k])+(lang==="en"?" (example)":" (مثال)"):lang==="en"?L(k)+" project (example)":"مشروع في قطاع "+k+" (مثال)";
+function build(){T=[];S.R.flat().forEach((c,i)=>S.K.forEach((k,j)=>T.push({c,k,t:title(k),d:3+(i*7+j*11)%40,h:1+(i*13+j*29)%167})));T.sort((a,b)=>a.h-b.h);
+const c=$("c"),k=$("k"),vc=c.value,vk=k.value;
+c.replaceChildren(new Option(L("حدد الدولة (الكل)"),""),...S.R.map((r,i)=>{const g=document.createElement("optgroup");g.label=L(R[i]);r.forEach(x=>g.append(new Option(L(x),x)));return g}).filter(g=>g.children.length));
+k.replaceChildren(new Option(L("حدد القطاع (الكل)"),""),...S.K.map(x=>new Option(L(x),x)));
+c.value=S.R.flat().includes(vc)?vc:"";k.value=S.K.includes(vk)?vk:""}
+const card=t=>{const en=lang==="en",a=el("article");a.append(el("p",L(t.c)+" · "+L(t.k),"tag"),el("h3",title(t.k)),el("p",t.h?(en?"Published "+t.h+"h ago":"نُشرت قبل "+t.h+" ساعة"):(en?"Just published":"نُشرت الآن"),"m"),el("span",en?t.d+" days left":"باقي "+t.d+" يوم",t.d<=7?"days soon":"days"));return a};
+const label=f=>L(f.k||"كل القطاعات")+" · "+L(f.c||"كل الدول");
+function list(){const c=$("c").value,k=$("k").value;
+const r=[...A,...T].filter(t=>(!c||t.c===c)&&(!k||t.k===k));
+$("head").textContent=c||k?(lang==="en"?(k?L(k):"All")+" tenders"+(c?" in "+L(c):""):"مناقصات "+(k?"قطاع "+k:"كل القطاعات")+(c?" في "+c:"")):L("أحدث المناقصات");
+$("all").hidden=!(c||k);$("more").hidden=r.length<=shown;
+$("list").replaceChildren(...r.slice(0,shown).map(card));
+if(!r.length)$("list").append(el("p",L("لا توجد أمثلة لهذا الاختيار."),"m"))}
+const chip=(txt,aria,fn)=>{const b=el("button",L(txt)+" ✕");b.type="button";b.setAttribute("aria-label",L(aria)+" "+L(txt));b.onclick=fn;return b};
+function alerts(){$("n").textContent=A.length?"("+A.length+")":"";
+$("follows").replaceChildren(...F.map((f,i)=>chip(label(f),"إلغاء متابعة",()=>{F.splice(i,1);save();alerts()})));
+if(!F.length)$("follows").append(el("p",L("لا تتابع شيئاً بعد. اختر دولة وقطاعاً ثم فعّل التنبيهات."),"m"));
+$("feed").replaceChildren(...A.map(card))}
+function admin(){$("cc").replaceChildren(...S.R.flatMap(r=>r.map(x=>chip(x,"حذف",()=>{r.splice(r.indexOf(x),1);changed()}))));
+$("kc").replaceChildren(...S.K.map(x=>chip(x,"حذف",()=>{S.K.splice(S.K.indexOf(x),1);changed()})))}
+function changed(){save();build();list();admin()}
+function reset(){shown=12;$("msg").textContent="";list()}
+$("c").onchange=$("k").onchange=()=>{tab(1);reset()};
+const norm=s=>s.toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه");
+$("q").oninput=e=>{const q=norm(e.target.value);const hit=a=>a.find(x=>q.includes(norm(x).replace(/^ال/,""))||(EN[x]&&q.includes(norm(EN[x]))))||"";$("c").value=hit(S.R.flat());$("k").value=hit(S.K);tab(1);reset()};
+$("all").onclick=()=>{$("c").value=$("k").value=$("q").value="";reset()};
+$("more").onclick=()=>{shown+=12;list()};
+$("f").onclick=()=>{const f={c:$("c").value,k:$("k").value};
+if(!f.c&&!f.k){$("msg").textContent=L("حدد دولة أو قطاعاً أولاً.");return}
+if(F.some(x=>x.c===f.c&&x.k===f.k)){$("msg").textContent=L("أنت تتابع هذا الاختيار من قبل.");return}
+F.push(f);save();alerts();$("msg").textContent=L("تمت المتابعة")+": "+label(f)};
+$("sim").onclick=()=>{if(!F.length){$("msg2").textContent=L("تابع اختياراً أولاً.");return}
+const f=F[Math.floor(Math.random()*F.length)],c=f.c||S.R.flat()[0],k=f.k||S.K[0];
+if(!c||!k)return;
+A.unshift({c,k,t:title(k),d:30,h:0});save();alerts();list();$("msg2").textContent=L("وصل تنبيه جديد.")};
+$("fc").onsubmit=e=>{e.preventDefault();const v=$("nc").value.trim();if(v&&!S.R.flat().includes(v)){S.R[+$("rg").value].push(v);$("nc").value="";changed()}};
+$("fk").onsubmit=e=>{e.preventDefault();const v=$("nk").value.trim();if(v&&!S.K.includes(v)){S.K.push(v);$("nk").value="";changed()}};
+$("reset").onclick=()=>{S=D();changed()};
+function tab(n){[1,2,3].forEach(i=>{$("s"+i).hidden=i!==n;$("t"+i).setAttribute("aria-selected",i===n)});$("hero").hidden=n!==1}
+[1,2,3].forEach(i=>$("t"+i).onclick=()=>tab(i));
+function apply(){pick();const app=document.querySelector(".app");app.style.direction=lang==="en"?"ltr":"rtl";app.lang=lang;
+N.forEach(([n,v,o])=>n.nodeValue=o.replace(v,L(v)));AT.forEach(([e,a,v])=>e.setAttribute(a,L(v)));
+$("lg").textContent=lang==="en"?"العربية":"English";$("ml").value=M;$("msg").textContent=$("msg2").textContent="";build();list();alerts();admin()}
+const keep=()=>{try{localStorage.setItem("mnl",M);U?localStorage.setItem("mnu",U):localStorage.removeItem("mnu")}catch(e){}};
+$("lg").onclick=()=>{U=lang==="en"?"ar":"en";keep();apply()};
+$("ml").onchange=()=>{M=$("ml").value;U=null;keep();apply()};
+apply();
+</script>
+</body>
+</html>
