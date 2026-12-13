@@ -12,7 +12,10 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # This repository uses SHA-256 objects, which actions/checkout cannot fetch.
+      - run: git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+        env:
+          TOKEN: ${{ github.token }}
       - run: python3 scripts/fetch_ted.py
       - run: |
           git config user.name "github-actions[bot]"
