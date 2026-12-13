@@ -48,7 +48,7 @@ WB_COUNTRIES = {"Egypt": "مصر", "Yemen": "اليمن", "Syria": "سوريا",
                 "Libya": "ليبيا", "Sudan": "السودان", "Somalia": "الصومال", "Djibouti": "جيبوتي",
                 "Mauritania": "موريتانيا", "Comoros": "جزر القمر", "Saudi": "السعودية", "Kuwait": "الكويت",
                 "Oman": "عُمان", "Qatar": "قطر", "Bahrain": "البحرين", "United Arab": "الإمارات"}
-WB_WORDS = [("البناء", "construction|building|civil works|rehabilitation|travaux|construction"), ("النقل", "road|transport|bridge|port |vehicle|route"),
+WB_WORDS = [("البناء", "construction|building|civil works|rehabilitation|travaux|construction"), ("النقل", "road|transport|bridge|port |vehicle|route|piste|voirie|طريق"),
             ("المياه", "water|sanitation|sewer|irrigation|eau|assainissement"), ("الطاقة", "energy|electric|solar|power|grid|énergie"),
             ("الصحة", "health|medical|hospital|santé"), ("التعليم", "school|education|university|école"),
             ("التقنية", "software|computer|digital|information system| it |informatique"), ("الزراعة", "agricult|livestock|farm|seed|agricole")]
