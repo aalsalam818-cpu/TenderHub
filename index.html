@@ -123,7 +123,8 @@ let REAL=null;
 const realCard=t=>{const en=lang==="en",a=el("article"),d=t.e?Math.ceil((new Date(t.e)-Date.now())/864e5):null;
 const h=el("h3",t.t);h.dir="auto";const b=el("p",t.b,"m");b.dir="auto";const wb=t.s==="wb",l=el("a",wb?(en?"Official notice (World Bank)":"الإعلان الرسمي (البنك الدولي)"):en?"Official notice on TED":"الإعلان الرسمي على TED","tag");
 l.href=(wb?"https://projects.worldbank.org/en/projects-operations/procurement-detail/":"https://ted.europa.eu/en/notice/-/detail/")+encodeURIComponent(t.id);l.target="_blank";l.rel="noopener";
-a.append(el("p",L(t.c)+" · "+L(t.k),"tag"),h,b,el("p",(en?"Published ":"نُشرت ")+t.p,"m"));
+const ar=!en&&t.a?el("h3",t.a):null;if(ar){h.className="m";h.style.cssText="font:400 13px/1.6 inherit;margin:0"}
+a.append(el("p",L(t.c)+" · "+L(t.k),"tag"),...(ar?[ar]:[]),h,b,el("p",(en?"Published ":"نُشرت ")+t.p,"m"));
 if(d!==null)a.append(el("span",en?d+" days left":"باقي "+d+" يوم",d<=7?"days soon":"days"));a.append(l);return a};
 const card=t=>{if(t.id)return realCard(t);const en=lang==="en",a=el("article");a.append(el("p",L(t.c)+" · "+L(t.k),"tag"),el("h3",title(t.k)),el("p",t.h?(en?"Published "+t.h+"h ago":"نُشرت قبل "+t.h+" ساعة"):(en?"Just published":"نُشرت الآن"),"m"),el("span",en?t.d+" days left":"باقي "+t.d+" يوم",t.d<=7?"days soon":"days"));return a};
 const label=f=>L(f.k||"كل القطاعات")+" · "+L(f.c||"كل الدول");
