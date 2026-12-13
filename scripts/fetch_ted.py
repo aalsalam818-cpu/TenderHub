@@ -42,23 +42,87 @@ def convert(n):
             "p": first(n.get("publication-date"))[:10],
             "e": first(n.get("deadline-receipt-tender-date-lot"))[:10]}
 
+WB_URL = "https://search.worldbank.org/api/v2/procnotices?format=json&rows=500&srt=noticedate&order=desc&os="
+WB_COUNTRIES = {"Egypt": "مصر", "Yemen": "اليمن", "Syria": "سوريا", "West Bank": "فلسطين", "Iraq": "العراق",
+                "Jordan": "الأردن", "Lebanon": "لبنان", "Morocco": "المغرب", "Tunisia": "تونس", "Algeria": "الجزائر",
+                "Libya": "ليبيا", "Sudan": "السودان", "Somalia": "الصومال", "Djibouti": "جيبوتي",
+                "Mauritania": "موريتانيا", "Comoros": "جزر القمر", "Saudi": "السعودية", "Kuwait": "الكويت",
+                "Oman": "عُمان", "Qatar": "قطر", "Bahrain": "البحرين", "United Arab": "الإمارات"}
+WB_WORDS = [("البناء", "construction|building|civil works|rehabilitation|travaux|construction"), ("النقل", "road|transport|bridge|port |vehicle|route"),
+            ("المياه", "water|sanitation|sewer|irrigation|eau|assainissement"), ("الطاقة", "energy|electric|solar|power|grid|énergie"),
+            ("الصحة", "health|medical|hospital|santé"), ("التعليم", "school|education|university|école"),
+            ("التقنية", "software|computer|digital|information system| it |informatique"), ("الزراعة", "agricult|livestock|farm|seed|agricole")]
+
+def wb_date(value):
+    value = str(value or "")[:11].strip()
+    for fmt, size in (("%Y-%m-%d", 10), ("%d-%b-%Y", 11)):
+        try:
+            return datetime.datetime.strptime(value[:size], fmt).date().isoformat()
+        except ValueError:
+            pass
+    return ""
+
+def worldbank():
+    raw = []
+    for offset in range(0, 4000, 500):
+        with urllib.request.urlopen(urllib.request.Request(WB_URL + str(offset), headers={"Accept": "application/json"}), timeout=90) as r:
+            batch = json.load(r).get("procnotices", [])
+        raw += list(batch.values()) if isinstance(batch, dict) else batch
+    oldest = (datetime.date.today() - datetime.timedelta(days=90)).isoformat()
+    today = datetime.date.today().isoformat()
+    items = {}
+    for n in raw:
+        name = str(n.get("project_ctry_name") or "")
+        country = next((ar for en, ar in WB_COUNTRIES.items() if name.startswith(en) or name.startswith(en + "n")), None)
+        kind = str(n.get("notice_type") or "")
+        number = str(n.get("id") or "")
+        published, ends = wb_date(n.get("noticedate")), wb_date(n.get("submission_deadline_date") or n.get("submission_date"))
+        title = str(n.get("bid_description") or n.get("project_name") or "").strip()
+        if not (country and title and re.fullmatch(r"[A-Za-z0-9-]+", number)):
+            continue
+        if "Award" in kind or "General Procurement" in kind:
+            continue
+        if (ends and ends < today) or (not ends and published < oldest):
+            continue
+        text = " " + title.lower() + " "
+        items[number] = {"id": number, "s": "wb", "c": country,
+                         "k": next((k for k, words in WB_WORDS if re.search(words, text)), "أخرى"),
+                         "t": title[:220], "b": str(n.get("project_name") or "")[:120], "p": published, "e": ends}
+    if not items:
+        raise RuntimeError(f"0 Arab notices from {len(raw)}; sample: " + json.dumps(raw[:2])[:1800])
+    return list(items.values())
+
+def ted():
+    notices = []
+    for page in range(1, 9):
+        batch = search(page)
+        notices += batch
+        if len(batch) < 250:
+            break
+    items = [x for x in map(convert, notices) if x]
+    if not items:
+        raise RuntimeError("no usable notices; sample: " + json.dumps(notices[:1])[:1500])
+    return items
+
 def main():
     now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes")
     try:
-        notices = []
-        for page in range(1, 9):
-            batch = search(page)
-            notices += batch
-            if len(batch) < 250:
-                break
-        items = [x for x in map(convert, notices) if x]
-        if not items:
-            raise RuntimeError("no usable notices; sample: " + json.dumps(notices[:1])[:1500])
-    except Exception as e:
-        detail = e.read().decode(errors="replace")[:1500] if isinstance(e, urllib.error.HTTPError) else ""
-        json.dump({"at": now, "ok": False, "error": f"{e} {detail}"}, open("status.json", "w"))
-        return
-    json.dump({"updated": now, "items": items}, open("data.json", "w"), ensure_ascii=False, separators=(",", ":"))
-    json.dump({"at": now, "ok": True, "count": len(items)}, open("status.json", "w"))
+        old = json.load(open("data.json"))["items"]
+    except Exception:
+        old = []
+    items, status = [], {"at": now}
+    for source, fetch in (("ted", ted), ("wb", worldbank)):
+        try:
+            got = fetch()
+            status[source] = len(got)
+        except Exception as e:
+            detail = e.read().decode(errors="replace")[:500] if isinstance(e, urllib.error.HTTPError) else ""
+            status[source] = f"{e} {detail}"
+            got = [x for x in old if x.get("s", "ted") == source]  # keep last good data
+        items += got
+    items.sort(key=lambda x: x["p"], reverse=True)
+    if items:
+        json.dump({"updated": now, "items": items}, open("data.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    json.dump(status, open("status.json", "w"), ensure_ascii=False)
 
 main()
