@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import os
 import sqlite3
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Literal
@@ -44,8 +45,17 @@ def connect() -> sqlite3.Connection:
     return db
 
 
+@contextmanager
+def db_session():
+    db = connect()
+    try:
+        yield db
+    finally:
+        db.close()
+
+
 def initialize_database() -> None:
-    with connect() as db:
+    with db_session() as db:
         db.executescript("""
         PRAGMA foreign_keys = ON;
         CREATE TABLE IF NOT EXISTS users (
@@ -82,7 +92,7 @@ def bootstrap_owner() -> None:
         raise RuntimeError("Set both OWNER_EMAIL and OWNER_PASSWORD, or neither.")
     if len(password) < 14:
         raise RuntimeError("OWNER_PASSWORD must be at least 14 characters.")
-    with connect() as db:
+    with db_session() as db:
         existing = db.execute("SELECT id FROM users WHERE role='owner' LIMIT 1").fetchone()
         if existing:
             return
