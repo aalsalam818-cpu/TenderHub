@@ -22,7 +22,7 @@ jobs:
       - name: Validate Python syntax
         run: python3 -m py_compile scripts/fetch_ted.py scripts/test_bahrain.py
       - name: Extract and validate all Bahrain pages
-        run: python3 scripts/test_bahrain.py | tee bahrain-acceptance.json
+        run: set -o pipefail; python3 scripts/test_bahrain.py | tee bahrain-acceptance.json
       - name: Save acceptance report
         uses: actions/upload-artifact@v4
         with:
