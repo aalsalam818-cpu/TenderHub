@@ -17,10 +17,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Checkout development branch
-        uses: actions/checkout@v4
-        with:
-          ref: feature/arab-sources-pilot
+      - name: Clone development branch (SHA-256 compatible)
+        run: git clone --depth 1 --branch feature/arab-sources-pilot "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+        env:
+          TOKEN: ${{ github.token }}
       - name: Check Python
         run: python3 --version
       - name: Probe official Bahrain tender page
