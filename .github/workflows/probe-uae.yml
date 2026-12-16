@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/probe-uae.yml'
       - 'scripts/probe_uae.py'
+      - 'scripts/probe_uae_ajax.py'
 permissions:
   contents: read
   actions: read
@@ -29,6 +30,8 @@ jobs:
         run: python -m py_compile scripts/probe_uae.py
       - name: Probe official UAE pages (read-only)
         run: python scripts/probe_uae.py 2>&1 | tee uae-probe.txt
+      - name: Probe UAE public AJAX pagination (read-only)
+        run: python scripts/probe_uae_ajax.py 2>&1 | tee -a uae-probe.txt
       - name: Save probe report
         if: always()
         uses: actions/upload-artifact@v4
