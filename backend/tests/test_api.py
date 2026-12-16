@@ -122,3 +122,41 @@ def test_owner_can_access_source_and_tender_admin_routes(tmp_path, monkeypatch):
         "country": "Testland",
         "url": "https://example.test/tenders",
     }).status_code == 201
+
+
+
+def test_source_urls_must_be_http_and_reliability_cannot_be_self_certified(tmp_path, monkeypatch):
+    _, client = make_client(tmp_path, monkeypatch)
+    owner_headers = login_headers(client, "owner@example.com", "a-long-test-owner-password")
+    assert create_staff(client, owner_headers, "sources2@example.com", "source_manager").status_code == 201
+    headers = login_headers(client, "sources2@example.com", "a-long-temporary-password")
+
+    invalid = client.post("/admin/sources", headers=headers, json={
+        "name": "Invalid source",
+        "country": "Testland",
+        "url": "javascript:alert(1)",
+    })
+    assert invalid.status_code == 422
+
+    created = client.post("/admin/sources", headers=headers, json={
+        "name": "Valid source",
+        "country": "Testland",
+        "url": "https://example.test/tenders",
+    })
+    assert created.status_code == 201
+    source_id = created.json()["id"]
+    forged = client.patch(f"/admin/sources/{source_id}", headers=headers, json={
+        "reliability": "verified",
+    })
+    assert forged.status_code == 422
+
+
+def test_tender_queue_rejects_non_http_source_links(tmp_path, monkeypatch):
+    _, client = make_client(tmp_path, monkeypatch)
+    owner_headers = login_headers(client, "owner@example.com", "a-long-test-owner-password")
+    response = client.post("/admin/tenders/queue", headers=owner_headers, json={
+        "title": "Suspicious link tender",
+        "country": "Testland",
+        "source_url": "file:///etc/passwd",
+    })
+    assert response.status_code == 422
