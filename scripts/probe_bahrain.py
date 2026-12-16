@@ -201,7 +201,11 @@ def main():
         "form_input_tags":form_inputs[:100],
         "form_controls":form_controls[:180],
         "html_bytes":len(html.encode("utf-8")),
-        "ajax_page_count":ajax_count,\n        "ajax_pages":ajax_pages,\n        "ajax_error":ajax_error,\n        "ajax_sample_rows":ajax_rows[:20],\n        "adapter_status":"ajax_listing_probe_only_no_records_imported" if ajax_rows else "structure_probe_only_no_records_imported"
+        "ajax_page_count":ajax_count,
+        "ajax_pages":ajax_pages,
+        "ajax_error":ajax_error,
+        "ajax_sample_rows":ajax_rows[:20],
+        "adapter_status":"ajax_listing_probe_only_no_records_imported" if ajax_rows else "structure_probe_only_no_records_imported"
     }
     print(json.dumps(result,ensure_ascii=False,indent=2))
     if status != 200 or not rows:
