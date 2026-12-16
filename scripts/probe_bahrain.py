@@ -76,7 +76,7 @@ def main():
     # Tender detail logic may live in external JavaScript assets.
     from urllib.parse import urljoin
     js_sources = []
-    for script in parser.scripts[:8]:
+    for script in parser.scripts[:40]:
         src = script.get("src")
         if not src:
             continue
@@ -84,7 +84,7 @@ def main():
         try:
             js_req = Request(js_url, headers={"User-Agent":"TenderHub-source-check/1.0"})
             with urlopen(js_req, timeout=15) as js_response:
-                js_body = js_response.read(1500000).decode("utf-8", errors="replace")
+                js_body = js_response.read(3000000).decode("utf-8", errors="replace")
                 js_status = js_response.status
             js_sources.append({"url":js_url,"http_status":js_status,"body":js_body})
         except Exception as exc:
