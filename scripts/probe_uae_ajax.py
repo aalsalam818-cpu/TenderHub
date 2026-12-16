@@ -27,7 +27,7 @@ def main():
   try:
    with urllib.request.urlopen(req,timeout=30) as r: body=r.read().decode('utf-8','replace'); status=r.status
    p=P(); p.feed(body); rows=[x for x in p.rows if any(x)]
-   results.append({'page':page,'status':status,'bytes':len(body),'rows':rows[:12],'links':p.links[:100],'pagination_pages':sorted({int(x['attrs']['data-page']) for x in p.links if 'data-page' in x['attrs']}),'body_start':body[:300]})
+   results.append({'page':page,'status':status,'bytes':len(body),'rows':rows[:12],'links':p.links[:100],'pagination_pages':sorted({int(x['attrs']['data-page']) for x in p.links if 'data-page' in x['attrs']}),'body_start':body[:300],'body_context':body[max(0,body.find('process_manage_extranet')-1800):body.find('process_manage_extranet')+1800] if 'process_manage_extranet' in body else ''})
   except Exception as e: results.append({'page':page,'error':type(e).__name__,'message':str(e)[:250]})
  details=[]
  for tender_id in ('13450','13426'):
