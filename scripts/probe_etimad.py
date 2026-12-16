@@ -35,7 +35,7 @@ class PageParser(HTMLParser):
         if self.title and data.strip(): self.title_text.append(data.strip())
 
 def main():
-    headers = {"User-Agent":"Mozilla/5.0 (compatible; TenderHub public-source verification/1.1)",
+    headers = {"User-Agent":"Mozilla/5.0 (compatible; TenderHub public-source verification/1.2)",
                "Accept":"text/html,application/xhtml+xml"}
     failures = 0
     for url in URLS:
