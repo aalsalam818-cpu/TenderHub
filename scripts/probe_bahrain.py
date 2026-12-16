@@ -76,7 +76,7 @@ def main():
     # Tender detail logic may live in external JavaScript assets.
     from urllib.parse import urljoin
     js_sources = []
-    for script in parser.scripts:
+    for script in parser.scripts[:8]:
         src = script.get("src")
         if not src:
             continue
