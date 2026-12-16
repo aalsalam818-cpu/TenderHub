@@ -60,3 +60,65 @@ def test_protected_routes_reject_anonymous_users(tmp_path, monkeypatch):
     _, client = make_client(tmp_path, monkeypatch)
     assert client.get("/admin/overview").status_code == 401
     assert client.get("/admin/audit").status_code == 401
+
+
+
+def test_source_manager_can_manage_sources_but_not_tenders(tmp_path, monkeypatch):
+    _, client = make_client(tmp_path, monkeypatch)
+    owner_headers = login_headers(client, "owner@example.com", "a-long-test-owner-password")
+    assert create_staff(client, owner_headers, "sources@example.com", "source_manager").status_code == 201
+    headers = login_headers(client, "sources@example.com", "a-long-temporary-password")
+
+    created = client.post("/admin/sources", headers=headers, json={
+        "name": "Jordan public tenders",
+        "country": "Jordan",
+        "url": "https://example.gov.jo/tenders",
+    })
+    assert created.status_code == 201
+    source_id = created.json()["id"]
+    assert created.json()["reliability"] == "unverified"
+    assert client.get("/admin/sources", headers=headers).status_code == 200
+    changed = client.patch(f"/admin/sources/{source_id}", headers=headers, json={
+        "enabled": False,
+        "reliability": "degraded",
+    })
+    assert changed.status_code == 200
+    assert changed.json()["enabled"] == 0
+    assert changed.json()["reliability"] == "degraded"
+    assert client.get("/admin/tenders", headers=headers).status_code == 403
+
+
+def test_tender_reviewer_can_review_but_not_manage_sources(tmp_path, monkeypatch):
+    _, client = make_client(tmp_path, monkeypatch)
+    owner_headers = login_headers(client, "owner@example.com", "a-long-test-owner-password")
+    assert create_staff(client, owner_headers, "reviewer2@example.com", "tender_reviewer").status_code == 201
+    headers = login_headers(client, "reviewer2@example.com", "a-long-temporary-password")
+
+    queued = client.post("/admin/tenders/queue", headers=headers, json={
+        "title": "Office furniture supply",
+        "country": "United Arab Emirates",
+        "source_url": "https://example.gov.ae/tender/123",
+    })
+    assert queued.status_code == 201
+    tender_id = queued.json()["id"]
+    assert queued.json()["review_status"] == "pending"
+    reviewed = client.patch(f"/admin/tenders/{tender_id}/review", headers=headers, json={
+        "review_status": "approved",
+        "reviewer_note": "Checked against the source notice",
+    })
+    assert reviewed.status_code == 200
+    assert reviewed.json()["review_status"] == "approved"
+    assert client.get("/admin/tenders?review_status=approved", headers=headers).json()[0]["id"] == tender_id
+    assert client.get("/admin/sources", headers=headers).status_code == 403
+
+
+def test_owner_can_access_source_and_tender_admin_routes(tmp_path, monkeypatch):
+    _, client = make_client(tmp_path, monkeypatch)
+    owner_headers = login_headers(client, "owner@example.com", "a-long-test-owner-password")
+    assert client.get("/admin/sources", headers=owner_headers).status_code == 200
+    assert client.get("/admin/tenders", headers=owner_headers).status_code == 200
+    assert client.post("/admin/sources", headers=owner_headers, json={
+        "name": "Test source",
+        "country": "Testland",
+        "url": "https://example.test/tenders",
+    }).status_code == 201
