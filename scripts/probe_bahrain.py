@@ -18,11 +18,15 @@ class PageProbe(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if self.row is not None:
+            captured = {k:v for k,v in a.items() if k in ("id","class","onclick","title","role","href","name","value") or k.startswith("data-")}
+            if captured:
+                self.row["elements"].append({"tag":tag,"attrs":captured})
         if tag == "table":
             self.tables.append([])
             self.table = len(self.tables) - 1
         elif tag == "tr" and self.table >= 0:
-            self.row = {"row_attrs": {k:v for k,v in a.items() if k in ("id","class","onclick","title","role") or k.startswith("data-")}, "cells": []}
+            self.row = {"row_attrs": {k:v for k,v in a.items() if k in ("id","class","onclick","title","role") or k.startswith("data-")}, "cells": [], "elements": []}
             self.tables[self.table].append(self.row)
         elif tag in ("td", "th") and self.row is not None:
             self.cell = {"text":"", "links":[], "attrs":{k:v for k,v in a.items() if k in ("id","class","onclick","title","role") or k.startswith("data-")}}
