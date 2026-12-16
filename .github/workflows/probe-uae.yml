@@ -1,0 +1,39 @@
+name: Probe UAE official tender sources
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/probe-uae.yml'
+      - 'scripts/probe_uae.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Fetch repository using its SHA-256 Git object format
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git -c protocol.version=2 fetch --no-tags --depth=1 origin refs/heads/main
+          git checkout -B main FETCH_HEAD
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate probe syntax
+        run: python -m py_compile scripts/probe_uae.py
+      - name: Probe official UAE pages (read-only)
+        run: python scripts/probe_uae.py 2>&1 | tee uae-probe.txt
+      - name: Save probe report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: uae-probe-report
+          path: uae-probe.txt
+          if-no-files-found: ignore
+          retention-days: 7
