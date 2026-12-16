@@ -1,6 +1,6 @@
 """Read-only probe of Jordan's official JONEPS public tender listing."""
 from html.parser import HTMLParser
-from urllib.request import Request, urlopen
+from urllib.request import Request, urlopen\nfrom urllib.error import URLError\nimport time
 from urllib.parse import urljoin
 from datetime import datetime, timezone
 import json
