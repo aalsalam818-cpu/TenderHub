@@ -21,13 +21,20 @@ def main():
  pos=html.find('admin-ajax.php')
  print(json.dumps({'page_bytes':len(html),'admin_ajax_context':html[max(0,pos-250):pos+300] if pos>=0 else 'not found','mofDpp_context':html[max(0,html.find('mofDpp')-200):html.find('mofDpp')+500] if 'mofDpp' in html else 'not found'},ensure_ascii=False))
  results=[]
- for page in (1,2,3,4,5):
+ for page in (1,2,3,4,5,6):
   data=urllib.parse.urlencode({'action':'mof_dpp_fetch','page':page,'search':'','ministry':'','order':'','order_by':'','language':'en'}).encode()
   req=urllib.request.Request(AJAX,data=data,headers={'User-Agent':'Mozilla/5.0 TenderHub public check','Content-Type':'application/x-www-form-urlencoded','Referer':PAGE,'Origin':'https://mof.gov.ae','X-Requested-With':'XMLHttpRequest'})
   try:
    with urllib.request.urlopen(req,timeout=30) as r: body=r.read().decode('utf-8','replace'); status=r.status
    p=P(); p.feed(body); rows=[x for x in p.rows if any(x)]
-   results.append({'page':page,'status':status,'bytes':len(body),'rows':rows[:12],'links':p.links[:100],'pagination_page_values':re.findall(r"data-page=\"(\\d+)\"",body),'body_start':body[:300]})
+   results.append({'page':page,'status':status,'bytes':len(body),'rows':rows[:12],'links':p.links[:100],'pagination_pages':sorted({int(x['attrs']['data-page']) for x in p.links if 'data-page' in x['attrs']}),'body_start':body[:300]})
   except Exception as e: results.append({'page':page,'error':type(e).__name__,'message':str(e)[:250]})
- print(json.dumps({'ajax_results':results},ensure_ascii=False,indent=2))
+ details=[]
+ for tender_id in ('13450','13426'):
+  url='https://procurement.gov.ae/page.aspx/en/bpm/process_manage_extranet/'+tender_id
+  try:
+   req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 TenderHub public check','Accept':'text/html'})
+   with urllib.request.urlopen(req,timeout=25) as r: detail=r.read().decode('utf-8','replace'); details.append({'id':tender_id,'status':r.status,'final_url':r.geturl(),'bytes':len(detail),'title':detail[detail.lower().find('<title'):detail.lower().find('</title>')+8] if '<title' in detail.lower() else ''})
+  except Exception as e: details.append({'id':tender_id,'error':type(e).__name__,'message':str(e)[:250]})
+ print(json.dumps({'ajax_results':results,'detail_checks':details},ensure_ascii=False,indent=2))
 if __name__=='__main__': main()
