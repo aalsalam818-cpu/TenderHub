@@ -10,16 +10,21 @@ assert len(parser.cards) == 1 and parser.cards[0]["anchor_span"] == "REF-1"
 
 class DetailProbe(HTMLParser):
     def __init__(self):
-        super().__init__(); self.labels=set(); self.links=[]; self.title=False; self.title_text=""
+        super().__init__(); self.labels=set(); self.links=[]; self.scripts=[]; self.forms=[]; self.iframes=[]; self.title=False; self.title_text=""; self.text_parts=[]
     def handle_starttag(self, tag, attrs):
         a=dict(attrs)
         if a.get("data-label"): self.labels.add(a["data-label"])
         if tag=="a" and a.get("href"): self.links.append(a["href"])
+        if tag=="script" and a.get("src"): self.scripts.append(a["src"])
+        if tag=="form": self.forms.append({"action":a.get("action",""),"method":a.get("method","")})
+        if tag=="iframe" and a.get("src"): self.iframes.append(a["src"])
         if tag=="title": self.title=True
     def handle_endtag(self, tag):
         if tag=="title": self.title=False
     def handle_data(self, data):
-        if self.title: self.title_text += data.strip()
+        value=" ".join(data.split())
+        if self.title: self.title_text += value
+        if value: self.text_parts.append(value)
 
 items = bahrain()
 detail_probe = {"accessible": False, "labels": [], "attachment_links": []}
@@ -29,9 +34,13 @@ try:
     with urllib.request.urlopen(req, timeout=30) as response:
         html=response.read().decode("utf-8", errors="replace")
         parser=DetailProbe(); parser.feed(html)
+        import re
+        endpoints=sorted(set(re.findall(r"""["']([^"']*(?:WebService|TenderDetails|Attachment|Document|MediaHandler)[^"']*)["']""",html,re.I)))
         detail_probe={"accessible": response.status==200, "http_status": response.status,
                       "page_title": parser.title_text[:180], "labels": sorted(parser.labels),
                       "attachment_links": [x for x in parser.links if any(ext in x.lower() for ext in (".pdf",".doc",".docx",".xls",".xlsx"))][:30],
+                      "script_sources": parser.scripts[:30], "forms": parser.forms[:20], "iframes": parser.iframes[:20],
+                      "possible_detail_endpoints": endpoints[:40], "visible_text_sample": " | ".join(parser.text_parts)[:1600],
                       "link_count": len(parser.links)}
 except Exception as exc:
     detail_probe={"accessible": False, "error": str(exc)[:300]}
