@@ -19,11 +19,19 @@ jobs:
       - name: Fetch repository using SHA-256 Git object format
         env:
           GH_TOKEN: ${{ github.token }}
+          HEAD_REF: ${{ github.head_ref }}
+          REF_NAME: ${{ github.ref_name }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           git init --object-format=sha256 .
           git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git -c protocol.version=2 fetch --no-tags --depth=1 origin "refs/heads/${GITHUB_REF_NAME}"
-          git checkout -B "${GITHUB_REF_NAME}" FETCH_HEAD
+          if [ "${EVENT_NAME}" = "pull_request" ]; then
+            TARGET_REF="${HEAD_REF}"
+          else
+            TARGET_REF="${REF_NAME}"
+          fi
+          git -c protocol.version=2 fetch --no-tags --depth=1 origin "refs/heads/${TARGET_REF}"
+          git checkout -B "${TARGET_REF}" FETCH_HEAD
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
