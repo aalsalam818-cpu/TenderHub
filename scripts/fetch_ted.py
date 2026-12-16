@@ -333,7 +333,7 @@ def main():
     except Exception:
         old = []
     items, status = [], {"at": now}
-    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain)):
+    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae)):
         try:
             got = fetch()
             status[source] = len(got)
