@@ -52,7 +52,7 @@ class Probe(HTMLParser):
 
 def main():
     req=Request(URL,headers={"User-Agent":"TenderHub-source-check/1.0","Accept":"text/html"})
-    with urlopen(req,timeout=40) as r:
+    with urlopen(req,timeout=90) as r:
         body=r.read().decode("utf-8",errors="replace")
         status=r.status; final=r.geturl()
     p=Probe(); p.feed(body)
