@@ -15,10 +15,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - name: Clone development branch
-        run: git clone --depth 1 --branch feature/arab-sources-pilot "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
-        env:
-          TOKEN: ${{ github.token }}
+      - name: Check out the exact tested revision
+        uses: actions/checkout@v4
       - name: Validate Python syntax
         run: python3 -m py_compile scripts/fetch_ted.py scripts/test_bahrain.py
       - name: Extract and validate all Bahrain pages
