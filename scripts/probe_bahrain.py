@@ -136,6 +136,8 @@ def main():
     ajax_pages = []
     ajax_error = None
     ajax_rows = []
+    ajax_fragment_preview = ""
+    ajax_fragment_tags = {}
     base = "https://tenderboard.gov.bh"
     common = {
         "tenderNumber": "",
@@ -173,6 +175,9 @@ def main():
             with urlopen(page_req, timeout=30) as response:
                 page_body = json.loads(response.read().decode("utf-8", errors="replace"))
             fragment = page_body.get("d", "") or ""
+            if page_no == 1:
+                ajax_fragment_preview = fragment[:6000]
+                ajax_fragment_tags = {tag: len(re.findall(r"<" + tag + r"\\b", fragment, re.I)) for tag in ("table","tr","td","div","li","a","article","section")}
             page_parser = PageProbe()
             page_parser.feed(fragment)
             page_rows = [row for table in page_parser.tables for row in table if any(c["text"] for c in row["cells"])]
@@ -205,6 +210,8 @@ def main():
         "ajax_pages":ajax_pages,
         "ajax_error":ajax_error,
         "ajax_sample_rows":ajax_rows[:20],
+        "ajax_fragment_preview":ajax_fragment_preview,
+        "ajax_fragment_tags":ajax_fragment_tags,
         "adapter_status":"ajax_listing_probe_only_no_records_imported" if ajax_rows else "structure_probe_only_no_records_imported"
     }
     print(json.dumps(result,ensure_ascii=False,indent=2))
