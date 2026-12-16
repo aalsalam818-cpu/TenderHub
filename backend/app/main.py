@@ -214,7 +214,7 @@ def read_audit(limit: int = 100, user=Depends(require_permission("audit:read")))
     limit = max(1, min(limit, 500))
     with db_session() as db:
         rows = db.execute(
-            """SELECT audit_log.id, users.email AS actor_email, action, target, outcome, created_at
+            """SELECT audit_log.id, users.email AS actor_email, audit_log.action, audit_log.target, audit_log.outcome, audit_log.created_at
                FROM audit_log LEFT JOIN users ON users.id=audit_log.actor_id
                ORDER BY audit_log.id DESC LIMIT ?""", (limit,),
         ).fetchall()
