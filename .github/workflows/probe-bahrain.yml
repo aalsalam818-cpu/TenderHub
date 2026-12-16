@@ -1,4 +1,5 @@
 name: Probe Bahrain Tender Board
+# Trigger fresh validation after probe parser repair
 
 on:
   workflow_dispatch:
