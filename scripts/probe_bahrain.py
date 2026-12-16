@@ -131,6 +131,57 @@ def main():
                 hints.append(body[:16000])
         else:
             hints.append(script)
+    # Call the official site's own public AJAX service (read-only listing).
+    ajax_count = None
+    ajax_pages = []
+    ajax_error = None
+    ajax_rows = []
+    base = "https://tenderboard.gov.bh"
+    common = {
+        "tenderNumber": "",
+        "ministry": "0",
+        "category": "0",
+        "tendertype": "0",
+        "closingDate_filter": "",
+        "publicTenderOnly": "false",
+        "prequalificationOnly": "false",
+        "auctionOnly": "false",
+        "sortingType": "0",
+        "listPage": "mainList",
+        "smeTendersOnly": "false",
+        "sectionName": "0"
+    }
+    try:
+        count_payload = dict(common, Page="-1")
+        count_req = Request(
+            base + "/AR/Templates/TenderBoardWebService.aspx/GetCurrentPublicTenderPageCount",
+            data=json.dumps(count_payload).encode("utf-8"),
+            headers={"User-Agent":"TenderHub-source-check/1.0","Accept":"application/json, text/javascript, */*",
+                     "Content-Type":"application/json; charset=utf-8","Referer":final_url},
+            method="POST")
+        with urlopen(count_req, timeout=30) as response:
+            count_body = json.loads(response.read().decode("utf-8", errors="replace"))
+        ajax_count = int(count_body.get("d", 0))
+        for page_no in range(1, min(ajax_count, 10) + 1):
+            page_payload = dict(common, Page=str(page_no))
+            page_req = Request(
+                base + "/AR/Templates/TenderBoardWebService.aspx/GetCurrentPublicTenderByPage",
+                data=json.dumps(page_payload).encode("utf-8"),
+                headers={"User-Agent":"TenderHub-source-check/1.0","Accept":"application/json, text/javascript, */*",
+                         "Content-Type":"application/json; charset=utf-8","Referer":final_url},
+                method="POST")
+            with urlopen(page_req, timeout=30) as response:
+                page_body = json.loads(response.read().decode("utf-8", errors="replace"))
+            fragment = page_body.get("d", "") or ""
+            page_parser = PageProbe()
+            page_parser.feed(fragment)
+            page_rows = [row for table in page_parser.tables for row in table if any(c["text"] for c in row["cells"])]
+            ajax_rows.extend(page_rows)
+            ajax_pages.append({"page":page_no,"html_bytes":len(fragment.encode("utf-8")),"rows":len(page_rows)})
+    except Exception as exc:
+        ajax_error = str(exc)[:500]
+    if ajax_rows:
+        rows = ajax_rows
     result = {
         "source":"Bahrain Tender Board",
         "url":URL,
@@ -150,7 +201,7 @@ def main():
         "form_input_tags":form_inputs[:100],
         "form_controls":form_controls[:180],
         "html_bytes":len(html.encode("utf-8")),
-        "adapter_status":"structure_probe_only_no_records_imported"
+        "ajax_page_count":ajax_count,\n        "ajax_pages":ajax_pages,\n        "ajax_error":ajax_error,\n        "ajax_sample_rows":ajax_rows[:20],\n        "adapter_status":"ajax_listing_probe_only_no_records_imported" if ajax_rows else "structure_probe_only_no_records_imported"
     }
     print(json.dumps(result,ensure_ascii=False,indent=2))
     if status != 200 or not rows:
