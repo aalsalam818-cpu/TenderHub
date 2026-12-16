@@ -102,7 +102,7 @@ def main():
     ajax_endpoint_contexts = []
     pagination_contexts = []
     for source_name, source_body in searchable:
-        for match in re.finditer(r"url\\s*:\\s*[\"']([^\"']+)[\"']", source_body, re.I):
+        for match in re.finditer(r"url\s*:\s*[\"']([^\"']+)[\"']", source_body, re.I):
             endpoint = match.group(1)
             if "TenderBoardWebService" in endpoint or "PublicTender" in endpoint:
                 ajax_endpoint_contexts.append({
@@ -110,7 +110,7 @@ def main():
                     "endpoint": endpoint,
                     "context": source_body[max(0, match.start()-900):min(len(source_body), match.end()+2400)]
                 })
-        for match in re.finditer(r"function\\s+(?:paginatePerPage|paginate)\\s*\\([^)]*\\)\\s*\\{", source_body, re.I):
+        for match in re.finditer(r"function\s+(?:paginatePerPage|paginate)\s*\([^)]*\)\s*\{", source_body, re.I):
             pagination_contexts.append({
                 "source": source_name,
                 "code": source_body[match.start():min(len(source_body), match.start()+12000)]
