@@ -53,7 +53,7 @@ class Probe(HTMLParser):
 
 def main():
     body=None; status=0; final=""; attempts=[]
-    candidates=[URL, URL.replace("www.","")]
+    candidates=[URL, URL.replace("www.",""), "https://gtd.gov.jo/EN/modules/tendersunderoffering"]
     for candidate in candidates:
         try:
             command=["curl","-4","-L","--max-time","30","-sS","-A","Mozilla/5.0 TenderHub public listing","-H","Accept: text/html,application/xhtml+xml","-w","\\n__STATUS__:%{http_code}\\n__FINAL__:%{url_effective}",candidate]
@@ -79,7 +79,7 @@ def main():
         if cells: samples.append({"cells":cells,"links":[l for c in row["cells"] for l in c["links"]]})
     pagination=[l for l in p.links if re.search(r"page|paging|first|next|last|selectListTendInvit",l["href"],re.I)]
     result={
-      "source":"Jordan JONEPS official public tender list",
+      "source":("Jordan JONEPS official public tender list" if "joneps.gov.jo" in final else "Jordan Government Tenders Department official under-offering list"),
       "url":URL,"final_url":final,"http_status":status,"connection_attempts":attempts,
       "checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),
       "html_bytes":len(body.encode("utf-8")),
