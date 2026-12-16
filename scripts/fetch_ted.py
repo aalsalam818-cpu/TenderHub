@@ -204,7 +204,9 @@ def bahrain():
                 desc=descfield[len(number):].strip()
             org=fields.get("الجهة المتصرفة","").strip()
             published=bh_date(fields.get("تاريخ النشر",""))
+            purchase=bh_date(fields.get("آخر موعد لشراء وثائق المناقصة",""))
             closing=bh_date(fields.get("تاريخ الاغلاق",""))
+            tender_type="مطروحة من المجلس" if card.get("type")=="External" else "داخلية"
             href=card["href"]
             q=parse_qs(urlparse(href).query).get("id",[""])[0]
             tender_ref=unquote(q).split(" (",1)[0].strip() if q else ""
@@ -212,7 +214,7 @@ def bahrain():
             if not (number and desc and org and published and url.startswith(BH_BASE+"/Ar/TenderDetails/")):
                 raise RuntimeError("Incomplete Bahrain tender record on page "+str(page)+": "+json.dumps(card,ensure_ascii=False)[:900])
             key="bh-"+re.sub(r"[^A-Za-z0-9]+","-",tender_ref or number).strip("-").lower()
-            record={"id":key,"s":"bh","c":"البحرين","k":bh_sector(desc),"t":desc[:220],"a":"","b":org[:120],"p":published,"e":closing,"u":url,"n":number}
+            record={"id":key,"s":"bh","c":"البحرين","k":bh_sector(desc),"t":desc[:220],"a":"","b":org[:120],"p":published,"e":closing,"u":url,"n":number,"q":purchase,"v":tender_type}
             if key in out and out[key]!=record:raise RuntimeError("Conflicting duplicate Bahrain tender: "+key)
             out[key]=record
     if not out:raise RuntimeError("Bahrain source returned zero tenders")
