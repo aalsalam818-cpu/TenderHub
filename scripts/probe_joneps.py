@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from urllib.request import Request, urlopen
 from urllib.error import URLError
 import time
+import subprocess
 from urllib.parse import urljoin
 from datetime import datetime, timezone
 import json
@@ -51,10 +52,25 @@ class Probe(HTMLParser):
             self.in_script=False; self.script_text=""
 
 def main():
-    req=Request(URL,headers={"User-Agent":"TenderHub-source-check/1.0","Accept":"text/html"})
-    with urlopen(req,timeout=90) as r:
-        body=r.read().decode("utf-8",errors="replace")
-        status=r.status; final=r.geturl()
+    body=None; status=0; final=""; attempts=[]
+    candidates=[URL, URL.replace("www.","")]
+    for candidate in candidates:
+        try:
+            command=["curl","-4","-L","--max-time","30","-sS","-A","Mozilla/5.0 TenderHub public listing","-H","Accept: text/html,application/xhtml+xml","-w","\\n__STATUS__:%{http_code}\\n__FINAL__:%{url_effective}",candidate]
+            proc=subprocess.run(command,capture_output=True,text=True,timeout=35)
+            raw=proc.stdout
+            marker=re.search(r"\\n__STATUS__:(\\d+)\\n__FINAL__:(.*)$",raw)
+            if marker:
+                status=int(marker.group(1)); final=marker.group(2).strip(); body=raw[:marker.start()]
+                attempts.append({"url":candidate,"status":status,"bytes":len(body.encode("utf-8"))})
+                if status==200 and body: break
+            else:
+                attempts.append({"url":candidate,"error":proc.stderr[:250] or "No HTTP status"})
+        except Exception as exc:
+            attempts.append({"url":candidate,"error":type(exc).__name__,"message":str(exc)[:250]})
+    if not body:
+        print(json.dumps({"source":"Jordan JONEPS","attempts":attempts},ensure_ascii=False,indent=2))
+        raise SystemExit("JONEPS unreachable from GitHub runner via IPv4 HTTP client")
     p=Probe(); p.feed(body)
     rows=[x for x in p.rows if any(c["text"] for c in x["cells"])]
     samples=[]
@@ -64,7 +80,7 @@ def main():
     pagination=[l for l in p.links if re.search(r"page|paging|first|next|last|selectListTendInvit",l["href"],re.I)]
     result={
       "source":"Jordan JONEPS official public tender list",
-      "url":URL,"final_url":final,"http_status":status,
+      "url":URL,"final_url":final,"http_status":status,"connection_attempts":attempts,
       "checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),
       "html_bytes":len(body.encode("utf-8")),
       "page_title":(re.search(r"<title[^>]*>(.*?)</title>",body,re.I|re.S).group(1).strip() if re.search(r"<title[^>]*>(.*?)</title>",body,re.I|re.S) else ""),
