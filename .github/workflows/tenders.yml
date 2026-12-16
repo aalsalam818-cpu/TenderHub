@@ -30,6 +30,15 @@ jobs:
             exit 0
           fi
           git commit -m "Update tenders"
-          git fetch origin main
-          git rebase FETCH_HEAD
-          git push
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase FETCH_HEAD
+            if git push; then
+              echo "Tender data update pushed successfully."
+              exit 0
+            fi
+            echo "Push race on attempt $attempt; retrying after refresh."
+            sleep 3
+          done
+          echo "Could not push tender data after five safe retries."
+          exit 1
