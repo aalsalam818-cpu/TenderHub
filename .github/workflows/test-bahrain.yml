@@ -1,6 +1,8 @@
 name: Test Bahrain source
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
   push:
     branches: [feature/arab-sources-pilot]
     paths:
