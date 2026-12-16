@@ -1,5 +1,6 @@
 """Fetch recent EU contract notices from the official TED Search API into data.json."""
-import json, re, sys, datetime, urllib.request, urllib.error
+import json, re, sys, datetime, urllib.request, urllib.error, urllib.parse
+from html.parser import HTMLParser
 
 URL = "https://api.ted.europa.eu/v3/notices/search"
 QUERY = "publication-date>=today(-4) AND notice-type IN (cn-standard cn-social cn-desg) SORT BY publication-date DESC"
@@ -221,6 +222,103 @@ def bahrain():
     # Reject obvious malformed or repeated listing records before exposing them to the app.
     if len(out)<count:raise RuntimeError("Parsed fewer Bahrain tenders than listing pages")
     return list(out.values())
+
+# UAE Ministry of Finance public federal tender listing (official AJAX service).
+UAE_PAGE = 'https://mof.gov.ae/en/public-finance/government-procurement/current-business-opportunities/'
+UAE_AJAX = 'https://mof.gov.ae/wp-admin/admin-ajax.php'
+UAE_DETAIL_PREFIX = 'https://procurement.gov.ae/page.aspx/en/bpm/process_manage_extranet/'
+
+class UAEListCards(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.cards=[]; self.card=None; self.depth=0; self.capture=None; self.li=None; self.anchor=None
+    def handle_starttag(self, tag, attrs):
+        a=dict(attrs); classes=set((a.get('class') or '').split())
+        if tag=='div' and 'mof-dpp-list__item' in classes:
+            self.card={'title':'','number':'','entity':'','open':'','close':'','url':''}; self.depth=1; return
+        if self.card is None: return
+        if tag=='div': self.depth+=1
+        if tag=='p' and 'mof-dpp-list__item__title' in classes: self.capture='title'
+        elif tag=='p' and not classes and not self.card['number']: self.capture='number'
+        elif tag=='span' and 'mof-button' in classes: self.capture='entity'
+        if tag=='li': self.li={'text':'','href':''}
+        elif tag=='a' and self.li is not None: self.anchor=a.get('href','')
+    def handle_data(self, data):
+        value=' '.join(data.split())
+        if not value: return
+        if self.capture: self.card[self.capture]=(self.card[self.capture]+' '+value).strip()
+        if self.li is not None: self.li['text']=(self.li['text']+' '+value).strip()
+    def handle_endtag(self, tag):
+        if tag=='a':
+            if self.li is not None and self.anchor: self.li['href']=self.anchor
+            self.anchor=None
+        elif tag=='li' and self.li is not None:
+            value=self.li['text']
+            if value.startswith('Open Date'): self.card['open']=value[len('Open Date'):].strip()
+            elif value.startswith('Close Date'): self.card['close']=value[len('Close Date'):].strip()
+            elif value.startswith('Link'): self.card['url']=self.li['href']
+            self.li=None
+        elif tag in ('p','span'): self.capture=None
+        elif tag=='div' and self.card is not None:
+            self.depth-=1
+            if self.depth<=0:
+                self.cards.append(self.card); self.card=None; self.capture=None; self.li=None; self.anchor=None
+
+def uae_date(value):
+    value=' '.join(str(value or '').split())
+    if not value: return ''
+    for fmt in ('%d/%m/%Y %I:%M:%S %p','%d/%m/%Y %I:%M %p','%d/%m/%Y'):
+        try: return datetime.datetime.strptime(value,fmt).date().isoformat()
+        except ValueError: pass
+    raise RuntimeError('Unrecognized UAE tender date: '+value)
+
+def uae_sector(title):
+    value=title.lower()
+    groups=[
+        (('إنشاء','بناء','تطوير','صيانة','طرق','construction','building','works','maintenance'),'البناء'),
+        (('تقنية','نظام','برمجيات','حواسيب','أجهزة','digital','software','system','computer','cryptography','server','cisco'),'التقنية'),
+        (('نقل','مركبات','سيارات','transport','vehicle','logistics'),'النقل'),
+        (('صحة','طبي','أدوية','مستشفى','تأمين صحي','health','medical','hospital','insurance'),'الصحة'),
+        (('زراعة','مبيد','أعلاف','agriculture','pesticide','farm'),'الزراعة'),
+        (('كهرباء','طاقة','وقود','energy','electric','power'),'الطاقة'),
+        (('توريد','تجهيز','مستلزمات','أثاث','supply','supplies','equipment','furniture'),'التجهيزات'),
+        (('خدمات','استشارات','خدمة','services','consultancy','consulting'),'الخدمات')
+    ]
+    return next((name for words,name in groups if any(word in value for word in words)),'أخرى')
+
+def uae():
+    headers={'User-Agent':'Mozilla/5.0 TenderHub public tender index/1.0','Accept':'text/html,application/xhtml+xml','Content-Type':'application/x-www-form-urlencoded','Referer':UAE_PAGE,'Origin':'https://mof.gov.ae','X-Requested-With':'XMLHttpRequest'}
+    def post(page):
+        payload=urllib.parse.urlencode({'action':'mof_dpp_fetch','page':page,'search':'','ministry':'','order':'','order_by':'','language':'en'}).encode()
+        req=urllib.request.Request(UAE_AJAX,data=payload,headers=headers,method='POST')
+        with urllib.request.urlopen(req,timeout=45) as response:
+            if response.status!=200: raise RuntimeError('UAE tender AJAX HTTP '+str(response.status))
+            return response.read().decode('utf-8','replace')
+    page_request=urllib.request.Request(UAE_PAGE,headers={'User-Agent':headers['User-Agent'],'Accept':'text/html'})
+    with urllib.request.urlopen(page_request,timeout=30) as response:
+        if response.status!=200: raise RuntimeError('UAE official listing HTTP '+str(response.status))
+    first=post(1)
+    page_numbers=[int(value) for value in re.findall(r'data-page="(\d+)"',first)]
+    last_page=max(page_numbers or [1])
+    if last_page<1 or last_page>20: raise RuntimeError('Unexpected UAE tender page count: '+str(last_page))
+    output={}; page_counts=[]
+    for page in range(1,last_page+1):
+        fragment=first if page==1 else post(page)
+        parser=UAEListCards(); parser.feed(fragment)
+        if not parser.cards: raise RuntimeError('UAE tender page '+str(page)+' returned no tender cards')
+        page_counts.append({'page':page,'records':len(parser.cards)})
+        for card in parser.cards:
+            number=card['number'].strip(); title=card['title'].strip(); entity=card['entity'].strip()
+            opened=uae_date(card['open']); closed=uae_date(card['close'])
+            url=card['url'].strip()
+            if not (re.fullmatch(r'\d{4,8}',number) and title and entity and opened and url.startswith(UAE_DETAIL_PREFIX) and url.rstrip('/').endswith(number)):
+                raise RuntimeError('Incomplete UAE tender card on page '+str(page)+': '+json.dumps(card,ensure_ascii=False)[:900])
+            record={'id':'ae-'+number,'s':'ae','c':'الإمارات','k':uae_sector(title),'t':title[:220],'a':'','b':entity[:160],'p':opened,'e':closed,'u':url,'n':number}
+            key=record['id']
+            if key in output and output[key]!=record: raise RuntimeError('Conflicting duplicate UAE tender: '+key)
+            output[key]=record
+    if len(output)<40: raise RuntimeError('Too few UAE public tender records: '+str(len(output)))
+    if len(output)!=sum(x['records'] for x in page_counts): raise RuntimeError('UAE tender IDs are duplicated across pages')
+    return list(output.values())
 
 def main():
     now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes")
