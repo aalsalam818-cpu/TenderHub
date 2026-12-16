@@ -1,6 +1,11 @@
 """Live acceptance test for Bahrain Tender Board extraction; does not modify data.json."""
 import json
-from fetch_ted import bahrain
+from fetch_ted import bahrain, bh_date, BahrainCards
+
+assert bh_date("15 ديسمبر 2026") == "2026-12-15"
+fixture = '<div data-index="1" data-type="External" class="rows"><div class="column" data-label="وصف المناقصة / رقم"><a href="/Ar/TenderDetails/?id=1%2f2026%2fBTB"><span>REF-1</span> اختبار عنوان المناقصة</a></div><div class="column" data-label="الجهة المتصرفة">جهة اختبار</div></div>'
+parser = BahrainCards(); parser.feed(fixture)
+assert len(parser.cards) == 1 and parser.cards[0]["anchor_span"] == "REF-1"
 
 items = bahrain()
 ids = [x["id"] for x in items]
