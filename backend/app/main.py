@@ -15,6 +15,7 @@ from typing import Literal
 
 import jwt
 from fastapi import Depends, FastAPI, HTTPException, status
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pwdlib import PasswordHash
 from pydantic import BaseModel, EmailStr, Field
@@ -37,6 +38,24 @@ ROLE_PERMISSIONS = {
 }
 
 app = FastAPI(title="TenderHub API", version="0.1.0")
+
+# Only explicitly configured HTTPS front-end origins may call the API from browsers.
+admin_web_origins = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv("ADMIN_WEB_ORIGINS", "").split(",")
+    if origin.strip()
+]
+if any(not origin.startswith("https://") for origin in admin_web_origins):
+    raise RuntimeError("ADMIN_WEB_ORIGINS must contain explicit HTTPS origins only.")
+if admin_web_origins:
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=admin_web_origins,
+        allow_credentials=False,
+        allow_methods=["GET", "POST", "PATCH", "OPTIONS"],
+        allow_headers=["Authorization", "Content-Type"],
+    )
+
 
 
 def connect() -> sqlite3.Connection:
