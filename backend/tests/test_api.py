@@ -160,3 +160,52 @@ def test_tender_queue_rejects_non_http_source_links(tmp_path, monkeypatch):
         "source_url": "file:///etc/passwd",
     })
     assert response.status_code == 422
+
+
+
+def test_source_and_tender_actions_are_written_to_audit_log(tmp_path, monkeypatch):
+    _, client = make_client(tmp_path, monkeypatch)
+    owner_headers = login_headers(client, "owner@example.com", "a-long-test-owner-password")
+
+    source = client.post("/admin/sources", headers=owner_headers, json={
+        "name": "Audit test source",
+        "country": "Testland",
+        "url": "https://audit.example.test/tenders",
+    })
+    assert source.status_code == 201
+    source_id = source.json()["id"]
+
+    tender = client.post("/admin/tenders/queue", headers=owner_headers, json={
+        "source_id": source_id,
+        "title": "Audit test tender",
+        "country": "Testland",
+        "source_url": "https://audit.example.test/tenders/1",
+    })
+    assert tender.status_code == 201
+    tender_id = tender.json()["id"]
+
+    reviewed = client.patch(f"/admin/tenders/{tender_id}/review", headers=owner_headers, json={
+        "review_status": "quarantined",
+        "reviewer_note": "Needs source confirmation",
+    })
+    assert reviewed.status_code == 200
+
+    events = client.get("/admin/audit", headers=owner_headers).json()
+    actions = [event["action"] for event in events]
+    assert "source.create" in actions
+    assert "tender.queue" in actions
+    assert "tender.quarantined" in actions
+
+
+def test_duplicate_source_url_is_rejected(tmp_path, monkeypatch):
+    _, client = make_client(tmp_path, monkeypatch)
+    owner_headers = login_headers(client, "owner@example.com", "a-long-test-owner-password")
+    payload = {
+        "name": "First source",
+        "country": "Testland",
+        "url": "https://duplicate.example.test/tenders",
+    }
+    assert client.post("/admin/sources", headers=owner_headers, json=payload).status_code == 201
+    payload["name"] = "Duplicate source"
+    duplicate = client.post("/admin/sources", headers=owner_headers, json=payload)
+    assert duplicate.status_code == 409
