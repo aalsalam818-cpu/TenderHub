@@ -1,0 +1,29 @@
+name: Probe Bahrain Tender Board
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/arab-sources-pilot
+      - name: Check Python
+        run: python3 --version
+      - name: Probe official Bahrain tender page
+        run: python3 scripts/probe_bahrain.py | tee bahrain-probe.json
+      - name: Save probe output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bahrain-probe
+          path: bahrain-probe.json
+          if-no-files-found: ignore
+          retention-days: 7
