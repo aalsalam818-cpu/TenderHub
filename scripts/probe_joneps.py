@@ -59,7 +59,7 @@ def main():
             command=["curl","-4","-L","--max-time","30","-sS","-A","Mozilla/5.0 TenderHub public listing","-H","Accept: text/html,application/xhtml+xml","-w","\\n__STATUS__:%{http_code}\\n__FINAL__:%{url_effective}",candidate]
             proc=subprocess.run(command,capture_output=True,text=True,timeout=35)
             raw=proc.stdout
-            marker=re.search(r"\\n__STATUS__:(\\d+)\\n__FINAL__:(.*)$",raw)
+            marker=re.search(r"\n__STATUS__:(\d+)\n__FINAL__:(.*)$",raw)
             if marker:
                 status=int(marker.group(1)); final=marker.group(2).strip(); body=raw[:marker.start()]
                 attempts.append({"url":candidate,"status":status,"bytes":len(body.encode("utf-8"))})
