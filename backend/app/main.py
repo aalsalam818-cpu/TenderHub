@@ -80,6 +80,31 @@ def initialize_database() -> None:
             created_at TEXT NOT NULL,
             FOREIGN KEY(actor_id) REFERENCES users(id)
         );
+        CREATE TABLE IF NOT EXISTS sources (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            country TEXT NOT NULL,
+            url TEXT NOT NULL UNIQUE,
+            enabled INTEGER NOT NULL DEFAULT 1,
+            reliability TEXT NOT NULL DEFAULT 'unverified'
+                CHECK(reliability IN ('unverified','verified','degraded','blocked')),
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS tender_review_queue (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            source_id INTEGER,
+            title TEXT NOT NULL,
+            country TEXT NOT NULL,
+            source_url TEXT NOT NULL,
+            published_at TEXT,
+            review_status TEXT NOT NULL DEFAULT 'pending'
+                CHECK(review_status IN ('pending','approved','rejected','quarantined')),
+            reviewer_note TEXT NOT NULL DEFAULT '',
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            FOREIGN KEY(source_id) REFERENCES sources(id)
+        );
         """)
 
 
@@ -154,6 +179,154 @@ def require_permission(permission: str):
             raise HTTPException(status_code=403, detail="Permission denied")
         return user
     return dependency
+
+
+
+class SourceCreateRequest(BaseModel):
+    name: str = Field(min_length=2, max_length=160)
+    country: str = Field(min_length=2, max_length=100)
+    url: str = Field(min_length=8, max_length=1000)
+    enabled: bool = True
+
+
+class SourceUpdateRequest(BaseModel):
+    name: str | None = Field(default=None, min_length=2, max_length=160)
+    country: str | None = Field(default=None, min_length=2, max_length=100)
+    url: str | None = Field(default=None, min_length=8, max_length=1000)
+    enabled: bool | None = None
+    reliability: Literal["unverified", "verified", "degraded", "blocked"] | None = None
+
+
+class TenderQueueCreateRequest(BaseModel):
+    source_id: int | None = None
+    title: str = Field(min_length=3, max_length=500)
+    country: str = Field(min_length=2, max_length=100)
+    source_url: str = Field(min_length=8, max_length=1000)
+    published_at: str | None = Field(default=None, max_length=40)
+
+
+class TenderReviewRequest(BaseModel):
+    review_status: Literal["approved", "rejected", "quarantined"]
+    reviewer_note: str = Field(default="", max_length=2000)
+
+
+@app.get("/admin/sources")
+def list_sources(user=Depends(require_permission("sources:manage"))):
+    with db_session() as db:
+        rows = db.execute("SELECT * FROM sources ORDER BY id DESC").fetchall()
+    return [dict(row) for row in rows]
+
+
+@app.post("/admin/sources", status_code=201)
+def create_source(body: SourceCreateRequest, user=Depends(require_permission("sources:manage"))):
+    now = utc_now()
+    with db_session() as db:
+        try:
+            cursor = db.execute(
+                """INSERT INTO sources(name,country,url,enabled,reliability,created_at,updated_at)
+                   VALUES(?,?,?,?, 'unverified',?,?)""",
+                (body.name.strip(), body.country.strip(), body.url.strip(), int(body.enabled), now, now),
+            )
+        except sqlite3.IntegrityError:
+            raise HTTPException(status_code=409, detail="Source URL already exists")
+        source_id = cursor.lastrowid
+        db.execute(
+            "INSERT INTO audit_log(actor_id,action,target,outcome,created_at) VALUES(?,?,?,?,?)",
+            (user["id"], "source.create", f"source:{source_id}", "success", now),
+        )
+        row = db.execute("SELECT * FROM sources WHERE id=?", (source_id,)).fetchone()
+    return dict(row)
+
+
+@app.patch("/admin/sources/{source_id}")
+def update_source(source_id: int, body: SourceUpdateRequest,
+                  user=Depends(require_permission("sources:manage"))):
+    changes = body.model_dump(exclude_unset=True, exclude_none=True)
+    if not changes:
+        raise HTTPException(status_code=400, detail="No source fields supplied")
+    if "name" in changes:
+        changes["name"] = changes["name"].strip()
+    if "country" in changes:
+        changes["country"] = changes["country"].strip()
+    if "url" in changes:
+        changes["url"] = changes["url"].strip()
+    changes["updated_at"] = utc_now()
+    columns = ", ".join(f"{key}=?" for key in changes)
+    with db_session() as db:
+        try:
+            cursor = db.execute(
+                f"UPDATE sources SET {columns} WHERE id=?",
+                (*changes.values(), source_id),
+            )
+        except sqlite3.IntegrityError:
+            raise HTTPException(status_code=409, detail="Source URL already exists")
+        if cursor.rowcount == 0:
+            raise HTTPException(status_code=404, detail="Source not found")
+        db.execute(
+            "INSERT INTO audit_log(actor_id,action,target,outcome,created_at) VALUES(?,?,?,?,?)",
+            (user["id"], "source.update", f"source:{source_id}", "success", utc_now()),
+        )
+        row = db.execute("SELECT * FROM sources WHERE id=?", (source_id,)).fetchone()
+    return dict(row)
+
+
+@app.get("/admin/tenders")
+def list_tender_queue(review_status: Literal["pending", "approved", "rejected", "quarantined"] | None = None,
+                      user=Depends(require_permission("tenders:review"))):
+    with db_session() as db:
+        if review_status:
+            rows = db.execute(
+                "SELECT * FROM tender_review_queue WHERE review_status=? ORDER BY id DESC",
+                (review_status,),
+            ).fetchall()
+        else:
+            rows = db.execute("SELECT * FROM tender_review_queue ORDER BY id DESC").fetchall()
+    return [dict(row) for row in rows]
+
+
+@app.post("/admin/tenders/queue", status_code=201)
+def queue_tender(body: TenderQueueCreateRequest,
+                 user=Depends(require_permission("tenders:review"))):
+    now = utc_now()
+    with db_session() as db:
+        if body.source_id is not None:
+            source = db.execute("SELECT id FROM sources WHERE id=?", (body.source_id,)).fetchone()
+            if not source:
+                raise HTTPException(status_code=404, detail="Source not found")
+        cursor = db.execute(
+            """INSERT INTO tender_review_queue
+               (source_id,title,country,source_url,published_at,review_status,reviewer_note,created_at,updated_at)
+               VALUES(?,?,?,?,?,'pending','',?,?)""",
+            (body.source_id, body.title.strip(), body.country.strip(), body.source_url.strip(),
+             body.published_at, now, now),
+        )
+        tender_id = cursor.lastrowid
+        db.execute(
+            "INSERT INTO audit_log(actor_id,action,target,outcome,created_at) VALUES(?,?,?,?,?)",
+            (user["id"], "tender.queue", f"tender:{tender_id}", "success", now),
+        )
+        row = db.execute("SELECT * FROM tender_review_queue WHERE id=?", (tender_id,)).fetchone()
+    return dict(row)
+
+
+@app.patch("/admin/tenders/{tender_id}/review")
+def review_tender(tender_id: int, body: TenderReviewRequest,
+                  user=Depends(require_permission("tenders:review"))):
+    now = utc_now()
+    with db_session() as db:
+        cursor = db.execute(
+            """UPDATE tender_review_queue SET review_status=?, reviewer_note=?, updated_at=?
+               WHERE id=?""",
+            (body.review_status, body.reviewer_note.strip(), now, tender_id),
+        )
+        if cursor.rowcount == 0:
+            raise HTTPException(status_code=404, detail="Tender not found")
+        db.execute(
+            "INSERT INTO audit_log(actor_id,action,target,outcome,created_at) VALUES(?,?,?,?,?)",
+            (user["id"], f"tender.{body.review_status}", f"tender:{tender_id}", "success", now),
+        )
+        row = db.execute("SELECT * FROM tender_review_queue WHERE id=?", (tender_id,)).fetchone()
+    return dict(row)
 
 
 @app.get("/health")
