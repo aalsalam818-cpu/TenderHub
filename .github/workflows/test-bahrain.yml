@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [feature/arab-sources-pilot]
+    branches: [main, feature/arab-sources-pilot]
     paths:
       - "scripts/fetch_ted.py"
       - "scripts/test_bahrain.py"
