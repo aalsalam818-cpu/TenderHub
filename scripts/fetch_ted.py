@@ -161,7 +161,7 @@ class BahrainCards(__import__("html.parser", fromlist=["HTMLParser"]).HTMLParser
             if self.depth<=0:self.cards.append(self.card);self.card=None;self.column="";self.anchor=None
 
 def bh_date(value):
-    m=re.search(r"(\\d{1,2})\\s+([\\u0600-\\u06ff]+)\\s+(\\d{4})",str(value or ""))
+    m=re.search(r"(\d{1,2})\s+([\u0600-\u06ff]+)\s+(\d{4})",str(value or ""))
     if not m:return ""
     month=BH_MONTHS.get(m.group(2))
     if not month:return ""
