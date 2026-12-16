@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 import json
 import re
 
-URL = "https://etendering.tenderboard.gov.bh/Tenders/publicDash?CTRL_STRDIRECTION=LTR"
+URL = "https://tenderboard.gov.bh/AR/Tenders/PublicTenders/"
 
 class PageProbe(HTMLParser):
     def __init__(self):
