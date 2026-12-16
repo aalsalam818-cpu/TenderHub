@@ -1,0 +1,28 @@
+name: Test UAE federal tender source
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/fetch_ted.py'
+      - 'scripts/test_uae.py'
+      - '.github/workflows/test-uae.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Fetch repository using its SHA-256 Git object format
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git -c protocol.version=2 fetch --no-tags --depth=1 origin refs/heads/main
+          git checkout -B main FETCH_HEAD
+      - name: Validate Python syntax
+        run: python3 -m py_compile scripts/fetch_ted.py scripts/test_uae.py
+      - name: Run UAE acceptance test
+        run: python3 scripts/test_uae.py
