@@ -65,6 +65,64 @@ class PageProbe(HTMLParser):
             self.in_script = False
             self.script_text = ""
 
+
+class TenderCardParser(HTMLParser):
+    """Parse the official AJAX cards (div.rows), not only table/tr markup."""
+    def __init__(self):
+        super().__init__()
+        self.cards = []
+        self.card = None
+        self.depth = 0
+        self.column = None
+        self.anchor = None
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "div" and a.get("data-index"):
+            self.card = {"index": a.get("data-index"), "type": a.get("data-type", ""), "status": a.get("data-status", ""), "fields": {}, "detail_url": ""}
+            self.depth = 1
+            self.column = None
+            self.anchor = None
+            return
+        if self.card is None:
+            return
+        if tag == "div":
+            self.depth += 1
+            classes = (a.get("class") or "").split()
+            if "column" in classes:
+                self.column = a.get("data-label", "")
+        elif tag == "a":
+            self.anchor = {"href": a.get("href", ""), "text": ""}
+
+    def handle_data(self, data):
+        if self.card is None:
+            return
+        value = " ".join(data.split())
+        if not value:
+            return
+        if self.column:
+            old = self.card["fields"].get(self.column, "")
+            self.card["fields"][self.column] = (old + " " + value).strip()
+        if self.anchor is not None:
+            self.anchor["text"] = (self.anchor["text"] + " " + value).strip()
+
+    def handle_endtag(self, tag):
+        if self.card is None:
+            return
+        if tag == "a" and self.anchor is not None:
+            href = self.anchor.get("href", "")
+            if href:
+                self.card["detail_url"] = href
+            self.anchor = None
+        elif tag == "div":
+            self.depth -= 1
+            if self.depth <= 0:
+                self.cards.append(self.card)
+                self.card = None
+                self.column = None
+                self.anchor = None
+
+
 def main():
     req = Request(URL, headers={"User-Agent":"TenderHub-source-check/1.0","Accept":"text/html"})
     with urlopen(req, timeout=30) as response:
@@ -178,9 +236,9 @@ def main():
             if page_no == 1:
                 ajax_fragment_preview = fragment[:6000]
                 ajax_fragment_tags = {tag: len(re.findall(r"<" + tag + r"\\b", fragment, re.I)) for tag in ("table","tr","td","div","li","a","article","section")}
-            page_parser = PageProbe()
-            page_parser.feed(fragment)
-            page_rows = [row for table in page_parser.tables for row in table if any(c["text"] for c in row["cells"])]
+            card_parser = TenderCardParser()
+            card_parser.feed(fragment)
+            page_rows = card_parser.cards
             ajax_rows.extend(page_rows)
             ajax_pages.append({"page":page_no,"html_bytes":len(fragment.encode("utf-8")),"rows":len(page_rows)})
     except Exception as exc:
@@ -212,7 +270,7 @@ def main():
         "ajax_sample_rows":ajax_rows[:20],
         "ajax_fragment_preview":ajax_fragment_preview,
         "ajax_fragment_tags":ajax_fragment_tags,
-        "adapter_status":"ajax_listing_probe_only_no_records_imported" if ajax_rows else "structure_probe_only_no_records_imported"
+        "adapter_status":"parsed_real_listing_cards_no_records_imported" if ajax_rows else "structure_probe_only_no_records_imported"
     }
     print(json.dumps(result,ensure_ascii=False,indent=2))
     if status != 200 or not rows:
