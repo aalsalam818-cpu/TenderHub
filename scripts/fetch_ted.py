@@ -241,4 +241,5 @@ def main():
         json.dump({"updated": now, "items": items}, open("data.json", "w"), ensure_ascii=False, separators=(",", ":"))
     json.dump(status, open("status.json", "w"), ensure_ascii=False)
 
-main()
+if __name__ == "__main__":
+    main()
