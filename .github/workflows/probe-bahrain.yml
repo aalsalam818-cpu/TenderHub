@@ -2,6 +2,12 @@ name: Probe Bahrain Tender Board
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - feature/arab-sources-pilot
+    paths:
+      - ".github/workflows/probe-bahrain.yml"
+      - "scripts/probe_bahrain.py"
 
 permissions:
   contents: read
