@@ -121,10 +121,10 @@ k.replaceChildren(new Option(L("حدد القطاع (الكل)"),""),...S.K.map(
 c.value=S.R.flat().includes(vc)?vc:"";k.value=S.K.includes(vk)?vk:""}
 let REAL=null;
 const realCard=t=>{const en=lang==="en",a=el("article"),d=t.e?Math.ceil((new Date(t.e)-Date.now())/864e5):null;
-const h=el("h3",t.t);h.dir="auto";const b=el("p",t.b,"m");b.dir="auto";const wb=t.s==="wb",l=el("a",wb?(en?"Official notice (World Bank)":"الإعلان الرسمي (البنك الدولي)"):en?"Official notice on TED":"الإعلان الرسمي على TED","tag");
-l.href=(wb?"https://projects.worldbank.org/en/projects-operations/procurement-detail/":"https://ted.europa.eu/en/notice/-/detail/")+encodeURIComponent(t.id);l.target="_blank";l.rel="noopener";
+const h=el("h3",t.t);h.dir="auto";const b=el("p",t.b,"m");b.dir="auto";const wb=t.s==="wb",bh=t.s==="bh",l=el("a",bh?(en?"Official notice (Bahrain Tender Board)":"الإعلان الرسمي (مجلس المناقصات البحريني)"):wb?(en?"Official notice (World Bank)":"الإعلان الرسمي (البنك الدولي)"):en?"Official notice on TED":"الإعلان الرسمي على TED","tag");
+l.href=bh?t.u:(wb?"https://projects.worldbank.org/en/projects-operations/procurement-detail/":"https://ted.europa.eu/en/notice/-/detail/")+encodeURIComponent(t.id);l.target="_blank";l.rel="noopener";
 const ar=!en&&t.a?el("h3",t.a):null;if(ar){h.className="m";h.style.cssText="font:400 13px/1.6 inherit;margin:0"}
-a.append(el("p",L(t.c)+" · "+L(t.k),"tag"),...(ar?[ar]:[]),h,b,el("p",(en?"Published ":"نُشرت ")+t.p,"m"));
+a.append(el("p",L(t.c)+" · "+L(t.k),"tag"),...(t.n?[el("p",(en?"Tender no. ":"رقم المناقصة: ")+t.n,"m")]:[]),...(ar?[ar]:[]),h,b,el("p",(en?"Published ":"نُشرت ")+t.p,"m"));
 if(d!==null)a.append(el("span",en?d+" days left":"باقي "+d+" يوم",d<=7?"days soon":"days"));a.append(l);return a};
 const card=t=>{if(t.id)return realCard(t);const en=lang==="en",a=el("article");a.append(el("p",L(t.c)+" · "+L(t.k),"tag"),el("h3",title(t.k)),el("p",t.h?(en?"Published "+t.h+"h ago":"نُشرت قبل "+t.h+" ساعة"):(en?"Just published":"نُشرت الآن"),"m"),el("span",en?t.d+" days left":"باقي "+t.d+" يوم",t.d<=7?"days soon":"days"));return a};
 const label=f=>L(f.k||"كل القطاعات")+" · "+L(f.c||"كل الدول");
@@ -166,7 +166,7 @@ function tab(n){[1,2,3].forEach(i=>{$("s"+i).hidden=i!==n;$("t"+i).setAttribute(
 [1,2,3].forEach(i=>$("t"+i).onclick=()=>tab(i));
 function apply(){pick();const app=document.querySelector(".app");app.style.direction=lang==="en"?"ltr":"rtl";app.lang=lang;
 N.filter(x=>x[0].parentNode.id!=="src"||!REAL).forEach(([n,v,o])=>n.nodeValue=o.replace(v,L(v)));AT.forEach(([e,a,v])=>e.setAttribute(a,L(v)));
-if(!S.K.includes("أخرى"))S.K.push("أخرى");if(REAL)$("src").textContent=(lang==="en"?"Real tenders: Europe from TED (EU official source), Arab countries from World Bank funded projects (CC BY 4.0). Updated ":"مناقصات حقيقية: أوروبا من TED (المصدر الرسمي للاتحاد الأوروبي)، والدول العربية من مشاريع يمولها البنك الدولي (CC BY 4.0). آخر تحديث ")+REAL.updated.slice(0,10);
+if(!S.K.includes("أخرى"))S.K.push("أخرى");if(REAL)$("src").textContent=(lang==="en"?"Real tenders: Europe from TED, Bahrain Tender Board, and Arab countries from World Bank projects (CC BY 4.0). Updated ":"مناقصات حقيقية: أوروبا من TED، والبحرين من مجلس المناقصات، ودول عربية من مشاريع البنك الدولي (CC BY 4.0). آخر تحديث ")+REAL.updated.slice(0,10);
 $("lg").textContent=lang==="en"?"العربية":"English";$("ml").value=M;$("msg").textContent=$("msg2").textContent="";build();list();alerts();admin()}
 const keep=()=>{try{localStorage.setItem("mnl",M);U?localStorage.setItem("mnu",U):localStorage.removeItem("mnu")}catch(e){}};
 $("lg").onclick=()=>{U=lang==="en"?"ar":"en";keep();apply()};
