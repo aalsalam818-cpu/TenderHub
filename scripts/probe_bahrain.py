@@ -99,6 +99,13 @@ def main():
             public_url_helpers.append({"source":source_name,"code":source_body[match.start():min(len(source_body), match.start()+5000)]})
     getnit_calls = sorted(getnit_calls)
     form_inputs = re.findall(r"<input\b[^>]*>", html, re.I)
+    form_controls = []
+    for tag in re.findall(r"<(?:form|input|select|option|button)\b[^>]*>", html, re.I):
+        attrs = {}
+        for key, value in re.findall(r"""([\w:-]+)\s*=\s*["']([^"']*)["']""", tag):
+            if key.lower() in ("id","name","type","value","action","method","onclick","onchange","class","selected"):
+                attrs[key] = value[:180]
+        form_controls.append({"tag":tag.split(None,1)[0][1:].rstrip(">"),"attrs":attrs})
     hints = []
     for script in parser.scripts:
         if "inline" in script:
@@ -122,6 +129,7 @@ def main():
         "getNit_calls":getnit_calls[:50],
         "public_url_helpers":public_url_helpers[:5],
         "form_input_tags":form_inputs[:100],
+        "form_controls":form_controls[:180],
         "html_bytes":len(html.encode("utf-8")),
         "adapter_status":"structure_probe_only_no_records_imported"
     }
