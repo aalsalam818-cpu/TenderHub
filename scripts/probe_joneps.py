@@ -53,7 +53,7 @@ class Probe(HTMLParser):
 
 def main():
     body=None; status=0; final=""; attempts=[]
-    candidates=[URL, URL.replace("www.",""), "https://gtd.gov.jo/EN/modules/tendersunderoffering"]
+    candidates=["https://gtd.gov.jo/EN/modules/tendersunderoffering", URL, URL.replace("www.","")]
     for candidate in candidates:
         try:
             command=["curl","-4","-L","--max-time","30","-sS","-A","Mozilla/5.0 TenderHub public listing","-H","Accept: text/html,application/xhtml+xml","-w","\\n__STATUS__:%{http_code}\\n__FINAL__:%{url_effective}",candidate]
