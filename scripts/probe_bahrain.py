@@ -69,14 +69,32 @@ def main():
     parser = PageProbe()
     parser.feed(html)
     rows = [row for table in parser.tables for row in table if any(c["text"] for c in row["cells"])]
-    detail = []
-    for match in re.finditer(r"function\s+openSelectedLiveTenderModal\s*\([^)]*\)\s*\{", html, re.I):
-        detail.append(html[match.start():min(len(html), match.start()+7000)])
-    getnit_calls = sorted(set(re.findall(r"getNit\s*\(\s*([^)]{1,120})\s*\)", html, re.I)))
-    public_url_helpers = []
-    for match in re.finditer(r"function\s+getPublicFinalURL\s*\([^)]*\)\s*\{", html, re.I):
-        public_url_helpers.append(html[match.start():min(len(html), match.start()+5000)])
-    form_inputs = re.findall(r"<input\b[^>]*>", html, re.I)
+    # Tender detail logic may live in external JavaScript assets.
+    from urllib.parse import urljoin
+    js_sources = []
+    for script in parser.scripts:
+        src = script.get("src")
+        if not src:
+            continue
+        js_url = urljoin(final_url, src)
+        try:
+            js_req = Request(js_url, headers={"User-Agent":"TenderHub-source-check/1.0"})
+            with urlopen(js_req, timeout=15) as js_response:
+                js_body = js_response.read(1500000).decode("utf-8", errors="replace")
+                js_status = js_response.status
+            js_sources.append({"url":js_url,"http_status":js_status,"body":js_body})
+        except Exception as exc:
+            js_sources.append({"url":js_url,"error":str(exc),"body":""})
+    searchable = [("page", html)] + [(item["url"], item.get("body","")) for item in js_sources]
+    detail, public_url_helpers, getnit_calls = [], [], set()
+    for source_name, source_body in searchable:
+        for match in re.finditer(r"function\\s+openSelectedLiveTenderModal\\s*\\([^)]*\\)\\s*\\{", source_body, re.I):
+            detail.append({"source":source_name,"code":source_body[match.start():min(len(source_body), match.start()+7000)]})
+        getnit_calls.update(re.findall(r"getNit\\s*\\(\\s*([^)]{1,120})\\s*\\)", source_body, re.I))
+        for match in re.finditer(r"function\\s+getPublicFinalURL\\s*\\([^)]*\\)\\s*\\{", source_body, re.I):
+            public_url_helpers.append({"source":source_name,"code":source_body[match.start():min(len(source_body), match.start()+5000)]})
+    getnit_calls = sorted(getnit_calls)
+    form_inputs = re.findall(r"<input\\b[^>]*>", html, re.I)
     hints = []
     for script in parser.scripts:
         if "inline" in script:
@@ -95,9 +113,9 @@ def main():
         "nonempty_rows":len(rows),
         "sample_rows":rows[:20],
         "script_hints":hints[:20],
-        "detail_function_snippets":detail[:3],
+        "detail_function_snippets":detail[:5],\n        "external_js_files":[{k:v for k,v in item.items() if k != "body"} for item in js_sources[:30]],
         "getNit_calls":getnit_calls[:50],
-        "public_url_helpers":public_url_helpers[:2],
+        "public_url_helpers":public_url_helpers[:5],
         "form_input_tags":form_inputs[:100],
         "html_bytes":len(html.encode("utf-8")),
         "adapter_status":"structure_probe_only_no_records_imported"
