@@ -1,5 +1,6 @@
 """Live acceptance test for Bahrain Tender Board extraction; does not modify data.json."""
 import json
+from html.parser import HTMLParser
 from fetch_ted import bahrain, bh_date, BahrainCards
 
 assert bh_date("15 ديسمبر 2026") == "2026-12-15"
