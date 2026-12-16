@@ -27,7 +27,7 @@ def main():
   try:
    with urllib.request.urlopen(req,timeout=30) as r: body=r.read().decode('utf-8','replace'); status=r.status
    p=P(); p.feed(body); rows=[x for x in p.rows if any(x)]
-   results.append({'page':page,'status':status,'bytes':len(body),'rows':rows[:12],'links':p.links[:100],'pagination_page_values':re.findall('data-page=[\"\\\'](\\d+)',body),'body_start':body[:300]})
+   results.append({'page':page,'status':status,'bytes':len(body),'rows':rows[:12],'links':p.links[:100],'pagination_page_values':re.findall(r"data-page=\"(\\d+)\"",body),'body_start':body[:300]})
   except Exception as e: results.append({'page':page,'error':type(e).__name__,'message':str(e)[:250]})
  print(json.dumps({'ajax_results':results},ensure_ascii=False,indent=2))
 if __name__=='__main__': main()
