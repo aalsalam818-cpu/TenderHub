@@ -17,6 +17,7 @@ class PageProbe(HTMLParser):
         self.tables = []
         self._table = -1
         self._row = None
+        self._row_attrs = {}
         self._cell = None
         self._anchor = None
         self.scripts = []
@@ -30,7 +31,10 @@ class PageProbe(HTMLParser):
             self._table = len(self.tables) - 1
         elif tag == "tr" and self._table >= 0:
             self._row = []
-            self.tables[self._table].append(self._row)
+            self._row_attrs = {k: v for k, v in attrs.items()
+                               if k in ("id", "class", "onclick", "title", "role")
+                               or k.startswith("data-")}
+            self.tables[self._table].append({"_row_attrs": self._row_attrs, "_cells": self._row})
         elif tag in ("td", "th") and self._row is not None:
             keep = {k: v for k, v in attrs.items()
                     if k in ("id", "class", "onclick", "title", "role")
@@ -63,6 +67,7 @@ class PageProbe(HTMLParser):
             self._cell = None
         elif tag == "tr":
             self._row = None
+            self._row_attrs = {}
         elif tag == "table":
             self._table = -1
         elif tag == "script":
@@ -84,9 +89,11 @@ def main():
     parser = PageProbe()
     parser.feed(html)
     rows = [
-        [{"text": c["text"], "links": c["links"], "attrs": c["attrs"]} for c in row]
-        for table in parser.tables for row in table
-        if any(c["text"] for c in row)
+        {"row_attrs": item["_row_attrs"],
+         "cells": [{"text": c["text"], "links": c["links"], "attrs": c["attrs"]}
+                   for c in item["_cells"]]}
+        for table in parser.tables for item in table
+        if any(c["text"] for c in item["_cells"])
     ]
     result = {
         "source": "Bahrain Tender Board", "url": URL, "final_url": final_url,
@@ -94,6 +101,10 @@ def main():
         "checked_at": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "table_count": len(parser.tables), "nonempty_rows": len(rows),
         "sample_rows": rows[:15], "script_hints": parser.scripts[:30],
+        "detail_function_snippets": [
+            html[max(0, m.start()-500):min(len(html), m.end()+1800)]
+            for m in list(re.finditer(r"function\\s+openSelectedLiveTenderModal", html, re.I))[:3]
+        ],
         "html_bytes": len(html.encode("utf-8")),
         "adapter_status": "structure_probe_only_no_records_imported"
     }
