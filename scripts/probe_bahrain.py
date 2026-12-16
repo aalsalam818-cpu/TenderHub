@@ -98,6 +98,23 @@ def main():
         for match in re.finditer(r"function\s+getPublicFinalURL\s*\([^)]*\)\s*\{", source_body, re.I):
             public_url_helpers.append({"source":source_name,"code":source_body[match.start():min(len(source_body), match.start()+5000)]})
     getnit_calls = sorted(getnit_calls)
+    # Discover the public AJAX listing endpoints used by the page's own JavaScript.
+    ajax_endpoint_contexts = []
+    pagination_contexts = []
+    for source_name, source_body in searchable:
+        for match in re.finditer(r"url\\s*:\\s*[\"']([^\"']+)[\"']", source_body, re.I):
+            endpoint = match.group(1)
+            if "TenderBoardWebService" in endpoint or "PublicTender" in endpoint:
+                ajax_endpoint_contexts.append({
+                    "source": source_name,
+                    "endpoint": endpoint,
+                    "context": source_body[max(0, match.start()-900):min(len(source_body), match.end()+2400)]
+                })
+        for match in re.finditer(r"function\\s+(?:paginatePerPage|paginate)\\s*\\([^)]*\\)\\s*\\{", source_body, re.I):
+            pagination_contexts.append({
+                "source": source_name,
+                "code": source_body[match.start():min(len(source_body), match.start()+12000)]
+            })
     form_inputs = re.findall(r"<input\b[^>]*>", html, re.I)
     form_controls = []
     for tag in re.findall(r"<(?:form|input|select|option|button)\b[^>]*>", html, re.I):
@@ -127,6 +144,8 @@ def main():
         "detail_function_snippets":detail[:5],
         "external_js_files":[{k:v for k,v in item.items() if k != "body"} for item in js_sources[:30]],
         "getNit_calls":getnit_calls[:50],
+        "ajax_endpoint_contexts":ajax_endpoint_contexts[:30],
+        "pagination_contexts":pagination_contexts[:10],
         "public_url_helpers":public_url_helpers[:5],
         "form_input_tags":form_inputs[:100],
         "form_controls":form_controls[:180],
