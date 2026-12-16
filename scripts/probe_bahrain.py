@@ -71,14 +71,13 @@ def main():
     rows = [row for table in parser.tables for row in table if any(c["text"] for c in row["cells"])]
     detail = []
     for match in re.finditer(r"function\s+openSelectedLiveTenderModal\s*\([^)]*\)\s*\{", html, re.I):
-        start = match.start()
-        detail.append(html[start:min(len(html), start+7000)])
-    hints = []
-    getnit_calls = sorted(set(re.findall(r"getNit\\s*\\(\\s*([^)]{1,120})\\s*\\)", html, re.I)))
+        detail.append(html[match.start():min(len(html), match.start()+7000)])
+    getnit_calls = sorted(set(re.findall(r"getNit\s*\(\s*([^)]{1,120})\s*\)", html, re.I)))
     public_url_helpers = []
-    for match in re.finditer(r"function\\s+getPublicFinalURL\\s*\\([^)]*\\)\\s*\\{", html, re.I):
+    for match in re.finditer(r"function\s+getPublicFinalURL\s*\([^)]*\)\s*\{", html, re.I):
         public_url_helpers.append(html[match.start():min(len(html), match.start()+5000)])
-    form_inputs = re.findall(r"<input\\b[^>]*>", html, re.I)
+    form_inputs = re.findall(r"<input\b[^>]*>", html, re.I)
+    hints = []
     for script in parser.scripts:
         if "inline" in script:
             body = script["inline"]
@@ -87,10 +86,19 @@ def main():
         else:
             hints.append(script)
     result = {
-        "source":"Bahrain Tender Board","url":URL,"final_url":final_url,
-        "http_status":status,"checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "table_count":len(parser.tables),"nonempty_rows":len(rows),"sample_rows":rows[:20],
-        "script_hints":hints[:20],"detail_function_snippets":detail[:3],\n        "getNit_calls":getnit_calls[:50],"public_url_helpers":public_url_helpers[:2],\n        "form_input_tags":form_inputs[:100],
+        "source":"Bahrain Tender Board",
+        "url":URL,
+        "final_url":final_url,
+        "http_status":status,
+        "checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "table_count":len(parser.tables),
+        "nonempty_rows":len(rows),
+        "sample_rows":rows[:20],
+        "script_hints":hints[:20],
+        "detail_function_snippets":detail[:3],
+        "getNit_calls":getnit_calls[:50],
+        "public_url_helpers":public_url_helpers[:2],
+        "form_input_tags":form_inputs[:100],
         "html_bytes":len(html.encode("utf-8")),
         "adapter_status":"structure_probe_only_no_records_imported"
     }
