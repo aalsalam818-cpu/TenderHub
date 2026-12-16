@@ -1,6 +1,10 @@
 name: Probe Saudi Etimad
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/probe-etimad.yml'
+      - 'scripts/probe_etimad.py'
 permissions:
   contents: read
   actions: read
