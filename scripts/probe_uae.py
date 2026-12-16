@@ -10,8 +10,18 @@ from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 
 SOURCES = [
-    ("UAE Federal Ministry of Finance",
+    ("UAE Federal Ministry of Finance page 1",
      "https://mof.gov.ae/en/public-finance/government-procurement/current-business-opportunities/"),
+    ("UAE Federal Ministry of Finance page 2",
+     "https://mof.gov.ae/en/public-finance/government-procurement/current-business-opportunities/?mof-dpp-page=2"),
+    ("UAE Federal Ministry of Finance page 3",
+     "https://mof.gov.ae/en/public-finance/government-procurement/current-business-opportunities/?mof-dpp-page=3"),
+    ("UAE Federal Ministry of Finance page 4",
+     "https://mof.gov.ae/en/public-finance/government-procurement/current-business-opportunities/?mof-dpp-page=4"),
+    ("UAE Federal Ministry of Finance page 5",
+     "https://mof.gov.ae/en/public-finance/government-procurement/current-business-opportunities/?mof-dpp-page=5"),
+    ("UAE Federal DPP page script",
+     "https://mof.gov.ae/wp-content/plugins/mof-dpp/assets/script.js?ver=7.2"),
     ("Dubai Government eSupply home",
      "https://esupply.dubai.gov.ae/web/"),
     ("Dubai Government eSupply current opportunities",
