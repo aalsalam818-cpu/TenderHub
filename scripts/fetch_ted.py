@@ -300,7 +300,7 @@ def uae():
     page_numbers=[int(value) for value in re.findall(r'data-page="(\d+)"',first)]
     last_page=max(page_numbers or [1])
     if last_page<1 or last_page>20: raise RuntimeError('Unexpected UAE tender page count: '+str(last_page))
-    output={}; page_counts=[]
+    output={}; page_counts=[]; skipped_unverifiable=0
     for page in range(1,last_page+1):
         fragment=first if page==1 else post(page)
         parser=UAEListCards(); parser.feed(fragment)
@@ -312,12 +312,18 @@ def uae():
             url=card['url'].strip()
             if not (re.fullmatch(r'\d{4,8}',number) and title and entity and opened and url.startswith(UAE_DETAIL_PREFIX) and url.rstrip('/').endswith(number)):
                 raise RuntimeError('Incomplete UAE tender card on page '+str(page)+': '+json.dumps(card,ensure_ascii=False)[:900])
+            open_day=datetime.date.fromisoformat(opened)
+            close_day=datetime.date.fromisoformat(closed) if closed else None
+            today=datetime.date.today()
+            if (close_day and close_day<today) or (not close_day and open_day<today-datetime.timedelta(days=90)):
+                skipped_unverifiable+=1
+                continue
             record={'id':'ae-'+number,'s':'ae','c':'الإمارات','k':uae_sector(title),'t':title[:220],'a':'','b':entity[:160],'p':opened,'e':closed,'u':url,'n':number}
             key=record['id']
             if key in output and output[key]!=record: raise RuntimeError('Conflicting duplicate UAE tender: '+key)
             output[key]=record
     if len(output)<40: raise RuntimeError('Too few UAE public tender records: '+str(len(output)))
-    if len(output)!=sum(x['records'] for x in page_counts): raise RuntimeError('UAE tender IDs are duplicated across pages')
+    if len(output)+skipped_unverifiable!=sum(x['records'] for x in page_counts): raise RuntimeError('UAE tender IDs are duplicated or unaccounted for across pages')
     return list(output.values())
 
 def main():
