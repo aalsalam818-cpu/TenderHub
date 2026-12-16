@@ -1,0 +1,39 @@
+name: Probe Bahrain Tender Board
+# Trigger fresh validation after probe parser repair
+# Keep this workflow limited to read-only source inspection and syntax checks.
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/arab-sources-pilot
+    paths:
+      - ".github/workflows/probe-bahrain.yml"
+      - "scripts/probe_bahrain.py"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Clone development branch (SHA-256 compatible)
+        run: git clone --depth 1 --branch feature/arab-sources-pilot "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+        env:
+          TOKEN: ${{ github.token }}
+      - name: Check Python
+        run: python3 --version
+      - name: Validate Python syntax
+        run: python3 -m py_compile scripts/probe_bahrain.py
+      - name: Probe official Bahrain tender page
+        run: python3 scripts/probe_bahrain.py | tee bahrain-probe.json
+      - name: Save probe output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bahrain-probe
+          path: bahrain-probe.json
+          if-no-files-found: ignore
+          retention-days: 7

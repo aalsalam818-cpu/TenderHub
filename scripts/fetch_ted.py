@@ -122,6 +122,104 @@ def ted():
         raise RuntimeError("no usable notices; sample: " + json.dumps(notices[:1])[:1500])
     return items
 
+# Bahrain Tender Board official Arabic public tender listing (read-only JSON web service).
+BH_BASE = "https://tenderboard.gov.bh"
+BH_PAGE = BH_BASE + "/AR/Tenders/PublicTenders/"
+BH_COUNT = BH_BASE + "/AR/Templates/TenderBoardWebService.aspx/GetCurrentPublicTenderPageCount"
+BH_LIST = BH_BASE + "/AR/Templates/TenderBoardWebService.aspx/GetCurrentPublicTenderByPage"
+BH_MONTHS = {"يناير":1,"فبراير":2,"مارس":3,"أبريل":4,"ابريل":4,"مايو":5,"يونيو":6,"يوليو":7,"أغسطس":8,"اغسطس":8,"سبتمبر":9,"أكتوبر":10,"اكتوبر":10,"نوفمبر":11,"ديسمبر":12}
+
+class BahrainCards(__import__("html.parser", fromlist=["HTMLParser"]).HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.cards=[]; self.card=None; self.depth=0; self.column=""; self.anchor=None; self.in_span=False
+    def handle_starttag(self, tag, attrs):
+        a=dict(attrs)
+        if tag=="div" and a.get("data-index"):
+            self.card={"index":a["data-index"],"type":a.get("data-type",""),"status":a.get("data-status",""),"fields":{},"href":"","anchor_text":"","anchor_span":""}; self.depth=1; self.column=""; self.anchor=None; return
+        if self.card is None: return
+        if tag=="div":
+            self.depth+=1
+            if "column" in (a.get("class") or "").split(): self.column=a.get("data-label","")
+        elif tag=="a": self.anchor={"href":a.get("href",""),"text":"","span":""}
+        elif tag=="span" and self.anchor is not None: self.in_span=True
+    def handle_data(self,data):
+        if self.card is None: return
+        v=" ".join(data.split())
+        if not v:return
+        if self.column:self.card["fields"][self.column]=(self.card["fields"].get(self.column,"")+" "+v).strip()
+        if self.anchor is not None:
+            self.anchor["text"]=(self.anchor["text"]+" "+v).strip()
+            if self.in_span:self.anchor["span"]=(self.anchor["span"]+" "+v).strip()
+    def handle_endtag(self,tag):
+        if self.card is None:return
+        if tag=="span":self.in_span=False
+        elif tag=="a" and self.anchor is not None:
+            self.card["href"]=self.anchor["href"]; self.card["anchor_text"]=self.anchor["text"]; self.card["anchor_span"]=self.anchor["span"]; self.anchor=None
+        elif tag=="div":
+            self.depth-=1
+            if self.depth<=0:self.cards.append(self.card);self.card=None;self.column="";self.anchor=None
+
+def bh_date(value):
+    m=re.search(r"(\d{1,2})\s+([\u0600-\u06ff]+)\s+(\d{4})",str(value or ""))
+    if not m:return ""
+    month=BH_MONTHS.get(m.group(2))
+    if not month:return ""
+    try:return datetime.date(int(m.group(3)),month,int(m.group(1))).isoformat()
+    except ValueError:return ""
+
+def bh_sector(title):
+    x=title.lower()
+    for words,name in [(("إنشاء","بناء","تطوير","صيانة","طرق"),"البناء"),(("توربين","كهرباء","طاقة","وقود"),"الطاقة"),(("مياه","أنابيب","صرف"),"المياه"),(("برمجيات","نظام","رسائل","تقنية"),"التقنية"),(("أدوية","طبي","مستشفى"),"الصحة"),(("أعلاف","زراعة","طيور"),"الزراعة"),(("مركبات","سيارات","نقل"),"النقل"),(("أثاث","مكاتب","تجهيز"),"التجهيزات")]:
+        if any(w in x for w in words):return name
+    return "أخرى"
+
+def bahrain():
+    headers={"User-Agent":"TenderHub/1.0 (public tender index)","Accept":"application/json, text/javascript, */*","Content-Type":"application/json; charset=utf-8","Referer":BH_PAGE}
+    common={"tenderNumber":"","ministry":"0","category":"0","tendertype":"0","closingDate_filter":"","publicTenderOnly":"false","prequalificationOnly":"false","auctionOnly":"false","sortingType":"0","listPage":"mainList","smeTendersOnly":"false","sectionName":"0"}
+    def post(url,payload):
+        req=urllib.request.Request(url,json.dumps(payload).encode("utf-8"),headers,method="POST")
+        with urllib.request.urlopen(req,timeout=45) as r:return json.load(r)
+    # Touch the public listing page first and use its official AJAX service.
+    req=urllib.request.Request(BH_PAGE,headers={"User-Agent":headers["User-Agent"],"Accept":"text/html"})
+    with urllib.request.urlopen(req,timeout=30) as r:
+        if r.status!=200:raise RuntimeError("Bahrain listing page HTTP "+str(r.status))
+    count=int(post(BH_COUNT,dict(common,Page="-1")).get("d",0))
+    if count<1 or count>500:raise RuntimeError("Unexpected Bahrain page count: "+str(count))
+    out={}; page_stats=[]
+    from urllib.parse import urljoin, urlparse, parse_qs, unquote
+    for page in range(1,count+1):
+        data=post(BH_LIST,dict(common,Page=str(page)))
+        fragment=data.get("d","") or ""
+        parser=BahrainCards();parser.feed(fragment)
+        if not parser.cards:raise RuntimeError("Bahrain page "+str(page)+" returned no tender cards")
+        page_stats.append({"page":page,"records":len(parser.cards)})
+        for card in parser.cards:
+            fields=card["fields"]; anchor=card["anchor_text"]; number=card["anchor_span"].strip()
+            desc=anchor
+            if number and desc.startswith(number):desc=desc[len(number):].strip(" -–—")
+            if not number:
+                descfield=fields.get("وصف المناقصة / رقم","").strip()
+                number=(descfield.split(" ",1)[0] if descfield else "")
+                desc=descfield[len(number):].strip()
+            org=fields.get("الجهة المتصرفة","").strip()
+            published=bh_date(fields.get("تاريخ النشر",""))
+            closing=bh_date(fields.get("تاريخ الاغلاق",""))
+            href=card["href"]
+            q=parse_qs(urlparse(href).query).get("id",[""])[0]
+            tender_ref=unquote(q).split(" (",1)[0].strip() if q else ""
+            url=urljoin(BH_BASE,href)
+            if not (number and desc and org and published and url.startswith(BH_BASE+"/Ar/TenderDetails/")):
+                raise RuntimeError("Incomplete Bahrain tender record on page "+str(page)+": "+json.dumps(card,ensure_ascii=False)[:900])
+            key="bh-"+re.sub(r"[^A-Za-z0-9]+","-",tender_ref or number).strip("-").lower()
+            record={"id":key,"s":"bh","c":"البحرين","k":bh_sector(desc),"t":desc[:220],"a":"","b":org[:120],"p":published,"e":closing,"u":url,"n":number}
+            if key in out and out[key]!=record:raise RuntimeError("Conflicting duplicate Bahrain tender: "+key)
+            out[key]=record
+    if not out:raise RuntimeError("Bahrain source returned zero tenders")
+    # Reject obvious malformed or repeated listing records before exposing them to the app.
+    if len(out)<count:raise RuntimeError("Parsed fewer Bahrain tenders than listing pages")
+    return list(out.values())
+
 def main():
     now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes")
     try:
@@ -129,7 +227,7 @@ def main():
     except Exception:
         old = []
     items, status = [], {"at": now}
-    for source, fetch in (("ted", ted), ("wb", worldbank)):
+    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain)):
         try:
             got = fetch()
             status[source] = len(got)
@@ -143,4 +241,5 @@ def main():
         json.dump({"updated": now, "items": items}, open("data.json", "w"), ensure_ascii=False, separators=(",", ":"))
     json.dump(status, open("status.json", "w"), ensure_ascii=False)
 
-main()
+if __name__ == "__main__":
+    main()

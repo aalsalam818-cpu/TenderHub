@@ -1,0 +1,31 @@
+name: Test Bahrain source
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [feature/arab-sources-pilot]
+    paths:
+      - "scripts/fetch_ted.py"
+      - "scripts/test_bahrain.py"
+      - ".github/workflows/test-bahrain.yml"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone development branch
+        run: git clone --depth 1 --branch feature/arab-sources-pilot "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+        env:
+          TOKEN: ${{ github.token }}
+      - name: Validate Python syntax
+        run: python3 -m py_compile scripts/fetch_ted.py scripts/test_bahrain.py
+      - name: Extract and validate all Bahrain pages
+        run: python3 scripts/test_bahrain.py | tee bahrain-acceptance.json
+      - name: Save acceptance report
+        uses: actions/upload-artifact@v4
+        with:
+          name: bahrain-acceptance
+          path: bahrain-acceptance.json
+          retention-days: 7
