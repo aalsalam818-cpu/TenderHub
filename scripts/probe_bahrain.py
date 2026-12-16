@@ -88,13 +88,13 @@ def main():
     searchable = [("page", html)] + [(item["url"], item.get("body","")) for item in js_sources]
     detail, public_url_helpers, getnit_calls = [], [], set()
     for source_name, source_body in searchable:
-        for match in re.finditer(r"function\\s+openSelectedLiveTenderModal\\s*\\([^)]*\\)\\s*\\{", source_body, re.I):
+        for match in re.finditer(r"function\s+openSelectedLiveTenderModal\s*\([^)]*\)\s*\{", source_body, re.I):
             detail.append({"source":source_name,"code":source_body[match.start():min(len(source_body), match.start()+7000)]})
-        getnit_calls.update(re.findall(r"getNit\\s*\\(\\s*([^)]{1,120})\\s*\\)", source_body, re.I))
-        for match in re.finditer(r"function\\s+getPublicFinalURL\\s*\\([^)]*\\)\\s*\\{", source_body, re.I):
+        getnit_calls.update(re.findall(r"getNit\s*\(\s*([^)]{1,120})\s*\)", source_body, re.I))
+        for match in re.finditer(r"function\s+getPublicFinalURL\s*\([^)]*\)\s*\{", source_body, re.I):
             public_url_helpers.append({"source":source_name,"code":source_body[match.start():min(len(source_body), match.start()+5000)]})
     getnit_calls = sorted(getnit_calls)
-    form_inputs = re.findall(r"<input\\b[^>]*>", html, re.I)
+    form_inputs = re.findall(r"<input\b[^>]*>", html, re.I)
     hints = []
     for script in parser.scripts:
         if "inline" in script:
