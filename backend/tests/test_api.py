@@ -209,3 +209,28 @@ def test_duplicate_source_url_is_rejected(tmp_path, monkeypatch):
     payload["name"] = "Duplicate source"
     duplicate = client.post("/admin/sources", headers=owner_headers, json=payload)
     assert duplicate.status_code == 409
+
+
+
+def test_admin_cors_requires_explicit_https_origin(tmp_path, monkeypatch):
+    monkeypatch.setenv("DATABASE_PATH", str(tmp_path / "cors.sqlite3"))
+    monkeypatch.setenv("JWT_SECRET", "test-only-secret-that-is-long-enough")
+    monkeypatch.setenv("OWNER_EMAIL", "owner@example.com")
+    monkeypatch.setenv("OWNER_PASSWORD", "a-long-test-owner-password")
+    monkeypatch.setenv("ADMIN_WEB_ORIGINS", "https://admin.example.com")
+    from app import main
+    importlib.reload(main)
+    client = TestClient(main.app)
+
+    allowed = client.options("/auth/login", headers={
+        "Origin": "https://admin.example.com",
+        "Access-Control-Request-Method": "POST",
+        "Access-Control-Request-Headers": "authorization,content-type",
+    })
+    assert allowed.headers.get("access-control-allow-origin") == "https://admin.example.com"
+
+    denied = client.options("/auth/login", headers={
+        "Origin": "https://evil.example",
+        "Access-Control-Request-Method": "POST",
+    })
+    assert "access-control-allow-origin" not in denied.headers
