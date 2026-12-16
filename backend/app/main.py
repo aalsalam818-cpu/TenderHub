@@ -10,6 +10,7 @@ import sqlite3
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 from typing import Literal
 
 import jwt
@@ -112,6 +113,13 @@ def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+def validate_public_http_url(value: str) -> str:
+    parsed = urlsplit(value.strip())
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc or parsed.username or parsed.password:
+        raise HTTPException(status_code=422, detail="A valid public HTTP or HTTPS URL is required")
+    return value.strip()
+
+
 def bootstrap_owner() -> None:
     email = os.getenv("OWNER_EMAIL", "").strip().lower()
     password = os.getenv("OWNER_PASSWORD", "")
@@ -194,7 +202,7 @@ class SourceUpdateRequest(BaseModel):
     country: str | None = Field(default=None, min_length=2, max_length=100)
     url: str | None = Field(default=None, min_length=8, max_length=1000)
     enabled: bool | None = None
-    reliability: Literal["unverified", "verified", "degraded", "blocked"] | None = None
+    reliability: Literal["unverified", "degraded", "blocked"] | None = None
 
 
 class TenderQueueCreateRequest(BaseModel):
@@ -220,12 +228,13 @@ def list_sources(user=Depends(require_permission("sources:manage"))):
 @app.post("/admin/sources", status_code=201)
 def create_source(body: SourceCreateRequest, user=Depends(require_permission("sources:manage"))):
     now = utc_now()
+    source_url = validate_public_http_url(body.url)
     with db_session() as db:
         try:
             cursor = db.execute(
                 """INSERT INTO sources(name,country,url,enabled,reliability,created_at,updated_at)
                    VALUES(?,?,?,?, 'unverified',?,?)""",
-                (body.name.strip(), body.country.strip(), body.url.strip(), int(body.enabled), now, now),
+                (body.name.strip(), body.country.strip(), source_url, int(body.enabled), now, now),
             )
         except sqlite3.IntegrityError:
             raise HTTPException(status_code=409, detail="Source URL already exists")
@@ -249,7 +258,7 @@ def update_source(source_id: int, body: SourceUpdateRequest,
     if "country" in changes:
         changes["country"] = changes["country"].strip()
     if "url" in changes:
-        changes["url"] = changes["url"].strip()
+        changes["url"] = validate_public_http_url(changes["url"])
     changes["updated_at"] = utc_now()
     columns = ", ".join(f"{key}=?" for key in changes)
     with db_session() as db:
@@ -288,6 +297,7 @@ def list_tender_queue(review_status: Literal["pending", "approved", "rejected", 
 def queue_tender(body: TenderQueueCreateRequest,
                  user=Depends(require_permission("tenders:review"))):
     now = utc_now()
+    tender_url = validate_public_http_url(body.source_url)
     with db_session() as db:
         if body.source_id is not None:
             source = db.execute("SELECT id FROM sources WHERE id=?", (body.source_id,)).fetchone()
@@ -297,7 +307,7 @@ def queue_tender(body: TenderQueueCreateRequest,
             """INSERT INTO tender_review_queue
                (source_id,title,country,source_url,published_at,review_status,reviewer_note,created_at,updated_at)
                VALUES(?,?,?,?,?,'pending','',?,?)""",
-            (body.source_id, body.title.strip(), body.country.strip(), body.source_url.strip(),
+            (body.source_id, body.title.strip(), body.country.strip(), tender_url,
              body.published_at, now, now),
         )
         tender_id = cursor.lastrowid
