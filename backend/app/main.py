@@ -146,6 +146,16 @@ def require_owner(user=Depends(get_current_user)):
     return user
 
 
+def require_permission(permission: str):
+    def dependency(user=Depends(get_current_user)):
+        if user["role"] == "owner":
+            return user
+        if permission not in ROLE_PERMISSIONS.get(user["role"], set()):
+            raise HTTPException(status_code=403, detail="Permission denied")
+        return user
+    return dependency
+
+
 @app.get("/health")
 def health():
     return {"status": "ok", "service": "TenderHub API"}
@@ -200,7 +210,7 @@ def create_staff(body: StaffCreateRequest, owner=Depends(require_owner)):
 
 
 @app.get("/admin/audit")
-def read_audit(limit: int = 100, owner=Depends(require_owner)):
+def read_audit(limit: int = 100, user=Depends(require_permission("audit:read"))):
     limit = max(1, min(limit, 500))
     with db_session() as db:
         rows = db.execute(
@@ -212,7 +222,7 @@ def read_audit(limit: int = 100, owner=Depends(require_owner)):
 
 
 @app.get("/admin/overview")
-def owner_overview(owner=Depends(require_owner)):
+def owner_overview(user=Depends(require_permission("dashboard:read"))):
     with db_session() as db:
         users = db.execute("SELECT COUNT(*) FROM users").fetchone()[0]
         staff = db.execute("SELECT COUNT(*) FROM users WHERE role!='owner' AND active=1").fetchone()[0]
