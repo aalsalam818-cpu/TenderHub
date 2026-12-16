@@ -20,6 +20,8 @@ jobs:
       - name: Validate Python syntax
         run: python3 -m py_compile scripts/probe_joneps.py
       - name: Probe official JONEPS public listing
+        run: set -o pipefail
+        shell: bash
         run: python3 scripts/probe_joneps.py | tee joneps-probe.json
       - name: Save probe output
         if: always()
