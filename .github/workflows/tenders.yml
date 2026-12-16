@@ -8,6 +8,9 @@ on:
     paths: ["scripts/**", ".github/workflows/tenders.yml"]
 permissions:
   contents: write
+concurrency:
+  group: tender-data-update
+  cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
