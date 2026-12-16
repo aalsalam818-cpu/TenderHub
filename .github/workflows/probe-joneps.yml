@@ -1,0 +1,31 @@
+name: Probe Jordan JONEPS source
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/probe_joneps.py"
+      - ".github/workflows/probe-joneps.yml"
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Clone repository (SHA-256 compatible)
+        run: git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+        env:
+          TOKEN: ${{ github.token }}
+      - name: Validate Python syntax
+        run: python3 -m py_compile scripts/probe_joneps.py
+      - name: Probe official JONEPS public listing
+        run: python3 scripts/probe_joneps.py | tee joneps-probe.json
+      - name: Save probe output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: joneps-probe
+          path: joneps-probe.json
+          if-no-files-found: ignore
+          retention-days: 7
