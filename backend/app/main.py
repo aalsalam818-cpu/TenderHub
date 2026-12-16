@@ -129,7 +129,7 @@ def get_current_user(credentials: HTTPAuthorizationCredentials | None = Depends(
         user_id = int(payload["sub"])
     except (jwt.PyJWTError, KeyError, ValueError):
         raise HTTPException(status_code=401, detail="Invalid or expired session")
-    with connect() as db:
+    with db_session() as db:
         user = db.execute("SELECT id,email,role,active FROM users WHERE id=?", (user_id,)).fetchone()
     if not user or not user["active"]:
         raise HTTPException(status_code=401, detail="Account unavailable")
@@ -151,7 +151,7 @@ def health():
 def login(body: LoginRequest):
     if not JWT_SECRET:
         raise HTTPException(status_code=503, detail="Authentication is not configured")
-    with connect() as db:
+    with db_session() as db:
         user = db.execute(
             "SELECT id,email,password_hash,role,active FROM users WHERE email=? COLLATE NOCASE",
             (str(body.email),),
@@ -163,7 +163,7 @@ def login(body: LoginRequest):
         {"sub": str(user["id"]), "iat": now, "exp": now + timedelta(minutes=TOKEN_MINUTES)},
         JWT_SECRET, algorithm=JWT_ALGORITHM,
     )
-    with connect() as db:
+    with db_session() as db:
         db.execute(
             "INSERT INTO audit_log(actor_id,action,target,outcome,created_at) VALUES(?,?,?,?,?)",
             (user["id"], "auth.login", "session", "success", utc_now()),
@@ -178,7 +178,7 @@ def me(user=Depends(get_current_user)):
 
 @app.post("/admin/staff", status_code=201)
 def create_staff(body: StaffCreateRequest, owner=Depends(require_owner)):
-    with connect() as db:
+    with db_session() as db:
         try:
             cursor = db.execute(
                 "INSERT INTO users(email,password_hash,role,active,created_at) VALUES(?,?,?,?,?)",
@@ -198,7 +198,7 @@ def create_staff(body: StaffCreateRequest, owner=Depends(require_owner)):
 @app.get("/admin/audit")
 def read_audit(limit: int = 100, owner=Depends(require_owner)):
     limit = max(1, min(limit, 500))
-    with connect() as db:
+    with db_session() as db:
         rows = db.execute(
             """SELECT audit_log.id, users.email AS actor_email, action, target, outcome, created_at
                FROM audit_log LEFT JOIN users ON users.id=audit_log.actor_id
@@ -209,7 +209,7 @@ def read_audit(limit: int = 100, owner=Depends(require_owner)):
 
 @app.get("/admin/overview")
 def owner_overview(owner=Depends(require_owner)):
-    with connect() as db:
+    with db_session() as db:
         users = db.execute("SELECT COUNT(*) FROM users").fetchone()[0]
         staff = db.execute("SELECT COUNT(*) FROM users WHERE role!='owner' AND active=1").fetchone()[0]
         events = db.execute("SELECT COUNT(*) FROM audit_log").fetchone()[0]
