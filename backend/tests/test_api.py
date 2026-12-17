@@ -567,8 +567,19 @@ def test_owner_assistant_diagnostics_are_read_only_and_owner_only(tmp_path, monk
     assert data["status"] == "ok"
     assert data["mode"] == "read_only"
     assert data["database"] == {"engine": "sqlite", "reachable": True}
-    assert data["sources"] == {"total": 0, "enabled": 0}
+    assert data["sources"] == {
+        "total": 0,
+        "enabled": 0,
+        "by_reliability": {},
+    }
     assert data["tenders"]["total"] == 0
+    assert data["tenders"]["pending_review"] == 0
+    assert data["tenders"]["by_status"] == {}
+    assert data["checks"] == [
+        {"name": "database_connection", "status": "ok"},
+        {"name": "source_inventory", "status": "ok"},
+        {"name": "tender_review_queue", "status": "ok"},
+    ]
     assert data["automation"] == {
         "monitoring_active": False,
         "automatic_repairs_active": False,
