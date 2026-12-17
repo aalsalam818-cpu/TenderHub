@@ -34,6 +34,27 @@ class AuditLogRepository:
         self.session.flush()
         return entry
 
+    def list_with_actor(self, limit: int = 100) -> list[dict[str, object]]:
+        if limit < 1 or limit > 500:
+            raise ValueError("limit must be between 1 and 500")
+        statement = (
+            select(AuditLog, User.email)
+            .outerjoin(User, User.id == AuditLog.actor_id)
+            .order_by(AuditLog.id.desc())
+            .limit(limit)
+        )
+        return [
+            {
+                "id": entry.id,
+                "actor_email": email,
+                "action": entry.action,
+                "target": entry.target,
+                "outcome": entry.outcome,
+                "created_at": entry.created_at,
+            }
+            for entry, email in self.session.execute(statement).all()
+        ]
+
 
 class SourceRepository:
     def __init__(self, session: Session) -> None:
