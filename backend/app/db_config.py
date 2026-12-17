@@ -1,16 +1,14 @@
 """Database engine configuration for the staged PostgreSQL migration.
 
-This module is intentionally not wired into the existing API routes yet.
-The current routes still use sqlite3 directly; switching the environment
-variable alone would not migrate them. Integration happens in a later,
-separately tested change.
+The API routes still use the legacy sqlite3 layer. Do not set DATABASE_URL
+to PostgreSQL until the routes have been migrated and dual-engine tests pass.
 """
 from __future__ import annotations
 
 import os
 from pathlib import Path
 
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, event
 from sqlalchemy.engine import Engine
 
 
@@ -24,10 +22,20 @@ def database_url_from_environment() -> str:
 
 
 def create_database_engine(database_url: str | None = None) -> Engine:
-    """Create an engine with safe SQLite test settings and PostgreSQL pre-ping."""
+    """Create an engine with SQLite foreign keys and PostgreSQL connection checks."""
     url = database_url or database_url_from_environment()
     if url.startswith("sqlite:"):
-        return create_engine(url, connect_args={"check_same_thread": False})
+        engine = create_engine(url, connect_args={"check_same_thread": False})
+
+        @event.listens_for(engine, "connect")
+        def _enable_sqlite_foreign_keys(dbapi_connection, _connection_record):
+            # PRAGMA foreign_keys is connection-local and must be enabled
+            # for every pooled SQLite connection, before a transaction starts.
+            cursor = dbapi_connection.cursor()
+            cursor.execute("PRAGMA foreign_keys=ON")
+            cursor.close()
+
+        return engine
     if url.startswith(("postgresql://", "postgresql+psycopg://")):
         return create_engine(url, pool_pre_ping=True, pool_recycle=300)
     raise ValueError("DATABASE_URL must use SQLite for local tests or PostgreSQL for hosted environments")
