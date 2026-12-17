@@ -1,5 +1,6 @@
 import importlib
 import os
+import sqlite3
 import uuid
 
 from fastapi.testclient import TestClient
@@ -186,6 +187,32 @@ def test_apply_migration_to_postgresql_uses_verified_backup_and_preserves_rows(t
                 assert backup_connection.scalar(sa.text("SELECT COUNT(*) FROM tender_review_queue")) == 1
         finally:
             backup_engine.dispose()
+
+        # Prove the verified backup can be restored into a fresh SQLite database.
+        restored_path = tmp_path / "migration-restored.sqlite3"
+        backup_connection = sqlite3.connect(str(backup_path))
+        restored_connection = sqlite3.connect(str(restored_path))
+        try:
+            backup_connection.backup(restored_connection)
+            assert restored_connection.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
+            restored_counts = {
+                table: restored_connection.execute(
+                    f'SELECT COUNT(*) FROM "{table}"'
+                ).fetchone()[0]
+                for table in ("users", "sources", "audit_log", "tender_review_queue")
+            }
+            assert restored_counts == {
+                "users": 1, "sources": 1, "audit_log": 1, "tender_review_queue": 1
+            }
+            assert restored_connection.execute(
+                "SELECT email FROM users WHERE id = 1"
+            ).fetchone()[0] == "owner@example.com"
+            assert restored_connection.execute(
+                "SELECT title FROM tender_review_queue WHERE id = 1"
+            ).fetchone()[0] == "Preserved tender"
+        finally:
+            restored_connection.close()
+            backup_connection.close()
     finally:
         if destination_engine is not None:
             destination_engine.dispose()
