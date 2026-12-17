@@ -5,6 +5,7 @@ through deployment secrets before starting the service.
 """
 from __future__ import annotations
 
+import hmac
 import os
 import sqlite3
 from contextlib import contextmanager
@@ -23,7 +24,7 @@ from app.db_config import create_database_engine
 from app.db_session import create_session_factory, session_scope
 from app.repositories import AuditLogRepository, SourceRepository, TenderReviewRepository, UserRepository
 from app.models import AssistantIncident, AuditLog, Source, TenderReviewQueue, User
-from fastapi import Depends, FastAPI, HTTPException, status
+from fastapi import Depends, FastAPI, Header, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pwdlib import PasswordHash
@@ -365,6 +366,11 @@ class AssistantIncidentStatusRequest(BaseModel):
     status: Literal["acknowledged", "resolved"]
 
 
+class MonitoringEventRequest(BaseModel):
+    event: Literal["readiness_failed", "readiness_recovered"]
+    run_id: int = Field(gt=0, le=2_147_483_647)
+
+
 @app.get("/admin/sources")
 def list_sources(user=Depends(require_permission("sources:manage"))):
     with session_scope(source_read_sessions) as session:
@@ -545,7 +551,7 @@ def owner_assistant_diagnostics(owner=Depends(require_owner)):
             "automation": {
                 "monitoring_active": False,
                 "automatic_repairs_active": False,
-                "notifications_active": False,
+                "notifications_active": bool(os.getenv("MONITORING_WEBHOOK_SECRET", "").strip()),
             },
             "checked_at": utc_now(),
         }
@@ -635,6 +641,83 @@ def update_assistant_incident_status(
             )
         )
         return serialize_assistant_incident(incident)
+
+
+@app.post("/internal/monitoring/events")
+def receive_monitoring_event(
+    body: MonitoringEventRequest,
+    x_monitoring_secret: str | None = Header(default=None),
+):
+    """Accept only authenticated, fixed-schema readiness events from the monitor."""
+    configured_secret = os.getenv("MONITORING_WEBHOOK_SECRET", "").strip()
+    if len(configured_secret.encode("utf-8")) < 32:
+        raise HTTPException(status_code=503, detail="Monitoring event receiver is not configured")
+    if not x_monitoring_secret or not hmac.compare_digest(x_monitoring_secret, configured_secret):
+        raise HTTPException(status_code=401, detail="Invalid monitoring credentials")
+
+    incident_title = "فشل فحص جاهزية TenderHub"
+    now = utc_now()
+    with session_scope(source_read_sessions) as session:
+        incident = session.scalar(
+            select(AssistantIncident)
+            .where(
+                AssistantIncident.title == incident_title,
+                AssistantIncident.status.in_(("open", "acknowledged")),
+            )
+            .order_by(AssistantIncident.id.desc())
+            .limit(1)
+        )
+        if body.event == "readiness_failed":
+            if incident is None:
+                incident = AssistantIncident(
+                    severity="critical",
+                    status="open",
+                    title=incident_title,
+                    summary="فشل فحص جاهزية الخادم أو اتصال قاعدة البيانات. راجع تقرير المراقبة.",
+                    suggested_action="افحص سجلات الخادم وقاعدة البيانات وحدد السبب قبل أي إصلاح. لا تنفذ تغييرات دون موافقة المالك.",
+                    approval_required=True,
+                    created_by=None,
+                    created_at=now,
+                    updated_at=now,
+                )
+                session.add(incident)
+                session.flush()
+                action = "monitoring.readiness_failed"
+            else:
+                incident.severity = "critical"
+                incident.summary = "ما زال فحص جاهزية الخادم أو اتصال قاعدة البيانات يفشل. راجع أحدث تقرير مراقبة."
+                incident.updated_at = now
+                action = None
+            if action:
+                AuditLogRepository(session).add(
+                    AuditLog(actor_id=None, action=action, target=f"assistant_incident:{incident.id}",
+                             outcome="success", created_at=now)
+                )
+            return {"status": "recorded", "incident": serialize_assistant_incident(incident)}
+
+        if incident is None:
+            return {"status": "no_open_incident", "incident": None}
+
+        incident.status = "resolved"
+        incident.updated_at = now
+        recovery = AssistantIncident(
+            severity="info",
+            status="open",
+            title="عاد فحص جاهزية TenderHub سليماً",
+            summary="عاد فحص /ready بنجاح بعد تسجيل عطل سابق. هذا يؤكد اتصال قاعدة البيانات فقط.",
+            suggested_action="لا يلزم إجراء تلقائي؛ راجع سجل الحادث السابق عند الحاجة.",
+            approval_required=True,
+            created_by=None,
+            created_at=now,
+            updated_at=now,
+        )
+        session.add(recovery)
+        session.flush()
+        AuditLogRepository(session).add(
+            AuditLog(actor_id=None, action="monitoring.readiness_recovered",
+                     target=f"assistant_incident:{recovery.id}", outcome="success", created_at=now)
+        )
+        return {"status": "recovered", "incident": serialize_assistant_incident(recovery)}
 
 
 @app.get("/ready")
