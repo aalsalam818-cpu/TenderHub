@@ -113,9 +113,20 @@ def test_apply_migration_to_postgresql_uses_verified_backup_and_preserves_rows(t
         with admin_engine.begin() as connection:
             connection.exec_driver_sql(f'CREATE SCHEMA "{schema_name}"')
         scoped_url = database_url + f"?options=-csearch_path%3D{schema_name}"
-        config = Config("alembic.ini")
-        config.set_main_option("sqlalchemy.url", scoped_url.replace("%", "%%"))
-        command.upgrade(config, "head")
+        # env.py intentionally takes the runtime URL from DATABASE_URL;
+        # set it to the isolated schema so Alembic migrates the same destination
+        # that copy_database will inspect and populate.
+        import os
+        previous_database_url = os.environ.get("DATABASE_URL")
+        os.environ["DATABASE_URL"] = scoped_url
+        try:
+            config = Config("alembic.ini")
+            command.upgrade(config, "head")
+        finally:
+            if previous_database_url is None:
+                os.environ.pop("DATABASE_URL", None)
+            else:
+                os.environ["DATABASE_URL"] = previous_database_url
 
         sqlite_path = tmp_path / "migration-source.sqlite3"
         backup_path = tmp_path / "migration-backup.sqlite3"
