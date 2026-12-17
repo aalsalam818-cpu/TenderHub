@@ -62,3 +62,20 @@ def test_alembic_upgrade_creates_all_admin_tables(tmp_path, monkeypatch):
     names = set(inspect(engine).get_table_names())
     assert {"users", "audit_log", "sources", "tender_review_queue", "alembic_version"} <= names
     engine.dispose()
+
+
+
+def test_email_uniqueness_is_case_insensitive(tmp_path):
+    engine = create_engine(f"sqlite:///{(tmp_path / 'email-case.sqlite3').as_posix()}")
+    Base.metadata.create_all(engine)
+    with Session(engine) as session:
+        session.add(User(email="Owner@Example.test", password_hash="hash", role="owner", created_at="now"))
+        session.commit()
+        session.add(User(email="owner@example.test", password_hash="hash", role="administrator", created_at="now"))
+        try:
+            session.commit()
+        except IntegrityError:
+            session.rollback()
+        else:
+            raise AssertionError("Case-insensitive duplicate email was accepted")
+    engine.dispose()
