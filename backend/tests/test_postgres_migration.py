@@ -1,4 +1,10 @@
 import os
+import uuid
+
+from sqlalchemy import create_engine
+
+from app.models import Base
+from scripts.migrate_sqlite_to_postgres import copy_database
 
 import pytest
 import sqlalchemy as sa
@@ -56,3 +62,38 @@ def test_alembic_upgrade_on_postgresql(tmp_path, monkeypatch):
                     )
     finally:
         engine.dispose()
+
+
+
+@pytest.mark.skipif(not os.getenv("TEST_POSTGRES_URL"), reason="PostgreSQL CI service is not configured")
+def test_sqlite_schema_is_compatible_with_migrated_postgresql(tmp_path, monkeypatch):
+    """Exercise the real SQLite-to-PostgreSQL schema gate against PostgreSQL."""
+    database_url = os.environ["TEST_POSTGRES_URL"]
+    schema_name = "tenderhub_migration_" + uuid.uuid4().hex
+    admin_engine = create_engine(database_url)
+    try:
+        with admin_engine.begin() as connection:
+            connection.exec_driver_sql(f'CREATE SCHEMA "{schema_name}"')
+        scoped_url = database_url + f"?options=-csearch_path%3D{schema_name}"
+        monkeypatch.setenv("DATABASE_URL", scoped_url)
+        config = Config("alembic.ini")
+        config.set_main_option("sqlalchemy.url", scoped_url.replace("%", "%%"))
+        command.upgrade(config, "head")
+
+        sqlite_path = tmp_path / "legacy.sqlite3"
+        sqlite_engine = sa.create_engine(f"sqlite:///{sqlite_path}")
+        Base.metadata.create_all(sqlite_engine)
+        sqlite_engine.dispose()
+
+        result = copy_database(
+            f"sqlite:///{sqlite_path}",
+            scoped_url,
+            apply=False,
+        )
+        assert result["mode"] == "dry-run"
+        assert result["destination_empty"] is True
+        assert result["copied"] is False
+    finally:
+        with admin_engine.begin() as connection:
+            connection.exec_driver_sql(f'DROP SCHEMA IF EXISTS "{schema_name}" CASCADE')
+        admin_engine.dispose()
