@@ -158,6 +158,36 @@ def test_admin_api_routes_start_and_run_on_postgresql(monkeypatch):
             assert "source.create" in actions
             assert "tender.queue" in actions
             assert "tender.approved" in actions
+
+            # Owner can create staff, but the new role remains narrowly scoped.
+            created_staff = client.post("/admin/staff", headers=headers, json={
+                "email": "reviewer@example.com",
+                "temporary_password": "a-long-temporary-staff-password",
+                "role": "tender_reviewer",
+            })
+            assert created_staff.status_code == 201
+
+            staff_login = client.post("/auth/login", json={
+                "email": "reviewer@example.com",
+                "password": "a-long-temporary-staff-password",
+            })
+            assert staff_login.status_code == 200
+            assert staff_login.json()["must_change_password"] is True
+            staff_headers = {"Authorization": f"Bearer {staff_login.json()['access_token']}"}
+
+            changed = client.post("/auth/change-password", headers=staff_headers, json={
+                "current_password": "a-long-temporary-staff-password",
+                "new_password": "a-long-permanent-staff-password",
+            })
+            assert changed.status_code == 200
+            assert client.get("/admin/tenders", headers=staff_headers).status_code == 200
+            assert client.get("/admin/sources", headers=staff_headers).status_code == 403
+            assert client.get("/admin/audit", headers=staff_headers).status_code == 403
+            assert client.post("/admin/staff", headers=staff_headers, json={
+                "email": "escalation@example.com",
+                "temporary_password": "another-long-temporary-password",
+                "role": "support",
+            }).status_code == 403
     finally:
         if app_module is not None:
             app_module.source_read_engine.dispose()
