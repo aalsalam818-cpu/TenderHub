@@ -304,3 +304,21 @@ def test_admin_cors_requires_explicit_https_origin(tmp_path, monkeypatch):
         "Access-Control-Request-Method": "POST",
     })
     assert "access-control-allow-origin" not in denied.headers
+
+
+
+def test_sqlite_foreign_keys_are_enabled_on_every_connection(tmp_path, monkeypatch):
+    main, _ = make_client(tmp_path, monkeypatch)
+
+    with main.db_session() as db:
+        assert db.execute("PRAGMA foreign_keys").fetchone()[0] == 1
+        try:
+            db.execute(
+                "INSERT INTO audit_log(actor_id,action,target,outcome,created_at) VALUES(?,?,?,?,?)",
+                (999999, "test.invalid_actor", "test", "success", main.utc_now()),
+            )
+        except Exception as exc:
+            import sqlite3
+            assert isinstance(exc, sqlite3.IntegrityError)
+        else:
+            raise AssertionError("SQLite accepted an audit row with a missing user")
