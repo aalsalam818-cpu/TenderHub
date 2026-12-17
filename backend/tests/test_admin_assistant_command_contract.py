@@ -38,4 +38,4 @@ def test_owner_in_app_notification_center_is_owner_only_and_refreshes_safely():
     assert 'request("/admin/assistant/incidents?limit=100")' in source
     assert 'window.setInterval(()=>{if(token&&role==="owner"&&!document.hidden)loadOwnerNotifications()},60000)' in source
     assert 'data-notice-status="acknowledged"' in source
-    assert 'Telegram اختياري بعد إعداد أسراره؛ البريد وWhatsApp غير موصولين حالياً' in source
+    assert 'Telegram والبريد اختياريان بعد إعداد أسرارهما؛ WhatsApp غير موصول حالياً' in source
