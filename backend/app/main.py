@@ -35,6 +35,14 @@ JWT_SECRET = os.getenv("JWT_SECRET", "")
 JWT_ALGORITHM = "HS256"
 TOKEN_MINUTES = int(os.getenv("TOKEN_MINUTES", "30"))
 password_hash = PasswordHash.recommended()
+
+
+def validate_auth_configuration() -> None:
+    """Fail closed on weak signing keys or unsafe access-token lifetimes."""
+    if JWT_SECRET and len(JWT_SECRET.encode("utf-8")) < 32:
+        raise RuntimeError("JWT_SECRET must contain at least 32 bytes.")
+    if not 5 <= TOKEN_MINUTES <= 60:
+        raise RuntimeError("TOKEN_MINUTES must be between 5 and 60.")
 bearer = HTTPBearer(auto_error=False)
 
 # Administrative API routes use SQLAlchemy sessions against the existing
@@ -228,6 +236,7 @@ def run_schema_migrations() -> None:
 
 @app.on_event("startup")
 def startup() -> None:
+    validate_auth_configuration()
     if source_read_engine.dialect.name == "sqlite":
         initialize_database()
     else:
