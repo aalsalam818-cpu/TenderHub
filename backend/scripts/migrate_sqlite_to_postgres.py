@@ -11,7 +11,7 @@ import sqlite3
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import create_engine, inspect, text
+from sqlalchemy import Boolean, MetaData, Table, create_engine, inspect, insert, text
 from sqlalchemy.engine import Engine
 
 TABLE_ORDER = ("users", "sources", "audit_log", "tender_review_queue")
@@ -83,13 +83,19 @@ def copy_database(source_url: str, destination_url: str, *, apply: bool = False,
                 for table in TABLE_ORDER:
                     rows = source.execute(text(f'SELECT * FROM "{table}"')).mappings().all()
                     if rows:
-                        destination.execute(
-                            text(
-                                f'INSERT INTO "{table}" ({", ".join(chr(34) + name + chr(34) for name in _table_columns(source_engine, table))}) '
-                                f'VALUES ({", ".join(":" + name for name in _table_columns(source_engine, table))})'
-                            ),
-                            [dict(row) for row in rows],
-                        )
+                        destination_table = Table(table, MetaData(), autoload_with=destination_engine)
+                        boolean_columns = {
+                            column.name for column in destination_table.columns
+                            if isinstance(column.type, Boolean)
+                        }
+                        payload = []
+                        for row in rows:
+                            values = dict(row)
+                            for column_name in boolean_columns:
+                                if values.get(column_name) is not None:
+                                    values[column_name] = bool(values[column_name])
+                            payload.append(values)
+                        destination.execute(insert(destination_table), payload)
                     copied[table] = len(rows)
             actual = {
                 table: int(destination.scalar(text(f'SELECT COUNT(*) FROM "{table}"')) or 0)
