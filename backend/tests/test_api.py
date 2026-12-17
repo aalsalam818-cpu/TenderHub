@@ -557,6 +557,64 @@ def test_staff_status_management_is_owner_only_and_cannot_change_owner_or_self(t
 
 
 
+def test_owner_assistant_incident_ledger_is_owner_only_and_never_executes_repairs(tmp_path, monkeypatch):
+    _, client = make_client(tmp_path, monkeypatch)
+    owner_headers = login_headers(client, "owner@example.com", "a-long-test-owner-password")
+
+    created = client.post("/admin/assistant/incidents", headers=owner_headers, json={
+        "severity": "warning",
+        "title": "Tender source is unreachable",
+        "summary": "The last manual check could not reach the configured source.",
+        "suggested_action": "Review the source URL and test it manually before changing configuration.",
+        "approval_required": True,
+    })
+    assert created.status_code == 201
+    incident = created.json()
+    incident_id = incident["id"]
+    assert incident["status"] == "open"
+    assert incident["approval_required"] is True
+    assert incident["execution_performed"] is False
+
+    listed = client.get("/admin/assistant/incidents", headers=owner_headers)
+    assert listed.status_code == 200
+    assert listed.json()[0]["id"] == incident_id
+
+    assert client.patch(
+        f"/admin/assistant/incidents/{incident_id}",
+        headers=owner_headers,
+        json={"status": "acknowledged"},
+    ).json()["status"] == "acknowledged"
+
+    resolved = client.patch(
+        f"/admin/assistant/incidents/{incident_id}",
+        headers=owner_headers,
+        json={"status": "resolved"},
+    )
+    assert resolved.status_code == 200
+    assert resolved.json()["status"] == "resolved"
+    assert resolved.json()["execution_performed"] is False
+
+    immutable = client.patch(
+        f"/admin/assistant/incidents/{incident_id}",
+        headers=owner_headers,
+        json={"status": "acknowledged"},
+    )
+    assert immutable.status_code == 409
+
+    assert client.get("/admin/assistant/incidents").status_code == 401
+    assert client.post("/admin/assistant/incidents", json={
+        "severity": "critical",
+        "title": "Unauthorized",
+        "summary": "This request must not be accepted.",
+    }).status_code == 401
+
+    events = client.get("/admin/audit", headers=owner_headers).json()
+    actions = [event["action"] for event in events]
+    assert "assistant.incident.create" in actions
+    assert "assistant.incident.acknowledged" in actions
+    assert "assistant.incident.resolved" in actions
+
+
 def test_owner_assistant_diagnostics_are_read_only_and_owner_only(tmp_path, monkeypatch):
     _, client = make_client(tmp_path, monkeypatch)
     owner_headers = login_headers(client, "owner@example.com", "a-long-test-owner-password")
