@@ -46,9 +46,9 @@ def validate_auth_configuration() -> None:
         raise RuntimeError("TOKEN_MINUTES must be between 5 and 60.")
 bearer = HTTPBearer(auto_error=False)
 
-# Administrative API routes use SQLAlchemy sessions against the existing
-# local SQLite file. PostgreSQL remains disabled until dual-engine route tests,
-# backup/restore checks, and the complete cutover review have passed.
+# Administrative and authentication routes use the explicitly configured SQLAlchemy engine.
+# Setting DATABASE_URL selects PostgreSQL at startup, but this alone does not
+# establish production readiness; backup/restore and cutover gates remain mandatory.
 configured_database_url = os.getenv("DATABASE_URL", "").strip()
 source_read_engine = create_database_engine(
     configured_database_url or f"sqlite:///{DB_PATH.as_posix()}"
