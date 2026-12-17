@@ -14,11 +14,12 @@ from urllib.parse import urlsplit
 from typing import Literal
 
 import jwt
-from sqlalchemy.orm import Session
+from sqlalchemy.exc import IntegrityError
 
 from app.db_config import create_database_engine
 from app.db_session import create_session_factory, session_scope
-from app.repositories import SourceRepository
+from app.repositories import AuditLogRepository, SourceRepository
+from app.models import AuditLog, Source
 from fastapi import Depends, FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -288,22 +289,32 @@ def list_sources(user=Depends(require_permission("sources:manage"))):
 def create_source(body: SourceCreateRequest, user=Depends(require_permission("sources:manage"))):
     now = utc_now()
     source_url = validate_public_http_url(body.url)
-    with db_session() as db:
-        try:
-            cursor = db.execute(
-                """INSERT INTO sources(name,country,url,enabled,reliability,created_at,updated_at)
-                   VALUES(?,?,?,?, 'unverified',?,?)""",
-                (body.name.strip(), body.country.strip(), source_url, int(body.enabled), now, now),
+    try:
+        with session_scope(source_read_sessions) as session:
+            source = SourceRepository(session).add(
+                Source(
+                    name=body.name.strip(),
+                    country=body.country.strip(),
+                    url=source_url,
+                    enabled=body.enabled,
+                    reliability="unverified",
+                    created_at=now,
+                    updated_at=now,
+                )
             )
-        except sqlite3.IntegrityError:
-            raise HTTPException(status_code=409, detail="Source URL already exists")
-        source_id = cursor.lastrowid
-        db.execute(
-            "INSERT INTO audit_log(actor_id,action,target,outcome,created_at) VALUES(?,?,?,?,?)",
-            (user["id"], "source.create", f"source:{source_id}", "success", now),
-        )
-        row = db.execute("SELECT * FROM sources WHERE id=?", (source_id,)).fetchone()
-    return dict(row)
+            AuditLogRepository(session).add(
+                AuditLog(
+                    actor_id=user["id"],
+                    action="source.create",
+                    target=f"source:{source.id}",
+                    outcome="success",
+                    created_at=now,
+                )
+            )
+            result = serialize_source(source)
+    except IntegrityError:
+        raise HTTPException(status_code=409, detail="Source URL already exists")
+    return result
 
 
 @app.patch("/admin/sources/{source_id}")
