@@ -79,3 +79,88 @@ def test_email_uniqueness_is_case_insensitive(tmp_path):
         else:
             raise AssertionError("Case-insensitive duplicate email was accepted")
     engine.dispose()
+
+
+def test_alembic_adopts_existing_legacy_sqlite_database_without_losing_rows(tmp_path, monkeypatch):
+    import sqlite3
+    from alembic import command
+    from alembic.config import Config
+
+    database = tmp_path / "legacy.sqlite3"
+    connection = sqlite3.connect(database)
+    connection.executescript("""
+        CREATE TABLE users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            email TEXT NOT NULL UNIQUE COLLATE NOCASE,
+            password_hash TEXT NOT NULL,
+            role TEXT NOT NULL,
+            active INTEGER NOT NULL DEFAULT 1,
+            created_at TEXT NOT NULL
+        );
+        CREATE TABLE audit_log (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            actor_id INTEGER,
+            action TEXT NOT NULL,
+            target TEXT NOT NULL,
+            outcome TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            FOREIGN KEY(actor_id) REFERENCES users(id)
+        );
+        CREATE TABLE sources (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            country TEXT NOT NULL,
+            url TEXT NOT NULL UNIQUE,
+            enabled INTEGER NOT NULL DEFAULT 1,
+            reliability TEXT NOT NULL DEFAULT 'unverified',
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        );
+        CREATE TABLE tender_review_queue (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            source_id INTEGER,
+            title TEXT NOT NULL,
+            country TEXT NOT NULL,
+            source_url TEXT NOT NULL,
+            published_at TEXT,
+            review_status TEXT NOT NULL DEFAULT 'pending',
+            reviewer_note TEXT NOT NULL DEFAULT '',
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            FOREIGN KEY(source_id) REFERENCES sources(id)
+        );
+        INSERT INTO users(id,email,password_hash,role,active,created_at)
+            VALUES(41,'owner@legacy.test','existing-password-hash','owner',1,'2026-01-02T03:04:05+00:00');
+        INSERT INTO sources(id,name,country,url,enabled,reliability,created_at,updated_at)
+            VALUES(17,'Legacy official portal','Testland','https://legacy.example.test',1,'verified','created','updated');
+        INSERT INTO audit_log(id,actor_id,action,target,outcome,created_at)
+            VALUES(29,41,'legacy.event','legacy:1','success','logged');
+        INSERT INTO tender_review_queue(id,source_id,title,country,source_url,published_at,review_status,reviewer_note,created_at,updated_at)
+            VALUES(53,17,'Existing tender','Testland','https://legacy.example.test/tender/53',NULL,'pending','','created','updated');
+    """)
+    connection.commit()
+    connection.close()
+
+    monkeypatch.setenv("DATABASE_URL", f"sqlite:///{database.as_posix()}")
+    config = Config("alembic.ini")
+    command.upgrade(config, "head")
+    command.upgrade(config, "head")  # Re-running the completed upgrade is safe.
+
+    engine = create_engine(f"sqlite:///{database.as_posix()}")
+    with engine.connect() as connection:
+        assert connection.execute(sa.text("SELECT id,email,password_hash FROM users")).one() == (
+            41, "owner@legacy.test", "existing-password-hash"
+        )
+        assert connection.execute(sa.text("SELECT id,name FROM sources")).one() == (
+            17, "Legacy official portal"
+        )
+        assert connection.execute(sa.text("SELECT id,action FROM audit_log")).one() == (
+            29, "legacy.event"
+        )
+        assert connection.execute(sa.text("SELECT id,title FROM tender_review_queue")).one() == (
+            53, "Existing tender"
+        )
+        columns = {row[1] for row in connection.execute(sa.text("PRAGMA table_info(users)"))}
+        assert "must_change_password" in columns
+        assert connection.execute(sa.text("SELECT version_num FROM alembic_version")).scalar_one() == "0001_admin_schema"
+    engine.dispose()
