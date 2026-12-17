@@ -138,7 +138,7 @@ def _table_schema_signature(engine: Engine, table: str) -> dict[str, Any]:
                 (table,),
             ).first()
         table_sql = (row[0] or "") if row else ""
-        role_check = re.search(r"role\\s+in\\s*\\(([^)]*)\\)", table_sql, re.IGNORECASE)
+        role_check = re.search(r"role\s+in\s*\(([^)]*)\)", table_sql, re.IGNORECASE)
         if role_check:
             values = tuple(re.findall(r"'((?:''|[^'])*)'", role_check.group(1)))
             if values:
