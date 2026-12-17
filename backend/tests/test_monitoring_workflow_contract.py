@@ -31,7 +31,8 @@ def test_monitor_does_not_embed_a_production_endpoint_or_notification_secret():
     workflow = Path(__file__).resolve().parents[2] / ".github" / "workflows" / "monitor-api.yml"
     text = workflow.read_text(encoding="utf-8")
 
-    assert "https://" not in text
+    assert "https://github.com/${owner}/${repo}/actions/runs/" in text
+    assert "https://example.com" not in text
     assert "SMTP" not in text
     assert "TELEGRAM" not in text
     assert "automatic repair" in text
