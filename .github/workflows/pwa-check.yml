@@ -94,7 +94,6 @@ jobs:
         run: |
           python - <<'PY'
           import json, re
-          from datetime import datetime
           with open("data.json", encoding="utf-8") as f:
               feed = json.load(f)
           items = feed.get("items")
@@ -107,7 +106,7 @@ jobs:
               missing["title"] += not bool(item.get("t"))
               missing["country"] += not bool(item.get("c"))
               closing = item.get("e")
-              if closing and not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", str(closing)):
+              if closing and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(closing)):
                   bad_dates += 1
           if any(missing.values()) or bad_dates:
               raise SystemExit(f"Invalid tender feed: missing={missing}, bad_closing_dates={bad_dates}")
