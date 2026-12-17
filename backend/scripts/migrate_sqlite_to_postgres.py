@@ -64,8 +64,12 @@ def copy_database(source_url: str, destination_url: str, *, apply: bool = False,
         source_counts = _counts(source_engine)
         destination_inspector = inspect(destination_engine)
         destination_tables = set(destination_inspector.get_table_names()) - {"alembic_version"}
-        if destination_tables:
-            raise RuntimeError("Destination is not empty; refusing to overwrite existing data")
+        required_tables = set(TABLE_ORDER)
+        if destination_tables != required_tables:
+            raise RuntimeError("Destination schema must contain exactly the four migration tables")
+        destination_counts = _counts(destination_engine)
+        if any(destination_counts.values()):
+            raise RuntimeError("Destination contains existing rows; refusing to overwrite data")
 
         for table in TABLE_ORDER:
             if _table_columns(source_engine, table) != _table_columns(destination_engine, table):
