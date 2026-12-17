@@ -1,48 +1,31 @@
-# PostgreSQL Route Migration Plan
+# خطة نقل قاعدة بيانات TenderHub
 
-## Current verified state
+## الحالة الحالية التي تم فحصها
 
-- The API in `backend/app/main.py` still opens SQLite connections directly with `sqlite3.connect`.
-- The API initializes tables itself with SQLite-specific DDL and uses SQLite-only SQL details such as `PRAGMA`, `COLLATE NOCASE`, `?` parameters, and `.lastrowid`.
-- `backend/app/db_config.py` creates SQLAlchemy engines for SQLite and PostgreSQL, but the API does not use it yet.
-- SQLAlchemy models and the first Alembic migration describe the administrative tables. They are a schema foundation, not a completed runtime migration.
-- CI for the PostgreSQL schema foundation completed successfully on commit `54337d03fcd56445af7cbc315eaec7e2db904e58137f0e0971666d70b5870eed`.
+- تم نقل مسارات المصادقة، حساب المالك، الموظفين، المصادر، مراجعة المناقصات، سجل التدقيق، ولوحة الملخص إلى SQLAlchemy.
+- ما زال التشغيل الفعلي يستخدم ملف SQLite المحلي؛ لم يتم تفعيل PostgreSQL في تشغيل التطبيق.
+- تهيئة SQLite القديمة ما زالت مسؤولة عن إنشاء الجداول والتوافق مع قواعد البيانات الموجودة.
+- أضيفت نماذج SQLAlchemy وترحيل Alembic الأولي، مع الحفاظ على البيانات الموجودة وعدم حذف الجداول عند التراجع.
+- أداة نقل البيانات تعمل افتراضياً بوضع التجربة فقط، وترفض اختلاف بنية الجداول أو قاعدة وجهة غير فارغة.
+- يجب إنشاء نسخة احتياطية والتحقق منها قبل أي نقل فعلي؛ لم يتم نقل بيانات حقيقية.
+- فحوصات GitHub نجحت على النسخة السابقة، وتضاف الآن اختبارات منفصلة للتأكد من توافق قاعدة SQLite القديمة مع فهرس البريد الجديد.
 
-## Required implementation stages
+## ما تبقى قبل تفعيل PostgreSQL
 
-### 1. Freeze and document the existing SQLite contract
-- Keep the existing SQLite implementation working while the replacement is developed.
-- Record the current columns, constraints, route response shapes, permission checks, and audit events.
-- Preserve owner bootstrap behavior and lowercase email normalization.
-- Do not change the default database or deployment configuration in this stage.
+1. تشغيل اختبارات المسارات نفسها على SQLite وPostgreSQL، وليس اختبار بنية الجداول فقط.
+2. التحقق من إنشاء المالك وتسجيل الدخول وتغيير كلمة المرور والصلاحيات وسجل التدقيق على المحركين.
+3. اختبار النسخ الاحتياطي والاستعادة فعلياً على قواعد اختبار مؤقتة.
+4. التأكد من أن إعدادات التشغيل لا تتحول إلى PostgreSQL إلا بعد اجتياز جميع الاختبارات.
+5. مراجعة آلية الرجوع إلى SQLite قبل أي انتقال.
 
-### 2. Add a database repository/session layer
-- Introduce one database access layer used by routes and startup.
-- Use SQLAlchemy Core/ORM statements and named parameters; do not emulate SQLite's `?` placeholders.
-- Enable SQLite foreign-key enforcement on every SQLite connection.
-- Ensure transaction rollback and connection cleanup on all exceptions.
-- Keep HTTP response shapes and status codes unchanged.
+## قواعد الأمان
 
-### 3. Test both database engines
-- Run the same authentication, owner bootstrap, staff, source, tender review, permission, and audit tests against SQLite and PostgreSQL.
-- Use an isolated temporary PostgreSQL service in CI; never connect CI tests to a user's production database.
-- Add tests for duplicate emails with different letter casing, duplicate source URLs, foreign keys, rollback, and generated IDs.
-- Verify that Alembic migration output matches the SQLAlchemy model metadata.
+- لا يتم إنشاء قاعدة بيانات مستضافة أو خدمة مدفوعة أو إعداد فوترة دون موافقة المالك.
+- لا يتم حذف قاعدة SQLite الأصلية أو تعديلها أثناء النسخ.
+- لا يتم النقل إلى وجهة تحتوي بيانات.
+- لا يتم الدمج أو النشر قبل اجتياز الاختبارات والمراجعة.
+- يجب الحفاظ على معرفات المستخدمين وكلمات المرور المشفرة وسجل التدقيق والتواريخ.
 
-### 4. Data migration tool (separate, explicit command)
-- Require an explicit source SQLite path and destination PostgreSQL URL.
-- Create and verify a timestamped SQLite backup before reading data.
-- Copy tables in foreign-key-safe order: users, sources, audit_log, tender_review_queue.
-- Preserve primary keys, password hashes, timestamps, owner identity, and audit history.
-- Verify per-table row counts and key constraints after copying.
-- Never delete or modify the source SQLite database.
-- Refuse to overwrite a non-empty destination unless an explicit safe recovery procedure is implemented.
+## الخطوة التالية
 
-### 5. Cutover gates
-- Do not switch runtime storage until all dual-engine tests and migration checks pass.
-- Do not create a hosted database, configure billing, add payment details, deploy, or merge without the owner's explicit approval.
-- Before any cutover, demonstrate a tested backup and restore procedure and a rollback path to the original SQLite database.
-
-## Current blocker
-
-The existing route layer is still SQLite-specific. Setting `DATABASE_URL` to PostgreSQL today would **not** switch the API safely. The next code change must introduce and test the repository/session layer before any production database connection is considered.
+استكمال اختبارات التوافق بين مخطط SQLite القديم ومخطط SQLAlchemy، ثم توسيع اختبارات المسارات لتعمل على PostgreSQL مؤقت داخل CI. وبعدها فقط تتم مراجعة تفعيل PostgreSQL؛ لا يوجد حالياً خادم قاعدة بيانات مستضاف أو نشر إنتاجي.
