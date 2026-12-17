@@ -668,3 +668,71 @@ def test_readiness_endpoint_checks_database_and_hides_connection_errors(tmp_path
     assert unavailable.status_code == 503
     assert unavailable.json() == {"detail": "Service is not ready"}
     assert "sensitive" not in unavailable.text
+
+
+
+def test_monitoring_webhook_records_and_resolves_owner_incidents_safely(tmp_path, monkeypatch):
+    _, client = make_client(tmp_path, monkeypatch)
+    secret = "monitoring-webhook-secret-for-tests-only-32-bytes"
+    failure = {"event": "readiness_failed", "run_id": 12345}
+    recovery = {"event": "readiness_recovered", "run_id": 12346}
+
+    # The receiver is disabled until a sufficiently strong secret is configured.
+    assert client.post("/internal/monitoring/events", json=failure).status_code == 503
+
+    monkeypatch.setenv("MONITORING_WEBHOOK_SECRET", secret)
+    assert client.post(
+        "/internal/monitoring/events",
+        headers={"X-Monitoring-Secret": "wrong-secret"},
+        json=failure,
+    ).status_code == 401
+
+    first = client.post(
+        "/internal/monitoring/events",
+        headers={"X-Monitoring-Secret": secret},
+        json=failure,
+    )
+    assert first.status_code == 200
+    assert first.json()["status"] == "recorded"
+    assert first.json()["incident"]["severity"] == "critical"
+    assert first.json()["incident"]["approval_required"] is True
+    assert first.json()["incident"]["execution_performed"] is False
+
+    # Repeated failed checks update one open incident rather than spamming the owner.
+    repeated = client.post(
+        "/internal/monitoring/events",
+        headers={"X-Monitoring-Secret": secret},
+        json=failure,
+    )
+    assert repeated.status_code == 200
+    assert repeated.json()["incident"]["id"] == first.json()["incident"]["id"]
+    assert len([
+        row for row in client.get(
+            "/admin/assistant/incidents",
+            headers=login_headers(client, "owner@example.com", "a-long-test-owner-password"),
+        ).json()
+        if row["title"] == "فشل فحص جاهزية TenderHub"
+    ]) == 1
+
+    recovered = client.post(
+        "/internal/monitoring/events",
+        headers={"X-Monitoring-Secret": secret},
+        json=recovery,
+    )
+    assert recovered.status_code == 200
+    assert recovered.json()["status"] == "recovered"
+    assert recovered.json()["incident"]["title"] == "عاد فحص جاهزية TenderHub سليماً"
+
+    owner_headers = login_headers(client, "owner@example.com", "a-long-test-owner-password")
+    rows = client.get("/admin/assistant/incidents", headers=owner_headers).json()
+    assert any(row["title"] == "فشل فحص جاهزية TenderHub" and row["status"] == "resolved" for row in rows)
+    assert any(row["title"] == "عاد فحص جاهزية TenderHub سليماً" and row["status"] == "open" for row in rows)
+
+    # A recovery event without an active failure does not create duplicate recovery notices.
+    duplicate_recovery = client.post(
+        "/internal/monitoring/events",
+        headers={"X-Monitoring-Secret": secret},
+        json=recovery,
+    )
+    assert duplicate_recovery.status_code == 200
+    assert duplicate_recovery.json() == {"status": "no_open_incident", "incident": None}
