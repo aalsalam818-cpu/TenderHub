@@ -58,3 +58,12 @@ def test_monitor_does_not_embed_a_production_endpoint_or_notification_secret():
     assert "continue-on-error: true" in text
     assert "bot" + '" + token + "/sendMessage"' in text
     assert "automatic repair" in text
+    assert 'id: owner_alert' in text
+    assert 'core.setOutput("transition", "failure_started")' in text
+    assert 'core.setOutput("transition", "failure_ongoing")' in text
+    assert 'core.setOutput("transition", "recovered")' in text
+    assert 'core.setOutput("transition", "steady")' in text
+    assert "steps.owner_alert.outputs.transition == 'failure_started'" in text
+    assert "steps.owner_alert.outputs.transition == 'recovered'" in text
+    assert text.index("Determine alert state and update one GitHub issue") < text.index("Send Telegram alert when configured")
+    assert text.index("Determine alert state and update one GitHub issue") < text.index("Send email alert when SMTP is configured")
