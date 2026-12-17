@@ -473,6 +473,45 @@ def review_tender(tender_id: int, body: TenderReviewRequest,
         return serialize_tender(tender)
 
 
+@app.get("/admin/assistant/diagnostics")
+def owner_assistant_diagnostics(owner=Depends(require_owner)):
+    """Read-only first tool for the owner assistant; never changes production data."""
+    try:
+        with session_scope(source_read_sessions) as session:
+            source_total = session.scalar(select(func.count()).select_from(Source)) or 0
+            source_enabled = session.scalar(
+                select(func.count()).select_from(Source).where(Source.enabled.is_(True))
+            ) or 0
+            tender_total = session.scalar(select(func.count()).select_from(TenderReviewQueue)) or 0
+            tender_status_rows = session.execute(
+                select(TenderReviewQueue.review_status, func.count())
+                .group_by(TenderReviewQueue.review_status)
+            ).all()
+            database = {
+                "engine": source_read_engine.dialect.name,
+                "reachable": True,
+            }
+        return {
+            "status": "ok",
+            "mode": "read_only",
+            "database": database,
+            "sources": {"total": int(source_total), "enabled": int(source_enabled)},
+            "tenders": {
+                "total": int(tender_total),
+                "by_status": {str(name): int(count) for name, count in tender_status_rows},
+            },
+            "automation": {
+                "monitoring_active": False,
+                "automatic_repairs_active": False,
+                "notifications_active": False,
+            },
+            "checked_at": utc_now(),
+        }
+    except Exception:
+        # Do not leak connection strings, SQL, credentials, or internal exception details.
+        raise HTTPException(status_code=503, detail="Diagnostics could not complete; check service logs")
+
+
 @app.get("/health")
 def health():
     return {"status": "ok", "service": "TenderHub API"}
