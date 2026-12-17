@@ -1,7 +1,8 @@
-"""Database engine configuration for the staged PostgreSQL migration.
+"""Database engine configuration for TenderHub's SQLAlchemy API.
 
-The API routes still use the legacy sqlite3 layer. Do not set DATABASE_URL
-to PostgreSQL until the routes have been migrated and dual-engine tests pass.
+The API's administrative and authentication routes use this engine. PostgreSQL
+is enabled only when DATABASE_URL is explicitly configured; production use
+still requires the documented backup, restore, deployment, and security gates.
 """
 from __future__ import annotations
 
