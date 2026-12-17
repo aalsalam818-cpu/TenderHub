@@ -75,8 +75,8 @@ def test_staff_must_change_temporary_password_before_admin_access(tmp_path, monk
     })
     assert changed.status_code == 200
     assert changed.json()["must_change_password"] is False
-    assert client.get("/auth/me", headers=headers).json()["must_change_password"] is False
-    assert client.get("/admin/sources", headers=headers).status_code == 200
+    assert client.get("/auth/me", headers=headers).status_code == 401
+    assert client.get("/admin/sources", headers=headers).status_code == 401
 
     assert client.post("/auth/login", json={
         "email": "newstaff@example.com",
@@ -88,6 +88,9 @@ def test_staff_must_change_temporary_password_before_admin_access(tmp_path, monk
     })
     assert new_login.status_code == 200
     assert new_login.json()["must_change_password"] is False
+    fresh_headers = {"Authorization": "Bearer " + new_login.json()["access_token"]}
+    assert client.get("/auth/me", headers=fresh_headers).status_code == 200
+    assert client.get("/admin/sources", headers=fresh_headers).status_code == 200
 
 
 def test_owner_and_staff_permissions_are_enforced(tmp_path, monkeypatch):
@@ -438,3 +441,25 @@ def test_unsafe_access_token_lifetime_is_rejected(tmp_path, monkeypatch, token_m
 
     with pytest.raises(RuntimeError, match="between 5 and 60"):
         main.validate_auth_configuration()
+
+
+def test_disabling_account_rejects_existing_token_immediately(tmp_path, monkeypatch):
+    main, client = make_client(tmp_path, monkeypatch)
+    owner_headers = login_headers(client, "owner@example.com", "a-long-test-owner-password")
+    assert client.get("/auth/me", headers=owner_headers).status_code == 200
+    with main.db_session() as db:
+        db.execute("UPDATE users SET active = 0 WHERE email = ?", ("owner@example.com",))
+    assert client.get("/auth/me", headers=owner_headers).status_code == 401
+    assert client.get("/admin/overview", headers=owner_headers).status_code == 401
+    assert client.post("/auth/login", json={"email": "owner@example.com", "password": "a-long-test-owner-password"}).status_code == 401
+
+
+def test_token_version_is_server_managed(tmp_path, monkeypatch):
+    main, client = make_client(tmp_path, monkeypatch)
+    login = client.post("/auth/login", json={"email": "owner@example.com", "password": "a-long-test-owner-password", "token_version": 999999, "role": "owner"})
+    assert login.status_code == 200
+    headers = {"Authorization": "Bearer " + login.json()["access_token"]}
+    assert client.get("/auth/me", headers=headers).status_code == 200
+    with main.session_scope(main.source_read_sessions) as session:
+        account = main.UserRepository(session).get_by_email("owner@example.com")
+        assert account.token_version == 0
