@@ -345,11 +345,19 @@ def review_tender(tender_id: int, body: TenderReviewRequest,
     with db_session() as db:
         cursor = db.execute(
             """UPDATE tender_review_queue SET review_status=?, reviewer_note=?, updated_at=?
-               WHERE id=?""",
+               WHERE id=? AND review_status='pending'""",
             (body.review_status, body.reviewer_note.strip(), now, tender_id),
         )
         if cursor.rowcount == 0:
-            raise HTTPException(status_code=404, detail="Tender not found")
+            existing = db.execute(
+                "SELECT review_status FROM tender_review_queue WHERE id=?", (tender_id,)
+            ).fetchone()
+            if not existing:
+                raise HTTPException(status_code=404, detail="Tender not found")
+            raise HTTPException(
+                status_code=409,
+                detail="Only pending tenders can receive an initial review decision",
+            )
         db.execute(
             "INSERT INTO audit_log(actor_id,action,target,outcome,created_at) VALUES(?,?,?,?,?)",
             (user["id"], f"tender.{body.review_status}", f"tender:{tender_id}", "success", now),
