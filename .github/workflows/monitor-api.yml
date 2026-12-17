@@ -40,7 +40,7 @@ jobs:
               )
               summary.write_text(message, encoding="utf-8")
               with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-                  output.write("result=not_configured\\n")
+                  output.write("result=not_configured\n")
               print("Health check skipped: TENDERHUB_HEALTHCHECK_URL is not configured.")
               raise SystemExit(0)
 
@@ -54,6 +54,8 @@ jobs:
               or parsed.query
               or parsed.fragment
           ):
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                  output.write("result=failure\\n")
               raise SystemExit(
                   "Invalid health URL. Configure an HTTPS URL ending exactly in /ready."
               )
@@ -82,7 +84,7 @@ jobs:
                       encoding="utf-8",
                   )
                   with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-                      output.write("result=success\\n")
+                      output.write("result=success\n")
                   print("TenderHub API health check passed.")
                   raise SystemExit(0)
               except Exception as exc:
@@ -97,7 +99,7 @@ jobs:
               encoding="utf-8",
           )
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write("result=failure\\n")
+              output.write("result=failure\n")
           raise SystemExit(f"Health check failed after 3 attempts: {last_error}")
           PY
 
