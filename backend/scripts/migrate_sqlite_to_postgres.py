@@ -104,6 +104,7 @@ def copy_database(source_url: str, destination_url: str, *, apply: bool = False,
             raise FileNotFoundError(f"SQLite destination database not found: {destination_path}")
     source_engine = create_engine(source_url)
     destination_engine = create_engine(destination_url)
+    backup_engine = None
     try:
         source_counts = _counts(source_engine)
         destination_inspector = inspect(destination_engine)
@@ -125,11 +126,22 @@ def copy_database(source_url: str, destination_url: str, *, apply: bool = False,
 
         if not backup_path:
             raise ValueError("--backup is required with --apply")
-        _backup_sqlite(source_path, Path(backup_path).expanduser().resolve())
+        resolved_backup_path = Path(backup_path).expanduser().resolve()
+        _backup_sqlite(source_path, resolved_backup_path)
+        # Copy from the verified backup, not the live source. This guarantees
+        # that the imported rows are exactly the snapshot that was backed up,
+        # even if another process writes to the source during migration.
+        backup_engine = create_engine(f"sqlite:///{resolved_backup_path}")
+        backup_counts = _counts(backup_engine)
+        if backup_counts != source_counts:
+            raise RuntimeError("Verified backup does not match the source row counts")
+        for table in TABLE_ORDER:
+            if _table_columns(backup_engine, table) != _table_columns(source_engine, table):
+                raise RuntimeError(f"Backup schema mismatch for table {table}")
 
         copied: dict[str, int] = {}
         with destination_engine.begin() as destination:
-            with source_engine.connect() as source:
+            with backup_engine.connect() as source:
                 for table in TABLE_ORDER:
                     rows = source.execute(text(f'SELECT * FROM "{table}"')).mappings().all()
                     if rows:
@@ -170,6 +182,8 @@ def copy_database(source_url: str, destination_url: str, *, apply: bool = False,
                 "backup_path": str(Path(backup_path).expanduser().resolve()),
                 "copied": True}
     finally:
+        if backup_engine is not None:
+            backup_engine.dispose()
         source_engine.dispose()
         destination_engine.dispose()
 
