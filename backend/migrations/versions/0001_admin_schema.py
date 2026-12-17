@@ -12,7 +12,7 @@ def upgrade():
     op.create_table(
         "users",
         sa.Column("id", sa.Integer(), primary_key=True),
-        sa.Column("email", sa.String(length=320), nullable=False, unique=True),
+        sa.Column("email", sa.String(length=320), nullable=False),
         sa.Column("password_hash", sa.Text(), nullable=False),
         sa.Column("role", sa.String(length=32), nullable=False),
         sa.Column("active", sa.Boolean(), server_default=sa.true(), nullable=False),
@@ -23,6 +23,7 @@ def upgrade():
             name="ck_users_role",
         ),
     )
+    op.create_index("uq_users_email_lower", "users", [sa.text("lower(email)")], unique=True)
     op.create_table(
         "audit_log",
         sa.Column("id", sa.Integer(), primary_key=True),
@@ -70,4 +71,5 @@ def downgrade():
     op.drop_table("tender_review_queue")
     op.drop_table("sources")
     op.drop_table("audit_log")
+    op.drop_index("uq_users_email_lower", table_name="users")
     op.drop_table("users")
