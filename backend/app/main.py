@@ -18,8 +18,8 @@ from sqlalchemy.exc import IntegrityError
 
 from app.db_config import create_database_engine
 from app.db_session import create_session_factory, session_scope
-from app.repositories import AuditLogRepository, SourceRepository
-from app.models import AuditLog, Source
+from app.repositories import AuditLogRepository, SourceRepository, TenderReviewRepository
+from app.models import AuditLog, Source, TenderReviewQueue
 from fastapi import Depends, FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -51,6 +51,21 @@ def serialize_source(source):
         "reliability": source.reliability,
         "created_at": source.created_at,
         "updated_at": source.updated_at,
+    }
+
+
+def serialize_tender(tender):
+    return {
+        "id": tender.id,
+        "source_id": tender.source_id,
+        "title": tender.title,
+        "country": tender.country,
+        "source_url": tender.source_url,
+        "published_at": tender.published_at,
+        "review_status": tender.review_status,
+        "reviewer_note": tender.reviewer_note,
+        "created_at": tender.created_at,
+        "updated_at": tender.updated_at,
     }
 
 StaffRole = Literal["administrator", "source_manager", "tender_reviewer", "support", "auditor"]
@@ -355,15 +370,9 @@ def update_source(source_id: int, body: SourceUpdateRequest,
 @app.get("/admin/tenders")
 def list_tender_queue(review_status: Literal["pending", "approved", "rejected", "quarantined"] | None = None,
                       user=Depends(require_permission("tenders:review"))):
-    with db_session() as db:
-        if review_status:
-            rows = db.execute(
-                "SELECT * FROM tender_review_queue WHERE review_status=? ORDER BY id DESC",
-                (review_status,),
-            ).fetchall()
-        else:
-            rows = db.execute("SELECT * FROM tender_review_queue ORDER BY id DESC").fetchall()
-    return [dict(row) for row in rows]
+    with session_scope(source_read_sessions) as session:
+        rows = TenderReviewRepository(session).list_all(review_status)
+        return [serialize_tender(row) for row in rows]
 
 
 @app.post("/admin/tenders/queue", status_code=201)
@@ -371,53 +380,50 @@ def queue_tender(body: TenderQueueCreateRequest,
                  user=Depends(require_permission("tenders:review"))):
     now = utc_now()
     tender_url = validate_public_http_url(body.source_url)
-    with db_session() as db:
-        if body.source_id is not None:
-            source = db.execute("SELECT id FROM sources WHERE id=?", (body.source_id,)).fetchone()
-            if not source:
+    try:
+        with session_scope(source_read_sessions) as session:
+            if body.source_id is not None and SourceRepository(session).get_by_id(body.source_id) is None:
                 raise HTTPException(status_code=404, detail="Source not found")
-        cursor = db.execute(
-            """INSERT INTO tender_review_queue
-               (source_id,title,country,source_url,published_at,review_status,reviewer_note,created_at,updated_at)
-               VALUES(?,?,?,?,?,'pending','',?,?)""",
-            (body.source_id, body.title.strip(), body.country.strip(), tender_url,
-             body.published_at, now, now),
-        )
-        tender_id = cursor.lastrowid
-        db.execute(
-            "INSERT INTO audit_log(actor_id,action,target,outcome,created_at) VALUES(?,?,?,?,?)",
-            (user["id"], "tender.queue", f"tender:{tender_id}", "success", now),
-        )
-        row = db.execute("SELECT * FROM tender_review_queue WHERE id=?", (tender_id,)).fetchone()
-    return dict(row)
+            tender = TenderReviewRepository(session).add(
+                TenderReviewQueue(
+                    source_id=body.source_id,
+                    title=body.title.strip(),
+                    country=body.country.strip(),
+                    source_url=tender_url,
+                    published_at=body.published_at,
+                    review_status="pending",
+                    reviewer_note="",
+                    created_at=now,
+                    updated_at=now,
+                )
+            )
+            AuditLogRepository(session).add(
+                AuditLog(actor_id=user["id"], action="tender.queue",
+                         target=f"tender:{tender.id}", outcome="success", created_at=now)
+            )
+            result = serialize_tender(tender)
+    except IntegrityError:
+        raise HTTPException(status_code=409, detail="Tender could not be queued because a linked record is invalid")
+    return result
 
 
 @app.patch("/admin/tenders/{tender_id}/review")
 def review_tender(tender_id: int, body: TenderReviewRequest,
                   user=Depends(require_permission("tenders:review"))):
     now = utc_now()
-    with db_session() as db:
-        cursor = db.execute(
-            """UPDATE tender_review_queue SET review_status=?, reviewer_note=?, updated_at=?
-               WHERE id=? AND review_status='pending'""",
-            (body.review_status, body.reviewer_note.strip(), now, tender_id),
-        )
-        if cursor.rowcount == 0:
-            existing = db.execute(
-                "SELECT review_status FROM tender_review_queue WHERE id=?", (tender_id,)
-            ).fetchone()
-            if not existing:
+    with session_scope(source_read_sessions) as session:
+        repository = TenderReviewRepository(session)
+        tender = repository.review_pending(tender_id, body.review_status, body.reviewer_note.strip(), now)
+        if tender is None:
+            existing = session.get(__import__("app.models", fromlist=["TenderReviewQueue"]).TenderReviewQueue, tender_id)
+            if existing is None:
                 raise HTTPException(status_code=404, detail="Tender not found")
-            raise HTTPException(
-                status_code=409,
-                detail="Only pending tenders can receive an initial review decision",
-            )
-        db.execute(
-            "INSERT INTO audit_log(actor_id,action,target,outcome,created_at) VALUES(?,?,?,?,?)",
-            (user["id"], f"tender.{body.review_status}", f"tender:{tender_id}", "success", now),
+            raise HTTPException(status_code=409, detail="Only pending tenders can receive an initial review decision")
+        AuditLogRepository(session).add(
+            AuditLog(actor_id=user["id"], action=f"tender.{body.review_status}",
+                     target=f"tender:{tender_id}", outcome="success", created_at=now)
         )
-        row = db.execute("SELECT * FROM tender_review_queue WHERE id=?", (tender_id,)).fetchone()
-    return dict(row)
+        return serialize_tender(tender)
 
 
 @app.get("/health")
