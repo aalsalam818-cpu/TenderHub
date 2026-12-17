@@ -322,3 +322,27 @@ def test_sqlite_foreign_keys_are_enabled_on_every_connection(tmp_path, monkeypat
             assert isinstance(exc, sqlite3.IntegrityError)
         else:
             raise AssertionError("SQLite accepted an audit row with a missing user")
+
+
+def test_source_list_orm_route_preserves_legacy_response_shape(tmp_path, monkeypatch):
+    _, client = make_client(tmp_path, monkeypatch)
+    owner_headers = login_headers(client, "owner@example.com", "a-long-test-owner-password")
+    created = client.post("/admin/sources", headers=owner_headers, json={
+        "name": "Legacy shape source",
+        "country": "Testland",
+        "url": "https://shape.example.test/tenders",
+        "enabled": False,
+    })
+    assert created.status_code == 201
+    listed = client.get("/admin/sources", headers=owner_headers)
+    assert listed.status_code == 200
+    assert listed.json() == [{
+        "id": created.json()["id"],
+        "name": "Legacy shape source",
+        "country": "Testland",
+        "url": "https://shape.example.test/tenders",
+        "enabled": 0,
+        "reliability": "unverified",
+        "created_at": created.json()["created_at"],
+        "updated_at": created.json()["updated_at"],
+    }]
