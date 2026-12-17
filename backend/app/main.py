@@ -482,7 +482,14 @@ def owner_assistant_diagnostics(owner=Depends(require_owner)):
             source_enabled = session.scalar(
                 select(func.count()).select_from(Source).where(Source.enabled.is_(True))
             ) or 0
+            source_reliability_rows = session.execute(
+                select(Source.reliability, func.count()).group_by(Source.reliability)
+            ).all()
             tender_total = session.scalar(select(func.count()).select_from(TenderReviewQueue)) or 0
+            tender_pending = session.scalar(
+                select(func.count()).select_from(TenderReviewQueue)
+                .where(TenderReviewQueue.review_status == "pending")
+            ) or 0
             tender_status_rows = session.execute(
                 select(TenderReviewQueue.review_status, func.count())
                 .group_by(TenderReviewQueue.review_status)
@@ -495,11 +502,21 @@ def owner_assistant_diagnostics(owner=Depends(require_owner)):
             "status": "ok",
             "mode": "read_only",
             "database": database,
-            "sources": {"total": int(source_total), "enabled": int(source_enabled)},
+            "sources": {
+                "total": int(source_total),
+                "enabled": int(source_enabled),
+                "by_reliability": {str(name): int(count) for name, count in source_reliability_rows},
+            },
             "tenders": {
                 "total": int(tender_total),
+                "pending_review": int(tender_pending),
                 "by_status": {str(name): int(count) for name, count in tender_status_rows},
             },
+            "checks": [
+                {"name": "database_connection", "status": "ok"},
+                {"name": "source_inventory", "status": "ok"},
+                {"name": "tender_review_queue", "status": "ok"},
+            ],
             "automation": {
                 "monitoring_active": False,
                 "automatic_repairs_active": False,
