@@ -7,6 +7,7 @@ This branch includes an initial Arabic Owner web console at `/admin.html` plus t
 - No public registration and no default credentials.
 - Argon2 password hashing.
 - Short-lived signed bearer tokens.
+- Staff accounts created with temporary passwords must change them at first login; protected administration routes remain blocked until the change succeeds.
 - Server-side Owner-only checks for staff creation, overview, and audit history.
 - Basic append-only audit events through application routes.
 - Source registry and tender review queue APIs with role checks.
@@ -43,6 +44,6 @@ pytest -q
 - The default SQLite database is for development/small initial testing, not a production multi-instance deployment.
 - Configure HTTPS, persistent encrypted backups, rate limiting, account recovery, MFA, session revocation, and a production database before public launch.
 - The admin page is a first UI pass and has not been browser-tested against a deployed API.
-- Temporary staff passwords must be delivered through a secure process and changed on first login; that workflow is not implemented yet.
+- Temporary staff passwords must be delivered through a secure process. The API and Arabic admin page now enforce a password change at first login before staff can use protected administration routes.
 - The Owner is created only when both OWNER_EMAIL and OWNER_PASSWORD are configured. Existing Owner credentials are not silently overwritten.
 - Keep all real secrets in deployment secret storage, never in Git.
