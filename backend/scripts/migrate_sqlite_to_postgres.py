@@ -77,7 +77,7 @@ def _table_schema_signature(engine: Engine, table: str) -> dict[str, Any]:
                 normalized_expression = "".join(str(expression).lower().split()).replace('"', "")
                 # PostgreSQL reflects lower(email) as lower(email::text); this
                 # implicit String cast does not change the uniqueness invariant.
-                normalized_expression = re.sub(r"::text\\b", "", normalized_expression)
+                normalized_expression = normalized_expression.replace("::text", "")
                 unique_expressions.add(normalized_expression)
 
     # The legacy SQLite users.email column is UNIQUE COLLATE NOCASE. PostgreSQL
@@ -111,11 +111,8 @@ def _table_schema_signature(engine: Engine, table: str) -> dict[str, Any]:
                 (table,),
             ).mappings().all()
             for index in expression_indexes:
-                sql = (index.get("sql") or "").lower()
-                if (
-                    re.search(r"\\bcreate\\s+unique\\s+index\\b", sql)
-                    and re.search(r'lower\\s*\\(\\s*"?email"?\\s*\\)', sql)
-                ):
+                sql = "".join((index.get("sql") or "").lower().split()).replace('"', "")
+                if "createuniqueindex" in sql and "lower(email)" in sql:
                     unique_expressions.add("lower(email)")
     checks = set()
     for constraint in inspector.get_check_constraints(table):
