@@ -137,3 +137,12 @@
 - workflow يرسل الأحداث فقط عند إعداد السرّين TENDERHUB_MONITORING_WEBHOOK_URL وTENDERHUB_MONITORING_WEBHOOK_SECRET. عنوان webhook يجب أن يكون HTTPS وينتهي بالمسار /internal/monitoring/events.
 - لتفعيل ذلك عملياً يجب نشر API على HTTPS وضبط TENDERHUB_HEALTHCHECK_URL وTENDERHUB_MONITORING_WEBHOOK_URL وTENDERHUB_MONITORING_WEBHOOK_SECRET في GitHub Actions secrets. لا توجد خدمة API منشورة أو أسرار تشغيل مؤكدة حالياً.
 - مركز التنبيهات في admin.html يقرأ السجل نفسه؛ لذلك ستظهر أحداث المراقبة فيه بعد تفعيل الخادم والأسرار. قبل ذلك لا يمكن اعتبار التنبيه داخل الموقع فعالاً.
+
+
+## تنبيهات البريد الإلكتروني الاختيارية
+
+- أضيف إرسال بريد عند فشل فحص الجاهزية وعند عودة الخدمة.
+- لا يعمل الإرسال إلا بعد ضبط الأسرار التالية في GitHub Actions: TENDERHUB_SMTP_HOST وTENDERHUB_SMTP_PORT وTENDERHUB_SMTP_USERNAME وTENDERHUB_SMTP_PASSWORD وTENDERHUB_ALERT_EMAIL_FROM وTENDERHUB_ALERT_EMAIL_TO.
+- يدعم التنفيذ اتصال SMTP الآمن على المنفذين 465 (SSL) أو 587 (STARTTLS) فقط. لا يطبع كلمات المرور أو تفاصيل الاتصال في السجل.
+- عند غياب أي إعداد، لا يدّعي إرسال البريد. فشل البريد لا يغيّر نتيجة فحص الجاهزية.
+- لا توجد حالياً بيانات SMTP مضبوطة أو رسالة بريد اختبار مؤكدة.
