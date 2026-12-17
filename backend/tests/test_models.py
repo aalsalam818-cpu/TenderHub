@@ -48,3 +48,17 @@ def test_schema_enforces_tender_review_status_constraint(tmp_path):
         else:
             raise AssertionError("Invalid review status was accepted")
     engine.dispose()
+
+def test_alembic_upgrade_creates_all_admin_tables(tmp_path, monkeypatch):
+    from alembic import command
+    from alembic.config import Config
+
+    database = tmp_path / "alembic.sqlite3"
+    monkeypatch.setenv("DATABASE_URL", f"sqlite:///{database.as_posix()}")
+    config = Config("alembic.ini")
+    command.upgrade(config, "head")
+
+    engine = create_engine(f"sqlite:///{database.as_posix()}")
+    names = set(inspect(engine).get_table_names())
+    assert {"users", "audit_log", "sources", "tender_review_queue", "alembic_version"} <= names
+    engine.dispose()
