@@ -55,9 +55,38 @@ jobs:
               with open(path, "wb") as output:
                   output.write(raw)
           PY
-      - name: Validate manifest and service worker
+      - name: Validate manifest, icon assets, and service worker
         run: |
-          node -e "const fs=require('fs'); const m=JSON.parse(fs.readFileSync('manifest.webmanifest','utf8')); if(m.display!=='standalone'||m.start_url!=='./'||!m.icons?.length) process.exit(1);"
+          node <<'NODE'
+          const fs = require('fs');
+          const path = require('path');
+          const m = JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
+          if (m.display !== 'standalone' || m.start_url !== './' || !m.scope) {
+            throw new Error('Invalid PWA display, start_url, or scope');
+          }
+          if (!Array.isArray(m.icons) || m.icons.length === 0) {
+            throw new Error('Manifest must declare at least one app icon');
+          }
+          for (const icon of m.icons) {
+            if (!icon.src || !icon.type || !icon.sizes) {
+              throw new Error('Every icon needs src, type, and sizes');
+            }
+            const assetPath = path.resolve(icon.src.replace(/^\.\//, ''));
+            if (!fs.existsSync(assetPath)) {
+              throw new Error('Icon asset not found: ' + icon.src);
+            }
+            if (icon.purpose && !icon.purpose.split(/\s+/).includes('any') &&
+                !icon.purpose.split(/\s+/).includes('maskable')) {
+              throw new Error('Icon purpose is not installable: ' + icon.purpose);
+            }
+          }
+          const svgIcon = m.icons.find(icon =>
+            icon.type === 'image/svg+xml' && icon.sizes === 'any' &&
+            (!icon.purpose || icon.purpose.split(/\s+/).includes('any')));
+          if (!svgIcon) {
+            throw new Error('Expected a scalable SVG app icon usable for any purpose');
+          }
+          NODE
           node --check sw.js
       - name: Validate inline application JavaScript
         run: |
