@@ -18,6 +18,12 @@ def test_scheduled_monitor_is_guarded_and_does_not_claim_unconfigured_health():
     assert 'payload.get("status") != "ready"' in text
     assert "no automatic repair was attempted" in text
     assert "last_error = type(exc).__name__" in text
+    assert "issues: write" in text
+    assert "TenderHub API readiness alert" in text
+    assert "result=not_configured" in text
+    assert "steps.readiness.outputs.result != 'not_configured'" in text
+    assert "CHECK_OUTCOME: ${{ steps.readiness.outputs.result }}" in text
+    assert "No automatic repair was attempted" in text
     assert 'last_error = f"{type(exc).__name__}: {exc}"' not in text
 
 
