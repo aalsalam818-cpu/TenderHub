@@ -8,6 +8,7 @@ on:
       - "manifest.webmanifest"
       - "sw.js"
       - "icon.svg"
+      - "data.json"
       - ".github/workflows/pwa-check.yml"
   pull_request:
     branches: [main]
@@ -40,7 +41,7 @@ jobs:
           repo = os.environ["REPOSITORY"]
           ref = os.environ["SOURCE_REF"]
           token = os.environ["GH_TOKEN"]
-          for path in ("index.html", "manifest.webmanifest", "sw.js", "icon.svg"):
+          for path in ("index.html", "manifest.webmanifest", "sw.js", "icon.svg", "data.json"):
               url = f"https://api.github.com/repos/{repo}/contents/{path}?ref={ref}"
               req = urllib.request.Request(url, headers={
                   "Authorization": f"Bearer {token}",
@@ -88,6 +89,31 @@ jobs:
           }
           NODE
           node --check sw.js
+
+      - name: Validate real tender feed
+        run: |
+          python - <<'PY'
+          import json, re
+          from datetime import datetime
+          with open("data.json", encoding="utf-8") as f:
+              feed = json.load(f)
+          items = feed.get("items")
+          if not isinstance(items, list) or not items:
+              raise SystemExit("Tender feed is missing or empty")
+          missing = {"id": 0, "title": 0, "country": 0}
+          bad_dates = 0
+          for item in items:
+              missing["id"] += not bool(item.get("id"))
+              missing["title"] += not bool(item.get("t"))
+              missing["country"] += not bool(item.get("c"))
+              closing = item.get("e")
+              if closing and not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", str(closing)):
+                  bad_dates += 1
+          if any(missing.values()) or bad_dates:
+              raise SystemExit(f"Invalid tender feed: missing={missing}, bad_closing_dates={bad_dates}")
+          print(f"Valid feed: {len(items)} records; updated={feed.get('updated')}")
+          print(f"Records without source URL: {sum(not bool(x.get('u')) for x in items)} (reported, not silently discarded)")
+          PY
       - name: Validate inline application JavaScript
         run: |
           python - <<'PY'
