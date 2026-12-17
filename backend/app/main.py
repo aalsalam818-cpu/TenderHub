@@ -184,6 +184,20 @@ def initialize_database() -> None:
             updated_at TEXT NOT NULL,
             FOREIGN KEY(source_id) REFERENCES sources(id)
         );
+        CREATE TABLE IF NOT EXISTS assistant_incidents (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            severity TEXT NOT NULL CHECK(severity IN ('info','warning','critical')),
+            status TEXT NOT NULL DEFAULT 'open'
+                CHECK(status IN ('open','acknowledged','resolved')),
+            title TEXT NOT NULL,
+            summary TEXT NOT NULL,
+            suggested_action TEXT NOT NULL DEFAULT '',
+            approval_required INTEGER NOT NULL DEFAULT 1,
+            created_by INTEGER,
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            FOREIGN KEY(created_by) REFERENCES users(id)
+        );
         """)
         # Safe additive migration for databases created by earlier branch revisions.
         user_columns = {row[1] for row in db.execute("PRAGMA table_info(users)").fetchall()}
