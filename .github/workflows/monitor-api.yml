@@ -1,0 +1,371 @@
+name: Scheduled API health check
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check configured production API
+        id: readiness
+        env:
+          HEALTHCHECK_URL: ${{ secrets.TENDERHUB_HEALTHCHECK_URL }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import time
+          import urllib.error
+          import urllib.request
+          from urllib.parse import urlparse
+
+          from pathlib import Path
+
+          url = os.environ.get("HEALTHCHECK_URL", "").strip()
+          summary = Path(os.environ["GITHUB_STEP_SUMMARY"])
+
+          if not url:
+              message = (
+                  "## TenderHub API monitoring\n"
+                  "**NOT CONFIGURED** — no production health URL is stored. "
+                  "No API was contacted; this run does not mean the service is healthy.\n"
+              )
+              summary.write_text(message, encoding="utf-8")
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                  output.write("result=not_configured\n")
+              print("Health check skipped: TENDERHUB_HEALTHCHECK_URL is not configured.")
+              raise SystemExit(0)
+
+          parsed = urlparse(url)
+          if (
+              parsed.scheme != "https"
+              or not parsed.hostname
+              or parsed.username
+              or parsed.password
+              or parsed.path.rstrip("/") != "/ready"
+              or parsed.query
+              or parsed.fragment
+          ):
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                  output.write("result=failure\n")
+              raise SystemExit(
+                  "Invalid health URL. Configure an HTTPS URL ending exactly in /ready."
+              )
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+
+          opener = urllib.request.build_opener(NoRedirect)
+          last_error = None
+          for attempt in range(1, 4):
+              try:
+                  request = urllib.request.Request(
+                      url,
+                      headers={"Accept": "application/json", "User-Agent": "TenderHub-Monitor/1.0"},
+                  )
+                  with opener.open(request, timeout=10) as response:
+                      if response.status != 200:
+                          raise RuntimeError(f"Unexpected HTTP status: {response.status}")
+                      payload = json.loads(response.read(65536))
+                  if payload.get("status") != "ready":
+                      raise RuntimeError("Readiness response did not report status=ready")
+                  summary.write_text(
+                      "## TenderHub API monitoring\n"
+                      "**HEALTHY** — HTTPS /ready returned HTTP 200 and status=ready.\n",
+                      encoding="utf-8",
+                  )
+                  with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                      output.write("result=success\n")
+                  print("TenderHub API health check passed.")
+                  raise SystemExit(0)
+              except Exception as exc:
+                  last_error = type(exc).__name__
+                  if attempt < 3:
+                      time.sleep(attempt * 2)
+
+          summary.write_text(
+              "## TenderHub API monitoring\n"
+              "**FAILED** — the configured API health check did not pass after 3 attempts. "
+              "Review the workflow run; no automatic repair was attempted.\n",
+              encoding="utf-8",
+          )
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("result=failure\n")
+          raise SystemExit(f"Health check failed after 3 attempts: {last_error}")
+          PY
+
+      - name: Update owner in-app notification center when configured
+        if: always() && (steps.readiness.outputs.result == 'failure' || steps.readiness.outputs.result == 'success')
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          MONITORING_WEBHOOK_URL: ${{ secrets.TENDERHUB_MONITORING_WEBHOOK_URL }}
+          MONITORING_WEBHOOK_SECRET: ${{ secrets.TENDERHUB_MONITORING_WEBHOOK_SECRET }}
+          CHECK_OUTCOME: ${{ steps.readiness.outputs.result }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import urllib.error
+          import urllib.request
+          from urllib.parse import urlparse
+
+          url = os.environ.get("MONITORING_WEBHOOK_URL", "").strip()
+          secret = os.environ.get("MONITORING_WEBHOOK_SECRET", "").strip()
+          if not url or not secret:
+              print("In-app alert webhook not configured; no incident was sent to the site.")
+              raise SystemExit(0)
+
+          parsed = urlparse(url)
+          if (
+              parsed.scheme != "https"
+              or not parsed.hostname
+              or parsed.username
+              or parsed.password
+              or parsed.path.rstrip("/") != "/internal/monitoring/events"
+              or parsed.query
+              or parsed.fragment
+              or len(secret.encode("utf-8")) < 32
+          ):
+              print("In-app alert webhook configuration is invalid.")
+              raise SystemExit(1)
+
+          event = "readiness_failed" if os.environ["CHECK_OUTCOME"] == "failure" else "readiness_recovered"
+          payload = {"event": event, "run_id": int(os.environ["RUN_ID"])}
+          request = urllib.request.Request(
+              url,
+              data=json.dumps(payload).encode("utf-8"),
+              headers={
+                  "Content-Type": "application/json",
+                  "X-Monitoring-Secret": secret,
+                  "User-Agent": "TenderHub-Monitor/1.0",
+              },
+              method="POST",
+          )
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+
+          opener = urllib.request.build_opener(NoRedirect)
+          try:
+              with opener.open(request, timeout=10) as response:
+                  result = json.loads(response.read(65536))
+              if response.status != 200 or result.get("status") not in {
+                  "recorded", "recovered", "no_open_incident"
+              }:
+                  raise RuntimeError("In-app alert webhook rejected the event")
+              print("Owner in-app notification center updated.")
+          except Exception as exc:
+              print("In-app alert webhook could not be updated: " + type(exc).__name__)
+              raise SystemExit(1)
+          PY
+
+      - name: Determine alert state and update one GitHub issue
+        if: always() && steps.readiness.outputs.result != 'not_configured' && steps.readiness.outputs.result != ''
+        uses: actions/github-script@v7
+        id: owner_alert
+        env:
+          CHECK_OUTCOME: ${{ steps.readiness.outputs.result }}
+        with:
+          script: |
+            const title = "TenderHub API readiness alert";
+            const { owner, repo } = context.repo;
+            const open = await github.paginate(github.rest.issues.listForRepo, {
+              owner, repo, state: "open", per_page: 100
+            });
+            const existing = open.find(item => !item.pull_request && item.title === title);
+            const runUrl = `https://github.com/${owner}/${repo}/actions/runs/${context.runId}`;
+            if (process.env.CHECK_OUTCOME === "failure") {
+              const body = [
+                "The scheduled TenderHub database-readiness check failed.",
+                "",
+                `Workflow run: ${runUrl}`,
+                "",
+                "No automatic repair was attempted. Review the run and investigate safely.",
+                "This alert is kept as one open issue to avoid creating repeated duplicate alerts."
+              ].join("\n");
+              if (existing) {
+                await github.rest.issues.update({ owner, repo, issue_number: existing.number, body });
+                core.setOutput("transition", "failure_ongoing");
+              } else {
+                await github.rest.issues.create({ owner, repo, title, body });
+                core.setOutput("transition", "failure_started");
+              }
+            } else if (process.env.CHECK_OUTCOME === "success" && existing) {
+              await github.rest.issues.createComment({
+                owner, repo, issue_number: existing.number,
+                body: `The readiness check recovered. Successful run: ${runUrl}`
+              });
+              await github.rest.issues.update({
+                owner, repo, issue_number: existing.number, state: "closed"
+              });
+              core.setOutput("transition", "recovered");
+            } else {
+              core.setOutput("transition", "steady");
+            }
+
+      - name: Send Telegram alert when configured
+        if: always() && steps.owner_alert.outputs.transition == 'failure_started'
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TENDERHUB_TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TENDERHUB_TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import urllib.request
+
+          token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+          chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+          if not token or not chat_id:
+              print("Telegram alert not configured; no message was sent.")
+              raise SystemExit(0)
+
+          payload = {
+              "chat_id": chat_id,
+              "text": (
+                  "⚠️ TenderHub: فشل فحص جاهزية الخادم وقاعدة البيانات. "
+                  "لم يتم تنفيذ إصلاح تلقائي. راجع تقرير الفحص: "
+                  + os.environ["RUN_URL"]
+              ),
+              "disable_web_page_preview": True,
+          }
+          request = urllib.request.Request(
+              "https://api.telegram.org/bot" + token + "/sendMessage",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json"},
+              method="POST",
+          )
+          try:
+              with urllib.request.urlopen(request, timeout=10) as response:
+                  result = json.loads(response.read(65536))
+              if response.status != 200 or result.get("ok") is not True:
+                  raise RuntimeError("Telegram API rejected the message")
+              print("Telegram alert delivered.")
+          except Exception as exc:
+              print("Telegram alert could not be delivered: " + type(exc).__name__)
+              raise SystemExit(1)
+          PY
+
+      - name: Send Telegram recovery notice when configured
+        if: always() && steps.owner_alert.outputs.transition == 'recovered'
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TENDERHUB_TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TENDERHUB_TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import urllib.request
+
+          token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+          chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+          if not token or not chat_id:
+              print("Telegram alert not configured; no message was sent.")
+              raise SystemExit(0)
+
+          payload = {
+              "chat_id": chat_id,
+              "text": (
+                  "✅ TenderHub: عاد فحص جاهزية الخادم وقاعدة البيانات سليماً. "
+                  "هذا يؤكد اتصال قاعدة البيانات فقط، ولا يؤكد سلامة جمع المناقصات. "
+                  "تقرير الفحص: " + os.environ["RUN_URL"]
+              ),
+              "disable_web_page_preview": True,
+          }
+          request = urllib.request.Request(
+              "https://api.telegram.org/bot" + token + "/sendMessage",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json"},
+              method="POST",
+          )
+          try:
+              with urllib.request.urlopen(request, timeout=10) as response:
+                  result = json.loads(response.read(65536))
+              if response.status != 200 or result.get("ok") is not True:
+                  raise RuntimeError("Telegram API rejected the message")
+              print("Telegram recovery notice delivered.")
+          except Exception as exc:
+              print("Telegram recovery notice could not be delivered: " + type(exc).__name__)
+              raise SystemExit(1)
+          PY
+
+      - name: Send email alert when SMTP is configured
+        if: always() && (steps.owner_alert.outputs.transition == 'failure_started' || steps.owner_alert.outputs.transition == 'recovered')
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          SMTP_HOST: ${{ secrets.TENDERHUB_SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.TENDERHUB_SMTP_PORT }}
+          SMTP_USERNAME: ${{ secrets.TENDERHUB_SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.TENDERHUB_SMTP_PASSWORD }}
+          ALERT_EMAIL_FROM: ${{ secrets.TENDERHUB_ALERT_EMAIL_FROM }}
+          ALERT_EMAIL_TO: ${{ secrets.TENDERHUB_ALERT_EMAIL_TO }}
+          CHECK_OUTCOME: ${{ steps.readiness.outputs.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python - <<'PY'
+          import os
+          import smtplib
+          import ssl
+          from email.message import EmailMessage
+
+          keys = (
+              "SMTP_HOST", "SMTP_PORT", "SMTP_USERNAME", "SMTP_PASSWORD",
+              "ALERT_EMAIL_FROM", "ALERT_EMAIL_TO",
+          )
+          config = {key: os.environ.get(key, "").strip() for key in keys}
+          if not all(config.values()):
+              print("Email alert not configured; no email was sent.")
+              raise SystemExit(0)
+
+          host = config["SMTP_HOST"]
+          if "/" in host or "@" in host or not host or config["SMTP_PORT"] not in {"465", "587"}:
+              print("Email alert configuration is invalid.")
+              raise SystemExit(1)
+
+          failed = os.environ["CHECK_OUTCOME"] == "failure"
+          message = EmailMessage()
+          message["Subject"] = "TenderHub: تنبيه تعطل فحص الجاهزية" if failed else "TenderHub: عودة فحص الجاهزية"
+          message["From"] = config["ALERT_EMAIL_FROM"]
+          message["To"] = config["ALERT_EMAIL_TO"]
+          message.set_content(
+              ("فشل فحص جاهزية TenderHub. لم يتم تنفيذ إصلاح تلقائي.\n" if failed
+               else "عاد فحص جاهزية TenderHub سليماً. هذا يؤكد اتصال قاعدة البيانات فقط.\n")
+              + "تقرير الفحص: " + os.environ["RUN_URL"]
+          )
+
+          context = ssl.create_default_context()
+          try:
+              if config["SMTP_PORT"] == "465":
+                  with smtplib.SMTP_SSL(host, 465, timeout=10, context=context) as server:
+                      server.login(config["SMTP_USERNAME"], config["SMTP_PASSWORD"])
+                      server.send_message(message)
+              else:
+                  with smtplib.SMTP(host, 587, timeout=10) as server:
+                      server.ehlo()
+                      server.starttls(context=context)
+                      server.ehlo()
+                      server.login(config["SMTP_USERNAME"], config["SMTP_PASSWORD"])
+                      server.send_message(message)
+              print("TenderHub email alert delivered.")
+          except Exception as exc:
+              print("TenderHub email alert could not be delivered: " + type(exc).__name__)
+              raise SystemExit(1)
+          PY

@@ -1,11 +1,12 @@
 name: Backend tests
 on:
   push:
-    branches: [main, owner-admin-foundation]
+    branches: [main, owner-admin-foundation, postgres-database-foundation]
     paths:
       - "backend/**"
       - "admin.html"
       - ".github/workflows/backend-test.yml"
+      - ".github/workflows/monitor-api.yml"
   pull_request:
     paths:
       - "backend/**"
@@ -17,6 +18,20 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: tenderhub_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d tenderhub_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - name: Fetch repository using SHA-256 Git object format
         env:
@@ -69,6 +84,10 @@ jobs:
           Path("/tmp/tenderhub-admin.js").write_text("\n".join(scripts), encoding="utf-8")
           PY
           node --check /tmp/tenderhub-admin.js
+      - name: Build hardened API Docker image
+        run: docker build -f backend/Dockerfile -t tenderhub-api-test ./backend
       - name: Run backend tests
         working-directory: backend
+        env:
+          TEST_POSTGRES_URL: postgresql+psycopg://postgres:postgres@localhost:5432/tenderhub_test
         run: pytest -q

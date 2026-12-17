@@ -47,3 +47,18 @@ pytest -q
 - Temporary staff passwords must be delivered through a secure process. The API and Arabic admin page now enforce a password change at first login before staff can use protected administration routes.
 - The Owner is created only when both OWNER_EMAIL and OWNER_PASSWORD are configured. Existing Owner credentials are not silently overwritten.
 - Keep all real secrets in deployment secret storage, never in Git.
+
+
+## Docker image (deployment preparation)
+
+The Dockerfile includes the Alembic configuration and migrations (required for PostgreSQL startup), runs the API as a non-root user, and checks `/ready` so the container health reflects database connectivity.
+
+Build from the repository root:
+
+```sh
+docker build -f backend/Dockerfile -t tenderhub-api ./backend
+```
+
+For local SQLite-only testing, mount a persistent writable directory at `/data` and configure the required owner credentials and a unique JWT secret through the runtime environment. For a hosted PostgreSQL deployment, set `DATABASE_URL` to the provider's PostgreSQL URL and provide the same authentication settings. Never bake secrets into the image or commit them.
+
+This image is prepared for deployment but is not itself deployed. Do not expose the API publicly until HTTPS, PostgreSQL backup/restore, secret storage, rate limiting, and an owner login smoke test are completed.
