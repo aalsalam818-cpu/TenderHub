@@ -1,8 +1,7 @@
-"""SQLAlchemy session lifecycle for the staged database migration.
+"""SQLAlchemy session lifecycle used by TenderHub API routes.
 
-This module is intentionally not wired into the legacy API routes yet.
-Routes continue using their existing sqlite3 connection helper until each
-route has been migrated and verified independently.
+Sessions are created from the configured engine and use explicit transaction
+boundaries so route operations commit together or roll back on failure.
 """
 from __future__ import annotations
 
