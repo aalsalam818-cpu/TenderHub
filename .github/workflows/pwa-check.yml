@@ -1,0 +1,40 @@
+name: Validate mobile app shell
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "manifest.webmanifest"
+      - "sw.js"
+      - "icon.svg"
+      - ".github/workflows/pwa-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate manifest and service worker
+        run: |
+          node -e "const fs=require('fs'); const m=JSON.parse(fs.readFileSync('manifest.webmanifest','utf8')); if(m.display!=='standalone'||m.start_url!=='./'||!m.icons?.length) process.exit(1);"
+          node --check sw.js
+      - name: Validate inline application JavaScript
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("index.html").read_text()
+          scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
+          if len(scripts) != 1:
+              raise SystemExit("Expected exactly one inline application script")
+          Path("/tmp/tenderhub-inline.js").write_text(scripts[0])
+          PY
+          node --check /tmp/tenderhub-inline.js
