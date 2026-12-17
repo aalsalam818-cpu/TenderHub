@@ -681,6 +681,10 @@ def test_monitoring_webhook_records_and_resolves_owner_incidents_safely(tmp_path
     assert client.post("/internal/monitoring/events", json=failure).status_code == 503
 
     monkeypatch.setenv("MONITORING_WEBHOOK_SECRET", secret)
+    owner_headers = login_headers(client, "owner@example.com", "a-long-test-owner-password")
+    diagnostics = client.get("/admin/assistant/diagnostics", headers=owner_headers)
+    assert diagnostics.status_code == 200
+    assert diagnostics.json()["automation"]["notifications_active"] is True
     assert client.post(
         "/internal/monitoring/events",
         headers={"X-Monitoring-Secret": "wrong-secret"},
