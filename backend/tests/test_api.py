@@ -108,7 +108,17 @@ def test_tender_reviewer_can_review_but_not_manage_sources(tmp_path, monkeypatch
     })
     assert reviewed.status_code == 200
     assert reviewed.json()["review_status"] == "approved"
-    assert client.get("/admin/tenders?review_status=approved", headers=headers).json()[0]["id"] == tender_id
+
+    # A decided tender cannot be silently changed by a later review request.
+    repeated = client.patch(f"/admin/tenders/{tender_id}/review", headers=headers, json={
+        "review_status": "rejected",
+        "reviewer_note": "Attempt to overwrite an approved decision",
+    })
+    assert repeated.status_code == 409
+    current = client.get("/admin/tenders?review_status=approved", headers=headers).json()
+    assert len(current) == 1
+    assert current[0]["id"] == tender_id
+    assert current[0]["review_status"] == "approved"
     assert client.get("/admin/sources", headers=headers).status_code == 403
 
 
