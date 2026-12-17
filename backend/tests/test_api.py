@@ -566,7 +566,7 @@ def test_owner_assistant_incident_ledger_is_owner_only_and_never_executes_repair
         "title": "Tender source is unreachable",
         "summary": "The last manual check could not reach the configured source.",
         "suggested_action": "Review the source URL and test it manually before changing configuration.",
-        "approval_required": True,
+        "approval_required": False,
     })
     assert created.status_code == 201
     incident = created.json()
