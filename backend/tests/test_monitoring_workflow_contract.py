@@ -34,6 +34,13 @@ def test_monitor_does_not_embed_a_production_endpoint_or_notification_secret():
     assert "https://github.com/${owner}/${repo}/actions/runs/" in text
     assert "https://example.com" not in text
     assert "SMTP" not in text
+    assert "TENDERHUB_MONITORING_WEBHOOK_URL" in text
+    assert "TENDERHUB_MONITORING_WEBHOOK_SECRET" in text
+    assert "Update owner in-app notification center when configured" in text
+    assert '"/internal/monitoring/events"' in text
+    assert '"X-Monitoring-Secret": secret' in text
+    assert '"readiness_failed" if os.environ["CHECK_OUTCOME"] == "failure" else "readiness_recovered"' in text
+    assert "NoRedirect" in text
     assert "TENDERHUB_TELEGRAM_BOT_TOKEN" in text
     assert "TENDERHUB_TELEGRAM_CHAT_ID" in text
     assert "Send Telegram alert when configured" in text
