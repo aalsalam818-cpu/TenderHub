@@ -194,8 +194,12 @@ def copy_database(source_url: str, destination_url: str, *, apply: bool = False,
                     key for key in source_signature
                     if source_signature[key] != destination_signature[key]
                 ]
+                details = {
+                    key: {"source": source_signature[key], "destination": destination_signature[key]}
+                    for key in differences
+                }
                 raise RuntimeError(
-                    f"Schema mismatch for table {table} in: {', '.join(differences)}; "
+                    f"Schema mismatch for table {table} in: {details!r}; "
                     "no data was copied"
                 )
 
