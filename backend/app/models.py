@@ -81,3 +81,29 @@ class TenderReviewQueue(Base):
 
 # Match the legacy SQLite COLLATE NOCASE behavior on every supported database.
 Index("uq_users_email_lower", func.lower(User.email), unique=True)
+
+
+class AssistantIncident(Base):
+    """Owner-visible incident and proposed-remediation record; never executes actions."""
+    __tablename__ = "assistant_incidents"
+    __table_args__ = (
+        CheckConstraint(
+            "severity IN ('info','warning','critical')",
+            name="ck_assistant_incidents_severity",
+        ),
+        CheckConstraint(
+            "status IN ('open','acknowledged','resolved')",
+            name="ck_assistant_incidents_status",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    severity: Mapped[str] = mapped_column(String(16), nullable=False)
+    status: Mapped[str] = mapped_column(String(20), nullable=False, default="open", server_default="open")
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    summary: Mapped[str] = mapped_column(Text, nullable=False)
+    suggested_action: Mapped[str] = mapped_column(Text, nullable=False, default="", server_default="")
+    approval_required: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True, server_default=true())
+    created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    created_at: Mapped[str] = mapped_column(String(40), nullable=False)
+    updated_at: Mapped[str] = mapped_column(String(40), nullable=False)
