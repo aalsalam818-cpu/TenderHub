@@ -533,11 +533,16 @@ def test_staff_status_management_is_owner_only_and_cannot_change_owner_or_self(t
         json={"active": False},
     ).status_code == 400
 
-    from app.models import User
-    with client as _:
-        pass
     # Owner rows are never exposed in the staff listing or accepted as staff targets.
     assert all(row["id"] != owner_id for row in client.get("/admin/staff", headers=owner_headers).json())
+
+    auditor_headers = login_headers(client, "protected@example.com", "a-long-temporary-password")
+    assert client.get("/admin/staff", headers=auditor_headers).status_code == 403
+    assert client.patch(
+        f"/admin/staff/{staff_id}/status",
+        headers=auditor_headers,
+        json={"active": False},
+    ).status_code == 403
 
     assert client.patch(
         f"/admin/staff/{staff_id}/status",
