@@ -649,3 +649,22 @@ def test_owner_assistant_diagnostics_are_read_only_and_owner_only(tmp_path, monk
     assert created.status_code == 201
     staff_headers = login_headers(client, "diagnostics@example.com", "a-long-temporary-password")
     assert client.get("/admin/assistant/diagnostics", headers=staff_headers).status_code == 403
+
+
+
+def test_readiness_endpoint_checks_database_and_hides_connection_errors(tmp_path, monkeypatch):
+    main, client = make_client(tmp_path, monkeypatch)
+
+    healthy = client.get("/ready")
+    assert healthy.status_code == 200
+    assert healthy.json() == {"status": "ready", "checks": {"database": "ok"}}
+
+    class BrokenEngine:
+        def connect(self):
+            raise RuntimeError("sensitive database connection details")
+
+    monkeypatch.setattr(main, "source_read_engine", BrokenEngine())
+    unavailable = client.get("/ready")
+    assert unavailable.status_code == 503
+    assert unavailable.json() == {"detail": "Service is not ready"}
+    assert "sensitive" not in unavailable.text
