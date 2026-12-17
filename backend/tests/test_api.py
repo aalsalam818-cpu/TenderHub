@@ -28,6 +28,9 @@ def login_headers(client, email, password):
         })
         assert changed.status_code == 200
         password = "a-long-permanent-staff-password"
+        refreshed = client.post("/auth/login", json={"email": email, "password": password})
+        assert refreshed.status_code == 200
+        headers = {"Authorization": "Bearer " + refreshed.json()["access_token"]}
     return headers
 
 
