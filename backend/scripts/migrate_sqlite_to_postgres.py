@@ -22,6 +22,16 @@ def _table_columns(engine: Engine, table: str) -> list[str]:
     return [column["name"] for column in inspect(engine).get_columns(table)]
 
 
+def _validate_sqlite_foreign_keys(engine: Engine, label: str) -> None:
+    if engine.dialect.name != "sqlite":
+        return
+    with engine.connect() as connection:
+        violations = connection.exec_driver_sql("PRAGMA foreign_key_check").fetchmany(10)
+    if violations:
+        details = "; ".join(str(tuple(row)) for row in violations)
+        raise RuntimeError(f"{label} has foreign-key violations: {details}")
+
+
 def _counts(engine: Engine) -> dict[str, int]:
     inspector = inspect(engine)
     present = set(inspector.get_table_names())
@@ -107,6 +117,7 @@ def copy_database(source_url: str, destination_url: str, *, apply: bool = False,
     backup_engine = None
     try:
         source_counts = _counts(source_engine)
+        _validate_sqlite_foreign_keys(source_engine, "SQLite source")
         destination_inspector = inspect(destination_engine)
         destination_tables = set(destination_inspector.get_table_names()) - {"alembic_version"}
         required_tables = set(TABLE_ORDER)
@@ -133,6 +144,7 @@ def copy_database(source_url: str, destination_url: str, *, apply: bool = False,
         # even if another process writes to the source during migration.
         backup_engine = create_engine(f"sqlite:///{resolved_backup_path}")
         backup_counts = _counts(backup_engine)
+        _validate_sqlite_foreign_keys(backup_engine, "SQLite backup")
         if backup_counts != source_counts:
             raise RuntimeError("Verified backup does not match the source row counts")
         for table in TABLE_ORDER:
