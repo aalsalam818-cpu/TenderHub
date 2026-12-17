@@ -102,7 +102,7 @@ def test_sqlite_schema_is_compatible_with_migrated_postgresql(tmp_path, monkeypa
 
 
 @pytest.mark.skipif(not os.getenv("TEST_POSTGRES_URL"), reason="PostgreSQL CI service is not configured")
-def test_apply_migration_to_postgresql_uses_verified_backup_and_preserves_rows(tmp_path):
+def test_apply_migration_to_postgresql_uses_verified_backup_and_preserves_rows(tmp_path, monkeypatch):
     """Copy a real SQLite snapshot into an isolated PostgreSQL schema and verify IDs/sequences."""
     database_url = os.environ["TEST_POSTGRES_URL"]
     schema_name = "tenderhub_copy_" + uuid.uuid4().hex
@@ -116,17 +116,9 @@ def test_apply_migration_to_postgresql_uses_verified_backup_and_preserves_rows(t
         # env.py intentionally takes the runtime URL from DATABASE_URL;
         # set it to the isolated schema so Alembic migrates the same destination
         # that copy_database will inspect and populate.
-        import os
-        previous_database_url = os.environ.get("DATABASE_URL")
-        os.environ["DATABASE_URL"] = scoped_url
-        try:
-            config = Config("alembic.ini")
-            command.upgrade(config, "head")
-        finally:
-            if previous_database_url is None:
-                os.environ.pop("DATABASE_URL", None)
-            else:
-                os.environ["DATABASE_URL"] = previous_database_url
+        monkeypatch.setenv("DATABASE_URL", scoped_url)
+        config = Config("alembic.ini")
+        command.upgrade(config, "head")
 
         sqlite_path = tmp_path / "migration-source.sqlite3"
         backup_path = tmp_path / "migration-backup.sqlite3"
