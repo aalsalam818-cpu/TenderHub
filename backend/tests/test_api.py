@@ -1,5 +1,6 @@
 import importlib
 
+import pytest
 from fastapi.testclient import TestClient
 
 
@@ -410,3 +411,30 @@ def test_owner_bootstrap_requires_both_secrets_and_does_not_replace_existing_own
         rows = db.execute("SELECT email,role FROM users WHERE role='owner'").fetchall()
         assert len(rows) == 1
         assert rows[0]["email"] == "owner@example.com"
+
+
+
+def test_weak_jwt_signing_secret_is_rejected(tmp_path, monkeypatch):
+    monkeypatch.setenv("DATABASE_PATH", str(tmp_path / "weak-secret.sqlite3"))
+    monkeypatch.setenv("JWT_SECRET", "too-short-secret")
+    monkeypatch.delenv("OWNER_EMAIL", raising=False)
+    monkeypatch.delenv("OWNER_PASSWORD", raising=False)
+    from app import main
+    importlib.reload(main)
+
+    with pytest.raises(RuntimeError, match="at least 32 bytes"):
+        main.validate_auth_configuration()
+
+
+@pytest.mark.parametrize("token_minutes", ["4", "61"])
+def test_unsafe_access_token_lifetime_is_rejected(tmp_path, monkeypatch, token_minutes):
+    monkeypatch.setenv("DATABASE_PATH", str(tmp_path / "unsafe-token.sqlite3"))
+    monkeypatch.setenv("JWT_SECRET", "test-only-secret-that-is-long-enough")
+    monkeypatch.setenv("TOKEN_MINUTES", token_minutes)
+    monkeypatch.delenv("OWNER_EMAIL", raising=False)
+    monkeypatch.delenv("OWNER_PASSWORD", raising=False)
+    from app import main
+    importlib.reload(main)
+
+    with pytest.raises(RuntimeError, match="between 5 and 60"):
+        main.validate_auth_configuration()
