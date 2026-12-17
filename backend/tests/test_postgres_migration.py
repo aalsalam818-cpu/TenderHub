@@ -253,6 +253,22 @@ def test_admin_api_routes_start_and_run_on_postgresql(monkeypatch):
             assert overview.status_code == 200
             assert overview.json()["users"] == 1
 
+            # Owner diagnostics must run against this isolated PostgreSQL schema.
+            diagnostics = client.get("/admin/assistant/diagnostics", headers=headers)
+            assert diagnostics.status_code == 200
+            diagnostic_data = diagnostics.json()
+            assert diagnostic_data["status"] == "ok"
+            assert diagnostic_data["mode"] == "read_only"
+            assert diagnostic_data["database"] == {"engine": "postgresql", "reachable": True}
+            assert diagnostic_data["sources"] == {"total": 0, "enabled": 0}
+            assert diagnostic_data["tenders"]["total"] == 0
+            assert diagnostic_data["automation"] == {
+                "monitoring_active": False,
+                "automatic_repairs_active": False,
+                "notifications_active": False,
+            }
+            assert client.get("/admin/assistant/diagnostics").status_code == 401
+
             source = client.post("/admin/sources", headers=headers, json={
                 "name": "PostgreSQL test source",
                 "country": "Testland",
@@ -310,6 +326,7 @@ def test_admin_api_routes_start_and_run_on_postgresql(monkeypatch):
             assert renewed.status_code == 200
             staff_headers = {"Authorization": f"Bearer {renewed.json()['access_token']}"}
             assert client.get("/admin/tenders", headers=staff_headers).status_code == 200
+            assert client.get("/admin/assistant/diagnostics", headers=staff_headers).status_code == 403
             assert client.get("/admin/sources", headers=staff_headers).status_code == 403
             assert client.get("/admin/audit", headers=staff_headers).status_code == 403
             assert client.post("/admin/staff", headers=staff_headers, json={
