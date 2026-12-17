@@ -44,7 +44,9 @@ def _table_schema_signature(engine: Engine, table: str) -> dict[str, Any]:
         columns.append((
             column["name"],
             type_family,
-            bool(column.get("nullable", True)),
+            # SQLite reports INTEGER PRIMARY KEY as nullable in some reflection
+            # paths, although it auto-generates a non-null rowid primary key.
+            False if column["name"] in primary_key else bool(column.get("nullable", True)),
             # SQLite INTEGER PRIMARY KEY auto-generates rowids; PostgreSQL
             # represents the equivalent behavior with a sequence default.
             False if column["name"] in primary_key and type_family == "Integer"
@@ -126,6 +128,21 @@ def _table_schema_signature(engine: Engine, table: str) -> dict[str, Any]:
         else:
             normalized = "".join(sql.lower().split()).replace('"', "").replace("`", "")
             checks.add(("sql", normalized))
+    # Some SQLite versions do not expose inline column CHECK constraints
+    # through get_check_constraints(). Recover the known legacy users.role
+    # allowed-values check from sqlite_master so it is still compared strictly.
+    if engine.dialect.name == "sqlite" and table == "users":
+        with engine.connect() as connection:
+            row = connection.exec_driver_sql(
+                "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = ?",
+                (table,),
+            ).first()
+        table_sql = (row[0] or "") if row else ""
+        role_check = re.search(r"role\\s+in\\s*\\(([^)]*)\\)", table_sql, re.IGNORECASE)
+        if role_check:
+            values = tuple(re.findall(r"'((?:''|[^'])*)'", role_check.group(1)))
+            if values:
+                checks.add(("allowed-values", tuple(sorted(value.replace("''", "'") for value in values))))
     return {
         "columns": tuple(columns),
         "primary_key": primary_key,
