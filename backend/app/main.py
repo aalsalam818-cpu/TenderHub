@@ -196,13 +196,19 @@ def bootstrap_owner() -> None:
         raise RuntimeError("Set both OWNER_EMAIL and OWNER_PASSWORD, or neither.")
     if len(password) < 14:
         raise RuntimeError("OWNER_PASSWORD must be at least 14 characters.")
-    with db_session() as db:
-        existing = db.execute("SELECT id FROM users WHERE role='owner' LIMIT 1").fetchone()
-        if existing:
+    with session_scope(source_read_sessions) as session:
+        existing_owner = session.scalar(select(User.id).where(User.role == "owner").limit(1))
+        if existing_owner is not None:
             return
-        db.execute(
-            "INSERT INTO users(email,password_hash,role,active,created_at) VALUES(?,?, 'owner',1,?)",
-            (email, password_hash.hash(password), utc_now()),
+        UserRepository(session).add(
+            User(
+                email=email,
+                password_hash=password_hash.hash(password),
+                role="owner",
+                active=True,
+                must_change_password=False,
+                created_at=utc_now(),
+            )
         )
 
 
