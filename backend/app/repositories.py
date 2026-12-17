@@ -6,7 +6,7 @@ calling service. This keeps route migration explicit and testable.
 """
 from __future__ import annotations
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.models import AuditLog, Source, TenderReviewQueue, User
@@ -17,7 +17,10 @@ class UserRepository:
         self.session = session
 
     def get_by_email(self, email: str) -> User | None:
-        return self.session.scalar(select(User).where(User.email == email))
+        return self.session.scalar(select(User).where(func.lower(User.email) == email.strip().lower()))
+
+    def get_by_id(self, user_id: int) -> User | None:
+        return self.session.get(User, user_id)
 
     def add(self, user: User) -> User:
         self.session.add(user)
