@@ -1,6 +1,8 @@
+import importlib
 import os
 import uuid
 
+from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 
 from app.models import Base
@@ -94,6 +96,71 @@ def test_sqlite_schema_is_compatible_with_migrated_postgresql(tmp_path, monkeypa
         assert result["destination_empty"] is True
         assert result["copied"] is False
     finally:
+        with admin_engine.begin() as connection:
+            connection.exec_driver_sql(f'DROP SCHEMA IF EXISTS "{schema_name}" CASCADE')
+        admin_engine.dispose()
+
+
+@pytest.mark.skipif(not os.getenv("TEST_POSTGRES_URL"), reason="PostgreSQL CI service is not configured")
+def test_admin_api_routes_start_and_run_on_postgresql(monkeypatch):
+    """Run owner, source, tender-review and audit routes against an isolated PostgreSQL schema."""
+    database_url = os.environ["TEST_POSTGRES_URL"]
+    schema_name = "tenderhub_api_" + uuid.uuid4().hex
+    admin_engine = create_engine(database_url)
+    app_module = None
+    try:
+        with admin_engine.begin() as connection:
+            connection.exec_driver_sql(f'CREATE SCHEMA "{schema_name}"')
+        scoped_url = database_url + f"?options=-csearch_path%3D{schema_name}"
+        monkeypatch.setenv("DATABASE_URL", scoped_url)
+        monkeypatch.setenv("JWT_SECRET", "test-only-secret-that-is-long-enough")
+        monkeypatch.setenv("OWNER_EMAIL", "owner@example.test")
+        monkeypatch.setenv("OWNER_PASSWORD", "a-long-test-owner-password")
+
+        from app import main
+        app_module = importlib.reload(main)
+        with TestClient(app_module.app) as client:
+            login = client.post("/auth/login", json={
+                "email": "OWNER@EXAMPLE.TEST",
+                "password": "a-long-test-owner-password",
+            })
+            assert login.status_code == 200
+            headers = {"Authorization": f"Bearer {login.json()['access_token']}"}
+
+            overview = client.get("/admin/overview", headers=headers)
+            assert overview.status_code == 200
+            assert overview.json()["users"] == 1
+
+            source = client.post("/admin/sources", headers=headers, json={
+                "name": "PostgreSQL test source",
+                "country": "Testland",
+                "url": "https://postgres.example.test/tenders",
+            })
+            assert source.status_code == 201
+
+            tender = client.post("/admin/tenders/queue", headers=headers, json={
+                "source_id": source.json()["id"],
+                "title": "PostgreSQL integration tender",
+                "country": "Testland",
+                "source_url": "https://postgres.example.test/tenders/1",
+            })
+            assert tender.status_code == 201
+
+            reviewed = client.patch(
+                f"/admin/tenders/{tender.json()['id']}/review",
+                headers=headers,
+                json={"review_status": "approved", "reviewer_note": "Verified in integration test"},
+            )
+            assert reviewed.status_code == 200
+            assert reviewed.json()["review_status"] == "approved"
+
+            actions = [event["action"] for event in client.get("/admin/audit", headers=headers).json()]
+            assert "source.create" in actions
+            assert "tender.queue" in actions
+            assert "tender.approved" in actions
+    finally:
+        if app_module is not None:
+            app_module.source_read_engine.dispose()
         with admin_engine.begin() as connection:
             connection.exec_driver_sql(f'DROP SCHEMA IF EXISTS "{schema_name}" CASCADE')
         admin_engine.dispose()
