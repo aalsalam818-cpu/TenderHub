@@ -41,11 +41,37 @@ def _backup_sqlite(source_path: Path, backup_path: Path) -> None:
         raise FileExistsError(f"Backup already exists; refusing to overwrite: {backup_path}")
     backup_path.parent.mkdir(parents=True, exist_ok=True)
     source = sqlite3.connect(str(source_path))
-    target = sqlite3.connect(str(backup_path))
+    target = None
+    backup_created = False
     try:
+        source_check = source.execute("PRAGMA integrity_check").fetchone()
+        if not source_check or source_check[0] != "ok":
+            raise RuntimeError("SQLite source failed integrity_check; backup was not created")
+        target = sqlite3.connect(str(backup_path))
+        backup_created = True
         source.backup(target)
+        target_check = target.execute("PRAGMA integrity_check").fetchone()
+        if not target_check or target_check[0] != "ok":
+            raise RuntimeError("SQLite backup failed integrity_check")
+        source_counts = {
+            table: int(source.execute(f'SELECT COUNT(*) FROM "{table}"').fetchone()[0])
+            for table in TABLE_ORDER
+        }
+        backup_counts = {
+            table: int(target.execute(f'SELECT COUNT(*) FROM "{table}"').fetchone()[0])
+            for table in TABLE_ORDER
+        }
+        if backup_counts != source_counts:
+            raise RuntimeError("SQLite backup row-count verification failed")
+    except Exception:
+        if backup_created:
+            target.close()
+            target = None
+            backup_path.unlink(missing_ok=True)
+        raise
     finally:
-        target.close()
+        if target is not None:
+            target.close()
         source.close()
 
 
