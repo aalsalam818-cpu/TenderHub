@@ -280,6 +280,26 @@ def test_admin_api_routes_start_and_run_on_postgresql(monkeypatch):
             }
             assert client.get("/admin/assistant/diagnostics").status_code == 401
 
+            incident = client.post("/admin/assistant/incidents", headers=headers, json={
+                "severity": "critical",
+                "title": "PostgreSQL incident test",
+                "summary": "Integration test for durable owner incident records.",
+                "suggested_action": "Inspect database service health before any repair.",
+                "approval_required": True,
+            })
+            assert incident.status_code == 201
+            incident_id = incident.json()["id"]
+            assert incident.json()["execution_performed"] is False
+            listed_incidents = client.get("/admin/assistant/incidents", headers=headers)
+            assert listed_incidents.status_code == 200
+            assert listed_incidents.json()[0]["id"] == incident_id
+            assert client.patch(
+                f"/admin/assistant/incidents/{incident_id}",
+                headers=headers,
+                json={"status": "acknowledged"},
+            ).json()["status"] == "acknowledged"
+            assert client.get("/admin/assistant/incidents").status_code == 401
+
             source = client.post("/admin/sources", headers=headers, json={
                 "name": "PostgreSQL test source",
                 "country": "Testland",
