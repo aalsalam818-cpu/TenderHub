@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Forsado للمناقصات</title>
+<title>TenderHub | فرصادو</title>
+<meta name="theme-color" content="#0b1a38">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TenderHub">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
 <meta name="claude:search" content="نموذج أولي عربي لمنصة مناقصات في الوطن العربي وأوروبا، بواجهة تسويقية. تصفية حسب الدولة والقطاع، تنبيهات على شكل محادثة، ولوحة تحكم لإضافة وحذف الدول والقطاعات. البيانات تجريبية.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
@@ -26,6 +34,7 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 nav button{background:transparent;color:var(--onh);border-color:transparent}
 nav button[aria-selected="true"]{background:var(--onh);color:var(--navy);font-weight:600}
+#install{background:var(--gold);color:var(--navy);font-weight:700;border-color:var(--gold)}
 .gold{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:600}
 .hero{background:linear-gradient(160deg,var(--navy),var(--navy2));color:var(--onh)}
 .hero .w{padding-block:36px 28px;display:grid;gap:14px}
@@ -52,8 +61,8 @@ article h3{font-size:17px}
 </head>
 <body>
 <div class="app">
-<header class="top"><div class="w bar"><div class="logo">Forsado · فرصادو</div>
-<nav><button id="lg" type="button">English</button><button id="t1" aria-selected="true">المناقصات</button><button id="t2" aria-selected="false">تنبيهاتي <span id="n"></span></button><button id="t3" aria-selected="false">لوحة التحكم</button></nav></div></header>
+<header class="top"><div class="w bar"><div class="logo">TenderHub · فرصادو</div>
+<nav><button id="install" type="button">تثبيت التطبيق</button><button id="lg" type="button">English</button><button id="t1" aria-selected="true">المناقصات</button><button id="t2" aria-selected="false">تنبيهاتي <span id="n"></span></button><button id="t3" aria-selected="false">لوحة التحكم</button></nav></div></header>
 <div class="hero" id="hero"><div class="w">
 <h1>مناقصات الوطن العربي وأوروبا <span>بمكان واحد</span></h1>
 <p>كل الفرص أمامك، ولا فرصة تفوتك. مجاني حالياً.</p>
@@ -92,7 +101,10 @@ article h3{font-size:17px}
 </main>
 </div>
 <script>
+let installPrompt=null;
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();installPrompt=event;});
 const $=i=>document.getElementById(i);
+$("install").onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;}else{alert("لتثبيت التطبيق: افتح قائمة المتصفح ⋮ ثم اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».");}};
 const EN={"السعودية": "Saudi Arabia", "سوريا": "Syria", "الإمارات": "UAE", "قطر": "Qatar", "الكويت": "Kuwait", "البحرين": "Bahrain", "عُمان": "Oman", "اليمن": "Yemen", "العراق": "Iraq", "الأردن": "Jordan", "لبنان": "Lebanon", "فلسطين": "Palestine", "مصر": "Egypt", "السودان": "Sudan", "ليبيا": "Libya", "تونس": "Tunisia", "الجزائر": "Algeria", "المغرب": "Morocco", "موريتانيا": "Mauritania", "الصومال": "Somalia", "جيبوتي": "Djibouti", "جزر القمر": "Comoros", "تركيا": "Turkey", "ألمانيا": "Germany", "فرنسا": "France", "إيطاليا": "Italy", "إسبانيا": "Spain", "البرتغال": "Portugal", "هولندا": "Netherlands", "بلجيكا": "Belgium", "لوكسمبورغ": "Luxembourg", "النمسا": "Austria", "سويسرا": "Switzerland", "بريطانيا": "United Kingdom", "أيرلندا": "Ireland", "الدنمارك": "Denmark", "السويد": "Sweden", "النرويج": "Norway", "فنلندا": "Finland", "آيسلندا": "Iceland", "بولندا": "Poland", "التشيك": "Czechia", "سلوفاكيا": "Slovakia", "المجر": "Hungary", "رومانيا": "Romania", "بلغاريا": "Bulgaria", "اليونان": "Greece", "قبرص": "Cyprus", "مالطا": "Malta", "كرواتيا": "Croatia", "سلوفينيا": "Slovenia", "صربيا": "Serbia", "البوسنة والهرسك": "Bosnia and Herzegovina", "الجبل الأسود": "Montenegro", "مقدونيا الشمالية": "North Macedonia", "ألبانيا": "Albania", "كوسوفو": "Kosovo", "إستونيا": "Estonia", "لاتفيا": "Latvia", "ليتوانيا": "Lithuania", "أوكرانيا": "Ukraine", "بيلاروسيا": "Belarus", "مولدوفا": "Moldova", "روسيا": "Russia", "البناء": "Construction", "الصحة": "Health", "التقنية": "Technology", "التعليم": "Education", "الطاقة": "Energy", "المياه": "Water", "النقل": "Transport", "الزراعة": "Agriculture", "الخدمات": "Services", "التجهيزات": "Equipment", "أخرى": "Other", "إنشاء مبنى خدمي": "Construction of a public building", "توريد أجهزة طبية": "Supply of medical equipment", "توريد وتركيب شبكة حاسوب": "Computer network supply and installation", "تجهيز مدارس بالأثاث": "School furniture supply", "تركيب ألواح طاقة شمسية": "Solar panel installation", "تأهيل شبكة مياه": "Water network rehabilitation", "صيانة طرق": "Road maintenance", "توريد معدات ري": "Supply of irrigation equipment", "الوطن العربي": "Arab world", "أوروبا": "Europe", "مناطق أخرى": "Other regions", "المناقصات": "Tenders", "تنبيهاتي": "My alerts", "لوحة التحكم": "Control panel", "مناقصات الوطن العربي وأوروبا": "Arab and European tenders", "بمكان واحد": "in one place", "كل الفرص أمامك، ولا فرصة تفوتك. مجاني حالياً.": "Every opportunity in front of you. Never miss one. Free for now.", "فعّل تنبيهاتي مجاناً": "Get free alerts", "نسخة تجريبية: كل المناقصات المعروضة أمثلة وهمية.": "Demo version: every tender shown is a made-up example.", "الصفحة العامة": "All tenders", "عرض المزيد": "Show more", "وفّر وقت البحث": "Save search time", "دولتك وقطاعك فقط، مرتبة من الأحدث.": "Only your country and sector, newest first.", "لا تفوّت موعداً": "Never miss a deadline", "المدة المتبقية للتقديم ظاهرة على كل مناقصة.": "Time left to apply is shown on every tender.", "تنبيهات على ذوقك": "Alerts your way", "تابع أكثر من دولة وقطاع بنفس الوقت.": "Follow several countries and sectors at once.", "جرّب: وصول مناقصة جديدة": "Try it: a new tender arrives", "نموذج: التغييرات تظهر عندك فقط، في هذا المتصفح.": "Demo: changes appear only to you, in this browser.", "الدول": "Countries", "القطاعات": "Sectors", "إضافة": "Add", "اضغط على الدولة لحذفها.": "Tap a country to remove it.", "اضغط على القطاع لحذفه.": "Tap a sector to remove it.", "إرجاع القوائم الأصلية": "Restore original lists", "لغة الموقع": "Site language", "تلقائي حسب لغة الهاتف": "Automatic, from phone language", "عربي دائماً": "Always Arabic", "إنكليزي دائماً": "Always English", "أو اكتب: بناء بالسعودية": "Or type: construction in Saudi Arabia", "اسم دولة جديدة": "New country name", "اسم قطاع جديد": "New sector name", "بحث": "Search", "حدد الدولة": "Select country", "حدد القطاع": "Select sector", "المنطقة": "Region", "حدد الدولة (الكل)": "Select country (all)", "حدد القطاع (الكل)": "Select sector (all)", "كل القطاعات": "All sectors", "أخرى": "Other", "لا توجد مناقصات لهذا الاختيار حالياً. المصادر المفعّلة تشمل الإمارات والبحرين ومشاريع البنك الدولي، ومصادر أخرى قيد الإضافة.": "No tenders for this choice yet. Active sources include UAE federal procurement, Bahrain Tender Board, and World Bank projects; more sources are being added.", "كل الدول": "All countries", "أحدث المناقصات": "Latest tenders", "لا توجد أمثلة لهذا الاختيار.": "No examples for this choice.", "إلغاء متابعة": "Unfollow", "حذف": "Remove", "لا تتابع شيئاً بعد. اختر دولة وقطاعاً ثم فعّل التنبيهات.": "You are not following anything yet. Choose a country and sector, then turn on alerts.", "حدد دولة أو قطاعاً أولاً.": "Choose a country or sector first.", "أنت تتابع هذا الاختيار من قبل.": "You already follow this.", "تمت المتابعة": "Now following", "تابع اختياراً أولاً.": "Follow something first.", "وصل تنبيه جديد.": "A new alert arrived."};
 let M="auto",U=null;
 try{M=localStorage.getItem("mnl")||"auto";U=localStorage.getItem("mnu")}catch(e){}
@@ -172,7 +184,8 @@ const keep=()=>{try{localStorage.setItem("mnl",M);U?localStorage.setItem("mnu",U
 $("lg").onclick=()=>{U=lang==="en"?"ar":"en";keep();apply()};
 $("ml").onchange=()=>{M=$("ml").value;U=null;keep();apply()};
 apply();
-fetch("https://raw.githubusercontent.com/aalsalam818-cpu/TenderHub/main/data.json").then(r=>r.ok?r.json():null).then(d=>{if(d&&d.items&&d.items.length){REAL=d;apply()}}).catch(()=>{});
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+fetch("./data.json").then(r=>r.ok?r.json():null).then(d=>{if(d&&d.items&&d.items.length){REAL=d;apply()}}).catch(()=>{});
 </script>
 </body>
 </html>
