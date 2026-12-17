@@ -18,7 +18,16 @@ def make_client(tmp_path, monkeypatch):
 def login_headers(client, email, password):
     response = client.post("/auth/login", json={"email": email, "password": password})
     assert response.status_code == 200
-    return {"Authorization": f"Bearer {response.json()['access_token']}"}
+    data = response.json()
+    headers = {"Authorization": f"Bearer {data['access_token']}"}
+    if data.get("must_change_password"):
+        changed = client.post("/auth/change-password", headers=headers, json={
+            "current_password": password,
+            "new_password": "a-long-permanent-staff-password",
+        })
+        assert changed.status_code == 200
+        password = "a-long-permanent-staff-password"
+    return headers
 
 
 def create_staff(client, owner_headers, email, role):
@@ -27,6 +36,57 @@ def create_staff(client, owner_headers, email, role):
         "temporary_password": "a-long-temporary-password",
         "role": role,
     })
+
+
+def test_staff_must_change_temporary_password_before_admin_access(tmp_path, monkeypatch):
+    _, client = make_client(tmp_path, monkeypatch)
+    owner_headers = login_headers(client, "owner@example.com", "a-long-test-owner-password")
+    created = create_staff(client, owner_headers, "newstaff@example.com", "source_manager")
+    assert created.status_code == 201
+
+    login = client.post("/auth/login", json={
+        "email": "newstaff@example.com",
+        "password": "a-long-temporary-password",
+    })
+    assert login.status_code == 200
+    assert login.json()["must_change_password"] is True
+    headers = {"Authorization": f"Bearer {login.json()['access_token']}"}
+    me = client.get("/auth/me", headers=headers)
+    assert me.status_code == 200
+    assert me.json()["must_change_password"] is True
+    assert client.get("/admin/sources", headers=headers).status_code == 403
+
+    wrong_current = client.post("/auth/change-password", headers=headers, json={
+        "current_password": "not-the-temporary-password",
+        "new_password": "a-long-permanent-staff-password",
+    })
+    assert wrong_current.status_code == 401
+
+    same_password = client.post("/auth/change-password", headers=headers, json={
+        "current_password": "a-long-temporary-password",
+        "new_password": "a-long-temporary-password",
+    })
+    assert same_password.status_code == 422
+
+    changed = client.post("/auth/change-password", headers=headers, json={
+        "current_password": "a-long-temporary-password",
+        "new_password": "a-long-permanent-staff-password",
+    })
+    assert changed.status_code == 200
+    assert changed.json()["must_change_password"] is False
+    assert client.get("/auth/me", headers=headers).json()["must_change_password"] is False
+    assert client.get("/admin/sources", headers=headers).status_code == 200
+
+    assert client.post("/auth/login", json={
+        "email": "newstaff@example.com",
+        "password": "a-long-temporary-password",
+    }).status_code == 401
+    new_login = client.post("/auth/login", json={
+        "email": "newstaff@example.com",
+        "password": "a-long-permanent-staff-password",
+    })
+    assert new_login.status_code == 200
+    assert new_login.json()["must_change_password"] is False
 
 
 def test_owner_and_staff_permissions_are_enforced(tmp_path, monkeypatch):
