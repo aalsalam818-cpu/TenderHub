@@ -329,24 +329,27 @@ def update_source(source_id: int, body: SourceUpdateRequest,
         changes["country"] = changes["country"].strip()
     if "url" in changes:
         changes["url"] = validate_public_http_url(changes["url"])
-    changes["updated_at"] = utc_now()
-    columns = ", ".join(f"{key}=?" for key in changes)
-    with db_session() as db:
-        try:
-            cursor = db.execute(
-                f"UPDATE sources SET {columns} WHERE id=?",
-                (*changes.values(), source_id),
+    now = utc_now()
+    changes["updated_at"] = now
+    try:
+        with session_scope(source_read_sessions) as session:
+            repository = SourceRepository(session)
+            source = repository.update_fields(source_id, changes)
+            if source is None:
+                raise HTTPException(status_code=404, detail="Source not found")
+            AuditLogRepository(session).add(
+                AuditLog(
+                    actor_id=user["id"],
+                    action="source.update",
+                    target=f"source:{source_id}",
+                    outcome="success",
+                    created_at=now,
+                )
             )
-        except sqlite3.IntegrityError:
-            raise HTTPException(status_code=409, detail="Source URL already exists")
-        if cursor.rowcount == 0:
-            raise HTTPException(status_code=404, detail="Source not found")
-        db.execute(
-            "INSERT INTO audit_log(actor_id,action,target,outcome,created_at) VALUES(?,?,?,?,?)",
-            (user["id"], "source.update", f"source:{source_id}", "success", utc_now()),
-        )
-        row = db.execute("SELECT * FROM sources WHERE id=?", (source_id,)).fetchone()
-    return dict(row)
+            result = serialize_source(source)
+    except IntegrityError:
+        raise HTTPException(status_code=409, detail="Source URL already exists")
+    return result
 
 
 @app.get("/admin/tenders")
