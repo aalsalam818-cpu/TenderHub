@@ -262,6 +262,70 @@ jobs:
               raise SystemExit(1)
           PY
 
+      - name: Send email alert when SMTP is configured
+        if: always() && (steps.readiness.outputs.result == 'failure' || steps.readiness.outputs.result == 'success')
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          SMTP_HOST: ${{ secrets.TENDERHUB_SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.TENDERHUB_SMTP_PORT }}
+          SMTP_USERNAME: ${{ secrets.TENDERHUB_SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.TENDERHUB_SMTP_PASSWORD }}
+          ALERT_EMAIL_FROM: ${{ secrets.TENDERHUB_ALERT_EMAIL_FROM }}
+          ALERT_EMAIL_TO: ${{ secrets.TENDERHUB_ALERT_EMAIL_TO }}
+          CHECK_OUTCOME: ${{ steps.readiness.outputs.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python - <<'PY'
+          import os
+          import smtplib
+          import ssl
+          from email.message import EmailMessage
+
+          keys = (
+              "SMTP_HOST", "SMTP_PORT", "SMTP_USERNAME", "SMTP_PASSWORD",
+              "ALERT_EMAIL_FROM", "ALERT_EMAIL_TO",
+          )
+          config = {key: os.environ.get(key, "").strip() for key in keys}
+          if not all(config.values()):
+              print("Email alert not configured; no email was sent.")
+              raise SystemExit(0)
+
+          host = config["SMTP_HOST"]
+          if "/" in host or "@" in host or not host or config["SMTP_PORT"] not in {"465", "587"}:
+              print("Email alert configuration is invalid.")
+              raise SystemExit(1)
+
+          failed = os.environ["CHECK_OUTCOME"] == "failure"
+          message = EmailMessage()
+          message["Subject"] = "TenderHub: تنبيه تعطل فحص الجاهزية" if failed else "TenderHub: عودة فحص الجاهزية"
+          message["From"] = config["ALERT_EMAIL_FROM"]
+          message["To"] = config["ALERT_EMAIL_TO"]
+          message.set_content(
+              ("فشل فحص جاهزية TenderHub. لم يتم تنفيذ إصلاح تلقائي.\n" if failed
+               else "عاد فحص جاهزية TenderHub سليماً. هذا يؤكد اتصال قاعدة البيانات فقط.\n")
+              + "تقرير الفحص: " + os.environ["RUN_URL"]
+          )
+
+          context = ssl.create_default_context()
+          try:
+              if config["SMTP_PORT"] == "465":
+                  with smtplib.SMTP_SSL(host, 465, timeout=10, context=context) as server:
+                      server.login(config["SMTP_USERNAME"], config["SMTP_PASSWORD"])
+                      server.send_message(message)
+              else:
+                  with smtplib.SMTP(host, 587, timeout=10) as server:
+                      server.ehlo()
+                      server.starttls(context=context)
+                      server.ehlo()
+                      server.login(config["SMTP_USERNAME"], config["SMTP_PASSWORD"])
+                      server.send_message(message)
+              print("TenderHub email alert delivered.")
+          except Exception as exc:
+              print("TenderHub email alert could not be delivered: " + type(exc).__name__)
+              raise SystemExit(1)
+          PY
+
       - name: Notify owner through one GitHub alert issue
         if: always() && steps.readiness.outputs.result != 'not_configured' && steps.readiness.outputs.result != ''
         uses: actions/github-script@v7
