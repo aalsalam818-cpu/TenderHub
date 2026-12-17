@@ -33,6 +33,7 @@ from pydantic import BaseModel, EmailStr, Field
 APP_DIR = Path(__file__).resolve().parent
 DB_PATH = Path(os.getenv("DATABASE_PATH", str(APP_DIR.parent / "tenderhub.sqlite3")))
 JWT_SECRET = os.getenv("JWT_SECRET", "")
+APP_ENV = os.getenv("APP_ENV", "development").strip().lower()
 JWT_ALGORITHM = "HS256"
 TOKEN_MINUTES = int(os.getenv("TOKEN_MINUTES", "30"))
 password_hash = PasswordHash.recommended()
@@ -40,6 +41,8 @@ password_hash = PasswordHash.recommended()
 
 def validate_auth_configuration() -> None:
     """Fail closed on weak signing keys or unsafe access-token lifetimes."""
+    if APP_ENV in {"production", "prod"} and not JWT_SECRET:
+        raise RuntimeError("JWT_SECRET must be configured in production.")
     if JWT_SECRET and len(JWT_SECRET.encode("utf-8")) < 32:
         raise RuntimeError("JWT_SECRET must contain at least 32 bytes.")
     if not 5 <= TOKEN_MINUTES <= 60:
@@ -728,7 +731,9 @@ def readiness():
             result = connection.execute(text("SELECT 1")).scalar_one()
         if result != 1:
             raise RuntimeError("Database readiness query returned an unexpected result")
-        return {"status": "ready", "checks": {"database": "ok"}}
+        if not JWT_SECRET:
+            raise RuntimeError("Authentication is not configured")
+        return {"status": "ready", "checks": {"database": "ok", "authentication": "configured"}}
     except Exception:
         # Keep connection details and driver errors out of the public health response.
         raise HTTPException(status_code=503, detail="Service is not ready")

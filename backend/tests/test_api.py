@@ -420,6 +420,19 @@ def test_owner_bootstrap_requires_both_secrets_and_does_not_replace_existing_own
 
 
 
+def test_production_requires_jwt_secret(tmp_path, monkeypatch):
+    monkeypatch.setenv("DATABASE_PATH", str(tmp_path / "production-auth.sqlite3"))
+    monkeypatch.setenv("APP_ENV", "production")
+    monkeypatch.delenv("JWT_SECRET", raising=False)
+    monkeypatch.delenv("OWNER_EMAIL", raising=False)
+    monkeypatch.delenv("OWNER_PASSWORD", raising=False)
+    from app import main
+    importlib.reload(main)
+
+    with pytest.raises(RuntimeError, match="JWT_SECRET must be configured in production"):
+        main.validate_auth_configuration()
+
+
 def test_weak_jwt_signing_secret_is_rejected(tmp_path, monkeypatch):
     monkeypatch.setenv("DATABASE_PATH", str(tmp_path / "weak-secret.sqlite3"))
     monkeypatch.setenv("JWT_SECRET", "too-short-secret")
@@ -657,7 +670,12 @@ def test_readiness_endpoint_checks_database_and_hides_connection_errors(tmp_path
 
     healthy = client.get("/ready")
     assert healthy.status_code == 200
-    assert healthy.json() == {"status": "ready", "checks": {"database": "ok"}}
+    assert healthy.json() == {"status": "ready", "checks": {"database": "ok", "authentication": "configured"}}
+
+    monkeypatch.setattr(main, "JWT_SECRET", "")
+    auth_unavailable = client.get("/ready")
+    assert auth_unavailable.status_code == 503
+    monkeypatch.setattr(main, "JWT_SECRET", "test-only-secret-that-is-long-enough")
 
     class BrokenEngine:
         def connect(self):
