@@ -346,3 +346,32 @@ def test_source_list_orm_route_preserves_legacy_response_shape(tmp_path, monkeyp
         "created_at": created.json()["created_at"],
         "updated_at": created.json()["updated_at"],
     }]
+
+
+def test_source_update_rejects_duplicate_url_and_missing_source(tmp_path, monkeypatch):
+    _, client = make_client(tmp_path, monkeypatch)
+    owner_headers = login_headers(client, "owner@example.com", "a-long-test-owner-password")
+    first = client.post("/admin/sources", headers=owner_headers, json={
+        "name": "First source",
+        "country": "Testland",
+        "url": "https://first.example.test/tenders",
+    })
+    second = client.post("/admin/sources", headers=owner_headers, json={
+        "name": "Second source",
+        "country": "Testland",
+        "url": "https://second.example.test/tenders",
+    })
+    assert first.status_code == 201 and second.status_code == 201
+
+    duplicate = client.patch(
+        f"/admin/sources/{second.json()['id']}",
+        headers=owner_headers,
+        json={"url": "https://first.example.test/tenders"},
+    )
+    assert duplicate.status_code == 409
+    missing = client.patch(
+        "/admin/sources/999999",
+        headers=owner_headers,
+        json={"name": "Missing source"},
+    )
+    assert missing.status_code == 404
