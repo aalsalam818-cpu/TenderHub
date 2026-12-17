@@ -507,13 +507,8 @@ def create_staff(body: StaffCreateRequest, owner=Depends(require_owner)):
 @app.get("/admin/audit")
 def read_audit(limit: int = 100, user=Depends(require_permission("audit:read"))):
     limit = max(1, min(limit, 500))
-    with db_session() as db:
-        rows = db.execute(
-            """SELECT audit_log.id, users.email AS actor_email, audit_log.action, audit_log.target, audit_log.outcome, audit_log.created_at
-               FROM audit_log LEFT JOIN users ON users.id=audit_log.actor_id
-               ORDER BY audit_log.id DESC LIMIT ?""", (limit,),
-        ).fetchall()
-    return [dict(row) for row in rows]
+    with session_scope(source_read_sessions) as session:
+        return AuditLogRepository(session).list_with_actor(limit)
 
 
 @app.get("/admin/overview")
