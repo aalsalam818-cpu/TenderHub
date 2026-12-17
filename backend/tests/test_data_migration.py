@@ -115,3 +115,26 @@ def test_migration_refuses_to_overwrite_existing_backup(tmp_path):
     assert backup.read_bytes() == b"keep this existing backup"
     with sqlite3.connect(destination) as connection:
         assert connection.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 0
+
+
+
+def test_dry_run_does_not_create_missing_source_or_destination(tmp_path):
+    source = tmp_path / "missing-source.sqlite3"
+    destination = tmp_path / "missing-destination.sqlite3"
+
+    with pytest.raises(FileNotFoundError, match="source database not found"):
+        copy_database(f"sqlite:///{source}", f"sqlite:///{destination}")
+
+    assert not source.exists()
+    assert not destination.exists()
+
+
+def test_migration_rejects_same_sqlite_file_as_source_and_destination(tmp_path):
+    source = tmp_path / "source.sqlite3"
+    make_database(source)
+
+    with pytest.raises(ValueError, match="must be different"):
+        copy_database(f"sqlite:///{source}", f"sqlite:///{source}")
+
+    with sqlite3.connect(source) as connection:
+        assert connection.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 1
