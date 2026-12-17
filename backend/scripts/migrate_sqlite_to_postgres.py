@@ -90,12 +90,16 @@ def copy_database(source_url: str, destination_url: str, *, apply: bool = False,
     source_path = Path(source_url.removeprefix("sqlite:///")).expanduser().resolve()
     if not source_path.is_file():
         raise FileNotFoundError(f"SQLite source database not found: {source_path}")
-    if backup_path and Path(backup_path).expanduser().resolve() == source_path:
-        raise ValueError("Backup path must be different from the SQLite source")
+    if backup_path:
+        resolved_backup_path = Path(backup_path).expanduser().resolve()
+        if resolved_backup_path == source_path:
+            raise ValueError("Backup path must be different from the SQLite source")
     if destination_url.startswith("sqlite:///"):
         destination_path = Path(destination_url.removeprefix("sqlite:///")).expanduser().resolve()
         if destination_path == source_path:
             raise ValueError("Source and destination SQLite files must be different")
+        if backup_path and resolved_backup_path == destination_path:
+            raise ValueError("Backup path must be different from the SQLite destination")
         if not destination_path.is_file():
             raise FileNotFoundError(f"SQLite destination database not found: {destination_path}")
     source_engine = create_engine(source_url)
