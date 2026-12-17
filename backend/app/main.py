@@ -89,6 +89,7 @@ def initialize_database() -> None:
             role TEXT NOT NULL CHECK(role IN
               ('owner','administrator','source_manager','tender_reviewer','support','auditor')),
             active INTEGER NOT NULL DEFAULT 1,
+            must_change_password INTEGER NOT NULL DEFAULT 0,
             created_at TEXT NOT NULL
         );
         CREATE TABLE IF NOT EXISTS audit_log (
@@ -126,6 +127,10 @@ def initialize_database() -> None:
             FOREIGN KEY(source_id) REFERENCES sources(id)
         );
         """)
+        # Safe additive migration for databases created by earlier branch revisions.
+        user_columns = {row[1] for row in db.execute("PRAGMA table_info(users)").fetchall()}
+        if "must_change_password" not in user_columns:
+            db.execute("ALTER TABLE users ADD COLUMN must_change_password INTEGER NOT NULL DEFAULT 0")
 
 
 def utc_now() -> str:
@@ -175,6 +180,11 @@ class StaffCreateRequest(BaseModel):
     role: StaffRole
 
 
+class PasswordChangeRequest(BaseModel):
+    current_password: str = Field(min_length=1, max_length=256)
+    new_password: str = Field(min_length=14, max_length=256)
+
+
 def get_current_user(credentials: HTTPAuthorizationCredentials | None = Depends(bearer)):
     if credentials is None:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Authentication required")
@@ -186,13 +196,15 @@ def get_current_user(credentials: HTTPAuthorizationCredentials | None = Depends(
     except (jwt.PyJWTError, KeyError, ValueError):
         raise HTTPException(status_code=401, detail="Invalid or expired session")
     with db_session() as db:
-        user = db.execute("SELECT id,email,role,active FROM users WHERE id=?", (user_id,)).fetchone()
+        user = db.execute("SELECT id,email,role,active,must_change_password FROM users WHERE id=?", (user_id,)).fetchone()
     if not user or not user["active"]:
         raise HTTPException(status_code=401, detail="Account unavailable")
     return dict(user)
 
 
 def require_owner(user=Depends(get_current_user)):
+    if user["must_change_password"]:
+        raise HTTPException(status_code=403, detail="Change your temporary password before continuing")
     if user["role"] != "owner":
         raise HTTPException(status_code=403, detail="Owner permission required")
     return user
@@ -200,6 +212,8 @@ def require_owner(user=Depends(get_current_user)):
 
 def require_permission(permission: str):
     def dependency(user=Depends(get_current_user)):
+        if user["must_change_password"]:
+            raise HTTPException(status_code=403, detail="Change your temporary password before continuing")
         if user["role"] == "owner":
             return user
         if permission not in ROLE_PERMISSIONS.get(user["role"], set()):
@@ -392,12 +406,37 @@ def login(body: LoginRequest):
             "INSERT INTO audit_log(actor_id,action,target,outcome,created_at) VALUES(?,?,?,?,?)",
             (user["id"], "auth.login", "session", "success", utc_now()),
         )
-    return {"access_token": token, "token_type": "bearer", "expires_in": TOKEN_MINUTES * 60}
+    return {
+        "access_token": token, "token_type": "bearer", "expires_in": TOKEN_MINUTES * 60,
+        "must_change_password": bool(user["must_change_password"]),
+    }
 
 
 @app.get("/auth/me")
 def me(user=Depends(get_current_user)):
-    return {"id": user["id"], "email": user["email"], "role": user["role"]}
+    return {
+        "id": user["id"], "email": user["email"], "role": user["role"],
+        "must_change_password": bool(user["must_change_password"]),
+    }
+
+
+@app.post("/auth/change-password")
+def change_password(body: PasswordChangeRequest, user=Depends(get_current_user)):
+    if body.current_password == body.new_password:
+        raise HTTPException(status_code=422, detail="New password must be different")
+    with db_session() as db:
+        row = db.execute("SELECT password_hash FROM users WHERE id=?", (user["id"],)).fetchone()
+        if not row or not password_hash.verify(body.current_password, row["password_hash"]):
+            raise HTTPException(status_code=401, detail="Current password is incorrect")
+        db.execute(
+            "UPDATE users SET password_hash=?, must_change_password=0 WHERE id=?",
+            (password_hash.hash(body.new_password), user["id"]),
+        )
+        db.execute(
+            "INSERT INTO audit_log(actor_id,action,target,outcome,created_at) VALUES(?,?,?,?,?)",
+            (user["id"], "auth.password_change", "account", "success", utc_now()),
+        )
+    return {"status": "password_changed", "must_change_password": False}
 
 
 @app.post("/admin/staff", status_code=201)
@@ -405,9 +444,9 @@ def create_staff(body: StaffCreateRequest, owner=Depends(require_owner)):
     with db_session() as db:
         try:
             cursor = db.execute(
-                "INSERT INTO users(email,password_hash,role,active,created_at) VALUES(?,?,?,?,?)",
+                "INSERT INTO users(email,password_hash,role,active,must_change_password,created_at) VALUES(?,?,?,?,?,?)",
                 (str(body.email).lower(), password_hash.hash(body.temporary_password),
-                 body.role, 1, utc_now()),
+                 body.role, 1, 1, utc_now()),
             )
         except sqlite3.IntegrityError:
             raise HTTPException(status_code=409, detail="This email already has an account")
