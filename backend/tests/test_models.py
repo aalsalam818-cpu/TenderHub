@@ -163,5 +163,6 @@ def test_alembic_adopts_existing_legacy_sqlite_database_without_losing_rows(tmp_
         )
         columns = {row[1] for row in connection.execute(sa.text("PRAGMA table_info(users)"))}
         assert "must_change_password" in columns
-        assert connection.execute(sa.text("SELECT version_num FROM alembic_version")).scalar_one() == "0001_admin_schema"
+        assert "token_version" in columns
+        assert connection.execute(sa.text("SELECT version_num FROM alembic_version")).scalar_one() == "0002_user_token_version"
     engine.dispose()
