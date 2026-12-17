@@ -70,8 +70,9 @@ def _backup_sqlite(source_path: Path, backup_path: Path) -> None:
             raise RuntimeError("SQLite backup row-count verification failed")
     except Exception:
         if backup_created:
-            target.close()
-            target = None
+            if target is not None:
+                target.close()
+                target = None
             backup_path.unlink(missing_ok=True)
         raise
     finally:
