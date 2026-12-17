@@ -1,0 +1,29 @@
+from pathlib import Path
+
+
+def test_scheduled_monitor_is_guarded_and_does_not_claim_unconfigured_health():
+    workflow = Path(__file__).resolve().parents[2] / ".github" / "workflows" / "monitor-api.yml"
+    text = workflow.read_text(encoding="utf-8")
+
+    assert 'cron: "*/15 * * * *"' in text
+    assert "workflow_dispatch:" in text
+    assert "TENDERHUB_HEALTHCHECK_URL" in text
+    assert "NOT CONFIGURED" in text
+    assert "No API was contacted" in text
+    assert 'parsed.scheme != "https"' in text
+    assert 'parsed.path.rstrip("/") != "/health"' in text
+    assert "NoRedirect" in text
+    assert "timeout=10" in text
+    assert "range(1, 4)" in text
+    assert 'payload.get("status") != "ok"' in text
+    assert "no automatic repair was attempted" in text
+
+
+def test_monitor_does_not_embed_a_production_endpoint_or_notification_secret():
+    workflow = Path(__file__).resolve().parents[2] / ".github" / "workflows" / "monitor-api.yml"
+    text = workflow.read_text(encoding="utf-8")
+
+    assert "https://" not in text
+    assert "SMTP" not in text
+    assert "TELEGRAM" not in text
+    assert "automatic repair" in text
