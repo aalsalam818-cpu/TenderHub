@@ -221,6 +221,7 @@ def test_legacy_sqlite_nocase_email_schema_matches_orm_unique_index(tmp_path):
                     ('owner','administrator','source_manager','tender_reviewer','support','auditor')),
                 active INTEGER NOT NULL DEFAULT 1,
                 must_change_password INTEGER NOT NULL DEFAULT 0,
+                token_version INTEGER NOT NULL DEFAULT 0,
                 created_at TEXT NOT NULL
             )
         """))
