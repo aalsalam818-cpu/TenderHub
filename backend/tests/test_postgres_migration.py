@@ -102,6 +102,97 @@ def test_sqlite_schema_is_compatible_with_migrated_postgresql(tmp_path, monkeypa
 
 
 @pytest.mark.skipif(not os.getenv("TEST_POSTGRES_URL"), reason="PostgreSQL CI service is not configured")
+def test_apply_migration_to_postgresql_uses_verified_backup_and_preserves_rows(tmp_path):
+    """Copy a real SQLite snapshot into an isolated PostgreSQL schema and verify IDs/sequences."""
+    database_url = os.environ["TEST_POSTGRES_URL"]
+    schema_name = "tenderhub_copy_" + uuid.uuid4().hex
+    admin_engine = create_engine(database_url)
+    destination_engine = None
+    source_engine = None
+    try:
+        with admin_engine.begin() as connection:
+            connection.exec_driver_sql(f'CREATE SCHEMA "{schema_name}"')
+        scoped_url = database_url + f"?options=-csearch_path%3D{schema_name}"
+        config = Config("alembic.ini")
+        config.set_main_option("sqlalchemy.url", scoped_url.replace("%", "%%"))
+        command.upgrade(config, "head")
+
+        sqlite_path = tmp_path / "migration-source.sqlite3"
+        backup_path = tmp_path / "migration-backup.sqlite3"
+        source_engine = sa.create_engine(f"sqlite:///{sqlite_path}")
+        Base.metadata.create_all(source_engine)
+        with source_engine.begin() as connection:
+            connection.execute(sa.text(
+                "INSERT INTO users (email, password_hash, role, active, must_change_password, created_at) "
+                "VALUES ('owner@example.com', 'preserved-hash', 'owner', 1, 0, '2026-12-17T00:00:00+00:00')"
+            ))
+            connection.execute(sa.text(
+                "INSERT INTO sources (name, country, url, enabled, reliability, created_at, updated_at) "
+                "VALUES ('Verified source', 'Testland', 'https://example.com/tenders', 1, "
+                "'verified', 'created', 'updated')"
+            ))
+            connection.execute(sa.text(
+                "INSERT INTO audit_log (actor_id, action, target, outcome, created_at) "
+                "VALUES (1, 'source.create', 'source:1', 'success', 'audit-time')"
+            ))
+            connection.execute(sa.text(
+                "INSERT INTO tender_review_queue (source_id, title, country, source_url, published_at, "
+                "review_status, reviewer_note, created_at, updated_at) VALUES "
+                "(1, 'Preserved tender', 'Testland', 'https://example.com/tenders/1', NULL, "
+                "'pending', 'original note', 'created', 'updated')"
+            ))
+
+        result = copy_database(
+            f"sqlite:///{sqlite_path}",
+            scoped_url,
+            apply=True,
+            backup_path=str(backup_path),
+        )
+        assert result["copied"] is True
+        assert result["source_counts"] == {
+            "users": 1, "sources": 1, "audit_log": 1, "tender_review_queue": 1
+        }
+        assert result["copied_counts"] == result["source_counts"]
+        assert backup_path.is_file()
+
+        destination_engine = create_engine(scoped_url)
+        with destination_engine.begin() as connection:
+            assert connection.execute(sa.text(
+                "SELECT email, password_hash FROM users WHERE id = 1"
+            )).one() == ("owner@example.com", "preserved-hash")
+            assert connection.execute(sa.text(
+                "SELECT name, reliability FROM sources WHERE id = 1"
+            )).one() == ("Verified source", "verified")
+            assert connection.execute(sa.text(
+                "SELECT action, actor_id FROM audit_log WHERE id = 1"
+            )).one() == ("source.create", 1)
+            assert connection.execute(sa.text(
+                "SELECT title, reviewer_note FROM tender_review_queue WHERE id = 1"
+            )).one() == ("Preserved tender", "original note")
+
+            next_id = connection.execute(sa.text(
+                "INSERT INTO users (email, password_hash, role, active, must_change_password, created_at) "
+                "VALUES ('next@example.com', 'next-hash', 'support', true, false, 'next-time') RETURNING id"
+            )).scalar_one()
+            assert next_id > 1
+
+        backup_engine = sa.create_engine(f"sqlite:///{backup_path}")
+        try:
+            assert backup_engine.scalar(sa.text("SELECT COUNT(*) FROM users")) == 1
+            assert backup_engine.scalar(sa.text("SELECT COUNT(*) FROM tender_review_queue")) == 1
+        finally:
+            backup_engine.dispose()
+    finally:
+        if destination_engine is not None:
+            destination_engine.dispose()
+        if source_engine is not None:
+            source_engine.dispose()
+        with admin_engine.begin() as connection:
+            connection.exec_driver_sql(f'DROP SCHEMA IF EXISTS "{schema_name}" CASCADE')
+        admin_engine.dispose()
+
+
+@pytest.mark.skipif(not os.getenv("TEST_POSTGRES_URL"), reason="PostgreSQL CI service is not configured")
 def test_admin_api_routes_start_and_run_on_postgresql(monkeypatch):
     """Run owner, source, tender-review and audit routes against an isolated PostgreSQL schema."""
     database_url = os.environ["TEST_POSTGRES_URL"]
