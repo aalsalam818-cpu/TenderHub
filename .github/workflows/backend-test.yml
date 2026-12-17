@@ -4,6 +4,7 @@ on:
     branches: [main, owner-admin-foundation]
     paths:
       - "backend/**"
+      - "admin.html"
       - ".github/workflows/backend-test.yml"
   pull_request:
     paths:
@@ -37,6 +38,36 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install -r backend/requirements.txt
+      - name: Check Arabic admin page JavaScript syntax
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.inside = False
+                  self.parts = []
+                  self.current = []
+              def handle_starttag(self, tag, attrs):
+                  if tag == "script":
+                      self.inside = True
+                      self.current = []
+              def handle_data(self, data):
+                  if self.inside:
+                      self.current.append(data)
+              def handle_endtag(self, tag):
+                  if tag == "script" and self.inside:
+                      self.parts.append("".join(self.current))
+                      self.inside = False
+          parser = Scripts()
+          parser.feed(Path("admin.html").read_text(encoding="utf-8"))
+          scripts = [part for part in parser.parts if part.strip()]
+          if not scripts:
+              raise SystemExit("No inline admin JavaScript found")
+          Path("/tmp/tenderhub-admin.js").write_text("\\n".join(scripts), encoding="utf-8")
+          PY
+          node --check /tmp/tenderhub-admin.js
       - name: Run backend tests
         working-directory: backend
         run: pytest -q
