@@ -554,3 +554,29 @@ def test_staff_status_management_is_owner_only_and_cannot_change_owner_or_self(t
         headers=owner_headers,
         json={"active": False},
     ).status_code == 200
+
+
+
+def test_owner_assistant_diagnostics_are_read_only_and_owner_only(tmp_path, monkeypatch):
+    _, client = make_client(tmp_path, monkeypatch)
+    owner_headers = login_headers(client, "owner@example.com", "a-long-test-owner-password")
+
+    response = client.get("/admin/assistant/diagnostics", headers=owner_headers)
+    assert response.status_code == 200
+    data = response.json()
+    assert data["status"] == "ok"
+    assert data["mode"] == "read_only"
+    assert data["database"] == {"engine": "sqlite", "reachable": True}
+    assert data["sources"] == {"total": 0, "enabled": 0}
+    assert data["tenders"]["total"] == 0
+    assert data["automation"] == {
+        "monitoring_active": False,
+        "automatic_repairs_active": False,
+        "notifications_active": False,
+    }
+
+    assert client.get("/admin/assistant/diagnostics").status_code == 401
+    created = create_staff(client, owner_headers, "diagnostics@example.com", "administrator")
+    assert created.status_code == 201
+    staff_headers = login_headers(client, "diagnostics@example.com", "a-long-temporary-password")
+    assert client.get("/admin/assistant/diagnostics", headers=staff_headers).status_code == 403
