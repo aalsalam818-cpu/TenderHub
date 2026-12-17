@@ -375,3 +375,38 @@ def test_source_update_rejects_duplicate_url_and_missing_source(tmp_path, monkey
         json={"name": "Missing source"},
     )
     assert missing.status_code == 404
+
+
+def test_login_email_lookup_is_case_insensitive_and_audited(tmp_path, monkeypatch):
+    _, client = make_client(tmp_path, monkeypatch)
+    response = client.post("/auth/login", json={
+        "email": "OWNER@EXAMPLE.COM",
+        "password": "a-long-test-owner-password",
+    })
+    assert response.status_code == 200
+    headers = {"Authorization": f"Bearer {response.json()['access_token']}"}
+    assert client.get("/auth/me", headers=headers).json()["email"] == "owner@example.com"
+    actions = [event["action"] for event in client.get("/admin/audit", headers=headers).json()]
+    assert "auth.login" in actions
+
+
+def test_owner_bootstrap_requires_both_secrets_and_does_not_replace_existing_owner(tmp_path, monkeypatch):
+    monkeypatch.setenv("DATABASE_PATH", str(tmp_path / "bootstrap.sqlite3"))
+    monkeypatch.setenv("JWT_SECRET", "test-only-secret-that-is-long-enough")
+    monkeypatch.delenv("OWNER_EMAIL", raising=False)
+    monkeypatch.delenv("OWNER_PASSWORD", raising=False)
+    from app import main
+    importlib.reload(main)
+    main.initialize_database()
+    main.bootstrap_owner()
+    with main.db_session() as db:
+        assert db.execute("SELECT COUNT(*) FROM users WHERE role='owner'").fetchone()[0] == 0
+
+    monkeypatch.setenv("OWNER_EMAIL", "owner@example.com")
+    monkeypatch.setenv("OWNER_PASSWORD", "a-long-test-owner-password")
+    main.bootstrap_owner()
+    main.bootstrap_owner()
+    with main.db_session() as db:
+        rows = db.execute("SELECT email,role FROM users WHERE role='owner'").fetchall()
+        assert len(rows) == 1
+        assert rows[0]["email"] == "owner@example.com"
