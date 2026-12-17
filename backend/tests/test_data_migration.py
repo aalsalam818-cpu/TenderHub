@@ -158,3 +158,20 @@ def test_migration_refuses_backup_path_equal_to_sqlite_destination(tmp_path):
     with sqlite3.connect(source) as connection:
         assert connection.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 1
 
+def test_migration_refuses_sqlite_source_with_foreign_key_violations(tmp_path):
+    source = tmp_path / "source.sqlite3"
+    destination = tmp_path / "destination.sqlite3"
+    make_database(source)
+    Base.metadata.create_all(create_engine(f"sqlite:///{destination}"))
+    with sqlite3.connect(source) as connection:
+        connection.execute(
+            "INSERT INTO audit_log (actor_id, action, target, outcome, created_at) "
+            "VALUES (999, 'invalid.actor', 'test', 'failure', 'now')"
+        )
+
+    with pytest.raises(RuntimeError, match="SQLite source has foreign-key violations"):
+        copy_database(f"sqlite:///{source}", f"sqlite:///{destination}")
+
+    with sqlite3.connect(destination) as connection:
+        assert connection.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 0
+
