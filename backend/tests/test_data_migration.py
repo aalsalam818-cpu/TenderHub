@@ -190,7 +190,7 @@ def test_schema_signature_rejects_same_columns_with_different_type(tmp_path):
                 id INTEGER NOT NULL PRIMARY KEY,
                 name VARCHAR(160) NOT NULL,
                 country VARCHAR(100) NOT NULL,
-                url VARCHAR(1000) NOT NULL UNIQUE,
+                url INTEGER NOT NULL UNIQUE,
                 enabled TEXT NOT NULL DEFAULT '1',
                 reliability VARCHAR(20) NOT NULL DEFAULT 'unverified',
                 created_at VARCHAR(40) NOT NULL,
