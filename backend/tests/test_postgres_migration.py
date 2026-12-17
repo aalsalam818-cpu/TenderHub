@@ -181,8 +181,9 @@ def test_apply_migration_to_postgresql_uses_verified_backup_and_preserves_rows(t
 
         backup_engine = sa.create_engine(f"sqlite:///{backup_path}")
         try:
-            assert backup_engine.scalar(sa.text("SELECT COUNT(*) FROM users")) == 1
-            assert backup_engine.scalar(sa.text("SELECT COUNT(*) FROM tender_review_queue")) == 1
+            with backup_engine.connect() as backup_connection:
+                assert backup_connection.scalar(sa.text("SELECT COUNT(*) FROM users")) == 1
+                assert backup_connection.scalar(sa.text("SELECT COUNT(*) FROM tender_review_queue")) == 1
         finally:
             backup_engine.dispose()
     finally:
