@@ -171,7 +171,7 @@ jobs:
           PY
 
       - name: Send Telegram alert when configured
-        if: always() && steps.readiness.outputs.result == 'failure'
+        if: always() && steps.owner_alert.outputs.transition == 'failure_started'
         continue-on-error: true
         timeout-minutes: 1
         env:
@@ -217,7 +217,7 @@ jobs:
           PY
 
       - name: Send Telegram recovery notice when configured
-        if: always() && steps.readiness.outputs.result == 'success'
+        if: always() && steps.owner_alert.outputs.transition == 'recovered'
         continue-on-error: true
         timeout-minutes: 1
         env:
@@ -263,7 +263,7 @@ jobs:
           PY
 
       - name: Send email alert when SMTP is configured
-        if: always() && (steps.readiness.outputs.result == 'failure' || steps.readiness.outputs.result == 'success')
+        if: always() && (steps.owner_alert.outputs.transition == 'failure_started' || steps.owner_alert.outputs.transition == 'recovered')
         continue-on-error: true
         timeout-minutes: 1
         env:
@@ -325,10 +325,10 @@ jobs:
               print("TenderHub email alert could not be delivered: " + type(exc).__name__)
               raise SystemExit(1)
           PY
-
-      - name: Notify owner through one GitHub alert issue
+      - name: Determine alert state and update one GitHub issue
         if: always() && steps.readiness.outputs.result != 'not_configured' && steps.readiness.outputs.result != ''
         uses: actions/github-script@v7
+        id: owner_alert
         env:
           CHECK_OUTCOME: ${{ steps.readiness.outputs.result }}
         with:
@@ -351,8 +351,10 @@ jobs:
               ].join("\n");
               if (existing) {
                 await github.rest.issues.update({ owner, repo, issue_number: existing.number, body });
+                core.setOutput("transition", "failure_ongoing");
               } else {
                 await github.rest.issues.create({ owner, repo, title, body });
+                core.setOutput("transition", "failure_started");
               }
             } else if (process.env.CHECK_OUTCOME === "success" && existing) {
               await github.rest.issues.createComment({
@@ -362,4 +364,7 @@ jobs:
               await github.rest.issues.update({
                 owner, repo, issue_number: existing.number, state: "closed"
               });
+              core.setOutput("transition", "recovered");
+            } else {
+              core.setOutput("transition", "steady");
             }
