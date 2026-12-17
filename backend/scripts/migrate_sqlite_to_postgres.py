@@ -143,6 +143,7 @@ def _table_schema_signature(engine: Engine, table: str) -> dict[str, Any]:
             values = tuple(re.findall(r"'((?:''|[^'])*)'", role_check.group(1)))
             if values:
                 checks.add(("allowed-values", tuple(sorted(value.replace("''", "'") for value in values))))
+    columns.sort(key=lambda column: column[0])
     return {
         "columns": tuple(columns),
         "primary_key": primary_key,
