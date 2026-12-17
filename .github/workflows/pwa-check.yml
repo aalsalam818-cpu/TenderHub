@@ -1,6 +1,14 @@
 name: Validate mobile app shell
 
 on:
+  push:
+    branches: [android-installable-pwa]
+    paths:
+      - "index.html"
+      - "manifest.webmanifest"
+      - "sw.js"
+      - "icon.svg"
+      - ".github/workflows/pwa-check.yml"
   pull_request:
     branches: [main]
     paths:
