@@ -84,6 +84,8 @@ jobs:
           Path("/tmp/tenderhub-admin.js").write_text("\n".join(scripts), encoding="utf-8")
           PY
           node --check /tmp/tenderhub-admin.js
+      - name: Build hardened API Docker image
+        run: docker build -f backend/Dockerfile -t tenderhub-api-test ./backend
       - name: Run backend tests
         working-directory: backend
         env:
