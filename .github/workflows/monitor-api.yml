@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 jobs:
   health-check:
@@ -14,6 +15,7 @@ jobs:
     timeout-minutes: 2
     steps:
       - name: Check configured production API
+        id: readiness
         env:
           HEALTHCHECK_URL: ${{ secrets.TENDERHUB_HEALTHCHECK_URL }}
         run: |
@@ -92,3 +94,41 @@ jobs:
           )
           raise SystemExit(f"Health check failed after 3 attempts: {last_error}")
           PY
+
+      - name: Notify owner through one GitHub alert issue
+        if: always() && steps.readiness.outcome != 'skipped'
+        uses: actions/github-script@v7
+        env:
+          CHECK_OUTCOME: ${{ steps.readiness.outcome }}
+        with:
+          script: |
+            const title = "TenderHub API readiness alert";
+            const { owner, repo } = context.repo;
+            const open = await github.paginate(github.rest.issues.listForRepo, {
+              owner, repo, state: "open", per_page: 100
+            });
+            const existing = open.find(item => !item.pull_request && item.title === title);
+            const runUrl = `https://github.com/${owner}/${repo}/actions/runs/${context.runId}`;
+            if (process.env.CHECK_OUTCOME === "failure") {
+              const body = [
+                "The scheduled TenderHub database-readiness check failed.",
+                "",
+                `Workflow run: ${runUrl}`,
+                "",
+                "No automatic repair was attempted. Review the run and investigate safely.",
+                "This alert is kept as one open issue to avoid creating repeated duplicate alerts."
+              ].join("\n");
+              if (existing) {
+                await github.rest.issues.update({ owner, repo, issue_number: existing.number, body });
+              } else {
+                await github.rest.issues.create({ owner, repo, title, body });
+              }
+            } else if (process.env.CHECK_OUTCOME === "success" && existing) {
+              await github.rest.issues.createComment({
+                owner, repo, issue_number: existing.number,
+                body: `The readiness check recovered. Successful run: ${runUrl}`
+              });
+              await github.rest.issues.update({
+                owner, repo, issue_number: existing.number, state: "closed"
+              });
+            }
