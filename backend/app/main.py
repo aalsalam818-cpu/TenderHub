@@ -14,6 +14,8 @@ from urllib.parse import urlsplit
 from typing import Literal
 
 import jwt
+from alembic import command
+from alembic.config import Config
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 
@@ -38,7 +40,10 @@ bearer = HTTPBearer(auto_error=False)
 # Administrative API routes use SQLAlchemy sessions against the existing
 # local SQLite file. PostgreSQL remains disabled until dual-engine route tests,
 # backup/restore checks, and the complete cutover review have passed.
-source_read_engine = create_database_engine(f"sqlite:///{DB_PATH.as_posix()}")
+configured_database_url = os.getenv("DATABASE_URL", "").strip()
+source_read_engine = create_database_engine(
+    configured_database_url or f"sqlite:///{DB_PATH.as_posix()}"
+)
 source_read_sessions = create_session_factory(source_read_engine)
 
 
@@ -122,6 +127,8 @@ def db_session():
 
 
 def initialize_database() -> None:
+    if source_read_engine.dialect.name != "sqlite":
+        raise RuntimeError("The legacy SQLite initializer cannot initialize a non-SQLite database.")
     with db_session() as db:
         db.executescript("""
         PRAGMA foreign_keys = ON;
@@ -212,9 +219,19 @@ def bootstrap_owner() -> None:
         )
 
 
+def run_schema_migrations() -> None:
+    """Apply additive Alembic migrations to the explicitly configured database."""
+    config_path = APP_DIR.parent / "alembic.ini"
+    config = Config(str(config_path))
+    command.upgrade(config, "head")
+
+
 @app.on_event("startup")
 def startup() -> None:
-    initialize_database()
+    if source_read_engine.dialect.name == "sqlite":
+        initialize_database()
+    else:
+        run_schema_migrations()
     bootstrap_owner()
 
 
