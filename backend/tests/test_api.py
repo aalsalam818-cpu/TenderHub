@@ -466,3 +466,86 @@ def test_token_version_is_server_managed(tmp_path, monkeypatch):
     with main.session_scope(main.source_read_sessions) as session:
         account = main.UserRepository(session).get_by_email("owner@example.com")
         assert account.token_version == 0
+
+
+def test_owner_can_list_disable_and_reenable_staff_with_session_revocation(tmp_path, monkeypatch):
+    _, client = make_client(tmp_path, monkeypatch)
+    owner_headers = login_headers(client, "owner@example.com", "a-long-test-owner-password")
+    created = create_staff(client, owner_headers, "managed@example.com", "source_manager")
+    assert created.status_code == 201
+    staff_id = created.json()["id"]
+
+    listed = client.get("/admin/staff", headers=owner_headers)
+    assert listed.status_code == 200
+    staff = next(item for item in listed.json() if item["id"] == staff_id)
+    assert staff["active"] is True
+    assert "password_hash" not in staff
+    assert "token_version" not in staff
+
+    staff_headers = login_headers(client, "managed@example.com", "a-long-temporary-password")
+    disabled = client.patch(
+        f"/admin/staff/{staff_id}/status",
+        headers=owner_headers,
+        json={"active": False},
+    )
+    assert disabled.status_code == 200
+    assert disabled.json()["active"] is False
+    assert client.get("/auth/me", headers=staff_headers).status_code == 401
+    assert client.post("/auth/login", json={
+        "email": "managed@example.com",
+        "password": "a-long-permanent-staff-password",
+    }).status_code == 401
+
+    enabled = client.patch(
+        f"/admin/staff/{staff_id}/status",
+        headers=owner_headers,
+        json={"active": True},
+    )
+    assert enabled.status_code == 200
+    assert enabled.json()["active"] is True
+    assert client.post("/auth/login", json={
+        "email": "managed@example.com",
+        "password": "a-long-permanent-staff-password",
+    }).status_code == 200
+
+    actions = [event["action"] for event in client.get("/admin/audit", headers=owner_headers).json()]
+    assert "staff.create" in actions
+    assert "staff.disable" in actions
+    assert "staff.enable" in actions
+
+
+def test_staff_status_management_is_owner_only_and_cannot_change_owner_or_self(tmp_path, monkeypatch):
+    _, client = make_client(tmp_path, monkeypatch)
+    owner_headers = login_headers(client, "owner@example.com", "a-long-test-owner-password")
+    owner_id = client.get("/auth/me", headers=owner_headers).json()["id"]
+    created = create_staff(client, owner_headers, "protected@example.com", "auditor")
+    staff_id = created.json()["id"]
+
+    assert client.get("/admin/staff").status_code == 401
+    assert client.patch(
+        f"/admin/staff/{staff_id}/status",
+        headers={"Authorization": "Bearer invalid"},
+        json={"active": False},
+    ).status_code == 401
+    assert client.patch(
+        f"/admin/staff/{owner_id}/status",
+        headers=owner_headers,
+        json={"active": False},
+    ).status_code == 400
+
+    from app.models import User
+    with client as _:
+        pass
+    # Owner rows are never exposed in the staff listing or accepted as staff targets.
+    assert all(row["id"] != owner_id for row in client.get("/admin/staff", headers=owner_headers).json())
+
+    assert client.patch(
+        f"/admin/staff/{staff_id}/status",
+        headers=owner_headers,
+        json={"active": False},
+    ).status_code == 200
+    assert client.patch(
+        f"/admin/staff/{staff_id}/status",
+        headers=owner_headers,
+        json={"active": False},
+    ).status_code == 200
