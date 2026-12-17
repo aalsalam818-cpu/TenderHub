@@ -25,3 +25,17 @@ def test_owner_assistant_command_normalizes_arabic_punctuation_and_whitespace():
 
     assert '.replace(/[؟?!.,،]/g,"")' in source
     assert '.replace(/\\s+/g," ")' in source
+
+
+def test_owner_in_app_notification_center_is_owner_only_and_refreshes_safely():
+    admin_page = Path(__file__).resolve().parents[2] / "admin.html"
+    source = admin_page.read_text(encoding="utf-8")
+
+    assert 'id="notificationBell"' in source
+    assert 'id="notificationCenter"' in source
+    assert 'classList.toggle("hidden",role!=="owner")' in source
+    assert 'async function loadOwnerNotifications()' in source
+    assert 'request("/admin/assistant/incidents?limit=100")' in source
+    assert 'window.setInterval(()=>{if(token&&role==="owner"&&!document.hidden)loadOwnerNotifications()},60000)' in source
+    assert 'data-notice-status="acknowledged"' in source
+    assert 'لم يتم ربط Telegram أو WhatsApp أو البريد بعد' in source
