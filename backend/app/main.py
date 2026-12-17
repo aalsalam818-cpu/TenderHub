@@ -16,7 +16,7 @@ from typing import Literal
 import jwt
 from alembic import command
 from alembic.config import Config
-from sqlalchemy import func, select
+from sqlalchemy import func, select, text
 from sqlalchemy.exc import IntegrityError
 
 from app.db_config import create_database_engine
@@ -635,6 +635,20 @@ def update_assistant_incident_status(
             )
         )
         return serialize_assistant_incident(incident)
+
+
+@app.get("/ready")
+def readiness():
+    """Verify the API process and its configured database can answer a lightweight query."""
+    try:
+        with source_read_engine.connect() as connection:
+            result = connection.execute(text("SELECT 1")).scalar_one()
+        if result != 1:
+            raise RuntimeError("Database readiness query returned an unexpected result")
+        return {"status": "ready", "checks": {"database": "ok"}}
+    except Exception:
+        # Keep connection details and driver errors out of the public health response.
+        raise HTTPException(status_code=503, detail="Service is not ready")
 
 
 @app.get("/health")
