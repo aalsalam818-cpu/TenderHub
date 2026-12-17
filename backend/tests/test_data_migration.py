@@ -93,3 +93,25 @@ def test_migration_refuses_non_empty_destination(tmp_path):
 
     with pytest.raises(RuntimeError, match="existing rows"):
         copy_database(f"sqlite:///{source}", f"sqlite:///{destination}")
+
+
+
+def test_migration_refuses_to_overwrite_existing_backup(tmp_path):
+    source = tmp_path / "source.sqlite3"
+    destination = tmp_path / "destination.sqlite3"
+    backup = tmp_path / "backup.sqlite3"
+    make_database(source)
+    Base.metadata.create_all(create_engine(f"sqlite:///{destination}"))
+    backup.write_bytes(b"keep this existing backup")
+
+    with pytest.raises(FileExistsError, match="refusing to overwrite"):
+        copy_database(
+            f"sqlite:///{source}",
+            f"sqlite:///{destination}",
+            apply=True,
+            backup_path=str(backup),
+        )
+
+    assert backup.read_bytes() == b"keep this existing backup"
+    with sqlite3.connect(destination) as connection:
+        assert connection.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 0
