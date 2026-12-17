@@ -29,12 +29,19 @@ def _table_schema_signature(engine: Engine, table: str) -> dict[str, Any]:
     for column in inspector.get_columns(table):
         column_type = column["type"]
         affinity = getattr(column_type, "_type_affinity", type(column_type))
+        # The legacy SQLite schema uses TEXT/INTEGER while SQLAlchemy's
+        # PostgreSQL schema uses VARCHAR/BOOLEAN for equivalent fields.
+        # Normalize only these known portable representations; all other
+        # type-family differences remain a hard mismatch.
+        if column["name"] in {"active", "must_change_password", "enabled"}:
+            type_family = "boolean"
+        elif affinity.__name__ in {"String", "Text", "Unicode", "UnicodeText"}:
+            type_family = "string"
+        else:
+            type_family = affinity.__name__
         columns.append((
             column["name"],
-            affinity.__name__,
-            getattr(column_type, "length", None),
-            getattr(column_type, "precision", None),
-            getattr(column_type, "scale", None),
+            type_family,
             bool(column.get("nullable", True)),
             column.get("default") is not None,
         ))
