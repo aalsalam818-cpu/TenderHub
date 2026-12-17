@@ -80,7 +80,7 @@ jobs:
                   print("TenderHub API health check passed.")
                   raise SystemExit(0)
               except Exception as exc:
-                  last_error = f"{type(exc).__name__}: {exc}"
+                  last_error = type(exc).__name__
                   if attempt < 3:
                       time.sleep(attempt * 2)
 
