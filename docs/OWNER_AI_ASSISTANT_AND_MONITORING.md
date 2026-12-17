@@ -126,3 +126,14 @@
 - فشل إرسال Telegram لا يخفي نتيجة فحص الجاهزية، ولا يوقف إنشاء بلاغ GitHub.
 - يجب أن يبدأ المالك محادثة مع بوت Telegram بنفسه ويختبر إرسال رسالة خاصة قبل اعتماد القناة. لا تُرسل بيانات سرية إلى المستودع أو Issues.
 - لا توجد حالياً قناة بريد أو WhatsApp متصلة.
+
+
+## ربط المراقبة بمركز التنبيهات داخل الموقع
+
+- أضيف endpoint داخلي POST /internal/monitoring/events يستقبل حدثين محددين فقط: readiness_failed و readiness_recovered.
+- endpoint معطّل افتراضياً؛ لا يقبل الأحداث إلا عند ضبط MONITORING_WEBHOOK_SECRET بطول لا يقل عن 32 بايت، مع مطابقة ثابتة الزمن للسر في ترويسة X-Monitoring-Secret.
+- لا يقبل endpoint عناوين URL أو أوامر إصلاح أو نصوصاً حرة. يستقبل نوع الحدث ورقم تشغيل GitHub فقط.
+- الفشل المتكرر يحدّث حادثاً مفتوحاً واحداً بدلاً من إنشاء تكرارات. حدث التعافي يغلق حادث الفشل وينشئ إشعار تعافٍ داخل سجل المالك.
+- workflow يرسل الأحداث فقط عند إعداد السرّين TENDERHUB_MONITORING_WEBHOOK_URL وTENDERHUB_MONITORING_WEBHOOK_SECRET. عنوان webhook يجب أن يكون HTTPS وينتهي بالمسار /internal/monitoring/events.
+- لتفعيل ذلك عملياً يجب نشر API على HTTPS وضبط TENDERHUB_HEALTHCHECK_URL وTENDERHUB_MONITORING_WEBHOOK_URL وTENDERHUB_MONITORING_WEBHOOK_SECRET في GitHub Actions secrets. لا توجد خدمة API منشورة أو أسرار تشغيل مؤكدة حالياً.
+- مركز التنبيهات في admin.html يقرأ السجل نفسه؛ لذلك ستظهر أحداث المراقبة فيه بعد تفعيل الخادم والأسرار. قبل ذلك لا يمكن اعتبار التنبيه داخل الموقع فعالاً.
