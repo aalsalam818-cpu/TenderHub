@@ -56,7 +56,7 @@ def test_alembic_upgrade_on_postgresql(tmp_path, monkeypatch):
                             "VALUES (:email, :password_hash, :role, true, false, :created_at)"
                         ),
                         {
-                            "email": "owner@example.test",
+                            "email": "owner@example.com",
                             "password_hash": "another-hash",
                             "role": "administrator",
                             "created_at": "2026-12-17T00:00:00+00:00",
@@ -114,14 +114,14 @@ def test_admin_api_routes_start_and_run_on_postgresql(monkeypatch):
         scoped_url = database_url + f"?options=-csearch_path%3D{schema_name}"
         monkeypatch.setenv("DATABASE_URL", scoped_url)
         monkeypatch.setenv("JWT_SECRET", "test-only-secret-that-is-long-enough")
-        monkeypatch.setenv("OWNER_EMAIL", "owner@example.test")
+        monkeypatch.setenv("OWNER_EMAIL", "owner@example.com")
         monkeypatch.setenv("OWNER_PASSWORD", "a-long-test-owner-password")
 
         from app import main
         app_module = importlib.reload(main)
         with TestClient(app_module.app) as client:
             login = client.post("/auth/login", json={
-                "email": "OWNER@EXAMPLE.TEST",
+                "email": "OWNER@EXAMPLE.COM",
                 "password": "a-long-test-owner-password",
             })
             assert login.status_code == 200
