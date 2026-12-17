@@ -34,5 +34,11 @@ def test_monitor_does_not_embed_a_production_endpoint_or_notification_secret():
     assert "https://github.com/${owner}/${repo}/actions/runs/" in text
     assert "https://example.com" not in text
     assert "SMTP" not in text
-    assert "TELEGRAM" not in text
+    assert "TENDERHUB_TELEGRAM_BOT_TOKEN" in text
+    assert "TENDERHUB_TELEGRAM_CHAT_ID" in text
+    assert "Send Telegram alert when configured" in text
+    assert "Send Telegram recovery notice when configured" in text
+    assert "Telegram alert not configured; no message was sent." in text
+    assert "continue-on-error: true" in text
+    assert "bot" + '" + token + "/sendMessage"' in text
     assert "automatic repair" in text
