@@ -3,14 +3,14 @@ from sqlalchemy import create_engine, inspect
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.models import Base, Source, TenderReviewQueue, User
+from app.models import AssistantIncident, Base, Source, TenderReviewQueue, User
 
 
 def test_admin_schema_creates_expected_tables(tmp_path):
     engine = create_engine(f"sqlite:///{(tmp_path / 'schema.sqlite3').as_posix()}")
     Base.metadata.create_all(engine)
     names = set(inspect(engine).get_table_names())
-    assert {"users", "audit_log", "sources", "tender_review_queue"} <= names
+    assert {"users", "audit_log", "sources", "tender_review_queue", "assistant_incidents"} <= names
     engine.dispose()
 
 
@@ -164,5 +164,5 @@ def test_alembic_adopts_existing_legacy_sqlite_database_without_losing_rows(tmp_
         columns = {row[1] for row in connection.execute(sa.text("PRAGMA table_info(users)"))}
         assert "must_change_password" in columns
         assert "token_version" in columns
-        assert connection.execute(sa.text("SELECT version_num FROM alembic_version")).scalar_one() == "0002_user_token_version"
+        assert connection.execute(sa.text("SELECT version_num FROM alembic_version")).scalar_one() == "0003_assistant_incidents"
     engine.dispose()
