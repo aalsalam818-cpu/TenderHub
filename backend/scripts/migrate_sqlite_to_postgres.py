@@ -256,16 +256,18 @@ def copy_database(source_url: str, destination_url: str, *, apply: bool = False,
         if destination_tables != required_tables:
             raise RuntimeError("Destination schema must contain the four data tables and the assistant incident ledger")
         destination_counts = _counts(destination_engine)
-        incident_rows = int(destination_engine.connect().scalar(
-            text("SELECT COUNT(*) FROM assistant_incidents")
-        ) or 0)
+        with destination_engine.connect() as destination_connection:
+            incident_rows = int(destination_connection.scalar(
+                text("SELECT COUNT(*) FROM assistant_incidents")
+            ) or 0)
         if any(destination_counts.values()) or incident_rows:
             raise RuntimeError("Destination contains existing rows; refusing to overwrite data")
         source_tables = set(inspect(source_engine).get_table_names())
         if "assistant_incidents" in source_tables:
-            source_incident_rows = int(source_engine.connect().scalar(
-                text("SELECT COUNT(*) FROM assistant_incidents")
-            ) or 0)
+            with source_engine.connect() as source_connection:
+                source_incident_rows = int(source_connection.scalar(
+                    text("SELECT COUNT(*) FROM assistant_incidents")
+                ) or 0)
             if source_incident_rows:
                 raise RuntimeError(
                     "SQLite source contains assistant incident history; export and review it separately before migration"
