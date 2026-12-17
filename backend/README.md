@@ -10,6 +10,7 @@ This branch includes an initial Arabic Owner web console at `/admin.html` plus t
 - Server-side Owner-only checks for staff creation, overview, and audit history.
 - Basic append-only audit events through application routes.
 - Source registry and tender review queue APIs with role checks.
+- Tender review decisions are one-time: only records still marked `pending` can be approved, rejected, or quarantined; a second decision is rejected with HTTP 409.
 - Arabic responsive admin page for login, source controls, tender review, audit view, and Owner-only staff creation.
 - Browser access is disabled unless exact HTTPS origins are configured in `ADMIN_WEB_ORIGINS`.
 
