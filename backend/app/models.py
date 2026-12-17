@@ -1,5 +1,5 @@
 """Portable SQLAlchemy schema for TenderHub's administrative data."""
-from sqlalchemy import Boolean, CheckConstraint, ForeignKey, Integer, String, Text, true, false
+from sqlalchemy import Boolean, CheckConstraint, ForeignKey, Index, Integer, String, Text, func, true, false
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -17,7 +17,7 @@ class User(Base):
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    email: Mapped[str] = mapped_column(String(320), nullable=False, unique=True)
+    email: Mapped[str] = mapped_column(String(320), nullable=False)
     password_hash: Mapped[str] = mapped_column(Text, nullable=False)
     role: Mapped[str] = mapped_column(String(32), nullable=False)
     active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True, server_default=true())
@@ -76,3 +76,7 @@ class TenderReviewQueue(Base):
     reviewer_note: Mapped[str] = mapped_column(Text, nullable=False, default="", server_default="")
     created_at: Mapped[str] = mapped_column(String(40), nullable=False)
     updated_at: Mapped[str] = mapped_column(String(40), nullable=False)
+
+
+# Match the legacy SQLite COLLATE NOCASE behavior on every supported database.
+Index("uq_users_email_lower", func.lower(User.email), unique=True)
