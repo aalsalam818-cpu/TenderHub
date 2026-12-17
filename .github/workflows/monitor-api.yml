@@ -39,6 +39,8 @@ jobs:
                   "No API was contacted; this run does not mean the service is healthy.\n"
               )
               summary.write_text(message, encoding="utf-8")
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                  output.write("result=not_configured\\n")
               print("Health check skipped: TENDERHUB_HEALTHCHECK_URL is not configured.")
               raise SystemExit(0)
 
@@ -79,6 +81,8 @@ jobs:
                       "**HEALTHY** — HTTPS /ready returned HTTP 200 and status=ready.\n",
                       encoding="utf-8",
                   )
+                  with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                      output.write("result=success\\n")
                   print("TenderHub API health check passed.")
                   raise SystemExit(0)
               except Exception as exc:
@@ -92,14 +96,16 @@ jobs:
               "Review the workflow run; no automatic repair was attempted.\n",
               encoding="utf-8",
           )
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("result=failure\\n")
           raise SystemExit(f"Health check failed after 3 attempts: {last_error}")
           PY
 
       - name: Notify owner through one GitHub alert issue
-        if: always() && steps.readiness.outcome != 'skipped'
+        if: always() && steps.readiness.outputs.result != 'not_configured' && steps.readiness.outputs.result != ''
         uses: actions/github-script@v7
         env:
-          CHECK_OUTCOME: ${{ steps.readiness.outcome }}
+          CHECK_OUTCOME: ${{ steps.readiness.outputs.result }}
         with:
           script: |
             const title = "TenderHub API readiness alert";
