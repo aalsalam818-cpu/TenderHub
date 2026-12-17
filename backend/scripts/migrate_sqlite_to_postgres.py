@@ -74,7 +74,11 @@ def _table_schema_signature(engine: Engine, table: str) -> dict[str, Any]:
             unique_constraints.add(tuple(sorted(names)))
         else:
             for expression in index.get("expressions") or ():
-                unique_expressions.add("".join(str(expression).lower().split()).replace('"', ""))
+                normalized_expression = "".join(str(expression).lower().split()).replace('"', "")
+                # PostgreSQL reflects lower(email) as lower(email::text); this
+                # implicit String cast does not change the uniqueness invariant.
+                normalized_expression = re.sub(r"::text\\b", "", normalized_expression)
+                unique_expressions.add(normalized_expression)
 
     # The legacy SQLite users.email column is UNIQUE COLLATE NOCASE. PostgreSQL
     # represents that same invariant with a unique lower(email) expression index.
@@ -96,6 +100,22 @@ def _table_schema_signature(engine: Engine, table: str) -> dict[str, Any]:
                 ]
                 if len(key_columns) == 1 and str(key_columns[0].get("coll") or "").upper() == "NOCASE":
                     unique_constraints.discard(("email",))
+                    unique_expressions.add("lower(email)")
+
+            # SQLite reflection may hide the SQL for a functional index.
+            # Read sqlite_master to recognize this exact case-insensitive email
+            # invariant without weakening checks for unrelated unique indexes.
+            expression_indexes = connection.exec_driver_sql(
+                "SELECT sql FROM sqlite_master "
+                "WHERE type = 'index' AND tbl_name = ? AND sql IS NOT NULL",
+                (table,),
+            ).mappings().all()
+            for index in expression_indexes:
+                sql = (index.get("sql") or "").lower()
+                if (
+                    re.search(r"\\bcreate\\s+unique\\s+index\\b", sql)
+                    and re.search(r'lower\\s*\\(\\s*"?email"?\\s*\\)', sql)
+                ):
                     unique_expressions.add("lower(email)")
     checks = set()
     for constraint in inspector.get_check_constraints(table):
