@@ -17,6 +17,8 @@ def test_scheduled_monitor_is_guarded_and_does_not_claim_unconfigured_health():
     assert "range(1, 4)" in text
     assert 'payload.get("status") != "ready"' in text
     assert "no automatic repair was attempted" in text
+    assert "last_error = type(exc).__name__" in text
+    assert 'last_error = f"{type(exc).__name__}: {exc}"' not in text
 
 
 def test_monitor_does_not_embed_a_production_endpoint_or_notification_secret():
