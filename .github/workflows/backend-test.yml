@@ -9,6 +9,7 @@ on:
   pull_request:
     paths:
       - "backend/**"
+      - "admin.html"
       - ".github/workflows/backend-test.yml"
   workflow_dispatch:
 permissions:
