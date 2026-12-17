@@ -1,7 +1,7 @@
 name: Backend tests
 on:
   push:
-    branches: [main, owner-admin-foundation]
+    branches: [main, owner-admin-foundation, postgres-database-foundation]
     paths:
       - "backend/**"
       - "admin.html"
