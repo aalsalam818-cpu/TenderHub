@@ -6,6 +6,7 @@ on:
       - "backend/**"
       - "admin.html"
       - ".github/workflows/backend-test.yml"
+      - ".github/workflows/monitor-api.yml"
   pull_request:
     paths:
       - "backend/**"
