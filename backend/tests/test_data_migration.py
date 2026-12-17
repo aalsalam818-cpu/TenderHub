@@ -138,3 +138,23 @@ def test_migration_rejects_same_sqlite_file_as_source_and_destination(tmp_path):
 
     with sqlite3.connect(source) as connection:
         assert connection.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 1
+
+def test_migration_refuses_backup_path_equal_to_sqlite_destination(tmp_path):
+    source = tmp_path / "source.sqlite3"
+    destination = tmp_path / "destination.sqlite3"
+    make_database(source)
+    Base.metadata.create_all(create_engine(f"sqlite:///{destination}"))
+
+    with pytest.raises(ValueError, match="Backup path must be different from the SQLite destination"):
+        copy_database(
+            f"sqlite:///{source}",
+            f"sqlite:///{destination}",
+            apply=True,
+            backup_path=str(destination),
+        )
+
+    with sqlite3.connect(destination) as connection:
+        assert connection.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 0
+    with sqlite3.connect(source) as connection:
+        assert connection.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 1
+
