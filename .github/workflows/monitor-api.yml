@@ -71,7 +71,7 @@ jobs:
                           raise RuntimeError(f"Unexpected HTTP status: {response.status}")
                       payload = json.loads(response.read(65536))
                   if payload.get("status") != "ready":
-                      raise RuntimeError("Health response did not report status=ok")
+                      raise RuntimeError("Readiness response did not report status=ready")
                   summary.write_text(
                       "## TenderHub API monitoring\n"
                       "**HEALTHY** — HTTPS /ready returned HTTP 200 and status=ready.\n",
