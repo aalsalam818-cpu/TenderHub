@@ -103,6 +103,73 @@ jobs:
           raise SystemExit(f"Health check failed after 3 attempts: {last_error}")
           PY
 
+      - name: Update owner in-app notification center when configured
+        if: always() && (steps.readiness.outputs.result == 'failure' || steps.readiness.outputs.result == 'success')
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          MONITORING_WEBHOOK_URL: ${{ secrets.TENDERHUB_MONITORING_WEBHOOK_URL }}
+          MONITORING_WEBHOOK_SECRET: ${{ secrets.TENDERHUB_MONITORING_WEBHOOK_SECRET }}
+          CHECK_OUTCOME: ${{ steps.readiness.outputs.result }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import urllib.error
+          import urllib.request
+          from urllib.parse import urlparse
+
+          url = os.environ.get("MONITORING_WEBHOOK_URL", "").strip()
+          secret = os.environ.get("MONITORING_WEBHOOK_SECRET", "").strip()
+          if not url or not secret:
+              print("In-app alert webhook not configured; no incident was sent to the site.")
+              raise SystemExit(0)
+
+          parsed = urlparse(url)
+          if (
+              parsed.scheme != "https"
+              or not parsed.hostname
+              or parsed.username
+              or parsed.password
+              or parsed.path.rstrip("/") != "/internal/monitoring/events"
+              or parsed.query
+              or parsed.fragment
+              or len(secret.encode("utf-8")) < 32
+          ):
+              print("In-app alert webhook configuration is invalid.")
+              raise SystemExit(1)
+
+          event = "readiness_failed" if os.environ["CHECK_OUTCOME"] == "failure" else "readiness_recovered"
+          payload = {"event": event, "run_id": int(os.environ["RUN_ID"])}
+          request = urllib.request.Request(
+              url,
+              data=json.dumps(payload).encode("utf-8"),
+              headers={
+                  "Content-Type": "application/json",
+                  "X-Monitoring-Secret": secret,
+                  "User-Agent": "TenderHub-Monitor/1.0",
+              },
+              method="POST",
+          )
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+
+          opener = urllib.request.build_opener(NoRedirect)
+          try:
+              with opener.open(request, timeout=10) as response:
+                  result = json.loads(response.read(65536))
+              if response.status != 200 or result.get("status") not in {
+                  "recorded", "recovered", "no_open_incident"
+              }:
+                  raise RuntimeError("In-app alert webhook rejected the event")
+              print("Owner in-app notification center updated.")
+          except Exception as exc:
+              print("In-app alert webhook could not be updated: " + type(exc).__name__)
+              raise SystemExit(1)
+          PY
+
       - name: Send Telegram alert when configured
         if: always() && steps.readiness.outputs.result == 'failure'
         continue-on-error: true
