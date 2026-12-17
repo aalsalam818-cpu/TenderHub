@@ -33,7 +33,16 @@ def test_monitor_does_not_embed_a_production_endpoint_or_notification_secret():
 
     assert "https://github.com/${owner}/${repo}/actions/runs/" in text
     assert "https://example.com" not in text
-    assert "SMTP" not in text
+    assert "TENDERHUB_SMTP_HOST" in text
+    assert "TENDERHUB_SMTP_PORT" in text
+    assert "TENDERHUB_SMTP_USERNAME" in text
+    assert "TENDERHUB_SMTP_PASSWORD" in text
+    assert "TENDERHUB_ALERT_EMAIL_TO" in text
+    assert "TENDERHUB_ALERT_EMAIL_FROM" in text
+    assert "Send email alert when SMTP is configured" in text
+    assert "Email alert not configured; no email was sent." in text
+    assert "SMTP_SSL" in text
+    assert "starttls" in text
     assert "TENDERHUB_MONITORING_WEBHOOK_URL" in text
     assert "TENDERHUB_MONITORING_WEBHOOK_SECRET" in text
     assert "Update owner in-app notification center when configured" in text
