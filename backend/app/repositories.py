@@ -27,6 +27,13 @@ class UserRepository:
         self.session.flush()
         return user
 
+    def counts(self) -> tuple[int, int]:
+        total = self.session.scalar(select(func.count()).select_from(User)) or 0
+        active_staff = self.session.scalar(
+            select(func.count()).select_from(User).where(User.role != "owner", User.active.is_(True))
+        ) or 0
+        return int(total), int(active_staff)
+
 
 class AuditLogRepository:
     def __init__(self, session: Session) -> None:
