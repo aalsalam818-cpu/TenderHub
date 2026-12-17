@@ -189,6 +189,8 @@ def initialize_database() -> None:
         user_columns = {row[1] for row in db.execute("PRAGMA table_info(users)").fetchall()}
         if "must_change_password" not in user_columns:
             db.execute("ALTER TABLE users ADD COLUMN must_change_password INTEGER NOT NULL DEFAULT 0")
+        if "token_version" not in user_columns:
+            db.execute("ALTER TABLE users ADD COLUMN token_version INTEGER NOT NULL DEFAULT 0")
 
 
 def utc_now() -> str:
@@ -274,6 +276,8 @@ def get_current_user(credentials: HTTPAuthorizationCredentials | None = Depends(
         user = UserRepository(session).get_by_id(user_id)
         if user is None or not user.active:
             raise HTTPException(status_code=401, detail="Account unavailable")
+        if payload.get("ver") != int(user.token_version):
+            raise HTTPException(status_code=401, detail="Session revoked; please sign in again")
         return {
             "id": user.id,
             "email": user.email,
@@ -480,7 +484,7 @@ def login(body: LoginRequest):
         if user is None or not user.active or not password_hash.verify(body.password, user.password_hash):
             raise HTTPException(status_code=401, detail="Email or password is incorrect")
         token = jwt.encode(
-            {"sub": str(user.id), "iat": now, "exp": now + timedelta(minutes=TOKEN_MINUTES)},
+            {"sub": str(user.id), "ver": int(user.token_version), "iat": now, "exp": now + timedelta(minutes=TOKEN_MINUTES)},
             JWT_SECRET, algorithm=JWT_ALGORITHM,
         )
         AuditLogRepository(session).add(
@@ -512,6 +516,7 @@ def change_password(body: PasswordChangeRequest, user=Depends(get_current_user))
             raise HTTPException(status_code=401, detail="Current password is incorrect")
         account.password_hash = password_hash.hash(body.new_password)
         account.must_change_password = False
+        account.token_version += 1
         AuditLogRepository(session).add(
             AuditLog(actor_id=account.id, action="auth.password_change", target="account",
                      outcome="success", created_at=utc_now())
