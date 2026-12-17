@@ -55,7 +55,7 @@ jobs:
               or parsed.fragment
           ):
               with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-                  output.write("result=failure\\n")
+                  output.write("result=failure\n")
               raise SystemExit(
                   "Invalid health URL. Configure an HTTPS URL ending exactly in /ready."
               )
