@@ -22,7 +22,7 @@ from sqlalchemy.exc import IntegrityError
 from app.db_config import create_database_engine
 from app.db_session import create_session_factory, session_scope
 from app.repositories import AuditLogRepository, SourceRepository, TenderReviewRepository, UserRepository
-from app.models import AuditLog, Source, TenderReviewQueue, User
+from app.models import AssistantIncident, AuditLog, Source, TenderReviewQueue, User
 from fastapi import Depends, FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -340,6 +340,18 @@ class TenderReviewRequest(BaseModel):
     reviewer_note: str = Field(default="", max_length=2000)
 
 
+class AssistantIncidentCreateRequest(BaseModel):
+    severity: Literal["info", "warning", "critical"]
+    title: str = Field(min_length=3, max_length=200)
+    summary: str = Field(min_length=3, max_length=3000)
+    suggested_action: str = Field(default="", max_length=3000)
+    approval_required: bool = True
+
+
+class AssistantIncidentStatusRequest(BaseModel):
+    status: Literal["acknowledged", "resolved"]
+
+
 @app.get("/admin/sources")
 def list_sources(user=Depends(require_permission("sources:manage"))):
     with session_scope(source_read_sessions) as session:
@@ -527,6 +539,89 @@ def owner_assistant_diagnostics(owner=Depends(require_owner)):
     except Exception:
         # Do not leak connection strings, SQL, credentials, or internal exception details.
         raise HTTPException(status_code=503, detail="Diagnostics could not complete; check service logs")
+
+
+def serialize_assistant_incident(incident):
+    return {
+        "id": incident.id,
+        "severity": incident.severity,
+        "status": incident.status,
+        "title": incident.title,
+        "summary": incident.summary,
+        "suggested_action": incident.suggested_action,
+        "approval_required": bool(incident.approval_required),
+        "created_by": incident.created_by,
+        "created_at": incident.created_at,
+        "updated_at": incident.updated_at,
+        "execution_performed": False,
+    }
+
+
+@app.get("/admin/assistant/incidents")
+def list_assistant_incidents(limit: int = 50, owner=Depends(require_owner)):
+    if limit < 1 or limit > 200:
+        raise HTTPException(status_code=422, detail="Limit must be between 1 and 200")
+    with session_scope(source_read_sessions) as session:
+        rows = session.scalars(
+            select(AssistantIncident).order_by(AssistantIncident.id.desc()).limit(limit)
+        ).all()
+        return [serialize_assistant_incident(row) for row in rows]
+
+
+@app.post("/admin/assistant/incidents", status_code=201)
+def create_assistant_incident(body: AssistantIncidentCreateRequest, owner=Depends(require_owner)):
+    now = utc_now()
+    with session_scope(source_read_sessions) as session:
+        incident = AssistantIncident(
+            severity=body.severity,
+            status="open",
+            title=body.title,
+            summary=body.summary,
+            suggested_action=body.suggested_action,
+            approval_required=body.approval_required,
+            created_by=owner["id"],
+            created_at=now,
+            updated_at=now,
+        )
+        session.add(incident)
+        session.flush()
+        AuditLogRepository(session).add(
+            AuditLog(
+                actor_id=owner["id"],
+                action="assistant.incident.create",
+                target=f"assistant_incident:{incident.id}",
+                outcome="success",
+                created_at=now,
+            )
+        )
+        return serialize_assistant_incident(incident)
+
+
+@app.patch("/admin/assistant/incidents/{incident_id}")
+def update_assistant_incident_status(
+    incident_id: int,
+    body: AssistantIncidentStatusRequest,
+    owner=Depends(require_owner),
+):
+    now = utc_now()
+    with session_scope(source_read_sessions) as session:
+        incident = session.get(AssistantIncident, incident_id)
+        if incident is None:
+            raise HTTPException(status_code=404, detail="Incident not found")
+        if incident.status == "resolved":
+            raise HTTPException(status_code=409, detail="Resolved incidents are immutable")
+        incident.status = body.status
+        incident.updated_at = now
+        AuditLogRepository(session).add(
+            AuditLog(
+                actor_id=owner["id"],
+                action=f"assistant.incident.{body.status}",
+                target=f"assistant_incident:{incident.id}",
+                outcome="success",
+                created_at=now,
+            )
+        )
+        return serialize_assistant_incident(incident)
 
 
 @app.get("/health")
