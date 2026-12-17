@@ -35,9 +35,9 @@ TOKEN_MINUTES = int(os.getenv("TOKEN_MINUTES", "30"))
 password_hash = PasswordHash.recommended()
 bearer = HTTPBearer(auto_error=False)
 
-# Stage one: ORM-backed read-only source listing still targets the existing
-# SQLite file. PostgreSQL remains disabled until all routes and migrations
-# have been switched and verified together.
+# Administrative API routes use SQLAlchemy sessions against the existing
+# local SQLite file. PostgreSQL remains disabled until dual-engine route tests,
+# backup/restore checks, and the complete cutover review have passed.
 source_read_engine = create_database_engine(f"sqlite:///{DB_PATH.as_posix()}")
 source_read_sessions = create_session_factory(source_read_engine)
 
