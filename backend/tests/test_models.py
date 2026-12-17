@@ -1,3 +1,4 @@
+import sqlalchemy as sa
 from sqlalchemy import create_engine, inspect
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
