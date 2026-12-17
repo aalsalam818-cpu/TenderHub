@@ -391,7 +391,7 @@ def login(body: LoginRequest):
         raise HTTPException(status_code=503, detail="Authentication is not configured")
     with db_session() as db:
         user = db.execute(
-            "SELECT id,email,password_hash,role,active FROM users WHERE email=? COLLATE NOCASE",
+            "SELECT id,email,password_hash,role,active,must_change_password FROM users WHERE email=? COLLATE NOCASE",
             (str(body.email),),
         ).fetchone()
     if not user or not user["active"] or not password_hash.verify(body.password, user["password_hash"]):
