@@ -260,8 +260,19 @@ def test_admin_api_routes_start_and_run_on_postgresql(monkeypatch):
             assert diagnostic_data["status"] == "ok"
             assert diagnostic_data["mode"] == "read_only"
             assert diagnostic_data["database"] == {"engine": "postgresql", "reachable": True}
-            assert diagnostic_data["sources"] == {"total": 0, "enabled": 0}
+            assert diagnostic_data["sources"] == {
+                "total": 0,
+                "enabled": 0,
+                "by_reliability": {},
+            }
             assert diagnostic_data["tenders"]["total"] == 0
+            assert diagnostic_data["tenders"]["pending_review"] == 0
+            assert diagnostic_data["tenders"]["by_status"] == {}
+            assert diagnostic_data["checks"] == [
+                {"name": "database_connection", "status": "ok"},
+                {"name": "source_inventory", "status": "ok"},
+                {"name": "tender_review_queue", "status": "ok"},
+            ]
             assert diagnostic_data["automation"] == {
                 "monitoring_active": False,
                 "automatic_repairs_active": False,
