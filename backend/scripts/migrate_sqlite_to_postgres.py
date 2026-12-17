@@ -22,6 +22,58 @@ def _table_columns(engine: Engine, table: str) -> list[str]:
     return [column["name"] for column in inspect(engine).get_columns(table)]
 
 
+def _table_schema_signature(engine: Engine, table: str) -> dict[str, Any]:
+    """Describe structural schema, not just column names, across SQLite/PostgreSQL."""
+    inspector = inspect(engine)
+    columns = []
+    for column in inspector.get_columns(table):
+        column_type = column["type"]
+        affinity = getattr(column_type, "_type_affinity", type(column_type))
+        columns.append((
+            column["name"],
+            affinity.__name__,
+            getattr(column_type, "length", None),
+            getattr(column_type, "precision", None),
+            getattr(column_type, "scale", None),
+            bool(column.get("nullable", True)),
+            column.get("default") is not None,
+        ))
+
+    primary_key = tuple(inspector.get_pk_constraint(table).get("constrained_columns") or ())
+    foreign_keys = tuple(sorted(
+        (
+            tuple(fk.get("constrained_columns") or ()),
+            fk.get("referred_table"),
+            tuple(fk.get("referred_columns") or ()),
+            (fk.get("options") or {}).get("ondelete"),
+            (fk.get("options") or {}).get("onupdate"),
+        )
+        for fk in inspector.get_foreign_keys(table)
+    ))
+    unique_constraints = {
+        tuple(sorted(constraint.get("column_names") or ()))
+        for constraint in inspector.get_unique_constraints(table)
+        if constraint.get("column_names")
+    }
+    unique_constraints.update(
+        tuple(sorted(index.get("column_names") or ()))
+        for index in inspector.get_indexes(table)
+        if index.get("unique") and index.get("column_names")
+    )
+    checks = set()
+    for constraint in inspector.get_check_constraints(table):
+        sql = constraint.get("sqltext") or ""
+        normalized = "".join(sql.lower().split()).replace('"', "").replace("`", "")
+        checks.add(normalized)
+    return {
+        "columns": tuple(columns),
+        "primary_key": primary_key,
+        "foreign_keys": foreign_keys,
+        "unique_constraints": tuple(sorted(unique_constraints)),
+        "checks": tuple(sorted(checks)),
+    }
+
+
 def _validate_sqlite_foreign_keys(engine: Engine, label: str) -> None:
     if engine.dialect.name != "sqlite":
         return
@@ -128,8 +180,11 @@ def copy_database(source_url: str, destination_url: str, *, apply: bool = False,
             raise RuntimeError("Destination contains existing rows; refusing to overwrite data")
 
         for table in TABLE_ORDER:
-            if _table_columns(source_engine, table) != _table_columns(destination_engine, table):
-                raise RuntimeError(f"Schema mismatch for table {table}; no data was copied")
+            if _table_schema_signature(source_engine, table) != _table_schema_signature(destination_engine, table):
+                raise RuntimeError(
+                    f"Schema mismatch for table {table} (columns, types, nullability, "
+                    "defaults, keys, or constraints); no data was copied"
+                )
 
         if not apply:
             return {"mode": "dry-run", "source_counts": source_counts,
