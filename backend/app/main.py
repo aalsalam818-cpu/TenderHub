@@ -14,6 +14,7 @@ from urllib.parse import urlsplit
 from typing import Literal
 
 import jwt
+from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 
 from app.db_config import create_database_engine
@@ -488,21 +489,28 @@ def change_password(body: PasswordChangeRequest, user=Depends(get_current_user))
 
 @app.post("/admin/staff", status_code=201)
 def create_staff(body: StaffCreateRequest, owner=Depends(require_owner)):
-    with db_session() as db:
-        try:
-            cursor = db.execute(
-                "INSERT INTO users(email,password_hash,role,active,must_change_password,created_at) VALUES(?,?,?,?,?,?)",
-                (str(body.email).lower(), password_hash.hash(body.temporary_password),
-                 body.role, 1, 1, utc_now()),
+    email = str(body.email).strip().lower()
+    now = utc_now()
+    try:
+        with session_scope(source_read_sessions) as session:
+            staff = UserRepository(session).add(
+                User(
+                    email=email,
+                    password_hash=password_hash.hash(body.temporary_password),
+                    role=body.role,
+                    active=True,
+                    must_change_password=True,
+                    created_at=now,
+                )
             )
-        except sqlite3.IntegrityError:
-            raise HTTPException(status_code=409, detail="This email already has an account")
-        staff_id = cursor.lastrowid
-        db.execute(
-            "INSERT INTO audit_log(actor_id,action,target,outcome,created_at) VALUES(?,?,?,?,?)",
-            (owner["id"], "staff.create", f"user:{staff_id}", "success", utc_now()),
-        )
-    return {"id": staff_id, "email": str(body.email).lower(), "role": body.role}
+            AuditLogRepository(session).add(
+                AuditLog(actor_id=owner["id"], action="staff.create",
+                         target=f"user:{staff.id}", outcome="success", created_at=now)
+            )
+            result = {"id": staff.id, "email": staff.email, "role": staff.role}
+    except IntegrityError:
+        raise HTTPException(status_code=409, detail="This email already has an account")
+    return result
 
 
 @app.get("/admin/audit")
@@ -514,8 +522,7 @@ def read_audit(limit: int = 100, user=Depends(require_permission("audit:read")))
 
 @app.get("/admin/overview")
 def owner_overview(user=Depends(require_permission("dashboard:read"))):
-    with db_session() as db:
-        users = db.execute("SELECT COUNT(*) FROM users").fetchone()[0]
-        staff = db.execute("SELECT COUNT(*) FROM users WHERE role!='owner' AND active=1").fetchone()[0]
-        events = db.execute("SELECT COUNT(*) FROM audit_log").fetchone()[0]
-    return {"users": users, "active_staff": staff, "audit_events": events}
+    with session_scope(source_read_sessions) as session:
+        users, staff = UserRepository(session).counts()
+        events = session.scalar(select(func.count()).select_from(AuditLog)) or 0
+    return {"users": users, "active_staff": staff, "audit_events": int(events)}
