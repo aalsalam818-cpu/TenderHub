@@ -187,10 +187,16 @@ def copy_database(source_url: str, destination_url: str, *, apply: bool = False,
             raise RuntimeError("Destination contains existing rows; refusing to overwrite data")
 
         for table in TABLE_ORDER:
-            if _table_schema_signature(source_engine, table) != _table_schema_signature(destination_engine, table):
+            source_signature = _table_schema_signature(source_engine, table)
+            destination_signature = _table_schema_signature(destination_engine, table)
+            if source_signature != destination_signature:
+                differences = [
+                    key for key in source_signature
+                    if source_signature[key] != destination_signature[key]
+                ]
                 raise RuntimeError(
-                    f"Schema mismatch for table {table} (columns, types, nullability, "
-                    "defaults, keys, or constraints); no data was copied"
+                    f"Schema mismatch for table {table} in: {', '.join(differences)}; "
+                    "no data was copied"
                 )
 
         if not apply:
