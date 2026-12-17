@@ -91,5 +91,5 @@ def test_migration_refuses_non_empty_destination(tmp_path):
     make_database(source)
     make_database(destination)
 
-    with pytest.raises(RuntimeError, match="not empty"):
+    with pytest.raises(RuntimeError, match="existing rows"):
         copy_database(f"sqlite:///{source}", f"sqlite:///{destination}")
