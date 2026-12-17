@@ -43,8 +43,27 @@ class SourceRepository:
         statement = select(Source).where(Source.enabled.is_(True)).order_by(Source.name)
         return list(self.session.scalars(statement).all())
 
+    def get_by_id(self, source_id: int) -> Source | None:
+        return self.session.get(Source, source_id)
+
+    def list_all(self) -> list[Source]:
+        statement = select(Source).order_by(Source.id.desc())
+        return list(self.session.scalars(statement).all())
+
     def add(self, source: Source) -> Source:
         self.session.add(source)
+        self.session.flush()
+        return source
+
+    def update_fields(self, source_id: int, changes: dict[str, object]) -> Source | None:
+        allowed = {"name", "country", "url", "enabled", "reliability", "updated_at"}
+        if not changes or not set(changes).issubset(allowed):
+            raise ValueError("changes contain no fields or unsupported source fields")
+        source = self.session.get(Source, source_id)
+        if source is None:
+            return None
+        for field, value in changes.items():
+            setattr(source, field, value)
         self.session.flush()
         return source
 
