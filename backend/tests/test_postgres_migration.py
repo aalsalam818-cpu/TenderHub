@@ -317,6 +317,58 @@ def test_admin_api_routes_start_and_run_on_postgresql(monkeypatch):
                 "temporary_password": "another-long-temporary-password",
                 "role": "support",
             }).status_code == 403
+
+            # Owner-only staff lifecycle management must also work on PostgreSQL.
+            staff_id = created_staff.json()["id"]
+            listed_staff = client.get("/admin/staff", headers=headers)
+            assert listed_staff.status_code == 200
+            staff_record = next(item for item in listed_staff.json() if item["id"] == staff_id)
+            assert staff_record["active"] is True
+            assert "password_hash" not in staff_record
+            assert "token_version" not in staff_record
+
+            assert client.get("/admin/staff", headers=staff_headers).status_code == 403
+            self_id = client.get("/auth/me", headers=headers).json()["id"]
+            assert client.patch(
+                f"/admin/staff/{self_id}/status",
+                headers=headers,
+                json={"active": False},
+            ).status_code == 400
+
+            disabled = client.patch(
+                f"/admin/staff/{staff_id}/status",
+                headers=headers,
+                json={"active": False},
+            )
+            assert disabled.status_code == 200
+            assert disabled.json()["active"] is False
+            assert client.get("/auth/me", headers=staff_headers).status_code == 401
+            assert client.post("/auth/login", json={
+                "email": "reviewer@example.com",
+                "password": "a-long-permanent-staff-password",
+            }).status_code == 401
+
+            enabled = client.patch(
+                f"/admin/staff/{staff_id}/status",
+                headers=headers,
+                json={"active": True},
+            )
+            assert enabled.status_code == 200
+            assert enabled.json()["active"] is True
+            # Re-enabling the account does not revive any token issued before disable.
+            assert client.get("/auth/me", headers=staff_headers).status_code == 401
+            fresh_staff_login = client.post("/auth/login", json={
+                "email": "reviewer@example.com",
+                "password": "a-long-permanent-staff-password",
+            })
+            assert fresh_staff_login.status_code == 200
+
+            final_actions = [
+                event["action"] for event in client.get("/admin/audit", headers=headers).json()
+            ]
+            assert "staff.create" in final_actions
+            assert "staff.disable" in final_actions
+            assert "staff.enable" in final_actions
     finally:
         if app_module is not None:
             app_module.source_read_engine.dispose()
