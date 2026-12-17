@@ -1,0 +1,122 @@
+"""Conservative, explicit SQLite -> PostgreSQL data copy utility.
+
+Default mode is dry-run. A real copy requires --apply and --backup.
+It never deletes or modifies the SQLite source and refuses a non-empty
+PostgreSQL destination. Schema differences are a hard error.
+"""
+from __future__ import annotations
+
+import argparse
+import sqlite3
+from pathlib import Path
+from typing import Any
+
+from sqlalchemy import create_engine, inspect, text
+from sqlalchemy.engine import Engine
+
+TABLE_ORDER = ("users", "sources", "audit_log", "tender_review_queue")
+
+
+def _table_columns(engine: Engine, table: str) -> list[str]:
+    return [column["name"] for column in inspect(engine).get_columns(table)]
+
+
+def _counts(engine: Engine) -> dict[str, int]:
+    inspector = inspect(engine)
+    present = set(inspector.get_table_names())
+    missing = set(TABLE_ORDER) - present
+    if missing:
+        raise RuntimeError(f"Database is missing required tables: {', '.join(sorted(missing))}")
+    with engine.connect() as connection:
+        return {
+            table: int(connection.scalar(text(f'SELECT COUNT(*) FROM "{table}"')) or 0)
+            for table in TABLE_ORDER
+        }
+
+
+def _backup_sqlite(source_path: Path, backup_path: Path) -> None:
+    if not source_path.is_file():
+        raise FileNotFoundError(f"SQLite source database not found: {source_path}")
+    if backup_path.exists():
+        raise FileExistsError(f"Backup already exists; refusing to overwrite: {backup_path}")
+    backup_path.parent.mkdir(parents=True, exist_ok=True)
+    source = sqlite3.connect(str(source_path))
+    target = sqlite3.connect(str(backup_path))
+    try:
+        source.backup(target)
+    finally:
+        target.close()
+        source.close()
+
+
+def copy_database(source_url: str, destination_url: str, *, apply: bool = False,
+                  backup_path: str | None = None) -> dict[str, Any]:
+    if not source_url.startswith("sqlite:///"):
+        raise ValueError("Source must be a local SQLite database URL")
+    if not destination_url.startswith(("postgresql://", "postgresql+psycopg://", "sqlite:///")):
+        raise ValueError("Destination must be PostgreSQL (SQLite is allowed only for isolated tests)")
+    source_path = Path(source_url.removeprefix("sqlite:///")).expanduser().resolve()
+    source_engine = create_engine(source_url)
+    destination_engine = create_engine(destination_url)
+    try:
+        source_counts = _counts(source_engine)
+        destination_inspector = inspect(destination_engine)
+        destination_tables = set(destination_inspector.get_table_names()) - {"alembic_version"}
+        if destination_tables:
+            raise RuntimeError("Destination is not empty; refusing to overwrite existing data")
+
+        for table in TABLE_ORDER:
+            if _table_columns(source_engine, table) != _table_columns(destination_engine, table):
+                raise RuntimeError(f"Schema mismatch for table {table}; no data was copied")
+
+        if not apply:
+            return {"mode": "dry-run", "source_counts": source_counts,
+                    "destination_empty": True, "copied": False}
+
+        if not backup_path:
+            raise ValueError("--backup is required with --apply")
+        _backup_sqlite(source_path, Path(backup_path).expanduser().resolve())
+
+        copied: dict[str, int] = {}
+        with destination_engine.begin() as destination:
+            with source_engine.connect() as source:
+                for table in TABLE_ORDER:
+                    rows = source.execute(text(f'SELECT * FROM "{table}"')).mappings().all()
+                    if rows:
+                        destination.execute(
+                            text(
+                                f'INSERT INTO "{table}" ({", ".join(chr(34) + name + chr(34) for name in _table_columns(source_engine, table))}) '
+                                f'VALUES ({", ".join(":" + name for name in _table_columns(source_engine, table))})'
+                            ),
+                            [dict(row) for row in rows],
+                        )
+                    copied[table] = len(rows)
+            actual = {
+                table: int(destination.scalar(text(f'SELECT COUNT(*) FROM "{table}"')) or 0)
+                for table in TABLE_ORDER
+            }
+            if actual != source_counts or copied != source_counts:
+                raise RuntimeError("Post-copy row-count verification failed; transaction rolled back")
+        return {"mode": "apply", "source_counts": source_counts,
+                "copied_counts": copied, "destination_counts": copied,
+                "backup_path": str(Path(backup_path).expanduser().resolve()),
+                "copied": True}
+    finally:
+        source_engine.dispose()
+        destination_engine.dispose()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", required=True, help="SQLite URL, e.g. sqlite:////path/db.sqlite3")
+    parser.add_argument("--destination", required=True, help="PostgreSQL URL")
+    parser.add_argument("--apply", action="store_true", help="Perform copy; default is dry-run")
+    parser.add_argument("--backup", help="New backup file path; required with --apply")
+    args = parser.parse_args()
+    result = copy_database(args.source, args.destination, apply=args.apply, backup_path=args.backup)
+    for key, value in result.items():
+        print(f"{key}: {value}")
+
+
+if __name__ == "__main__":
+    main()
