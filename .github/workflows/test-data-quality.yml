@@ -1,0 +1,41 @@
+name: Test tender data quality
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/fetch_ted.py"
+      - "scripts/test_data_quality.py"
+      - ".github/workflows/test-data-quality.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/fetch_ted.py"
+      - "scripts/test_data_quality.py"
+      - ".github/workflows/test-data-quality.yml"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch repository using SHA-256 Git object format
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_REF: ${{ github.head_ref }}
+          REF_NAME: ${{ github.ref_name }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if [ "${EVENT_NAME}" = "pull_request" ]; then
+            TARGET_REF="${HEAD_REF}"
+          else
+            TARGET_REF="${REF_NAME}"
+          fi
+          git -c protocol.version=2 fetch --no-tags --depth=1 origin "refs/heads/${TARGET_REF}"
+          git checkout -B "${TARGET_REF}" FETCH_HEAD
+      - name: Compile tender source and unit test
+        run: |
+          python3 -m py_compile scripts/fetch_ted.py scripts/test_data_quality.py
+          python3 scripts/test_data_quality.py
