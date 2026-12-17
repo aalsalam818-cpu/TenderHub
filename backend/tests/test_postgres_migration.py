@@ -255,7 +255,7 @@ def test_admin_api_routes_start_and_run_on_postgresql(monkeypatch):
 
             readiness = client.get("/ready")
             assert readiness.status_code == 200
-            assert readiness.json() == {"status": "ready", "checks": {"database": "ok"}}
+            assert readiness.json() == {"status": "ready", "checks": {"database": "ok", "authentication": "configured"}}
 
             # Owner diagnostics must run against this isolated PostgreSQL schema.
             diagnostics = client.get("/admin/assistant/diagnostics", headers=headers)
