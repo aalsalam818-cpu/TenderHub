@@ -257,6 +257,10 @@ class StaffCreateRequest(BaseModel):
     role: StaffRole
 
 
+class StaffStatusRequest(BaseModel):
+    active: bool
+
+
 class PasswordChangeRequest(BaseModel):
     current_password: str = Field(min_length=1, max_length=256)
     new_password: str = Field(min_length=14, max_length=256)
@@ -524,6 +528,19 @@ def change_password(body: PasswordChangeRequest, user=Depends(get_current_user))
     return {"status": "password_changed", "must_change_password": False}
 
 
+@app.get("/admin/staff")
+def list_staff(owner=Depends(require_owner)):
+    with session_scope(source_read_sessions) as session:
+        rows = session.scalars(
+            select(User).where(User.role != "owner").order_by(User.id.desc())
+        ).all()
+        return [
+            {"id": row.id, "email": row.email, "role": row.role,
+             "active": bool(row.active), "created_at": row.created_at}
+            for row in rows
+        ]
+
+
 @app.post("/admin/staff", status_code=201)
 def create_staff(body: StaffCreateRequest, owner=Depends(require_owner)):
     email = str(body.email).strip().lower()
@@ -547,6 +564,37 @@ def create_staff(body: StaffCreateRequest, owner=Depends(require_owner)):
             result = {"id": staff.id, "email": staff.email, "role": staff.role}
     except IntegrityError:
         raise HTTPException(status_code=409, detail="This email already has an account")
+    return result
+
+
+@app.patch("/admin/staff/{staff_id}/status")
+def update_staff_status(staff_id: int, body: StaffStatusRequest,
+                        owner=Depends(require_owner)):
+    if staff_id == owner["id"]:
+        raise HTTPException(status_code=400, detail="You cannot change your own account status")
+    now = utc_now()
+    with session_scope(source_read_sessions) as session:
+        staff = UserRepository(session).get_by_id(staff_id)
+        if staff is None:
+            raise HTTPException(status_code=404, detail="Staff account not found")
+        if staff.role == "owner":
+            raise HTTPException(status_code=403, detail="Owner accounts cannot be changed here")
+        if bool(staff.active) != body.active:
+            staff.active = body.active
+            staff.token_version += 1
+            AuditLogRepository(session).add(
+                AuditLog(
+                    actor_id=owner["id"],
+                    action="staff.enable" if body.active else "staff.disable",
+                    target=f"user:{staff_id}",
+                    outcome="success",
+                    created_at=now,
+                )
+            )
+        result = {
+            "id": staff.id, "email": staff.email, "role": staff.role,
+            "active": bool(staff.active), "created_at": staff.created_at,
+        }
     return result
 
 
