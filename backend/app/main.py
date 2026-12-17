@@ -14,6 +14,11 @@ from urllib.parse import urlsplit
 from typing import Literal
 
 import jwt
+from sqlalchemy.orm import Session
+
+from app.db_config import create_database_engine
+from app.db_session import create_session_factory, session_scope
+from app.repositories import SourceRepository
 from fastapi import Depends, FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -27,6 +32,25 @@ JWT_ALGORITHM = "HS256"
 TOKEN_MINUTES = int(os.getenv("TOKEN_MINUTES", "30"))
 password_hash = PasswordHash.recommended()
 bearer = HTTPBearer(auto_error=False)
+
+# Stage one: ORM-backed read-only source listing still targets the existing
+# SQLite file. PostgreSQL remains disabled until all routes and migrations
+# have been switched and verified together.
+source_read_engine = create_database_engine(f"sqlite:///{DB_PATH.as_posix()}")
+source_read_sessions = create_session_factory(source_read_engine)
+
+
+def serialize_source(source):
+    return {
+        "id": source.id,
+        "name": source.name,
+        "country": source.country,
+        "url": source.url,
+        "enabled": int(source.enabled),
+        "reliability": source.reliability,
+        "created_at": source.created_at,
+        "updated_at": source.updated_at,
+    }
 
 StaffRole = Literal["administrator", "source_manager", "tender_reviewer", "support", "auditor"]
 ROLE_PERMISSIONS = {
@@ -255,9 +279,9 @@ class TenderReviewRequest(BaseModel):
 
 @app.get("/admin/sources")
 def list_sources(user=Depends(require_permission("sources:manage"))):
-    with db_session() as db:
-        rows = db.execute("SELECT * FROM sources ORDER BY id DESC").fetchall()
-    return [dict(row) for row in rows]
+    with session_scope(source_read_sessions) as session:
+        rows = SourceRepository(session).list_all()
+        return [serialize_source(row) for row in rows]
 
 
 @app.post("/admin/sources", status_code=201)
