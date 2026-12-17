@@ -285,7 +285,7 @@ def test_admin_api_routes_start_and_run_on_postgresql(monkeypatch):
                 "title": "PostgreSQL incident test",
                 "summary": "Integration test for durable owner incident records.",
                 "suggested_action": "Inspect database service health before any repair.",
-                "approval_required": True,
+                "approval_required": False,
             })
             assert incident.status_code == 201
             incident_id = incident.json()["id"]
