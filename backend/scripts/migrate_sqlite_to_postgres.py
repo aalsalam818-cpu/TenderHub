@@ -7,6 +7,7 @@ PostgreSQL destination. Schema differences are a hard error.
 from __future__ import annotations
 
 import argparse
+import os
 import sqlite3
 from pathlib import Path
 from typing import Any
@@ -44,11 +45,15 @@ def _backup_sqlite(source_path: Path, backup_path: Path) -> None:
     target = None
     backup_created = False
     try:
+        # Create the backup path exclusively so a race cannot overwrite a
+        # file created after the existence check. Restrict permissions.
+        descriptor = os.open(backup_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+        os.close(descriptor)
+        backup_created = True
         source_check = source.execute("PRAGMA integrity_check").fetchone()
         if not source_check or source_check[0] != "ok":
             raise RuntimeError("SQLite source failed integrity_check; backup was not created")
         target = sqlite3.connect(str(backup_path))
-        backup_created = True
         source.backup(target)
         target_check = target.execute("PRAGMA integrity_check").fetchone()
         if not target_check or target_check[0] != "ok":
@@ -82,8 +87,16 @@ def copy_database(source_url: str, destination_url: str, *, apply: bool = False,
     if not destination_url.startswith(("postgresql://", "postgresql+psycopg://", "sqlite:///")):
         raise ValueError("Destination must be PostgreSQL (SQLite is allowed only for isolated tests)")
     source_path = Path(source_url.removeprefix("sqlite:///")).expanduser().resolve()
+    if not source_path.is_file():
+        raise FileNotFoundError(f"SQLite source database not found: {source_path}")
     if backup_path and Path(backup_path).expanduser().resolve() == source_path:
         raise ValueError("Backup path must be different from the SQLite source")
+    if destination_url.startswith("sqlite:///"):
+        destination_path = Path(destination_url.removeprefix("sqlite:///")).expanduser().resolve()
+        if destination_path == source_path:
+            raise ValueError("Source and destination SQLite files must be different")
+        if not destination_path.is_file():
+            raise FileNotFoundError(f"SQLite destination database not found: {destination_path}")
     source_engine = create_engine(source_url)
     destination_engine = create_engine(destination_url)
     try:
