@@ -205,3 +205,30 @@ def test_schema_signature_rejects_same_columns_with_different_type(tmp_path):
     )
     expected_engine.dispose()
     different_engine.dispose()
+
+
+
+def test_legacy_sqlite_nocase_email_schema_matches_orm_unique_index(tmp_path):
+    legacy_engine = create_engine(f"sqlite:///{tmp_path / 'legacy.sqlite3'}")
+    orm_engine = create_engine(f"sqlite:///{tmp_path / 'orm.sqlite3'}")
+    with legacy_engine.begin() as connection:
+        connection.execute(text("""
+            CREATE TABLE users (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                email TEXT NOT NULL UNIQUE COLLATE NOCASE,
+                password_hash TEXT NOT NULL,
+                role TEXT NOT NULL CHECK(role IN
+                    ('owner','administrator','source_manager','tender_reviewer','support','auditor')),
+                active INTEGER NOT NULL DEFAULT 1,
+                must_change_password INTEGER NOT NULL DEFAULT 0,
+                created_at TEXT NOT NULL
+            )
+        """))
+    Base.metadata.create_all(orm_engine)
+
+    assert _table_schema_signature(legacy_engine, "users") == _table_schema_signature(
+        orm_engine, "users"
+    )
+
+    legacy_engine.dispose()
+    orm_engine.dispose()
