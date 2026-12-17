@@ -1,0 +1,70 @@
+"""Small repository layer for the staged SQLAlchemy migration.
+
+Repositories accept a caller-owned Session. They never commit or close it;
+transaction boundaries remain the responsibility of session_scope or the
+calling service. This keeps route migration explicit and testable.
+"""
+from __future__ import annotations
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.models import AuditLog, Source, TenderReviewQueue, User
+
+
+class UserRepository:
+    def __init__(self, session: Session) -> None:
+        self.session = session
+
+    def get_by_email(self, email: str) -> User | None:
+        return self.session.scalar(select(User).where(User.email == email))
+
+    def add(self, user: User) -> User:
+        self.session.add(user)
+        self.session.flush()
+        return user
+
+
+class AuditLogRepository:
+    def __init__(self, session: Session) -> None:
+        self.session = session
+
+    def add(self, entry: AuditLog) -> AuditLog:
+        self.session.add(entry)
+        self.session.flush()
+        return entry
+
+
+class SourceRepository:
+    def __init__(self, session: Session) -> None:
+        self.session = session
+
+    def list_enabled(self) -> list[Source]:
+        statement = select(Source).where(Source.enabled.is_(True)).order_by(Source.name)
+        return list(self.session.scalars(statement).all())
+
+    def add(self, source: Source) -> Source:
+        self.session.add(source)
+        self.session.flush()
+        return source
+
+
+class TenderReviewRepository:
+    def __init__(self, session: Session) -> None:
+        self.session = session
+
+    def add(self, tender: TenderReviewQueue) -> TenderReviewQueue:
+        self.session.add(tender)
+        self.session.flush()
+        return tender
+
+    def list_pending(self, limit: int = 100) -> list[TenderReviewQueue]:
+        if limit < 1 or limit > 500:
+            raise ValueError("limit must be between 1 and 500")
+        statement = (
+            select(TenderReviewQueue)
+            .where(TenderReviewQueue.review_status == "pending")
+            .order_by(TenderReviewQueue.created_at, TenderReviewQueue.id)
+            .limit(limit)
+        )
+        return list(self.session.scalars(statement).all())
