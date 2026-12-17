@@ -326,6 +326,22 @@ def uae():
     if len(output)+skipped_unverifiable!=sum(x['records'] for x in page_counts): raise RuntimeError('UAE tender IDs are duplicated or unaccounted for across pages')
     return list(output.values())
 
+def deduplicate_items(records):
+    """Remove identical repeats by source and ID; reject conflicting records."""
+    unique = {}
+    for item in records:
+        source = str(item.get("s") or "ted")
+        tender_id = str(item.get("id") or "").strip()
+        if not tender_id:
+            raise RuntimeError("Tender record is missing an ID")
+        key = (source, tender_id)
+        existing = unique.get(key)
+        if existing is not None and existing != item:
+            raise RuntimeError(f"Conflicting duplicate tender record: {source}/{tender_id}")
+        unique[key] = item
+    return list(unique.values())
+
+
 def main():
     now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes")
     try:
@@ -342,6 +358,7 @@ def main():
             status[source] = f"{e} {detail}"
             got = [x for x in old if x.get("s", "ted") == source]  # keep last good data
         items += got
+    items = deduplicate_items(items)
     items.sort(key=lambda x: x["p"], reverse=True)
     if items:
         json.dump({"updated": now, "items": items}, open("data.json", "w"), ensure_ascii=False, separators=(",", ":"))
