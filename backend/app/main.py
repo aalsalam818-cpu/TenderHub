@@ -276,7 +276,7 @@ def get_current_user(credentials: HTTPAuthorizationCredentials | None = Depends(
         user = UserRepository(session).get_by_id(user_id)
         if user is None or not user.active:
             raise HTTPException(status_code=401, detail="Account unavailable")
-        if payload.get("ver") != int(user.token_version):
+        if payload.get("ver", 0) != int(user.token_version):
             raise HTTPException(status_code=401, detail="Session revoked; please sign in again")
         return {
             "id": user.id,
