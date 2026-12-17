@@ -56,6 +56,8 @@ def copy_database(source_url: str, destination_url: str, *, apply: bool = False,
     if not destination_url.startswith(("postgresql://", "postgresql+psycopg://", "sqlite:///")):
         raise ValueError("Destination must be PostgreSQL (SQLite is allowed only for isolated tests)")
     source_path = Path(source_url.removeprefix("sqlite:///")).expanduser().resolve()
+    if backup_path and Path(backup_path).expanduser().resolve() == source_path:
+        raise ValueError("Backup path must be different from the SQLite source")
     source_engine = create_engine(source_url)
     destination_engine = create_engine(destination_url)
     try:
@@ -103,6 +105,18 @@ def copy_database(source_url: str, destination_url: str, *, apply: bool = False,
             }
             if actual != source_counts or copied != source_counts:
                 raise RuntimeError("Post-copy row-count verification failed; transaction rolled back")
+            if destination.dialect.name == "postgresql":
+                # Explicit IDs are copied; advance each generated integer PK sequence
+                # so the next normal insert cannot collide with an imported ID.
+                for table in TABLE_ORDER:
+                    destination.execute(
+                        text(
+                            "SELECT setval(pg_get_serial_sequence(:table_name, 'id'), "
+                            "COALESCE((SELECT MAX(id) FROM " + '"' + table + '"' + "), 1), "
+                            "EXISTS (SELECT 1 FROM " + '"' + table + '"' + "))"
+                        ),
+                        {"table_name": table},
+                    )
         return {"mode": "apply", "source_counts": source_counts,
                 "copied_counts": copied, "destination_counts": copied,
                 "backup_path": str(Path(backup_path).expanduser().resolve()),
