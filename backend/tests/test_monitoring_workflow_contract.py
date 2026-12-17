@@ -11,11 +11,11 @@ def test_scheduled_monitor_is_guarded_and_does_not_claim_unconfigured_health():
     assert "NOT CONFIGURED" in text
     assert "No API was contacted" in text
     assert 'parsed.scheme != "https"' in text
-    assert 'parsed.path.rstrip("/") != "/health"' in text
+    assert 'parsed.path.rstrip("/") != "/ready"' in text
     assert "NoRedirect" in text
     assert "timeout=10" in text
     assert "range(1, 4)" in text
-    assert 'payload.get("status") != "ok"' in text
+    assert 'payload.get("status") != "ready"' in text
     assert "no automatic repair was attempted" in text
 
 
