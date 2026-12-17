@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import sqlite3
 from pathlib import Path
 from typing import Any
@@ -25,6 +26,7 @@ def _table_columns(engine: Engine, table: str) -> list[str]:
 def _table_schema_signature(engine: Engine, table: str) -> dict[str, Any]:
     """Describe structural schema, not just column names, across SQLite/PostgreSQL."""
     inspector = inspect(engine)
+    primary_key = tuple(inspector.get_pk_constraint(table).get("constrained_columns") or ())
     columns = []
     for column in inspector.get_columns(table):
         column_type = column["type"]
@@ -43,10 +45,11 @@ def _table_schema_signature(engine: Engine, table: str) -> dict[str, Any]:
             column["name"],
             type_family,
             bool(column.get("nullable", True)),
-            column.get("default") is not None,
+            # SQLite INTEGER PRIMARY KEY auto-generates rowids; PostgreSQL
+            # represents the equivalent behavior with a sequence default.
+            False if column["name"] in primary_key and type_family == "Integer"
+            else column.get("default") is not None,
         ))
-
-    primary_key = tuple(inspector.get_pk_constraint(table).get("constrained_columns") or ())
     foreign_keys = tuple(sorted(
         (
             tuple(fk.get("constrained_columns") or ()),
@@ -57,26 +60,39 @@ def _table_schema_signature(engine: Engine, table: str) -> dict[str, Any]:
         )
         for fk in inspector.get_foreign_keys(table)
     ))
-    unique_constraints = {
-        tuple(sorted(constraint.get("column_names") or ()))
-        for constraint in inspector.get_unique_constraints(table)
-        if constraint.get("column_names")
-    }
-    unique_constraints.update(
-        tuple(sorted(index.get("column_names") or ()))
-        for index in inspector.get_indexes(table)
-        if index.get("unique") and index.get("column_names")
-    )
+    unique_constraints = set()
+    unique_expressions = set()
+    for constraint in inspector.get_unique_constraints(table):
+        names = constraint.get("column_names") or ()
+        if names and all(name is not None for name in names):
+            unique_constraints.add(tuple(sorted(names)))
+    for index in inspector.get_indexes(table):
+        if not index.get("unique"):
+            continue
+        names = index.get("column_names") or ()
+        if names and all(name is not None for name in names):
+            unique_constraints.add(tuple(sorted(names)))
+        else:
+            for expression in index.get("expressions") or ():
+                unique_expressions.add("".join(str(expression).lower().split()).replace('"', ""))
     checks = set()
     for constraint in inspector.get_check_constraints(table):
         sql = constraint.get("sqltext") or ""
-        normalized = "".join(sql.lower().split()).replace('"', "").replace("`", "")
-        checks.add(normalized)
+        # SQLite renders enum checks as IN (...); PostgreSQL may render the
+        # same constraint as = ANY(ARRAY[...]). Compare allowed values rather
+        # than dialect-specific SQL syntax.
+        values = tuple(re.findall(r"'((?:''|[^'])*)'", sql))
+        if values:
+            checks.add(("allowed-values", tuple(sorted(value.replace("''", "'") for value in values))))
+        else:
+            normalized = "".join(sql.lower().split()).replace('"', "").replace("`", "")
+            checks.add(("sql", normalized))
     return {
         "columns": tuple(columns),
         "primary_key": primary_key,
         "foreign_keys": foreign_keys,
         "unique_constraints": tuple(sorted(unique_constraints)),
+        "unique_expressions": tuple(sorted(unique_expressions)),
         "checks": tuple(sorted(checks)),
     }
 
