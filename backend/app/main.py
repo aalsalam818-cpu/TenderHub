@@ -18,8 +18,8 @@ from sqlalchemy.exc import IntegrityError
 
 from app.db_config import create_database_engine
 from app.db_session import create_session_factory, session_scope
-from app.repositories import AuditLogRepository, SourceRepository, TenderReviewRepository
-from app.models import AuditLog, Source, TenderReviewQueue
+from app.repositories import AuditLogRepository, SourceRepository, TenderReviewRepository, UserRepository
+from app.models import AuditLog, Source, TenderReviewQueue, User
 from fastapi import Depends, FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -237,11 +237,17 @@ def get_current_user(credentials: HTTPAuthorizationCredentials | None = Depends(
         user_id = int(payload["sub"])
     except (jwt.PyJWTError, KeyError, ValueError):
         raise HTTPException(status_code=401, detail="Invalid or expired session")
-    with db_session() as db:
-        user = db.execute("SELECT id,email,role,active,must_change_password FROM users WHERE id=?", (user_id,)).fetchone()
-    if not user or not user["active"]:
-        raise HTTPException(status_code=401, detail="Account unavailable")
-    return dict(user)
+    with session_scope(source_read_sessions) as session:
+        user = UserRepository(session).get_by_id(user_id)
+        if user is None or not user.active:
+            raise HTTPException(status_code=401, detail="Account unavailable")
+        return {
+            "id": user.id,
+            "email": user.email,
+            "role": user.role,
+            "active": int(user.active),
+            "must_change_password": int(user.must_change_password),
+        }
 
 
 def require_owner(user=Depends(get_current_user)):
@@ -435,26 +441,23 @@ def health():
 def login(body: LoginRequest):
     if not JWT_SECRET:
         raise HTTPException(status_code=503, detail="Authentication is not configured")
-    with db_session() as db:
-        user = db.execute(
-            "SELECT id,email,password_hash,role,active,must_change_password FROM users WHERE email=? COLLATE NOCASE",
-            (str(body.email),),
-        ).fetchone()
-    if not user or not user["active"] or not password_hash.verify(body.password, user["password_hash"]):
-        raise HTTPException(status_code=401, detail="Email or password is incorrect")
     now = datetime.now(timezone.utc)
-    token = jwt.encode(
-        {"sub": str(user["id"]), "iat": now, "exp": now + timedelta(minutes=TOKEN_MINUTES)},
-        JWT_SECRET, algorithm=JWT_ALGORITHM,
-    )
-    with db_session() as db:
-        db.execute(
-            "INSERT INTO audit_log(actor_id,action,target,outcome,created_at) VALUES(?,?,?,?,?)",
-            (user["id"], "auth.login", "session", "success", utc_now()),
+    with session_scope(source_read_sessions) as session:
+        user = UserRepository(session).get_by_email(str(body.email))
+        if user is None or not user.active or not password_hash.verify(body.password, user.password_hash):
+            raise HTTPException(status_code=401, detail="Email or password is incorrect")
+        token = jwt.encode(
+            {"sub": str(user.id), "iat": now, "exp": now + timedelta(minutes=TOKEN_MINUTES)},
+            JWT_SECRET, algorithm=JWT_ALGORITHM,
         )
+        AuditLogRepository(session).add(
+            AuditLog(actor_id=user.id, action="auth.login", target="session",
+                     outcome="success", created_at=utc_now())
+        )
+        must_change_password = bool(user.must_change_password)
     return {
         "access_token": token, "token_type": "bearer", "expires_in": TOKEN_MINUTES * 60,
-        "must_change_password": bool(user["must_change_password"]),
+        "must_change_password": must_change_password,
     }
 
 
@@ -470,17 +473,15 @@ def me(user=Depends(get_current_user)):
 def change_password(body: PasswordChangeRequest, user=Depends(get_current_user)):
     if body.current_password == body.new_password:
         raise HTTPException(status_code=422, detail="New password must be different")
-    with db_session() as db:
-        row = db.execute("SELECT password_hash FROM users WHERE id=?", (user["id"],)).fetchone()
-        if not row or not password_hash.verify(body.current_password, row["password_hash"]):
+    with session_scope(source_read_sessions) as session:
+        account = UserRepository(session).get_by_id(user["id"])
+        if account is None or not password_hash.verify(body.current_password, account.password_hash):
             raise HTTPException(status_code=401, detail="Current password is incorrect")
-        db.execute(
-            "UPDATE users SET password_hash=?, must_change_password=0 WHERE id=?",
-            (password_hash.hash(body.new_password), user["id"]),
-        )
-        db.execute(
-            "INSERT INTO audit_log(actor_id,action,target,outcome,created_at) VALUES(?,?,?,?,?)",
-            (user["id"], "auth.password_change", "account", "success", utc_now()),
+        account.password_hash = password_hash.hash(body.new_password)
+        account.must_change_password = False
+        AuditLogRepository(session).add(
+            AuditLog(actor_id=account.id, action="auth.password_change", target="account",
+                     outcome="success", created_at=utc_now())
         )
     return {"status": "password_changed", "must_change_password": False}
 
