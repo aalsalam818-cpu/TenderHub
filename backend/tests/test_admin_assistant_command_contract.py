@@ -11,6 +11,12 @@ def test_owner_assistant_exposes_only_allowlisted_read_only_command():
     assert 'if(!allowed.includes(command))' in source
     assert 'هذا الأمر غير متاح حالياً' in source
     assert 'await runOwnerDiagnostics()' in source
+    assert 'command==="اعرض سجل الأعطال"' in source
+    assert 'async function loadAssistantIncidents()' in source
+    assert 'request("/admin/assistant/incidents?limit=100")' in source
+    assert 'request("/admin/assistant/incidents"' in source
+    assert 'تم تنفيذ إجراء: لا' in source
+    assert 'موافقة المالك مطلوبة' in source
 
 
 def test_owner_assistant_command_normalizes_arabic_punctuation_and_whitespace():
