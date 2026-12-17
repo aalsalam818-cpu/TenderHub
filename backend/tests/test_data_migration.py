@@ -4,7 +4,7 @@ import pytest
 from sqlalchemy import create_engine, text
 
 from app.models import Base
-from scripts.migrate_sqlite_to_postgres import copy_database
+from scripts.migrate_sqlite_to_postgres import copy_database, _table_schema_signature
 
 
 def make_database(path):
@@ -175,3 +175,33 @@ def test_migration_refuses_sqlite_source_with_foreign_key_violations(tmp_path):
     with sqlite3.connect(destination) as connection:
         assert connection.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 0
 
+
+
+
+def test_schema_signature_rejects_same_columns_with_different_type(tmp_path):
+    expected_path = tmp_path / "expected.sqlite3"
+    different_path = tmp_path / "different.sqlite3"
+    expected_engine = create_engine(f"sqlite:///{expected_path}")
+    Base.metadata.create_all(expected_engine)
+    different_engine = create_engine(f"sqlite:///{different_path}")
+    with different_engine.begin() as connection:
+        connection.execute(text("""
+            CREATE TABLE sources (
+                id INTEGER NOT NULL PRIMARY KEY,
+                name VARCHAR(160) NOT NULL,
+                country VARCHAR(100) NOT NULL,
+                url VARCHAR(1000) NOT NULL UNIQUE,
+                enabled TEXT NOT NULL DEFAULT '1',
+                reliability VARCHAR(20) NOT NULL DEFAULT 'unverified',
+                created_at VARCHAR(40) NOT NULL,
+                updated_at VARCHAR(40) NOT NULL,
+                CONSTRAINT ck_sources_reliability
+                CHECK (reliability IN ('unverified','verified','degraded','blocked'))
+            )
+        """))
+
+    assert _table_schema_signature(expected_engine, "sources") != _table_schema_signature(
+        different_engine, "sources"
+    )
+    expected_engine.dispose()
+    different_engine.dispose()
