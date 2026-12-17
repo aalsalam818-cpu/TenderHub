@@ -359,7 +359,6 @@ class AssistantIncidentCreateRequest(BaseModel):
     title: str = Field(min_length=3, max_length=200)
     summary: str = Field(min_length=3, max_length=3000)
     suggested_action: str = Field(default="", max_length=3000)
-    approval_required: bool = True
 
 
 class AssistantIncidentStatusRequest(BaseModel):
@@ -592,7 +591,7 @@ def create_assistant_incident(body: AssistantIncidentCreateRequest, owner=Depend
             title=body.title,
             summary=body.summary,
             suggested_action=body.suggested_action,
-            approval_required=body.approval_required,
+            approval_required=True,
             created_by=owner["id"],
             created_at=now,
             updated_at=now,
