@@ -116,3 +116,43 @@ def test_pending_limit_is_bounded(tmp_path):
         with pytest.raises(ValueError):
             TenderReviewRepository(session).list_pending(501)
     engine.dispose()
+
+
+def test_source_repository_updates_and_reports_missing_source(tmp_path):
+    engine, factory = make_factory(tmp_path)
+    with session_scope(factory) as session:
+        repository = SourceRepository(session)
+        source = repository.add(
+            Source(
+                name="Initial name",
+                country="Testland",
+                url="https://example.test/source",
+                enabled=True,
+                reliability="unverified",
+                created_at="now",
+                updated_at="now",
+            )
+        )
+        source_id = source.id
+
+    with session_scope(factory) as session:
+        repository = SourceRepository(session)
+        changed = repository.update_fields(
+            source_id,
+            {"name": "Updated name", "enabled": False, "updated_at": "later"},
+        )
+        assert changed is not None
+        assert changed.name == "Updated name"
+        assert changed.enabled is False
+        assert repository.get_by_id(source_id).updated_at == "later"
+        assert repository.update_fields(99999, {"name": "Missing"}) is None
+        assert [item.id for item in repository.list_all()] == [source_id]
+    engine.dispose()
+
+
+def test_source_repository_rejects_unapproved_fields(tmp_path):
+    engine, factory = make_factory(tmp_path)
+    with session_scope(factory) as session:
+        with pytest.raises(ValueError):
+            SourceRepository(session).update_fields(1, {"created_at": "changed"})
+    engine.dispose()
