@@ -302,6 +302,13 @@ def test_admin_api_routes_start_and_run_on_postgresql(monkeypatch):
                 "new_password": "a-long-permanent-staff-password",
             })
             assert changed.status_code == 200
+            assert client.get("/auth/me", headers=staff_headers).status_code == 401
+            renewed = client.post("/auth/login", json={
+                "email": "reviewer@example.com",
+                "password": "a-long-permanent-staff-password",
+            })
+            assert renewed.status_code == 200
+            staff_headers = {"Authorization": f"Bearer {renewed.json()['access_token']}"}
             assert client.get("/admin/tenders", headers=staff_headers).status_code == 200
             assert client.get("/admin/sources", headers=staff_headers).status_code == 403
             assert client.get("/admin/audit", headers=staff_headers).status_code == 403
