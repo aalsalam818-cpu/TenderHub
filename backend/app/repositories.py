@@ -77,6 +77,22 @@ class TenderReviewRepository:
         self.session.flush()
         return tender
 
+    def list_all(self, review_status: str | None = None) -> list[TenderReviewQueue]:
+        statement = select(TenderReviewQueue).order_by(TenderReviewQueue.id.desc())
+        if review_status is not None:
+            statement = statement.where(TenderReviewQueue.review_status == review_status)
+        return list(self.session.scalars(statement).all())
+
+    def review_pending(self, tender_id: int, review_status: str, reviewer_note: str, updated_at: str) -> TenderReviewQueue | None:
+        tender = self.session.get(TenderReviewQueue, tender_id)
+        if tender is None or tender.review_status != "pending":
+            return None
+        tender.review_status = review_status
+        tender.reviewer_note = reviewer_note
+        tender.updated_at = updated_at
+        self.session.flush()
+        return tender
+
     def list_pending(self, limit: int = 100) -> list[TenderReviewQueue]:
         if limit < 1 or limit > 500:
             raise ValueError("limit must be between 1 and 500")
