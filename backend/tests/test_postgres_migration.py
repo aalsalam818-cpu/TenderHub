@@ -41,7 +41,7 @@ def test_alembic_upgrade_on_postgresql(tmp_path, monkeypatch):
                     "VALUES (:email, :password_hash, :role, true, false, :created_at)"
                 ),
                 {
-                    "email": "Owner@Example.test",
+                    "email": "Owner@Example.com",
                     "password_hash": "test-hash",
                     "role": "owner",
                     "created_at": "2026-12-17T00:00:00+00:00",
