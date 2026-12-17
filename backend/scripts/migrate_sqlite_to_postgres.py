@@ -75,6 +75,28 @@ def _table_schema_signature(engine: Engine, table: str) -> dict[str, Any]:
         else:
             for expression in index.get("expressions") or ():
                 unique_expressions.add("".join(str(expression).lower().split()).replace('"', ""))
+
+    # The legacy SQLite users.email column is UNIQUE COLLATE NOCASE. PostgreSQL
+    # represents that same invariant with a unique lower(email) expression index.
+    # SQLite's inspector reports the former as a plain unique email index, so
+    # inspect its index collation and normalize only that exact known case.
+    if engine.dialect.name == "sqlite" and table == "users":
+        with engine.connect() as connection:
+            indexes = connection.exec_driver_sql('PRAGMA index_list("users")').mappings().all()
+            for index in indexes:
+                if not index["unique"]:
+                    continue
+                index_name = str(index["name"]).replace('"', '""')
+                details = connection.exec_driver_sql(
+                    f'PRAGMA index_xinfo("{index_name}")'
+                ).mappings().all()
+                key_columns = [
+                    row for row in details
+                    if row.get("key", 1) and row.get("name") == "email"
+                ]
+                if len(key_columns) == 1 and str(key_columns[0].get("coll") or "").upper() == "NOCASE":
+                    unique_constraints.discard(("email",))
+                    unique_expressions.add("lower(email)")
     checks = set()
     for constraint in inspector.get_check_constraints(table):
         sql = constraint.get("sqltext") or ""
