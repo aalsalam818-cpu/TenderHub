@@ -21,6 +21,14 @@ def test_engine_supports_sqlite_for_isolated_tests(tmp_path):
     engine.dispose()
 
 
+def test_sqlite_engine_enables_foreign_keys_on_each_connection(tmp_path):
+    db_path = (tmp_path / "foreign-keys.sqlite3").as_posix()
+    engine = create_database_engine(f"sqlite:///{db_path}")
+    with engine.connect() as connection:
+        assert connection.exec_driver_sql("PRAGMA foreign_keys").scalar_one() == 1
+    engine.dispose()
+
+
 def test_postgresql_url_detection():
     assert is_postgresql_url("postgresql+psycopg://user:pass@host/db")
     assert not is_postgresql_url("sqlite:///local.db")
