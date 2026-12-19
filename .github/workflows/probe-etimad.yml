@@ -2,6 +2,7 @@ name: Probe Saudi Etimad
 on:
   workflow_dispatch:
   push:
+    branches: [feature/saudi-etimad-probe]
     paths:
       - '.github/workflows/probe-etimad.yml'
       - 'scripts/probe_etimad.py'
@@ -19,8 +20,8 @@ jobs:
         run: |
           git init --object-format=sha256 .
           git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git -c protocol.version=2 fetch --no-tags --depth=1 origin refs/heads/main
-          git checkout -B main FETCH_HEAD
+          git -c protocol.version=2 fetch --no-tags --depth=1 origin refs/heads/feature/saudi-etimad-probe
+          git checkout -B feature/saudi-etimad-probe FETCH_HEAD
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
