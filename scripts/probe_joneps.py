@@ -91,7 +91,8 @@ def main():
     for candidate in candidates:
         try:
             command = [
-                "curl", "-L", "--max-time", "25", "-sS",
+                "curl", "-4", "-L", "--connect-timeout", "10",
+                "--max-time", "25", "-sS",
                 "-A", "Mozilla/5.0 TenderHub public listing",
                 "-H", "Accept: text/html,application/xhtml+xml",
                 "-w",
@@ -102,7 +103,7 @@ def main():
                 command, capture_output=True, text=True, timeout=30
             )
             dns_fallback = None
-            if proc.returncode == 6:
+            if proc.returncode in (6, 28):
                 host = urlsplit(candidate).hostname
                 doh_url = (
                     "https://cloudflare-dns.com/dns-query?name="
@@ -139,6 +140,7 @@ def main():
                     dns_fallback = {
                         "resolver": "Cloudflare DNS-over-HTTPS",
                         "resolved_ipv4": address,
+                        "retry_forced_ipv4": True,
                         "curl_exit_code": retried.returncode,
                         "stderr": retried.stderr[:300],
                     }
