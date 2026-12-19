@@ -1,4 +1,4 @@
-name: Probe Jordan JONEPS source # run branch-specific DNS fallback diagnostic
+name: Probe Jordan JONEPS source # bounded read-only diagnostic
 on:
   schedule:
     - cron: "30 7 * * *"
@@ -18,7 +18,7 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 4
     steps:
       - name: Check out the Jordan probe branch
         uses: actions/checkout@v6
@@ -26,11 +26,11 @@ jobs:
           ref: feature/jordan-joneps-source
       - name: Validate Python syntax
         run: python3 -m py_compile scripts/probe_joneps.py
-      - name: Probe official JONEPS public listing
+      - name: Probe official JONEPS public listing (hard timeout)
         shell: bash
         run: |
           set -o pipefail
-          python3 scripts/probe_joneps.py | tee joneps-probe.json
+          timeout --signal=TERM 180s python3 scripts/probe_joneps.py | tee joneps-probe.json
       - name: Save probe output
         if: always()
         uses: actions/upload-artifact@v4
