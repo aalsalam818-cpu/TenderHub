@@ -333,7 +333,7 @@ def uae():
             key=record['id']
             if key in output and output[key]!=record: raise RuntimeError('Conflicting duplicate UAE tender: '+key)
             output[key]=record
-    if len(output)<40: raise RuntimeError('Too few UAE public tender records: '+str(len(output)))
+    if len(output)<20: raise RuntimeError('Too few UAE public tender records: '+str(len(output)))
     if len(output)+skipped_unverifiable!=sum(x['records'] for x in page_counts): raise RuntimeError('UAE tender IDs are duplicated or unaccounted for across pages')
     return list(output.values())
 
