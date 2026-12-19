@@ -7,6 +7,7 @@ on:
       - 'scripts/probe_uae.py'
       - 'scripts/probe_uae_ajax.py'
       - 'scripts/fetch_ted.py'
+      - 'tests/test_uae_parser.py'
 permissions:
   contents: read
   actions: read
@@ -29,6 +30,8 @@ jobs:
           python-version: '3.12'
       - name: Validate probe syntax
         run: python -m py_compile scripts/probe_uae.py
+      - name: Test UAE parser offline
+        run: python -m unittest tests/test_uae_parser.py
       - name: Probe UAE public AJAX pagination (read-only)
         run: |
           set -o pipefail
