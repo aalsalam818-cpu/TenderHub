@@ -65,8 +65,10 @@ def probe_public_tenders_api():
                 raise ValueError("Unexpected JSON structure: expected data[] and integer totalCount")
             fields = (
                 "tenderId", "referenceNumber", "tenderIdString", "tenderName",
-                "agencyName", "tenderTypeName", "submitionDate",
-                "lastOfferPresentationDate", "isUGRP",
+                "agencyName", "branchName", "tenderTypeId", "tenderTypeName",
+                "tenderActivityId", "tenderActivityName", "tenderStatusId",
+                "submitionDate", "lastOfferPresentationDate", "remainingDays",
+                "condetionalBookletPrice", "invitationCost", "financialFees", "buyingCost", "isUGRP",
             )
             samples = [{key: row.get(key) for key in fields} for row in rows[:3]]
             detail_check = None
