@@ -50,11 +50,20 @@ class Cards(HTMLParser):
 def main():
  print(json.dumps({'probe_mode':'direct official public AJAX POST; no preliminary page GET','ajax_endpoint':AJAX},ensure_ascii=False))
  results=[]
- for page in (1,2,3,4,5,6):
+ page_count=5
+ for page in range(1,page_count+1):
   data=urllib.parse.urlencode({'action':'mof_dpp_fetch','page':page,'search':'','ministry':'','order':'','order_by':'','language':'en'}).encode()
   req=urllib.request.Request(AJAX,data=data,headers={'User-Agent':'Mozilla/5.0 TenderHub public check','Content-Type':'application/x-www-form-urlencoded','Referer':PAGE,'Origin':'https://mof.gov.ae','X-Requested-With':'XMLHttpRequest'})
   try:
-   with urllib.request.urlopen(req,timeout=30) as r: body=r.read().decode('utf-8','replace'); status=r.status
+   last_error=None
+   for attempt in range(3):
+    try:
+     with urllib.request.urlopen(req,timeout=30) as r: body=r.read().decode('utf-8','replace'); status=r.status
+     last_error=None
+     break
+    except Exception as exc:
+     last_error=exc
+   if last_error is not None: raise last_error
    if page == 1: open('uae-page1.html','w',encoding='utf-8').write(body)
    p=P(); p.feed(body); rows=[x for x in p.rows if any(x)]; card_parser=Cards(); card_parser.feed(body)
    results.append({'page':page,'status':status,'bytes':len(body),'rows':rows[:12],'cards':card_parser.cards[:20],'links':p.links[:100],'pagination_pages':sorted({int(x['attrs']['data-page']) for x in p.links if 'data-page' in x['attrs']}),'body_start':body[:300],'body_context':body[max(0,body.find('process_manage_extranet')-1800):body.find('process_manage_extranet')+1800] if 'process_manage_extranet' in body else ''})
@@ -67,4 +76,6 @@ def main():
    with urllib.request.urlopen(req,timeout=25) as r: detail=r.read().decode('utf-8','replace'); details.append({'id':tender_id,'status':r.status,'final_url':r.geturl(),'bytes':len(detail),'title':detail[detail.lower().find('<title'):detail.lower().find('</title>')+8] if '<title' in detail.lower() else ''})
   except Exception as e: details.append({'id':tender_id,'error':type(e).__name__,'message':str(e)[:250]})
  print(json.dumps({'ajax_results':results,'detail_checks':details},ensure_ascii=False,indent=2))
+ failed=[x for x in results if x.get('status') != 200 or not x.get('cards')]
+ if failed: raise SystemExit('UAE AJAX pagination incomplete: '+json.dumps(failed,ensure_ascii=False))
 if __name__=='__main__': main()
