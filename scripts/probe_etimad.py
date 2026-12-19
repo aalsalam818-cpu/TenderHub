@@ -42,7 +42,7 @@ def probe_public_tenders_api():
         "PageSize": 24,
         "PageNumber": 1,
         "PublishDateId": 3,  # last 7 days
-        "TenderCategory": 0,
+        "TenderCategory": 2,  # open for offers
     }
     url = "https://tenders.etimad.sa/Tender/AllSupplierTendersForVisitorAsync?" + urlencode(params)
     headers = {
