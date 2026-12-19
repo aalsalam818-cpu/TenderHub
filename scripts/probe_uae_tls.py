@@ -32,6 +32,34 @@ def urllib_check(url):
     except Exception as exc:
         return {"ok": False, "error": type(exc).__name__, "message": str(exc)[:400]}
 
+def ajax_check():
+    page = "https://mof.gov.ae/en/public-finance/government-procurement/current-business-opportunities/"
+    endpoint = "https://mof.gov.ae/wp-admin/admin-ajax.php"
+    headers = {
+        "User-Agent": UA,
+        "Accept": "text/html, */*",
+        "Content-Type": "application/x-www-form-urlencoded",
+        "Referer": page,
+        "Origin": "https://mof.gov.ae",
+        "X-Requested-With": "XMLHttpRequest",
+    }
+    payload = "action=mof_dpp_fetch&page=1&search=&ministry=&order=&order_by=&language=en".encode()
+    try:
+        req = urllib.request.Request(endpoint, data=payload, headers=headers, method="POST")
+        with urllib.request.urlopen(req, timeout=25) as response:
+            body = response.read(120000).decode("utf-8", "replace")
+            return {
+                "ok": response.status == 200,
+                "status": response.status,
+                "content_type": response.headers.get("Content-Type", ""),
+                "bytes_sampled": len(body.encode("utf-8")),
+                "contains_tender_cards": "mof-dpp-list__item" in body,
+                "contains_page_numbers": "data-page=" in body,
+                "body_sample": body[:1200],
+            }
+    except Exception as exc:
+        return {"ok": False, "error": type(exc).__name__, "message": str(exc)[:500]}
+
 def curl_check(url):
     try:
         proc = subprocess.run([
@@ -84,7 +112,7 @@ def main():
         "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "default_verify_paths": ssl.get_default_verify_paths()._asdict(),
         "dns_mof_gov_ae": addresses,
-        "openssl_mof_gov_ae": openssl_check(host),
+        "openssl_mof_gov_ae": openssl_check(host),\n        "official_ajax_page_1": ajax_check(),
         "results": results,
     }, ensure_ascii=False, indent=2))
 
