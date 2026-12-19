@@ -29,7 +29,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Validate probe syntax
-        run: python -m py_compile scripts/probe_uae.py
+        run: python -m py_compile scripts/probe_uae.py scripts/fetch_ted.py
+
       - name: Test UAE parser offline
         run: python -m unittest tests/test_uae_parser.py
       - name: Probe UAE public AJAX pagination (read-only)
