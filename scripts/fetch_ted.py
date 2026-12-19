@@ -293,16 +293,22 @@ def uae():
         with urllib.request.urlopen(req,timeout=45) as response:
             if response.status!=200: raise RuntimeError('UAE tender AJAX HTTP '+str(response.status))
             return response.read().decode('utf-8','replace')
-    page_request=urllib.request.Request(UAE_PAGE,headers={'User-Agent':headers['User-Agent'],'Accept':'text/html'})
-    with urllib.request.urlopen(page_request,timeout=30) as response:
-        if response.status!=200: raise RuntimeError('UAE official listing HTTP '+str(response.status))
-    first=post(1)
+    def post_with_retry(page):
+        last_error=None
+        for attempt in range(3):
+            try: return post(page)
+            except (urllib.error.URLError, TimeoutError) as exc:
+                last_error=exc
+        raise RuntimeError('UAE official AJAX page '+str(page)+' failed after 3 attempts: '+str(last_error))
+    # The listing page itself intermittently fails certificate validation on CI;
+    # the official public AJAX endpoint returns the same listing fragment directly.
+    first=post_with_retry(1)
     page_numbers=[int(value) for value in re.findall(r'data-page="(\d+)"',first)]
     last_page=max(page_numbers or [1])
     if last_page<1 or last_page>20: raise RuntimeError('Unexpected UAE tender page count: '+str(last_page))
     output={}; page_counts=[]; skipped_unverifiable=0
     for page in range(1,last_page+1):
-        fragment=first if page==1 else post(page)
+        fragment=first if page==1 else post_with_retry(page)
         parser=UAEListCards(); parser.feed(fragment)
         if not parser.cards: raise RuntimeError('UAE tender page '+str(page)+' returned no tender cards')
         page_counts.append({'page':page,'records':len(parser.cards)})
