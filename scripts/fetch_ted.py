@@ -229,39 +229,44 @@ UAE_AJAX = 'https://mof.gov.ae/wp-admin/admin-ajax.php'
 UAE_DETAIL_PREFIX = 'https://procurement.gov.ae/page.aspx/en/bpm/process_manage_extranet/'
 
 class UAEListCards(HTMLParser):
+    """Parse the official MOF AJAX table, preserving the source detail URL."""
     def __init__(self):
-        super().__init__(); self.cards=[]; self.card=None; self.depth=0; self.capture=None; self.li=None; self.anchor=None
+        super().__init__()
+        self.cards=[]; self.row=None; self.cell=None; self.anchor=None
+
     def handle_starttag(self, tag, attrs):
-        a=dict(attrs); classes=set((a.get('class') or '').split())
-        if tag=='div' and 'mof-dpp-list__item' in classes:
-            self.card={'title':'','number':'','entity':'','open':'','close':'','url':''}; self.depth=1; return
-        if self.card is None: return
-        if tag=='div': self.depth+=1
-        if tag=='p' and 'mof-dpp-list__item__title' in classes: self.capture='title'
-        elif tag=='p' and not classes and not self.card['number']: self.capture='number'
-        elif tag=='span' and 'mof-button' in classes: self.capture='entity'
-        if tag=='li': self.li={'text':'','href':''}
-        elif tag=='a' and self.li is not None: self.anchor=a.get('href','')
+        attrs=dict(attrs)
+        if tag=='tr':
+            self.row={'cells':[],'href':''}
+        elif tag in ('td','th') and self.row is not None:
+            self.cell=''
+            self.row['cells'].append('')
+        elif tag=='a' and self.row is not None:
+            self.anchor=attrs.get('href','')
+
     def handle_data(self, data):
         value=' '.join(data.split())
         if not value: return
-        if self.capture: self.card[self.capture]=(self.card[self.capture]+' '+value).strip()
-        if self.li is not None: self.li['text']=(self.li['text']+' '+value).strip()
+        if self.cell is not None and self.row is not None:
+            self.cell=(self.cell+' '+value).strip()
+            self.row['cells'][-1]=self.cell
+
     def handle_endtag(self, tag):
-        if tag=='a':
-            if self.li is not None and self.anchor: self.li['href']=self.anchor
+        if tag in ('td','th'):
+            self.cell=None
+        elif tag=='a':
+            if self.row is not None and self.anchor:
+                self.row['href']=self.anchor
             self.anchor=None
-        elif tag=='li' and self.li is not None:
-            value=self.li['text']
-            if value.startswith('Open Date'): self.card['open']=value[len('Open Date'):].strip()
-            elif value.startswith('Close Date'): self.card['close']=value[len('Close Date'):].strip()
-            elif value.startswith('Link'): self.card['url']=self.li['href']
-            self.li=None
-        elif tag in ('p','span'): self.capture=None
-        elif tag=='div' and self.card is not None:
-            self.depth-=1
-            if self.depth<=0:
-                self.cards.append(self.card); self.card=None; self.capture=None; self.li=None; self.anchor=None
+        elif tag=='tr' and self.row is not None:
+            cells=self.row['cells']
+            if len(cells)>=6 and cells[0].strip().lower() not in ('rfq number',''):
+                number,entity,title,opened,closed,_=cells[:6]
+                self.cards.append({
+                    'number':number.strip(),'entity':entity.strip(),'title':title.strip(),
+                    'open':opened.strip(),'close':closed.strip(),'url':self.row['href'].strip()
+                })
+            self.row=None; self.cell=None; self.anchor=None
 
 def uae_date(value):
     value=' '.join(str(value or '').split())
