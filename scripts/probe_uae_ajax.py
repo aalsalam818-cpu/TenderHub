@@ -48,10 +48,7 @@ class Cards(HTMLParser):
    self.depth-=1
    if self.depth<=0: self.cards.append(self.card); self.card=None; self.capture=None; self.li=None; self.anchor=None
 def main():
- req=urllib.request.Request(PAGE,headers={'User-Agent':'Mozilla/5.0 TenderHub public check'})
- with urllib.request.urlopen(req,timeout=30) as r: html=r.read().decode('utf-8','replace')
- pos=html.find('admin-ajax.php')
- print(json.dumps({'page_bytes':len(html),'admin_ajax_context':html[max(0,pos-250):pos+300] if pos>=0 else 'not found','mofDpp_context':html[max(0,html.find('mofDpp')-200):html.find('mofDpp')+500] if 'mofDpp' in html else 'not found'},ensure_ascii=False))
+ print(json.dumps({'probe_mode':'direct official public AJAX POST; no preliminary page GET','ajax_endpoint':AJAX},ensure_ascii=False))
  results=[]
  for page in (1,2,3,4,5,6):
   data=urllib.parse.urlencode({'action':'mof_dpp_fetch','page':page,'search':'','ministry':'','order':'','order_by':'','language':'en'}).encode()
