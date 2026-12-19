@@ -97,7 +97,15 @@ def main():
     final = ""
     attempts = []
     # Probe only the official JONEPS public listing.
-    candidates = [URL]
+    candidates = [
+        URL + "?searchTendStatusCd=Opened",
+        URL,
+        "https://joneps.gov.jo/ep/invt/selectListTendInvitAL.do?searchTendStatusCd=Opened",
+        "https://www.joneps.gov.jo/pt/main.do",
+        "https://joneps.gov.jo/pt/main.do",
+        "https://www.joneps.gov.jo/",
+        "https://joneps.gov.jo/",
+    ]
     for candidate in candidates:
         try:
             command = [
@@ -187,7 +195,15 @@ def main():
                 })
                 attempts.append(diagnostic)
                 if status == 200 and body:
-                    break
+                    candidate_parser = Probe()
+                    candidate_parser.feed(body)
+                    candidate_rows = [
+                        row for row in candidate_parser.rows
+                        if any(cell["text"] for cell in row["cells"])
+                    ]
+                    diagnostic["nonempty_table_rows"] = len(candidate_rows)
+                    if candidate_rows:
+                        break
             else:
                 diagnostic["stdout_bytes"] = len(raw.encode("utf-8"))
                 diagnostic["error"] = "No HTTP status marker"
