@@ -1,0 +1,35 @@
+name: Diagnose UAE official TLS
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/uae-tls-diagnostic]
+    paths:
+      - "scripts/probe_uae_tls.py"
+      - ".github/workflows/probe-uae-tls.yml"
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check out diagnostic branch
+        uses: actions/checkout@v6
+        with:
+          ref: feature/uae-tls-diagnostic
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate diagnostic syntax
+        run: python -m py_compile scripts/probe_uae_tls.py
+      - name: Compare verified TLS clients
+        run: python scripts/probe_uae_tls.py | tee uae-tls-report.json
+      - name: Save diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: uae-tls-report
+          path: uae-tls-report.json
+          if-no-files-found: ignore
+          retention-days: 7
