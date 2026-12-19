@@ -1,8 +1,10 @@
 """Read-only discovery probe for Saudi Etimad public tender pages.
 This script never writes tender records or changes data.json.
 """
+import json
 import re
 import urllib.request
+from urllib.parse import urlencode
 from html.parser import HTMLParser
 
 URLS = [
@@ -34,7 +36,58 @@ class PageParser(HTMLParser):
     def handle_data(self, data):
         if self.title and data.strip(): self.title_text.append(data.strip())
 
+def probe_public_tenders_api():
+    """Read one page from Etimad's public visitor JSON listing."""
+    params = {
+        "PageSize": 24,
+        "PageNumber": 1,
+        "PublishDateId": 3,  # last 7 days
+        "TenderCategory": 0,
+    }
+    url = "https://tenders.etimad.sa/Tender/AllSupplierTendersForVisitorAsync?" + urlencode(params)
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/141.0.0.0 Safari/537.36"
+        ),
+        "Accept": "application/json, text/plain, */*",
+    }
+    print("\\n=== PUBLIC ETIMAD TENDERS JSON ===")
+    try:
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=45) as response:
+            raw = response.read(2_000_000)
+            payload = json.loads(raw.decode("utf-8", "replace"))
+            rows = payload.get("data")
+            total = payload.get("totalCount")
+            if not isinstance(rows, list) or not isinstance(total, int):
+                raise ValueError("Unexpected JSON structure: expected data[] and integer totalCount")
+            fields = (
+                "tenderId", "referenceNumber", "tenderIdString", "tenderName",
+                "agencyName", "tenderTypeName", "submitionDate",
+                "lastOfferPresentationDate", "isUGRP",
+            )
+            samples = [{key: row.get(key) for key in fields} for row in rows[:3]]
+            print(json.dumps({
+                "requested_url": url,
+                "http_status": response.status,
+                "total_count_last_7_days": total,
+                "rows_on_first_page": len(rows),
+                "sample_rows": samples,
+                "source": "https://tenders.etimad.sa",
+            }, ensure_ascii=False, indent=2))
+            return bool(rows)
+    except Exception as exc:
+        print(json.dumps({
+            "requested_url": url,
+            "error": type(exc).__name__,
+            "message": str(exc)[:500],
+        }, ensure_ascii=False))
+        return False
+
 def main():
+    api_has_rows = probe_public_tenders_api()
     headers = {"User-Agent":"Mozilla/5.0 (compatible; TenderHub public-source verification/1.2)",
                "Accept":"text/html,application/xhtml+xml"}
     failures = 0
@@ -57,8 +110,8 @@ def main():
         except Exception as e:
             failures += 1
             print("ERROR", type(e).__name__, str(e)[:500])
-    if failures == len(URLS):
-        raise SystemExit("All official Etimad page probes failed")
+    if failures == len(URLS) and not api_has_rows:
+        raise SystemExit("All official Etimad page and public JSON probes failed")
     print("\nPROBE_FINISHED failures=", failures, "of", len(URLS))
 
 if __name__ == "__main__":
