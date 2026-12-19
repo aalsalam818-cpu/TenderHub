@@ -91,7 +91,7 @@ def main():
     for candidate in candidates:
         try:
             command = [
-                "curl", "-4", "-L", "--max-time", "30", "-sS",
+                "curl", "-6", "-L", "--max-time", "30", "-sS",
                 "-A", "Mozilla/5.0 TenderHub public listing",
                 "-H", "Accept: text/html,application/xhtml+xml",
                 "-w",
