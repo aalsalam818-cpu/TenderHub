@@ -30,7 +30,9 @@ jobs:
       - name: Validate probe syntax
         run: python -m py_compile scripts/probe_uae.py
       - name: Probe UAE public AJAX pagination (read-only)
-        run: python scripts/probe_uae_ajax.py 2>&1 | tee -a uae-probe.txt
+        run: |
+          set -o pipefail
+          python scripts/probe_uae_ajax.py 2>&1 | tee -a uae-probe.txt
       - name: Save probe report
         if: always()
         uses: actions/upload-artifact@v4
