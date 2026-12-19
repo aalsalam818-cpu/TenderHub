@@ -79,6 +79,19 @@ class Probe(HTMLParser):
 
 
 def main():
+    # Control request: determine whether the runner can reach an unrelated
+    # public HTTPS host before attributing the JONEPS timeout to that host.
+    baseline = subprocess.run([
+        "curl", "-4", "-L", "--connect-timeout", "5", "--max-time", "8",
+        "-sS", "-o", "/dev/null", "-w", "%{http_code} %{remote_ip}",
+        "https://example.com",
+    ], capture_output=True, text=True, timeout=10)
+    runner_baseline = {
+        "url": "https://example.com",
+        "curl_exit_code": baseline.returncode,
+        "http_status_and_remote_ip": baseline.stdout.strip(),
+        "stderr": baseline.stderr[:300],
+    }
     body = None
     status = 0
     final = ""
@@ -189,6 +202,7 @@ def main():
     if not body:
         print(json.dumps({
             "source": "Jordan JONEPS",
+            "runner_baseline": runner_baseline,
             "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "attempts": attempts,
         }, ensure_ascii=False, indent=2))
@@ -219,6 +233,7 @@ def main():
     ]
     title_match = re.search(r"<title[^>]*>(.*?)</title>", body, re.I | re.S)
     result = {
+        "runner_baseline": runner_baseline,
         "source": (
             "Jordan JONEPS official public tender list"
             if "joneps.gov.jo" in final
