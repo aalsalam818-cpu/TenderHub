@@ -1,4 +1,5 @@
-import json, re, time, urllib.parse, urllib.request
+import json, re, time, urllib.parse, urllib.request, os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from scripts.fetch_ted import UAEListCards
 from html.parser import HTMLParser
 PAGE='https://mof.gov.ae/en/public-finance/government-procurement/current-business-opportunities/'
