@@ -83,16 +83,13 @@ def main():
     status = 0
     final = ""
     attempts = []
-    candidates = [
-        "https://gtd.gov.jo/EN/modules/tendersunderoffering",
-        URL,
-        URL.replace("www.", ""),
-    ]
+    # Probe only the official JONEPS public listing.
+    candidates = [URL]
     for candidate in candidates:
         try:
             command = [
-                "curl", "-4", "-L", "--connect-timeout", "10",
-                "--max-time", "25", "-sS",
+                "curl", "-4", "-L", "--connect-timeout", "8",
+                "--max-time", "12", "-sS",
                 "-A", "Mozilla/5.0 TenderHub public listing",
                 "-H", "Accept: text/html,application/xhtml+xml",
                 "-w",
@@ -100,7 +97,7 @@ def main():
                 candidate,
             ]
             proc = subprocess.run(
-                command, capture_output=True, text=True, timeout=30
+                command, capture_output=True, text=True, timeout=16
             )
             dns_fallback = None
             if proc.returncode in (6, 28):
@@ -110,10 +107,11 @@ def main():
                     + host + "&type=A"
                 )
                 doh = subprocess.run([
-                    "curl", "-sS", "--max-time", "12",
+                    "curl", "-4", "-sS", "--connect-timeout", "5",
+                    "--max-time", "8",
                     "--resolve", "cloudflare-dns.com:443:1.1.1.1",
                     "-H", "accept: application/dns-json", doh_url,
-                ], capture_output=True, text=True, timeout=15)
+                ], capture_output=True, text=True, timeout=10)
                 addresses = []
                 if doh.returncode == 0:
                     try:
@@ -126,7 +124,8 @@ def main():
                         addresses = []
                 for address in addresses:
                     retry = [
-                        "curl", "-L", "--max-time", "25", "-sS",
+                        "curl", "-4", "-L", "--connect-timeout", "8",
+                        "--max-time", "12", "-sS",
                         "--resolve", f"{host}:443:{address}",
                         "-A", "Mozilla/5.0 TenderHub public listing",
                         "-H", "Accept: text/html,application/xhtml+xml",
@@ -135,7 +134,7 @@ def main():
                         candidate,
                     ]
                     retried = subprocess.run(
-                        retry, capture_output=True, text=True, timeout=30
+                        retry, capture_output=True, text=True, timeout=16
                     )
                     dns_fallback = {
                         "resolver": "Cloudflare DNS-over-HTTPS",
