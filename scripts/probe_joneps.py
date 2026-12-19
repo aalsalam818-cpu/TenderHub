@@ -103,7 +103,7 @@ def main():
             )
             raw = proc.stdout
             marker = re.search(
-                r"\\n__STATUS__:(\\d+)\\n__FINAL__:(.*)$", raw
+                r"\n__STATUS__:(\d+)\n__FINAL__:(.*)$", raw
             )
             diagnostic = {
                 "url": candidate,
