@@ -122,7 +122,7 @@ def main():
                         ]
                     except (ValueError, TypeError, KeyError):
                         addresses = []
-                for address in addresses:
+                for address in addresses[:1]:
                     retry = [
                         "curl", "-4", "-L", "--connect-timeout", "8",
                         "--max-time", "12", "-sS",
