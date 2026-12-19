@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/probe-etimad.yml'
       - 'scripts/probe_etimad.py'
+      - 'scripts/fetch_etimad.py'
 permissions:
   contents: read
   actions: read
@@ -30,10 +31,26 @@ jobs:
         run: python -m py_compile scripts/probe_etimad.py
       - name: Probe official Etimad public pages (read-only)
         run: python scripts/probe_etimad.py 2>&1 | tee etimad-probe.txt
-      - name: Save probe report
+      - name: Fetch and validate current Saudi tenders (read-only)
+        run: python scripts/fetch_etimad.py > etimad-items.json
+      - name: Validate imported Saudi records
+        run: |
+          python - <<'PY'
+          import json
+          data = json.load(open("etimad-items.json", encoding="utf-8"))
+          items = data.get("items", [])
+          assert data.get("count") == len(items) and items, "No imported tender records"
+          assert all(x.get("s") == "sa" and x.get("c") == "السعودية" for x in items)
+          assert all(x.get("id", "").startswith("SA-") and x.get("u", "").startswith("https://tenders.etimad.sa/Tender/DetailsForVisitor?") for x in items)
+          assert len({x["id"] for x in items}) == len(items), "Duplicate tender IDs"
+          print("Validated", len(items), "unique Saudi tenders with official detail URLs")
+          PY
+      - name: Save probe and import reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: etimad-probe-report
-          path: etimad-probe.txt
+          path: |
+            etimad-probe.txt
+            etimad-items.json
           if-no-files-found: ignore
