@@ -4,7 +4,7 @@ This script never writes tender records or changes data.json.
 import json
 import re
 import urllib.request
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode, urlsplit
 from html.parser import HTMLParser
 
 URLS = [
@@ -69,12 +69,39 @@ def probe_public_tenders_api():
                 "lastOfferPresentationDate", "isUGRP",
             )
             samples = [{key: row.get(key) for key in fields} for row in rows[:3]]
+            detail_check = None
+            sample = next((row for row in rows if not row.get("isUGRP") and row.get("tenderIdString")), None)
+            if sample:
+                detail_url = (
+                    "https://tenders.etimad.sa/Tender/DetailsForVisitor?STenderId="
+                    + quote(str(sample["tenderIdString"]), safe="")
+                )
+                try:
+                    detail_req = urllib.request.Request(detail_url, headers=headers)
+                    with urllib.request.urlopen(detail_req, timeout=35) as detail_response:
+                        detail_body = detail_response.read(2_000_000).decode("utf-8", "replace")
+                        detail_check = {
+                            "requested_url": detail_url,
+                            "http_status": detail_response.status,
+                            "final_url": detail_response.geturl(),
+                            "final_host": urlsplit(detail_response.geturl()).hostname,
+                            "bytes": len(detail_body.encode("utf-8")),
+                            "reference_found": str(sample.get("referenceNumber", "")) in detail_body,
+                            "tender_name_found": str(sample.get("tenderName", "")) in detail_body,
+                        }
+                except Exception as detail_exc:
+                    detail_check = {
+                        "requested_url": detail_url,
+                        "error": type(detail_exc).__name__,
+                        "message": str(detail_exc)[:400],
+                    }
             print(json.dumps({
                 "requested_url": url,
                 "http_status": response.status,
                 "total_count_last_7_days": total,
                 "rows_on_first_page": len(rows),
                 "sample_rows": samples,
+                "sample_detail_check": detail_check,
                 "source": "https://tenders.etimad.sa",
             }, ensure_ascii=False, indent=2))
             return bool(rows)
