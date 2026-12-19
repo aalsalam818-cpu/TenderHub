@@ -112,7 +112,8 @@ def main():
         "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "default_verify_paths": ssl.get_default_verify_paths()._asdict(),
         "dns_mof_gov_ae": addresses,
-        "openssl_mof_gov_ae": openssl_check(host),\n        "official_ajax_page_1": ajax_check(),
+        "openssl_mof_gov_ae": openssl_check(host),
+        "official_ajax_page_1": ajax_check(),
         "results": results,
     }, ensure_ascii=False, indent=2))
 
