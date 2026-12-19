@@ -15,10 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Clone repository (SHA-256 compatible)
-        run: git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
-        env:
-          TOKEN: ${{ github.token }}
+      - name: Check out the exact workflow revision
+        uses: actions/checkout@v4
       - name: Validate Python syntax
         run: python3 -m py_compile scripts/probe_joneps.py
       - name: Probe official JONEPS public listing
