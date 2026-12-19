@@ -93,6 +93,32 @@ def main():
         "http_status_and_remote_ip": baseline.stdout.strip(),
         "stderr": baseline.stderr[:300],
     }
+    # Read-only transport diagnostics: test plain HTTP without following redirects
+    # and IPv6 HTTPS separately, so a timeout can be localized by transport.
+    transport_probes = []
+    for label, command in [
+        ("http_no_redirect", [
+            "curl", "-4", "--max-redirs", "0", "--connect-timeout", "5",
+            "--max-time", "8", "-sS", "-D", "-", "-o", "/dev/null",
+            "-w", "\\nHTTP:%{http_code} REMOTE:%{remote_ip}",
+            "http://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do",
+        ]),
+        ("https_ipv6", [
+            "curl", "-6", "-I", "--connect-timeout", "5", "--max-time", "8",
+            "-sS", "-o", "/dev/null", "-w", "HTTP:%{http_code} REMOTE:%{remote_ip}",
+            URL,
+        ]),
+    ]:
+        try:
+            check = subprocess.run(command, capture_output=True, text=True, timeout=10)
+            transport_probes.append({
+                "label": label,
+                "curl_exit_code": check.returncode,
+                "stdout": check.stdout[:1000],
+                "stderr": check.stderr[:300],
+            })
+        except Exception as exc:
+            transport_probes.append({"label": label, "error": type(exc).__name__, "message": str(exc)[:200]})
     body = None
     status = 0
     final = ""
@@ -225,6 +251,7 @@ def main():
         print(json.dumps({
             "source": "Jordan JONEPS",
             "runner_baseline": runner_baseline,
+            "transport_probes": transport_probes,
             "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "attempts": attempts,
         }, ensure_ascii=False, indent=2))
@@ -256,6 +283,7 @@ def main():
     title_match = re.search(r"<title[^>]*>(.*?)</title>", body, re.I | re.S)
     result = {
         "runner_baseline": runner_baseline,
+        "transport_probes": transport_probes,
         "source": (
             "Jordan JONEPS official public tender list"
             if "joneps.gov.jo" in final
