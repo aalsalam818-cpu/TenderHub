@@ -118,7 +118,7 @@ def fetch():
                 rows, total_count = request_page(page)
             except urllib.error.HTTPError as exc:
                 if exc.code == 400 and page > 1:
-                    if total_count is not None and len(raw_seen) >= total_count:
+                    if total_count is not None and page * PAGE_SIZE >= total_count:
                         break
                     last_error = "HTTP 400 at page " + str(page)
                     restart_needed = True
