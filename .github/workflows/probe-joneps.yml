@@ -1,4 +1,4 @@
-name: Probe Jordan JONEPS source # run branch-specific IPv6 diagnostic
+name: Probe Jordan JONEPS source # run branch-specific DNS fallback diagnostic
 on:
   schedule:
     - cron: "30 7 * * *"
