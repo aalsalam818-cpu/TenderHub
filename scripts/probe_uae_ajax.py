@@ -58,6 +58,7 @@ def main():
   req=urllib.request.Request(AJAX,data=data,headers={'User-Agent':'Mozilla/5.0 TenderHub public check','Content-Type':'application/x-www-form-urlencoded','Referer':PAGE,'Origin':'https://mof.gov.ae','X-Requested-With':'XMLHttpRequest'})
   try:
    with urllib.request.urlopen(req,timeout=30) as r: body=r.read().decode('utf-8','replace'); status=r.status
+   if page == 1: open('uae-page1.html','w',encoding='utf-8').write(body)
    p=P(); p.feed(body); rows=[x for x in p.rows if any(x)]; card_parser=Cards(); card_parser.feed(body)
    results.append({'page':page,'status':status,'bytes':len(body),'rows':rows[:12],'cards':card_parser.cards[:20],'links':p.links[:100],'pagination_pages':sorted({int(x['attrs']['data-page']) for x in p.links if 'data-page' in x['attrs']}),'body_start':body[:300],'body_context':body[max(0,body.find('process_manage_extranet')-1800):body.find('process_manage_extranet')+1800] if 'process_manage_extranet' in body else ''})
   except Exception as e: results.append({'page':page,'error':type(e).__name__,'message':str(e)[:250]})
