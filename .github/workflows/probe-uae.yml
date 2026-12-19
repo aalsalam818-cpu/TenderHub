@@ -6,6 +6,7 @@ on:
       - '.github/workflows/probe-uae.yml'
       - 'scripts/probe_uae.py'
       - 'scripts/probe_uae_ajax.py'
+      - 'scripts/fetch_ted.py'
 permissions:
   contents: read
   actions: read
@@ -28,8 +29,6 @@ jobs:
           python-version: '3.12'
       - name: Validate probe syntax
         run: python -m py_compile scripts/probe_uae.py
-      - name: Probe official UAE pages (read-only)
-        run: python scripts/probe_uae.py 2>&1 | tee uae-probe.txt
       - name: Probe UAE public AJAX pagination (read-only)
         run: python scripts/probe_uae_ajax.py 2>&1 | tee -a uae-probe.txt
       - name: Save probe report
