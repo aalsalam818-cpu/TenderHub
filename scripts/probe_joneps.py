@@ -10,8 +10,9 @@ URL = "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do"
 
 
 class Probe(HTMLParser):
-    def __init__(self):
+    def __init__(self, base_url=URL):
         super().__init__()
+        self.base_url = base_url
         self.rows = []
         self.row = None
         self.cell = None
@@ -35,7 +36,7 @@ class Probe(HTMLParser):
             self.anchor = {"href": a.get("href", ""), "text": ""}
         elif tag == "form":
             self.forms.append({
-                "action": urljoin(URL, a.get("action", "")),
+                "action": urljoin(self.base_url, a.get("action", "")),
                 "method": a.get("method", "GET"),
             })
         elif tag in ("input", "select", "button"):
@@ -49,7 +50,7 @@ class Probe(HTMLParser):
             self.in_script = True
             self.script_text = ""
             if a.get("src"):
-                self.scripts.append(urljoin(URL, a["src"]))
+                self.scripts.append(urljoin(self.base_url, a["src"]))
 
     def handle_data(self, data):
         value = " ".join(data.split())
@@ -98,6 +99,11 @@ def main():
     attempts = []
     # Probe only the official JONEPS public listing.
     candidates = [
+        # Government Tenders Department (GTD) publishes a separate public
+        # central-tenders listing and downloadable notices. Test this official
+        # alternative first; it is not a substitute for all JONEPS tenders.
+        "https://www.gtd.gov.jo/AR/modules/TendersUnderOffering",
+        "https://gtd.gov.jo/AR/Modules/TendersUnderOffering",
         URL + "?searchTendStatusCd=Opened",
         URL,
         "https://joneps.gov.jo/ep/invt/selectListTendInvitAL.do?searchTendStatusCd=Opened",
@@ -195,7 +201,7 @@ def main():
                 })
                 attempts.append(diagnostic)
                 if status == 200 and body:
-                    candidate_parser = Probe()
+                    candidate_parser = Probe(candidate)
                     candidate_parser.feed(body)
                     candidate_rows = [
                         row for row in candidate_parser.rows
@@ -224,7 +230,7 @@ def main():
         }, ensure_ascii=False, indent=2))
         raise SystemExit("JONEPS unreachable from GitHub Actions runner after DNS fallback")
 
-    parser = Probe()
+    parser = Probe(final)
     parser.feed(body)
     rows = [
         row for row in parser.rows
@@ -255,7 +261,7 @@ def main():
             if "joneps.gov.jo" in final
             else "Jordan Government Tenders Department official under-offering list"
         ),
-        "url": URL,
+        "url": final,
         "final_url": final,
         "http_status": status,
         "connection_attempts": attempts,
