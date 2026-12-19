@@ -1,6 +1,6 @@
 """Read-only probe of Jordan's official JONEPS public tender listing."""
 from html.parser import HTMLParser
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 from datetime import datetime, timezone
 import json
 import re
@@ -91,7 +91,7 @@ def main():
     for candidate in candidates:
         try:
             command = [
-                "curl", "-6", "-L", "--max-time", "30", "-sS",
+                "curl", "-L", "--max-time", "25", "-sS",
                 "-A", "Mozilla/5.0 TenderHub public listing",
                 "-H", "Accept: text/html,application/xhtml+xml",
                 "-w",
@@ -99,8 +99,59 @@ def main():
                 candidate,
             ]
             proc = subprocess.run(
-                command, capture_output=True, text=True, timeout=35
+                command, capture_output=True, text=True, timeout=30
             )
+            dns_fallback = None
+            if proc.returncode == 6:
+                host = urlsplit(candidate).hostname
+                doh_url = (
+                    "https://cloudflare-dns.com/dns-query?name="
+                    + host + "&type=A"
+                )
+                doh = subprocess.run([
+                    "curl", "-sS", "--max-time", "12",
+                    "--resolve", "cloudflare-dns.com:443:1.1.1.1",
+                    "-H", "accept: application/dns-json", doh_url,
+                ], capture_output=True, text=True, timeout=15)
+                addresses = []
+                if doh.returncode == 0:
+                    try:
+                        answers = json.loads(doh.stdout).get("Answer", [])
+                        addresses = [
+                            item["data"] for item in answers
+                            if item.get("type") == 1 and item.get("data")
+                        ]
+                    except (ValueError, TypeError, KeyError):
+                        addresses = []
+                for address in addresses:
+                    retry = [
+                        "curl", "-L", "--max-time", "25", "-sS",
+                        "--resolve", f"{host}:443:{address}",
+                        "-A", "Mozilla/5.0 TenderHub public listing",
+                        "-H", "Accept: text/html,application/xhtml+xml",
+                        "-w",
+                        "\\n__STATUS__:%{http_code}\\n__FINAL__:%{url_effective}",
+                        candidate,
+                    ]
+                    retried = subprocess.run(
+                        retry, capture_output=True, text=True, timeout=30
+                    )
+                    dns_fallback = {
+                        "resolver": "Cloudflare DNS-over-HTTPS",
+                        "resolved_ipv4": address,
+                        "curl_exit_code": retried.returncode,
+                        "stderr": retried.stderr[:300],
+                    }
+                    if retried.returncode == 0:
+                        proc = retried
+                        break
+                if dns_fallback is None:
+                    dns_fallback = {
+                        "resolver": "Cloudflare DNS-over-HTTPS",
+                        "curl_exit_code": doh.returncode,
+                        "stderr": doh.stderr[:300],
+                        "error": "Could not resolve target using fallback DNS",
+                    }
             raw = proc.stdout
             marker = re.search(
                 r"\n__STATUS__:(\d+)\n__FINAL__:(.*)$", raw
@@ -109,6 +160,7 @@ def main():
                 "url": candidate,
                 "curl_exit_code": proc.returncode,
                 "stderr": proc.stderr[:500],
+                "dns_fallback": dns_fallback,
             }
             if marker:
                 status = int(marker.group(1))
@@ -139,7 +191,7 @@ def main():
             "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "attempts": attempts,
         }, ensure_ascii=False, indent=2))
-        raise SystemExit("JONEPS unreachable from GitHub runner via IPv4 HTTP client")
+        raise SystemExit("JONEPS unreachable from GitHub Actions runner after DNS fallback")
 
     parser = Probe()
     parser.feed(body)
