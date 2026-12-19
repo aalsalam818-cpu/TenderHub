@@ -52,7 +52,7 @@ def request_page(page):
 
 def date_only(value):
     value = str(value or "").strip()
-    return value[:10] if re.match(r"^\\d{4}-\\d{2}-\\d{2}", value) else ""
+    return value[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", value) else ""
 
 def sector_for(activity):
     value = str(activity or "").lower()
