@@ -9319,3 +9319,39 @@ Research date: 20 December 2026 (Jordan time). This pass found a historical IsDB
 - ADC EOT operator: upcoming pipeline, no formal tender reference/deadline found.
 - JIPC and ALV: company/buyer/service profiles; no open public procurement notice found. Their service request/quotation pages must not be misclassified as supplier tenders.
 - No EOI, bid, supplier registration, email, payment, tender-document purchase, source activation, code integration, merge or deployment was performed.
+
+
+## 20 Dec 2026 continuation — ADC new-port access road and ASEZA current tender register
+
+### 1. ADC Tender 100/A/2026 — access road to new Aqaba marine-services port
+- Official ADC tender detail: https://adc.jo/procurement-tenders/tender-no-100a2026
+- Title: Execution of the Access Road Works Leading to the New Aqaba Port for Marine Services, Tender 100/A/2026.
+- Published 22 Nov 2026; submission deadline **21 Dec 2026 at 12:00 noon Jordan time**. At the 20 Dec snapshot, this is imminent; do not treat it as available after the deadline without an official extension.
+- Scope includes a new port entrance and connection to existing road, relocation/protection/diversion of utilities, acceleration/deceleration lanes, earthworks, road pavement/asphalt, sidewalks/curbs, retaining walls, guardhouse, gates/access control, lighting/power, traffic signs and safety barriers.
+- Eligibility: contractors classified by Government Tenders Department in roads, specialized in road construction/maintenance, Third or Fourth Grade for 2026.
+- Document fee JOD200, deposited at Arab Bank Aqaba branch; document collection in person in Aqaba 23–29 Nov 2026, 09:00–14:00. Mandatory site visit 2 Dec 11:00; clarification cutoff 6 Dec. Bid bond JOD10,500, valid 180 days; certified cheque must be issued by a bank accredited by the Central Bank of Jordan. Physical submission at ADC tender box.
+- Status: official notice inspected; purchase period, site visit and clarification cutoff have passed; submission deadline imminent. Do not imply a new bidder can still buy documents or join at this point.
+
+### 2. ASEZA official tender portal — December snapshot
+- Official current tenders index: https://www.aseza.jo/AR/Modules/Tenders
+- Official archived tenders index: https://aseza.jo/AR/Modules/ArchivedTenders
+- The official index snapshot shows multiple tender records and preliminary-award/financial-opening notices mixed together. Treat the displayed dates as record-stage dates; distinguish invitation-to-bid from bid-opening results and preliminary awards.
+- **Tender 39/2026, engineering works**: official two-page PDF previously inspected; written inquiry cutoff 22 Dec 2026; bid submission deadline **11 Jan 2027 at 12:00 noon Jordan time**. Mandatory National E-Invoicing System registration for interested company/institution/supplier/service provider. Official PDF: https://www.aseza.jo/EBV4.0/Root_Storage/AR/EB_Tenders/عطاءات%20هندسيه/2026/39/اعلان_دعوة_39.pdf
+- The exact project title and full BOQ for 39/2026 were not extracted in the prior review; keep scope unverified rather than guessing.
+- Official current portal page lists **Supplies Tender 145/2026 (electronic ref 310)** for assorted building supplies/materials, with date range ending 29 Dec 2026. This is a live-listing lead; detailed official notice/BOQ not yet inspected. Official portal above. Secondary discovery page: https://munaqasatai.com/ar/entity/aseza-aqaba-zone
+- Other items in the current portal snapshot include Tender 140/2026 electronic 304 (supply/install/commission electronic collection and receivables-management system), Tender 141/2026 electronic 305 (design/develop ASEZA official website), Tender 139/2026 electronic 303 (data-centre room equipment, amended notice), and Tender 137/2026 electronic 301 (various electrical supplies). Their dates are listed to 28–29 Dec in a secondary index; until individual official tender notices and exact bid deadlines are inspected, classify them as leads, not verified open tender cards.
+- Secondary index also mixes preliminary awards (e.g., 29/هـ/2026, 32/هـ/2026) and financial-opening results (33/هـ/2026); these are post-submission stages and must not be presented as invitations to bid.
+
+### 3. Aqaba Container Terminal and port operators — buyer/watchlist status
+- ADC official transport/logistics cluster page identifies Aqaba Container Terminal (ACT), Aqaba New Port/multipurpose terminal and Aqaba Air Cargo Terminal; the multipurpose terminal operation transition to AD Ports Group was planned for 2026. Source: https://adc.jo/invest-with-us/clusters/transport-logistics
+- ACT operator information from APM Terminals: https://akamai.apmterminals.com/en/aqaba/about/our-terminal. ACT equipment and operational capacity are profile information, not procurement notices.
+- Jordan Trade Portal identifies ACT's planning/operations department and customer service channel for ship-arrival notification; that is a shipping-agent operational procedure, not supplier procurement: https://tradeportal.customs.gov.jo/procedure/403/step/9358?l=en
+- ADC describes the container terminal as a PPP/BOT logistics hub: https://www.adc.jo/projects/aqaba-container-terminal-act
+- No new open ACT supplier tender was verified in this pass. Continue monitoring ADC and official operator procurement portals; do not infer that ACT's shipping-agent procedures are supplier opportunities.
+
+### 4. Data-quality and action boundary
+- ADC 100/A/2026 is an official detailed invitation with a 21 Dec 2026 noon Amman deadline; its mandatory purchase/site-visit windows have already passed by the 20 Dec snapshot. Mark deadline imminent and eligibility/purchase window constraints prominently.
+- ASEZA 39/2026 has an official invitation PDF and 11 Jan 2027 noon deadline; inquiry cutoff 22 Dec and National E-Invoicing registration requirement are explicit. Project title/BOQ scope still needs extraction.
+- ASEZA 145/2026 is official-index listing only; do not promote it to fully verified without the detail page/BOQ.
+- Do not treat preliminary awards, financial-opening results, port customer service procedures or supplier-watchlist profiles as open tenders.
+- No supplier registration, account creation, document purchase, site visit, EOI, bid, email, fee payment, source activation, code integration, merge or deployment was performed.
