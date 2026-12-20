@@ -7360,3 +7360,33 @@ A third-party water-sector tracker refreshed 19 December 2026 lists the followin
 - For Irbid, record the addendum as “document found — reference mismatch (2026004630 vs 2026005148-00)”, not as a confirmed amendment to the second issue.
 - For Jerash and Ma'an, record “official list verified; technical/commercial dossier not yet inspected”.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — Ministry of Health and hospital procurement: public-list review
+
+### Official JONEPS records identified
+The public JONEPS list snapshot (crawled during this research pass) confirms the following record identities, buyer labels and listed bid deadlines. These are list-level observations only; the detailed invitation PDFs, BOQs and corrigenda were not retrieved for these records in this pass.
+
+- `2026005084-00` — Ministry of Health, works: Tender `S/2026/88`, establishment of a specialized dental centre at Al-Twal Al-Janoubi Health Centre, Balqa. Listed deadline: 22 December 2026. A secondary procurement page describes construction and specialist fit-out, but the primary dossier was not inspected.
+- `2026005120-00` — University of Jordan, supplies: supply, installation, commissioning and maintenance of medical equipment for the Anaesthesia and Recovery Department at University of Jordan Hospital. Listed deadline: 4 January 2027. No original technical schedule inspected.
+- `2026005146-00` — Government Procurement Department, supplies for Prince Hamzah Government Hospital: cardiac electrophysiology consumables, radiofrequency ablation, pacemakers and paediatric interventional catheterization supplies. Listed deadline: 3 January 2027. Secondary procurement intelligence page confirms the broad scope; official dossier not inspected.
+- `2026005139-00` — Ministry of Health, supplies: general monitoring equipment for Al-Bashir Hospitals. Listed deadline: 7 January 2027. Detail/BOQ not inspected.
+- `2026005137-00` — Ministry of Health, supplies: haemodialysis equipment for Al-Bashir Hospitals. Listed deadline: 7 January 2027. Detail/BOQ not inspected.
+- `2026005131-00` — Ministry of Health, supplies: Ultrasonic Aspirator for Prince Hamzah Government Hospital. Listed deadline: 7 January 2027. Detail/BOQ not inspected.
+- `2026005132-00` — Ministry of Health, supplies: intermittent pneumatic compression device. Listed deadline: 21 December 2026. Detail/BOQ not inspected.
+- `2026005134-00` — Ministry of Health, supplies: anaesthesia tools and instruments. Official public list shows deadline 21 December 2026. A secondary FreeTender page reports 21 December 2026 at 10:59 Amman, opening 11:00, clarification cutoff 10 December 12:00, document fee JOD75 and bid validity 120 days. These exact terms remain secondary and must not be treated as confirmed without the JONEPS invitation/corrigendum.
+- `2026005133` and related medical items were not included unless independently visible in the public list snapshot; do not infer missing records.
+
+### Official source access and workflow implications
+- JONEPS public tender list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?currentPageNo=1&recordCountPerPage=50
+- JONEPS user manual states that searching/viewing full tender-invitation details requires supplier login. This is an access limitation for automated public discovery and should be represented explicitly in TenderHub rather than filled with guessed details: https://www.joneps.gov.jo/cm/manual/userManual.do?subMenuId=CM10210002
+- Government Procurement Department's public website says its displayed bids information is previous/archived and directs users to JONEPS for current bid information: https://www.gpd.gov.jo/Default/EN/
+- Secondary lead for the Hamzah cardiac supplies record: https://munaqasatai.com/?lang=en&q=Jordan+Atomic+Energy+Commission+%28JAEC%29
+- Secondary lead for anaesthesia instruments `2026005134-00`: https://freetender.net/tender/tender-jo-2026005134-00
+
+### TenderHub classification decisions
+- Keep JONEPS list fields as primary-source facts: tender ID, buyer, category, publication date and listed deadline.
+- Keep all detailed scope, document fee, bid security, eligibility, clarification cutoffs and opening times as “not verified” until the original invitation or signed corrigendum is inspected.
+- Distinguish medical equipment, hospital supplies, medicines and building works; `2026005084-00` is a works tender for establishing a dental centre, not a medical-device supply tender.
+- Flag `2026005132-00` and `2026005134-00` as near-deadline records based on the public list snapshot; recheck live JONEPS status before presenting them as still open.
+- No source activated, integrated, merged or deployed. Research documentation only.
