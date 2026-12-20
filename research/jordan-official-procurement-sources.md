@@ -751,3 +751,36 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Customs and CCD remain candidate buyers until a current official listing or JONEPS record is verified.
 - Historical ICT annexes, old plans and archived bid files are source-discovery evidence, not live opportunities.
 - No source in this section has been enabled in production. Documentation only on feature/jordan-joneps-source; no tender import, merge or Pages deployment.
+
+
+## Additional public institutions and national procurement coverage (2026-12-20)
+
+### Audit Bureau (ديوان المحاسبة)
+- Official website: https://www.ab.gov.jo/Default/EN/
+- Its mandate covers ministries, departments, public institutions, independent official entities, municipal boards and companies in which government owns 50% or more.
+- The Bureau is a supreme audit institution, not a normal procuring entity or tender publisher. Do not ingest audit reports, audit findings or its own institutional notices as procurement opportunities.
+- Status: official mandate confirmed; no tender feed is claimed.
+
+### General Budget Department (دائرة الموازنة العامة)
+- Official 2026 General Budget Law institutional directory: https://gbd.gov.jo/en/releases/law-min
+- The directory is a valuable authoritative buyer/entity registry. It lists, among others, Land Transport Regulatory Commission, Civil Aviation Regulatory Commission, Jordan Maritime Commission, Housing and Urban Development Corporation, Jordan Hejaz Railways, Jordan Airports Company, Jordan Atomic Energy Commission, Energy and Minerals Regulatory Commission, Jordan Co-operative Corporation, Water Authority, NEPCO, Miyahuna, Aqaba Water, Samra Electric Power Company, Yarmouk Water Company, High Health Council, Jordan Medical Council, JFDA, Prince Hamza Hospital, National Aid Fund and other public entities.
+- Classification: budget directory and organization registry, not a tender feed. Use it to build/validate publisher and buyer identities and sector groupings; do not create tender records from budget entries.
+- Status: official 2026 directory confirmed; no procurement listing is implied.
+
+### Procurement system coverage — important legal/operational note
+- WTO's Jordan trade-policy review describes Government Procurement Regulation No. 8 of 2022, the division of responsibility between GTD (works/engineering services) and GPD (goods/consultancy services), and JONEPS as the electronic publication system for invitations, evaluations where applicable and awards: https://www.wto.org/english/tratop_e/tpr_e/s446_e.pdf
+- IMF's 2026 Jordan review states that since 2025 government entities have been mandated by Cabinet circular to use JONEPS, with rollout expanding toward full coverage by 2027: https://www.elibrary.imf.org/abstract/journals/002/2026/146/article-A001-en.xml
+- Implementation decision: JONEPS should be the first discovery/checking layer for public-sector procurement. A ministry or institution website is a supplementary official source, especially for documents/annexes or notices not readily exposed in JONEPS. Still retain the original issuer and source URL.
+- Do not interpret broad legal coverage as proof that every entity has a live public listing or that all records are accessible to an unauthenticated crawler. Verify per entity and per notice.
+
+### UNICEF Jordan — international organization publisher (separate from government)
+- Official supply/procurement page: https://www.unicef.org/jordan/supply-and-procurement
+- The official page currently lists multiple 2026 requests for proposals for local transportation, courier services, office furniture, WASH evaluation, team-building and rehabilitation/upgrade services.
+- Classification: international organization procurement, not a Jordanian government tender. Maintain a separate publisher type and apply UNICEF-specific submission/eligibility terms and deadlines.
+- Status: official live procurement page confirmed in current search snapshot; each notice deadline and attachments must be rechecked on the detail page before surfacing as open.
+
+### Source taxonomy rules
+- Separate procuring entities, regulatory/audit bodies, budget registries, international organizations and procurement platforms.
+- Use the General Budget Department's official entity directory as a cross-check for public buyer identity, not as a source of opportunities.
+- Prioritize JONEPS discovery for public entities, then cross-link official entity notices only by exact tender reference or manual review.
+- No source in this section has been enabled in production. Documentation only on feature/jordan-joneps-source; no tender import, merge or Pages deployment.
