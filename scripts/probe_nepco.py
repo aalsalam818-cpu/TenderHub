@@ -2,13 +2,13 @@
 """Read-only NEPCO public tender listing probe; never imports into TenderHub."""
 import json
 import re
-import sys
 import urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from urllib.parse import urljoin
 
-URL = "https://www.nepco.com.jo/en/tenders.aspx"
+# Arabic listing exposes the full public list; the English mirror may be partial.
+URL = "https://www.nepco.com.jo/Tenders.aspx"
 MAX_BYTES = 3 * 1024 * 1024
 
 class PageParser(HTMLParser):
@@ -40,7 +40,7 @@ class PageParser(HTMLParser):
 
 def main():
     req = urllib.request.Request(URL, headers={
-        "User-Agent": "TenderHub-readonly-source-check/1.1",
+        "User-Agent": "TenderHub-readonly-source-check/1.2",
         "Accept": "text/html,application/xhtml+xml",
     })
     with urllib.request.urlopen(req, timeout=25) as response:
@@ -49,20 +49,28 @@ def main():
         body = response.read(MAX_BYTES + 1)
     if len(body) > MAX_BYTES:
         raise RuntimeError("Listing exceeded 3 MiB safety limit")
-    html = body.decode("utf-8", errors="replace")
+
     parser = PageParser()
-    parser.feed(html)
+    parser.feed(body.decode("utf-8", errors="replace"))
     text = "\n".join(parser.text_parts)
 
-    numbers = re.findall(r"Bidding\s+No\.?\s*:\s*([A-Z0-9/-]+)", text, flags=re.I)
-    close_dates = re.findall(r"Close\s+Date\s*:\s*(\d{4}-\d{2}-\d{2})", text, flags=re.I)
+    # Accept the official Arabic listing labels and the English mirror labels.
+    numbers = re.findall(
+        r"(?:عطاء\s+رقم\s*[:：]?\s*|Bidding\s+No\.?\s*:\s*)([A-Z0-9/-]+)",
+        text, flags=re.I
+    )
+    close_dates = re.findall(
+        r"(?:تاريخ\s+الإغلاق\s*[:：]?\s*|Close\s+Date\s*:\s*)(\d{4}-\d{2}-\d{2})",
+        text, flags=re.I
+    )
     detail_links = [
         {"text": link["text"], "url": urljoin(final_url, link["href"])}
         for link in parser.links
-        if link.get("href") and "TenderPage.aspx" in link["href"]
+        if link.get("href") and re.search(r"TenderPage\.aspx", link["href"], re.I)
     ]
     joneps_refs = sorted(set(re.findall(
-        r"JONEPS\s*\(?\s*(?:رقم\s*)?([0-9]{10,})", text, flags=re.I
+        r"(?:JONEPS|الشراء\s+الإلكتروني\s+الموحد)[^\n]{0,100}?([0-9]{10,})",
+        text, flags=re.I
     )))
 
     report = {
