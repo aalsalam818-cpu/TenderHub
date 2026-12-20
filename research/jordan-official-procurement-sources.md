@@ -9281,3 +9281,41 @@ Research date: 20 December 2026 (Jordan time). This pass found a historical IsDB
 - APC IFB 202604166/EB is consultancy; IFB 202604128/ZM is goods; IFB 202603994/NA is electrical equipment/supply; C30+C40 concrete is a supply framework. Keep buyer, dates, fees and bid bonds as separate fields.
 - All values above are taken from official buyer listing snapshots; attachments, amendments, submission method, qualification detail and exact deadline times have not been independently inspected unless explicitly stated.
 - No supplier registration, document purchase, EOI, bid, email, fee payment, source activation, code integration, merge or deployment was performed.
+
+
+## 20 Dec 2026 continuation — Aqaba ports, ADC oil-terminal procurement, and logistics operators
+
+### 1. Aqaba Development Corporation (ADC) — new oil terminal EPC tender 90/A/2026
+- Official ADC procurement/tenders index search result identifies Tender 90/A/2026, construction of marine works for the new oil terminal under EPC; listing page: https://www.adc.jo/ar/procurement-tenders?page=1
+- Full notice reproduced by Oil & Gas Journal, dated 8 Oct 2026: https://www.ogj.com/pipelines-transportation/article/55410335/invitation-to-international-and-local-contractors
+- Submission deadline was 16 Dec 2026 at 12:00 noon Jordan time; at the 20 Dec 2026 snapshot it is CLOSED. Do not list as currently open.
+- Scope: marine loading platform, berthing/mooring dolphins, access trestle, causeway, pipelines/piperack and tie-ins to existing oil/LPG facilities. EPC turnkey, FIDIC Silver Book 1999.
+- Eligibility: international marine/oil-port contractor in JV with a Jordanian First Class / Grade One (A) civil-works contractor. Bid security JOD600,000 via certified cheque or unconditional bank guarantee from a licensed Jordan bank, valid 180 days. These terms are from the reproduced tender notice; original tender dossier not inspected.
+- ADC page search snapshot also lists the preliminary notice for this EPC procurement with expiry 31 Oct 2026; treat that preliminary EOI phase as closed too.
+
+### 2. Next expected ADC procurement — oil-terminal operator EOT
+- Petra interview with ADC CEO dated 9 Nov 2026 says marine EPC works tender had been launched, while a specialist operator tender would be launched soon under an Equipment, Operation and Transfer (EOT) arrangement. Official report: https://petra.gov.jo/xoopscelepen/index.php/ar/news/الرئيس-التنفيذي-لشركة-تطوير-العقبة-لـبترا-مشاريع-توسعة-الموانئ-تعزز-مكانة-العقبة-في-النقل-وتجارة-الطاقة
+- At this research snapshot no formal operator EOT tender notice or deadline was found. Record as upcoming procurement pipeline only, not open.
+- ADC said the new jetty is designed for vessels up to 160,000 DWT and petroleum products/chemicals/ammonia; the operating concession is a separate procurement track from the EPC marine works.
+
+### 3. Jordan Industrial Ports Company (JIPC) — buyer profile and sourcing channel
+- Official website confirms JIPC operates the industrial port in Aqaba, with three cargo jetties, and provides vessel services, loading/unloading, stevedoring, handling, storage, inventory, weighing and truck services: https://www.jipc-jo.com/
+- Official website navigation includes Work With Us and a Port Service Request, but the public pages reviewed do not expose a public tender register. Do not infer that a service request is a tender invitation.
+- Official contact shown: info@jipc-jo.com; phone +962 3 209 2333. No message sent and no supplier registration attempted.
+- JIPC is a useful buyer/market watchlist entity for port operations, maintenance, handling equipment, storage, environmental services and industrial-port support, but no current public tender was verified in this pass.
+
+### 4. Aqaba Logistics Village (ALV) — operator/service channel, not a tender source found
+- Official ALV page describes warehouses totalling 20,000m², external storage yards 48,000m², container transfer, stuffing/unstuffing, cargo storage, sorting, distribution, palletizing and packing services: https://www.alv.jo/ar
+- Public page includes a request-for-quotation pathway for commercial customers; this is a customer quote/service channel, not evidence of procurement tenders issued by ALV.
+- No current public supplier tender or procurement register verified in this pass. Retain as logistics ecosystem/company watchlist, not as an active tender source.
+
+### 5. Port expansion and logistics demand signals
+- Petra 9 Nov 2026 reports port throughput growth and storage-yard expansion; it also confirms the oil-terminal EPC tender was already launched and the EOT operator tender was expected soon. These are market/project signals, not additional live tender notices: https://petra.gov.jo/xoopscelepen/index.php/ar/news/الرئيس-التنفيذي-لشركة-تطوير-العقبة-لـبترا-مشاريع-توسعة-الموانئ-تعزز-مكانة-العقبة-في-النقل-وتجارة-الطاقة
+- Petra 14 Dec 2026 JIFEX 2026 report describes Aqaba's multimodal logistics role and anticipated railway/dry-port links. Conference coverage is not procurement: https://petra.gov.jo/sound/index.php/en/news/aqaba-hosts-jifex-2026-regional-freight-logistics-conference
+- Monitor ADC for the EOT operator invitation; JIPC for industrial-port maintenance/handling opportunities; ASEZA and ADC for storage/yard/terminal packages; ALV for supplier/customer channel distinction. Only add tender cards after a formal notice with reference and deadline is located.
+
+### 6. TenderHub classification and action boundary
+- ADC 90/A/2026: official buyer index + detailed notice reproduction; deadline passed 16 Dec; mark closed. Eligibility and bid-security detail are from reproduced notice; original dossier not inspected.
+- ADC EOT operator: upcoming pipeline, no formal tender reference/deadline found.
+- JIPC and ALV: company/buyer/service profiles; no open public procurement notice found. Their service request/quotation pages must not be misclassified as supplier tenders.
+- No EOI, bid, supplier registration, email, payment, tender-document purchase, source activation, code integration, merge or deployment was performed.
