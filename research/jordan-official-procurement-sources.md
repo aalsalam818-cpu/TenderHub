@@ -9141,3 +9141,71 @@ Research date: 20 December 2026 (Jordan time). This pass found a historical IsDB
 - Distinguish RFQ/PPP shortlisting from final RFP, and clearly mark document fees and company-registration requirements. Do not initiate any paid step.
 - EIB readiness financing remains pipeline-only until WAJ/MWI publishes actual procurement.
 - No registrations, paid document requests, email, EOI, bid, payment, source activation, code integration, merge or deployment were performed.
+
+
+## 20 Dec 2026 continuation — World Bank / IFC Jordan procurement and PPP pipeline
+
+### 1. OP00486196 / JO-SRSSP-GO-RFQ-005 — custom meeting-room furniture (OPEN, urgent)
+- Official World Bank notice: https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486196?lang=en
+- Project P512635, Support to Resilient and Sustainable Social Protection in Jordan; borrower reference JO-SRSSP-GO-RFQ-005.
+- Procuring entity: Ministry of Planning and International Cooperation (MoPIC); beneficiary: Ministry of Social Development.
+- Request for Quotations: supply, installation and furnishing of custom office furniture for a meeting room.
+- Published 8 Dec 2026; submission deadline 21 Dec 2026 11:00 Jordan local time. Sealed, signed and stamped hard-copy offer to MoPIC, Amman, 3rd Circle, Building 4, first floor, office 129.
+- Tender documents free through official MoPIC link: https://goto.jo/9a8f4fb9-8
+- Bid security: 3% of total offer value, bank guarantee or certified cheque issued by a local bank in Jordan. Full attachments include general/special conditions, technical specs/BOQ, layouts, pricing schedule and WB integrity/environmental-social annexes. Documents not downloaded or inspected.
+- Deadline is the next day relative to the 20 Dec 2026 research snapshot; no bid or contact was made.
+
+### 2. OP00486232 / JO-SRSSP-GO-RFQ-006 — IT equipment for meeting room (OPEN, urgent; official MoPIC notice)
+- Official MoPIC Arabic notice: https://www.mop.gov.jo/Ar/TendersDetails/دعوة_مناقصة_رقم_JOSRSSPGORFQ006
+- World Bank project P512635; procurement reference JO-SRSSP-GO-RFQ-006; buyer MoPIC; beneficiary Ministry of Social Development.
+- Scope: supply, installation and commissioning of information-technology equipment for a meeting room.
+- Deadline: 21 Dec 2026 at 11:00 AM Jordan time. Sealed, signed and stamped hard-copy offer to the same MoPIC address as RFQ-005.
+- Bid security: 3% of total offer value, in form of local-bank guarantee or certified cheque. Documents free from official short link https://goto.jo/220d9198-c
+- Attachments listed: general conditions, technical specifications/special conditions, BOQ, drawings, pricing, bidder information, WB anti-corruption and environmental/social requirements, forms. Full attachment contents not inspected.
+- World Bank notice OP00486232 was not directly opened in this pass; the official MoPIC invitation confirms the tender reference and deadline. Secondary index corroboration: https://www.tenderhive.com/tenders/WB-OP00486232?source=worldbank
+- Deadline is the next day relative to the 20 Dec snapshot. No bid or contact was made.
+
+### 3. JO-JVA-113-CS-INDV — Dam Safety Expert / Chair of Panel of Experts (OPEN; individual consultant)
+- Project P176619, Jordan Water Sector Efficiency Program, co-financing IBRD, GCFF and AFD.
+- Assignment: independent Dam Safety Expert / Chair of the Panel for Nukheila and Tlal Al-Dahab dams.
+- Official source discovery through the World Bank notice system; secondary full text: https://go.laise.app/tenders/jo/consulting/individual-technical-support-for-jva-dam-safety-expert-b7dfbd2/
+- Deadline: 11 Jan 2027, 12:00 Jordan time, according to the notice reproduction. Full eligibility and submission instructions should be confirmed against the signed official EOI.
+- Classification: individual consultant opportunity, not a company supply tender.
+
+### 4. JO-JVA-114-CS-INDV — Hydrology and Hydraulics Expert (OPEN; individual consultant)
+- Project P176619, Jordan Water Sector Efficiency Program, co-financing IBRD, GCFF and AFD.
+- Assignment: Hydrology and Hydraulic Expert / Panel of Experts for Nukheila and Tlal Al-Dahab dams.
+- Full notice reproduction: https://www.procuretap.com/bid/413854
+- Deadline: 18 Jan 2027, 12:00 Jordan time. EOI maximum 10 pages preferred; submission by hard copy and/or email as described in the notice. Contact and exact eligibility should be checked against the official signed EOI.
+- Classification: individual consultant opportunity, not a company supply tender.
+
+### 5. Other World Bank Jordan notice found but CLOSED
+- OP00483095 / JO-MOE-581318-CS-INDV, Siraj Product Manager, Ministry of Education, MASAR PforR project P503369.
+- Published 14 Dec 2026; deadline 17 Dec 2026 12:00; closed by 20 Dec.
+- Individual full-time product-management consultant for education/AI-enabled product, requiring relevant degree and 7+ years of senior experience. Official WB notice: https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00483095?lang=en
+- Do not retain as an open opportunity.
+
+### 6. IFC / World Bank Group — Aqaba–Amman Water Desalination and Conveyance Project (FINANCING / CONSTRUCTION PIPELINE, NOT A NEW PUBLIC TENDER)
+- IFC announcement 26 Nov 2026: https://www.ifc.org/en/pressroom/2026/global-financing-coalition-finances-a-water-project-worth-over-6-billion-to-transform-jordan-water-security
+- Financing coalition exceeds USD6 billion; the project is being developed by National Carrier Project Company (NCPC), owned by Meridiam, Suez International and Jordan Social Security Investment Fund.
+- IFC disclosed a USD375m loan and mobilized USD215m from JICA and OPEC Fund; other financiers include EBRD, EIB, AIIB, Proparco and others. Green Climate Fund and MIGA also participate.
+- The announcement says construction is being undertaken by Vinci Construction, Suez, Orascom Construction, Archirodon and Arab Contractors. It is a project-finance announcement, not an invitation for bids; no new open public tender was identified in this pass. Possible subcontractor/supply-chain activity must be verified directly with the project company or its contractors; do not create fictitious public tender entries.
+- IFC/WB document record: https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099253011272636951
+
+### 7. IFC Project 52692 — Jordan IPP 7 CCGT (PENDING APPROVAL; NOT A TENDER)
+- IFC Summary of Investment Information: https://disclosures.ifc.org/project-detail/SII/52692/jordan-ipp-7-ccgt
+- Proposed 700 MW greenfield combined-cycle gas power plant in Mafraq, 25-year PPA with NEPCO; projected project cost about USD900m; IFC proposed A-loan up to USD200m.
+- SII status shown as Pending Approval at disclosure 17 Sep 2026. Sponsor/developer: Etihad Development Company; project SPV Sharikat Al Khanasri Lil Taqa PSC.
+- This is an IFC proposed investment disclosure, not a public procurement notice. No contractor tender, supplier RFQ or active public procurement was verified.
+
+### 8. Correction to earlier TenderHub note — EBRD Shallala wastewater prequalification
+- The official ECEPP notice currently states closing date 14 Dec 2026 10:00 (ECEPP record 45743808, EBRD project 56399), not 12 Jan 2027 as mistakenly recorded in the 20 Dec continuation summary.
+- Official notice: https://ecepp.ebrd.com/delta/viewNotice.html?accessCode=NDE97GG5HH&locale=en
+- Therefore this prequalification must be marked CLOSED at the 20 Dec 2026 snapshot unless a later official addendum is found. Do not show the earlier 12 Jan 2027 date as valid.
+
+### 9. World Bank discovery and record-quality rules
+- Official World Bank Business Opportunities page distinguishes current Specific Procurement Notices, upcoming General Procurement Notices, and potential opportunities drawn from procurement plans. Potential opportunities are indicative and may not proceed: https://projects.worldbank.org/en/projects-operations/opportunities
+- The live global current-opportunities page snapshot reviewed showed 551 current opportunities overall; its first 20 visible entries did not include Jordan. This is not proof that Jordan has no other active opportunities; use country filters and exact notice searches and retain snapshot date.
+- Keep company RFQs, individual consultant EOIs, works prequalification, financing disclosures and procurement-plan pipeline as separate record types.
+- Preserve physical submission requirements and local-bank bid-security restrictions for the two urgent MoPIC RFQs; do not imply that international bidders can satisfy them without confirming local banking/eligibility rules.
+- No documents were downloaded, no supplier or consultant account registered, no email sent, no bid submitted, no fee paid, and no source activated/integrated/merged/deployed.
