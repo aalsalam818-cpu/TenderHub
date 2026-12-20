@@ -3947,3 +3947,26 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Jordan Post: third-party notice leads found; official notice/listing and JONEPS buyer match not verified.
 - National buyer coverage: JONEPS filter capability verified; exhaustive query of all known buyer aliases and requesting entities still required.
 - No source in this section is technically integrated or production-active. No merge or deployment was performed.
+
+
+## JONEPS buyer cross-check and public-procurement rollout coverage (20 December 2026)
+
+### Jordan Post — buyer evidence strengthened, tender feed still not established
+- JONEPS annual procurement-plan search now exposes a row for “شركة البريد الاردني” (Jordan Post Company), plan reference A4202500076-00, financial year 2026, published 26 February 2026. This confirms Jordan Post appears as a named planning entity in JONEPS; it does not by itself confirm an open tender invitation or a direct Jordan Post tender listing. Official annual-plan search: https://www.joneps.gov.jo/ep/prpn/selectListPrcureAnnuPlanAL.do . (Web research: turn692948search3.)
+- Continue treating third-party Jordan Post tender descriptions as discovery-only until matched to a JONEPS invitation or original Jordan Post announcement. The previous gap is narrowed from “buyer not found” to “buyer present in annual plan; invitation-level match and direct feed unresolved.”
+
+### JONEPS procurement categories and current public listings
+- JONEPS current invitation search supports filtering by buyer and requesting entity, tender type, financial year, status, publication date, bid deadline, classification and stage. A 20 December snapshot of the homepage shows 776 invitations across 78 pages; this is a dated snapshot, not a stable total. (Web research: turn692948search5 and turn692948search7.)
+- Example rows dated 9 December 2026 include Jordan University medical equipment tender 2026005120-00 (deadline 4 January 2027), Ministry of Health dental-centre works 2026005084-00 (deadline 22 December 2026), and Ministry of Health consumables tender 2026003555-10 (deadline 14 December 2026, expired by 20 December absent a later amendment). These illustrate why deadlines must be recomputed against current date and amendment events rather than trusting an “open” stage label. (Web research: turn692948search5.)
+- JONEPS exposes a separate prequalification list (8 results in the captured view) and a separate EOI list (7 results in the captured view). Keep invitation, prequalification, EOI, and annual procurement plan as four distinct notice/resource families; a plan or EOI is not an ordinary tender invitation. (Web research: turn692948search1 and turn692948search4.)
+
+### National procurement rollout and entity register implications
+- A World Bank-supported government procurement assessment document states that JONEPS rollout was planned for 109 agencies (excluding public universities, hospitals and municipalities), with goods coverage for all 109 and works coverage for 81. This is useful as a dated implementation-planning reference, not proof that every agency is currently fully onboarded. It explains why public universities, hospitals and municipalities need separate coverage checks rather than assuming the central rollout includes them. (Web research: turn692948search14.)
+- The Government Procurement Department (GPD) states that its displayed bids are previous/archived and directs users to JONEPS for current bids. Its medicines and supplies opening, referral, and archive sections remain lifecycle/history supplements. GPD describes its unified purchasing role for medicines and supplies for the public health sector, including Ministry of Health, Royal Medical Services and Jordan University Hospital; do not conflate the joint procurement department with each hospital/health institution as buyer. (Web research: turn692948search6.)
+- JONEPS public pages include legal/procurement complaint decisions from 2026 and active category navigation (works, supplies, services, technical services and medicines). Keep official procurement legislation and complaint decisions available as policy/context records, but do not ingest them as tender invitations. (Web research: turn692948search0.)
+
+### Coverage-control decision
+- Add a buyer crosswalk table to the future source registry: canonical buyer name, Arabic aliases, English aliases, parent institution, procurement channel (JONEPS/GTD/GPD/direct portal), notice family, and verification level.
+- Do not mark Jordan Post as a verified tender feed yet: annual plan entry is confirmed; tender invitation row and direct feed remain unresolved.
+- Exclude no university, hospital, or municipality merely because it is outside the 109-agency rollout reference; audit each through JONEPS and its own official procurement page.
+- No source in this section is technically integrated or production-active. No merge or deployment was performed.
