@@ -3286,3 +3286,37 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - A third-party aggregator may be used to discover candidate references only; verify every record against the issuer domain, JONEPS, or the named official financier platform before ingestion.
 - Plans, invitations, amendments, opening records, preliminary referrals, final awards and cancellations must remain distinct notice/event types.
 - Research only: no source activated in production, no merge and no deployment.
+
+
+## Jordan industrial companies — JPMC, Jordan Petroleum Refinery and NEPCO verification (20 Dec 2026)
+
+### Jordan Phosphate Mines Company (JPMC)
+- First-party tender listing verified: https://www.jpmc.com.jo/ar/tender
+- Official tender detail T2026/55 SH: open-pit mining and BOOT phosphate beneficiation plant for Areas 1, 2 and 3 at Shidiya. Published start 13 Dec 2026; listed end date 31 Jan 2027. This is an industrial/BOOT opportunity and should retain its own procurement/opportunity type rather than be flattened into an ordinary goods tender.
+- Official company contact page identifies Supply and Procurement and separate Local Procurement / International Procurement contacts: https://www.jpmc.com.jo/en/contact-us
+- Page 2 of the official listing exposes completed/expired records, so active and completed sections must be distinguished. Do not infer full feed completeness from one page.
+- Third-party tender aggregators were used only as discovery leads, not as data authority.
+
+### Jordan Petroleum Refinery Company (JPRC)
+- First-party current tender listing verified: https://www.jopetrol.com.jo/AR/Modules/Tenders
+- Listing exposes tender number, subject, publication date, closing date, copy price, classification and attached summary/terms documents; pagination is present (page 1 of 9 in the observed snapshot).
+- Example 72/2026: civil works at refinery sites; listed publication 15 Dec 2026, closing 29 Dec 2026; detail page provides a 22 Dec site-visit appointment and entry guarantee / contractor classification requirements.
+- Example 36/2026: fire network upgrade phase 2, listed closing 5 Jan 2027. Example 73/2026: industrial UPS systems, listed closing 12 Jan 2027.
+- Access to tender copies requires supplier portal registration and electronic payment where stated. Preserve attachment availability and access/payment conditions; do not attempt paid acquisition.
+- Supplier portal information: https://www.jopetrol.jo/EN/Pages/Suppliers_Portal
+
+### National Electric Power Company (NEPCO) — cross-listing and deduplication
+- First-party tender listing verified: https://www.nepco.com.jo/en/tenders.aspx
+- Listing explicitly links some NEPCO notices to JONEPS IDs, e.g. bidding 88/2026 ↔ JONEPS 2026005116; bidding 83/2026 ↔ 2026005108; bidding 82/2026 ↔ 2026005180.
+- Preserve NEPCO's own bidding number and JONEPS procurement ID as cross-references on one canonical record when buyer/subject/notice evidence confirms identity; never create duplicate tenders solely because the same notice appears on both systems.
+- Observed listing includes both direct NEPCO notices and JONEPS-hosted notices. Keep source URL provenance for each copy.
+
+### Electricity distribution companies EDCO and IDECO — source gap
+- Corporate profile evidence identifies EDCO and IDECO as distinct distribution utilities and describes their concession areas, but this does not establish an active first-party public tender feed.
+- Do not ingest tender records from company ownership/profile pages. Continue targeted verification of each utility's own procurement portal and any supplier registration/login requirements.
+- Discovery references: KEC company profiles for EDCO and IDECO; these are not tender-feed sources.
+
+### Integration status and cautions
+- These are research-verified official source surfaces, not technically integrated or production-active connectors.
+- Recheck current tender status, amendments, deadlines, pagination, and attachment links at ingestion time. Never infer that a listing's "current" category means a deadline has not passed.
+- Respect supplier login, document fees, and any access restrictions. Do not scrape behind authentication or bypass payment/access controls.
