@@ -1683,3 +1683,31 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - “Open for Bidding” is not authoritative where the deadline has passed. Calculate status from the latest official deadline and verified lifecycle events; raise a review flag on conflict.
 - Distinguish port construction procurement from long-term concession/investment opportunities and from routine port service tariffs/procedures.
 - No adapter, schedule, production import, merge or deployment was performed. Research-only; automated retrieval, attachment integrity, revision monitoring and reuse permissions remain pending.
+
+
+## Industrial estates and SME development procurement — verification pass (2026-12-20)
+
+### Jordan Industrial Estates Company (JIEC)
+- Official corporate website: https://www.jiec.com/en/ . It identifies JIEC as the developer/operator of a nationwide industrial-estate network and lists a “Tenders” navigation item among quick links. The official site describes nine industrial estates, while older indexed versions show eight; estate-count figures are time/version-sensitive and must not be used as procurement data.
+- Official JIEC tender page indexed at https://www.jiec.com/en/tenders/ . A prior research snapshot surfaced official notices 11/2025 and 12/2025 for garden/cleaning works at Madaba Industrial Estate. These are historical procurement examples, not current open tenders as of 20 Dec 2026. Preserve them as evidence that JIEC has a first-party tender channel, but re-check the live page and each original notice before importing.
+- JIEC is a private shareholding company/legal successor to the former public corporation under the Development Zones Law; do not automatically classify every JIEC procurement as a central-government ministry tender. The buyer remains JIEC.
+- Classification: first-party tender channel and historical tender records confirmed; current open notice status not established in this pass. Do not claim a live 2026 JIEC tender.
+
+### Jordan Enterprise Development Corporation (JEDCO)
+- Official website: https://jedco.gov.jo/ and contact page https://jedco.gov.jo/EN/Pages/Contact_Addresses . Official pages establish JEDCO as a government development body supporting MSMEs and provide procurement contact information, but this pass did not establish a stable, machine-readable public tender-list feed on its website.
+- JEDCO has published procurement notices through its official social channel and the Jordan News Agency. Examples surfaced include media-content production (published Aug 2026; bid deadline 6 Sep 2026) and communications-strategy consultancy (deadline 11 Oct 2026). These are closed historical examples; social/news republication is useful discovery evidence but should link to the original JEDCO solicitation or procurement department for authoritative documents.
+- On 15 Dec 2026 JEDCO launched SMEHub with the Ministry of Industry, Trade and Supply, GPD and GTD, intended to connect SMEs to government contracts, financing and support services. SMEHub is an SME-access/support platform, not itself a tender issuer or proof of a separate tender feed. Keep JEDCO tenders distinct from government tenders merely surfaced through SMEHub.
+- Classification: issuer identity and historical procurement activity confirmed; official live tender index/feed and automated retrieval not verified.
+
+### Al Daman for Development Zones Company (DDC) and development-zone subsidiaries
+- Official DDC website: https://ddc.com.jo/en/ . DDC states it is owned by the Social Security Investment Fund and holds 100% of North Development Corporation (Irbid Development Area) and 80% of Mafraq Development Corporation (King Hussein Bin Talal Development Zone).
+- The ownership/holding structure does not prove a public tender feed. This pass did not verify a live official procurement page or current solicitation for DDC, North Development Corporation or Mafraq Development Corporation.
+- Keep each legal issuer separate. Do not assign a DDC notice to the subsidiary, or vice versa, without the named contracting entity on the notice.
+- Classification: corporate structure and zone roles confirmed; tender listing/current notices pending. Official site access may require normal browser verification due to anti-bot interstitials.
+
+### TenderHub treatment and controls
+- Add JIEC as an official-source candidate with historical tender evidence; monitor its first-party Tenders route and preserve each notice/attachment. Do not label archived 2025 notices as open.
+- Add JEDCO as an issuer/discovery candidate, but do not mark it as an automated feed until a stable official list or direct procurement-document route is verified. Keep SMEHub as a business-support/contract-access platform, not as an issuer.
+- Add DDC, North Development Corporation and Mafraq Development Corporation to the source-discovery register only; no tender adapter until a first-party solicitation channel is found.
+- Preserve issuer legal name, procurement channel, notice URL, original document, issue date, deadline, amendment history, and procurement lifecycle stage. Distinguish central-government tenders, state-owned-company tenders, private shareholding company procurement, and development-zone/concession opportunities.
+- No scraper, adapter, schedule, production import, merge or deployment was performed. Research and documentation only; permissions, rate limits, and reuse rights remain to be checked before automation.
