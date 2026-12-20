@@ -455,3 +455,49 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Distinguish tender invitations from addenda/extensions, opening results, technical evaluation, preliminary awards, auctions and archived notices.
 - Do not infer a current open status from search-index snapshots or a page header count; refresh the exact detail page and its dates/status at ingestion.
 - No importer was enabled and no tender data was added to the live application. This inventory update is documentation only on the research branch.
+
+
+## Further Jordan municipality, university and development-program sources (2026-12-20)
+
+### Zarqa Works Directorate — Ministry of Public Works and Housing
+- Official dedicated listing: https://mpwh.gov.jo/AR/List/عطاءات_مديرية_اشغال_الزرقاء
+- The official page snapshot exposes 26 pages and records with tender name, reference number, type and detail link. Examples include maintenance tenders ش ز-1-2027 and ش ز-2-2027, an explicit cancellation notice for ش ز-1-2027, and older 2026 notices.
+- Detail route example: https://mpwh.gov.jo/AR/ListDetails/عطاءات_مديرية_اشغال_الزرقاء/4089/12133
+- This is the Zarqa Works Directorate under the Ministry of Public Works, not Zarqa Municipality. Keep buyer/publisher identity distinct. The page mixes invitations and cancellation decisions; cancellation must update the original record only when an exact reference matches.
+- Status: official listing and detail route confirmed; current live pagination, automated access and reuse permission untested. Research-only.
+
+### Tafila Technical University (TTU)
+- Official Supplies and Procurement Directorate: https://www.ttu.edu.jo/en/uni-departments/supplies-and-procurement-directorate/
+- The official page lists procurement/tender announcements, including works tenders, requests for quotations, insurance management, and separate sale/rental announcements.
+- Example titles in the indexed snapshot include works tender 1/ش/2026, request for quotations 20/2026 and 19/2026, and an olive-sale notice. The examples are dated October/September 2026 and must be checked for current status before display.
+- Classification: procurement invitation, RFQ, sale and lease are separate record types. Official page confirmed; pagination, detail attachments, automated retrieval and reuse terms untested. Research-only.
+
+### Hashemite University
+- Official tender announcements portal: https://hu.edu.jo/en/tenders_anno.aspx?t=0
+- The page explicitly separates tenders, sub-tender announcements, central tender announcements, and separate archives for each category.
+- This is a stronger verified listing entry point than a generic purchasing-department description. The page's underlying announcement links, current records, pagination and attachments still need individual inspection and runner testing.
+- Status: official tender portal confirmed; current records and automated retrieval untested. Research-only.
+
+### Al-Balqa Applied University (BAU)
+- Official procurement announcement example: https://www.bau.edu.jo/News/NewsDetail.aspx?newsSourceType=1&news_id=17976
+- The official university news item is titled “إعلان طرح عطاءات صادر عن جامعة البلقاء التطبيقية” and includes attachments. It confirms a direct tender-announcement channel on the university domain.
+- Status: official announcement/detail confirmed; a stable dedicated tender-list feed and pagination not yet identified. Do not treat the general news page as a complete feed until the archive/filter path is verified. Research-only.
+
+### Millennium Challenge Account — Jordan (MCA-Jordan)
+- Official procurement landing page: https://mca-jordan.gov.jo/
+- The official site navigation exposes separate “Tenders Announcements” and “Awarded Contracts” sections.
+- Awarded contracts page: https://mca-jordan.gov.jo/page/Default.aspx?page=Awarded_Contracts . The captured table contains historic contract awards, procurement IDs, tender numbers, winning bidders, duration and prices.
+- MCA-Jordan is a project/program procurement publisher, not a Jordanian ministry or municipality. Keep it in a separate publisher category, and do not import its awarded-contract archive as open tenders.
+- Status: official procurement navigation and award-results page confirmed; current tender-announcement listing and reuse terms require separate inspection. Research-only.
+
+### Yarmouk University — portal status clarification
+- Official tender portal: https://tendering.yu.edu.jo/Tendering/
+- Current indexed page says there are no current tenders and explains that online specifications are for viewing only; the purchased copy from the university's Supplies and Procurement Department is authoritative. It also describes document fees and bid security requirements.
+- Treat the empty page as a valid zero-result snapshot. Do not create placeholder records or imply the tender documents are free.
+- Status: official portal confirmed; automated retrieval and terms for republication untested.
+
+### Classification and identity controls
+- Zarqa Works Directorate is not Zarqa Municipality; keep separate entity records.
+- University portals may split central tenders, sub-tenders, RFQs, auctions/sales, leases, archives and awards. Preserve the portal's original category.
+- MCA-Jordan award records are completed contract outcomes, not current tender opportunities.
+- No scraper/importer was enabled and no tender records were added to the live application. This update is documentation-only on feature/jordan-joneps-source.
