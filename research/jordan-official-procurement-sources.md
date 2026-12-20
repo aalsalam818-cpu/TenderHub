@@ -160,3 +160,31 @@ An official page that currently reports "no current tenders" is still a valid so
 ### JONEPS cross-check evidence
 
 The public JONEPS list includes Ministry of Health, Civil Aviation Regulatory Commission, municipalities and University of Jordan as buying entities. This confirms that central JONEPS coverage includes a broader set of public bodies than ministries alone; each ministry/agency's own page may be a duplicate announcement channel.
+
+
+## Public universities, municipalities and other Jordan-based procurers (2026-12-20)
+
+| Entity | Official page | Evidence found | Classification / next check |
+|---|---|---|---|
+| Mutah University | https://www.mutah.edu.jo/Lists/Tenders/Tenders.aspx | Dedicated "Central Tenders" page with tender reference numbers and titles, including 2026 notices. | Confirmed separate university tender source. Inspect details for issue/closing dates, attachments and whether notices include sales/auctions as well as purchases. |
+| Jordan University of Science and Technology (JUST) | https://www.just.edu.jo/News/Lists/New%20Tenders/AllItems.aspx | Official "New Tenders" list; a 2026 tender page exposes reference number, notice text, documents and submission deadline. | Confirmed separate university source. Some documents require fees/deposits; do not imply participation documents are free. |
+| Greater Amman Municipality | https://www.gamtenders.gov.jo/internationaltenders.aspx | Official tender portal has a "Current Tenders" section and says website documents are for viewing only; bidders must obtain the official copy from its Tenders Department. | Confirmed distinct municipality portal. Respect its document-access warning; verify local tenders page separately. |
+| Yarmouk University | https://yu.edu.jo/index.php/en/ | Official university homepage links to "Tenders"; university news confirms a Procurement and Supplies Department system for managing tenders and bids. | Tender link identified but direct listing URL not yet resolved/validated. Do not use homepage as a feed. |
+| German Jordanian University (GJU) | https://www.gju.edu.jo/content/contact-information-tender-inquiries-11157 | Official tender-inquiries contact page identifies Works Tenders contacts and official university email. | Contact evidence only; not a verified tender listing/feed yet. |
+| University of Jordan | https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do | JONEPS listing names University of Jordan as a buying entity; separate official university tender portal not confirmed in this pass. | Use JONEPS buyer filter as confirmed central channel; continue searching for direct portal. |
+| Public municipalities (examples) | https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do | JONEPS listing includes Balasmeh Municipality and other municipal buyers. | Central channel confirmed. Municipality-specific pages need separate validation. |
+
+### Non-government / international opportunities in Jordan (keep separate from government)
+
+| Publisher | Official page | Evidence | Classification |
+|---|---|---|---|
+| UNICEF Jordan | https://www.unicef.org/jordan/supply-and-procurement | Official supply/procurement page lists requests for proposals and tender opportunities in Jordan. | International organization, not a Jordanian government body. Keep in a separate publisher category and apply UNICEF terms. |
+
+### Implementation lessons from these sources
+
+- JONEPS is a broad central channel for ministries, municipalities, universities and public authorities; treat its buyer field as the canonical cross-government index where a record exists.
+- Direct publisher pages still matter: Mutah, JUST and Greater Amman Municipality publish their own tender material and may include documents or opportunities not fully represented in a central listing.
+- Do not treat a link labelled "Tenders" as a verified feed until the actual list URL is reached and tested.
+- Preserve the distinction between procurement tenders, sale/auction notices, awards, amendments, procurement plans and document downloads.
+- Some institutions charge for tender documents or require bid guarantees; TenderHub should never imply that participation documents are free or that viewing a public notice constitutes eligibility.
+- UNICEF is an international organization, not a government procurement source. Keep it in a separate source category.
