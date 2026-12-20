@@ -5251,3 +5251,30 @@ Scope: re-check of the two previously unresolved Government Tenders Department (
 - Prefer the issuer's current structured table as the best available current-deadline evidence, but retain the original PDF value and a pending-addendum flag whenever the two disagree.
 - A visible addenda link must be captured as an attachment relation, not treated as proof of its contents until downloaded and parsed.
 - For each deadline, store `source_type`, `source_observed_at`, `document_version`, `deadline_value`, `timezone`, and `verification_status`.
+
+
+## Jordan latest issuer-page recheck: Yarmouk Water addenda link and NEPCO 84/2026 attachment gap (20 December 2026)
+
+### Yarmouk Water O-T-S-2026-179 — addendum still not extracted
+- Rechecked the official Yarmouk Water current tenders table on 20 Dec 2026. It still lists O-T-S-2026-179 (Hakama Well 9 maintenance/treatment) with last deposit date 21/12/2026 and document-sale end date 20/12/2026. The row exposes separate “Copy of Declaration” and “Addenda” (“ملاحق”) links.
+- The same values appear on the official English “Tenders Under Assignment” table. This is first-party evidence of the issuer's currently displayed deadline.
+- The accessible indexed PDF is still the original tender document version (filename includes “معدل 1” and date 10-11-2026); its search-indexed text does not provide a later extension addendum changing the original 30 Nov deadline. The dedicated “ملاحق” link is visible in the table, but its target URL/content could not be extracted by the web retrieval in this pass.
+- Record state: issuer table deadline 21 Dec 2026; original tender-PDF deadline 30 Nov 2026; addendum link visible but actual addendum file not retrieved. The date is current-issuer-listed, but do not label the addendum content inspected/confirmed.
+- Official sources: `https://www.yw.com.jo/Tenders.aspx`; `https://www.yw.com.jo/en/Tenders.aspx/Price.aspx`; indexed original document `https://www.yw.com.jo/ImageUpload/O-T-S-2026-179%20%D9%85%D8%B9%D8%AF%D9%84%201%20%2810-11-2026%29.pdf`.
+
+### NEPCO 84/2026 — current listing consistently shows 13 Jan
+- Rechecked NEPCO's official English tender index and tender detail on 20 Dec 2026. Both continue to display 13 Jan 2027 as the deadline; the detail gives 14:00, JOD 1,080 document fee, JOD 158,000 bank-guarantee security, and physical delivery to the purchasing committee secretary at the Zahran Street address.
+- The tender index/detail do not expose a readable addendum in the indexed content. The original 277-page PDF continues to carry 23 Dec 2026 in its original instructions and authorizes deadline changes by addendum. No specific extension addendum was retrieved here.
+- Record state remains: issuer's current listed deadline 13 Jan 2027 14:00; original PDF deadline 23 Dec 2026 14:00; formal addendum retrieval pending. Do not rewrite the original PDF's date or claim the addendum was inspected.
+- Official sources: `https://www.nepco.com.jo/en/Tenders.aspx`; `https://www.nepco.com.jo/en/TenderPage.aspx` (signed detail URL in search evidence); original PDF `https://nepco.com.jo/store/DOCS/finance/Tender%2084-2026%20.pdf`.
+
+### GTD 116/2026 and 127/2026 — latest cross-index evidence
+- FreeTender currently reports two amendments and 23 Dec 2026 for 116/2026 (JONEPS `2026004886-00`) and two amendments and 30 Dec 2026 for 127/2026 (JONEPS `2026004955-00`).
+- A separate TenderDaleel JONEPS-source listing currently shows 116/2026 on 23 Dec. This corroborates the 116 date across secondary indexes but is not a substitute for the official JONEPS addendum.
+- No first-party JONEPS addendum PDF was retrieved in this pass. Keep both revised dates provisional pending original attachments.
+- Sources: `https://freetender.net/tender/1162026-jo-2026004886-00`; `https://freetender.net/tender/tender-jo-2026004955-00`; `https://tenderdaleel.com/app?active=0&country=JO&lang=en&page=305&sort=deadline_asc&source=joneps`.
+
+### Evidence grading update
+- “Issuer table currently lists” is distinct from “issuer addendum inspected.”
+- A visible attachment/addenda link is evidence of an attachment relationship only; its contents remain unknown until the actual file is retrieved and parsed.
+- Preserve original document deadline, current issuer-table deadline, and amendment-document status as separate fields. Never silently overwrite dates.
