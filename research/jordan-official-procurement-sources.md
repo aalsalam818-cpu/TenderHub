@@ -8185,3 +8185,25 @@ The official available-tenders page displayed three records:
 - Source states should support `active_list_found`, `source_page_found_status_unknown`, `not_found_in_review`, and `explicitly_empty` as distinct outcomes. Never convert a missing tender page into an empty list.
 - Preserve official company tender IDs and any JONEPS cross-reference independently; deduplicate only after entity and exact reference matching.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## Jordan electricity companies — direct tender-page verification (20 Dec 2026)
+### Central Electricity Generating Company (CEGCO)
+- Official advertised-tenders page: https://www.cegco.com.jo/View_Article.aspx?ID=287&Ic=0&name=Advertised+Tenders&ttype=0&type=1
+- The page is a real searchable tender register with launch/closing-date filters, tender-ID and keyword fields, and separate sections for Advertised Tenders, Tenders under evaluation and Awarded tenders.
+- The currently surfaced first-page records are dated 2023, 2021 and 2021 (including sale notices); no 2026/2027 live opportunity appeared in the retrieved page. Treat the endpoint as `official_archive_or_stale_feed` pending pagination/date-filter testing, not proof that CEGCO has no current tenders. The main page confirms the Tenders navigation and company procurement context.
+### Samra Electric Power Company (SEPCO)
+- Official tender landing page: https://sepco.com.jo/en/tenders. It exposes separate “Open Tenders” and “Archived Tenders” paths.
+- The Open Tenders destination resolved to `https://sepco.com.jo/en/tenders/1` but was inaccessible to the web retrieval service in this pass. Therefore the current list content/status is unknown; do not record an empty list.
+- Official supplier registration page: https://sepco.com.jo/en/suppliersreg. The page requests company name, national number, specialization, and resource classification (electrical/mechanical/control spare parts, chemicals, works, supplies, IT, others). Record this as supplier onboarding, not a tender. No registration was submitted.
+- Official company profile says SEPCO is wholly government-owned, while NEPCO's sector page lists it as a separate generation-sector entity. Keep it distinct from NEPCO and CEGCO.
+- Secondary dgMarket records for SEPCO show October/November 2026 notices (electrical/control components, inventory system, computers, valves, transport and plant-maintenance supplies) with deadlines in early November. These are closed and secondary-only; they do not establish a live open opportunity. Discovery: https://appalti.dgmarket.com/tenders/adminShowBuyer.do?buyerId=7803523
+### Jordan electricity-sector source map
+- NEPCO's official sector structure page identifies generation companies (CEGCO, SEPCO, East Amman, Qatrana, Amman Asia/IPP3 and AES Levant/IPP4), transmission (NEPCO), and distribution companies (Jordan Electricity Company, Irbid District Electricity Company and Electricity Distribution Company). Source: https://www.nepco.com.jo/en/SectorStructure.aspx
+- The Energy and Minerals Regulatory Commission's official sector page lists eight traditional-generation licensees including CEGCO, SEPCO, East Amman, Qatrana, Oman Asia, AES Levant, Zarqa Power and Attarat. Source: https://www.emrc.gov.jo/EN/ListDetails/Electricity_Sector/1339/1
+- NEPCO's own current tender page continues to list: `88/2026` general safety materials (JONEPS `2026005116`), closing 28 Dec 2026; `83/2026` HVAC filters (JONEPS `2026005108`), closing 28 Dec 2026; `82/2026` inverters (JONEPS `2026005180`), closing 31 Jan 2027; and `84/2026` overhead-line modifications, closing 13 Jan 2027. The official list also shows `72/2026` closing 20 Dec 2026. Treat deadline dates as list snapshots and check official amendments before any user-facing alert.
+### Ingestion recommendations
+- Implement separate source adapters only after technical and legal review: CEGCO advertised/evaluation/awarded lists; SEPCO open/archive lists and supplier registration as a separate entity; NEPCO tender list; and each distribution/generation company as its own procuring entity where a first-party tender endpoint is found.
+- Distinguish `not_accessible`, `stale_first_page`, `explicitly_empty`, and `active_list_found`. A crawler failure or inaccessible route must never be converted into “no tenders”.
+- Do not scrape supplier registration forms or submit vendor data as part of tender discovery.
+- No source activated, integrated, merged or deployed. Research documentation only.
