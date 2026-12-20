@@ -9602,3 +9602,29 @@ Research date: 20 December 2026 (Jordan time). This pass found a historical IsDB
 - Preserve source class (official primary / secondary aggregator / company directory), document-sale date, bid deadline and timezone, amendment evidence, document fee, bid bond, qualification, and whether the original signed invitation/BOQ was actually inspected.
 - Do not create an "active tender" from a company procurement email, a directory entry, an aggregator label, or an undated company page.
 - No supplier account registration, procurement email, document purchase, clarification, bid, payment, source activation, code integration, merge or deployment was performed.
+
+
+## 20 Dec 2026 continuation — Jordan furniture, office/school fit-out and hospital equipment audit
+
+### 1. World Bank / MoPIC — official furniture RFQ
+- **OP00486196 / JO-SRSSP-GO-RFQ-005 — Supply, Installation and Furnishing of Custom Office Furniture for a Meeting Room.** Official World Bank procurement notice: https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486196?lang=en
+- Project P512635, Support to Resilient and Sustainable Social Protection in Jordan. Procuring entity MoPIC; beneficiary Ministry of Social Development. Published 8 Dec 2026; official deadline **21 Dec 2026 at 11:00 (Amman local time)**. This is an RFQ for goods and installation, with sealed signed/stamped offer to MoPIC, 3rd Circle, Amman. Documents are stated to be free through the official MoPIC link https://goto.jo/9a8f4fb9-8. Bid security is 3% of total bid value, by local-bank guarantee or certified cheque. Technical specifications/BOQ and drawings are listed as attachments on the official notice; this pass verified the official notice text but did not download/review the full attachments. As of 20 Dec late evening, deadline is imminent and effectively not a practical new lead unless a bidder already has documents and can meet all requirements.
+- The separate **JO-SRSSP-GO-RFQ-006 — IT equipment** is not furniture; keep it in IT/electronics, and do not merge its record with RFQ-005. Its primary World Bank detail was not independently re-opened in this furniture pass.
+
+### 2. Al-Bashir Hospitals — important status correction
+- **2026004789-00 — Wooden and Metallic Furniture Tender for Al-Bashir Hospitals Directorate.** Secondary detail page now explicitly states the tender **closed 15 Dec 2026**, with booklet fee JOD200 and bid bond 3%; it describes more than 1,300 chairs, office tables, storage cabinets and 95 medicine-storage refrigerators. Keep as closed/historical, not active, even though a separate aggregator's current spotlight table displayed 22 Dec. Secondary detail: https://munaqasatai.com/en/tender/2026004789-00. Official JONEPS source must prevail for any status dispute; this round did not retrieve a signed corrigendum extending the deadline.
+- This illustrates a key quality rule: headline spotlight tables and stale feeds can conflict with the tender detail/status. Do not expose the 22 Dec date as verified.
+
+### 3. Capital Health Directorate — secondary lead only
+- **2026004841-01 — Furniture Tender for Capital Health Directorate (Decentralization) 2026.** A secondary detail page reports submission period 15–22 Dec 2026 and JONEPS registration, with tax/SSC clearance and JoFotara conditions. No primary JONEPS notice or signed BOQ was retrieved in this pass. Treat as a secondary lead with deadline 22 Dec (Amman time unconfirmed), not as a verified official open notice. Detail: https://munaqasatai.com/en/tender/2026004841-01
+
+### 4. University of Jordan and other institutional buyers
+- Secondary index snapshot on 20 Dec shows University of Jordan records **2026004963-00** (original toner/printing consumables for computerized lab printers at IT Centre) and **2026005022-00** (CBC equipment for a research project) with 20 Dec dates. These are deadline-day records, not future opportunities; full official tender details were not inspected. Discovery index: https://tenderdaleel.com/app?country=JO&lang=en&saved=1
+- University of Jordan official tender portal remains the primary channel: https://tenders.ju.edu.jo/Home.aspx. Do not infer future live status from the third-party "in 3d" label without opening the official record.
+- Mutah University, GJU, JUST, Hashemite University and Royal Medical Services have separate buyer channels already documented in earlier research sections. Continue to monitor their official tender registers independently; a furniture supplier opportunity may be issued outside the central JONEPS listing.
+
+### 5. TenderHub classification and action boundary
+- Distinguish custom office furniture; hospital furniture and medicine refrigerators; school furniture/construction; printers/toners; medical devices; and installation/fit-out works as separate categories.
+- Store official notice status and the raw date/time/timezone separately from aggregator display dates. Keep primary_notice_verified, signed_boq_reviewed, deadline_amendment_verified, and bid_submission_method independent.
+- Do not mark the Al-Bashir furniture tender as open: the detailed secondary page says it closed 15 Dec, and no official extension was verified.
+- No supplier registration, UNGM/World Bank account action, document download requiring login, inquiry, email, bid, payment, source activation, code integration, merge or deployment was performed.
