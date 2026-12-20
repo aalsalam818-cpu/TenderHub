@@ -9570,3 +9570,35 @@ Research date: 20 December 2026 (Jordan time). This pass found a historical IsDB
 - Store the raw deadline and timezone separately from normalized Amman time; capture document-sale cutoff, mandatory site-visit date, clarification cutoff, bid deadline, contractor classification/grade, bond, document fee and amendment evidence as separate fields.
 - Mark dossier-inspected and attachments-reviewed independently. A search-result listing is not equivalent to inspecting the signed invitation or BOQ.
 - No supplier registration, UNGM expression of interest, document purchase, tender download requiring login, clarification, email, bid, payment, source activation, code integration, merge or deployment was performed.
+
+
+## 20 Dec 2026 continuation — Jordan cement, steel, concrete and construction-materials procurement audit
+
+### 1. Official industrial buyer: Arab Potash Company
+- **IFB 202603609/NA — two-calendar-year blanket purchase agreement for ready-mixed concrete C30+C40.** APC's official tender portal was already recorded in the project inventory; the current secondary notice confirms document purchase date 9 Dec 2026, document fee JOD116, bid bond JOD6,300, and closing date 20 Dec 2026 (Jordan time). The secondary source gives a close time equivalent to 23:59 Jordan, but the signed APC notice/dossier was not re-opened in this pass; classify as closing-day / deadline imminent, not as a reliably accessible future opportunity. Secondary detail: https://freetender.net/tender/two-calendar-year-blanket-purchase-agreement-for-the-supply-of-ready-mixed-concrete-c30c40-jo-202603609. Official APC tender page: https://www.arabpotash.com/EN/Modules/Tenders
+- Previously captured APC live records remain in their own section: Digital Twin Framework `202604166/EB` (10 Jan 2027), semi-trailer tyres `202604128/ZM` (10 Jan 2027), and township package substations `202603994/NA` (27 Dec 2026). These are buyer-specific industrial procurements; do not relabel them as cement/steel supply tenders.
+
+### 2. Official electricity-sector buyer: NEPCO
+- **NEPCO 83/2026** — supply of filters for central air-conditioning/ventilation equipment; official NEPCO tender index shows closing date 28 Dec 2026 and document fee JOD25; JONEPS reference `2026005108`. This is a facilities-maintenance consumable, not a construction-materials contract, but relevant to building maintenance suppliers. Official: https://www.nepco.com.jo/en/tenders.aspx
+- **NEPCO 88/2026** — general safety materials; official index shows closing 28 Dec 2026, fee JOD50, JONEPS `2026005116`. Classify under PPE/safety supplies, not cement/steel.
+- **NEPCO 72/2026** — 132kV busbar disconnectors at Ishtafina substation; official index shows close date 20 Dec 2026 and fee JOD125. Electrical equipment, not building materials; deadline-day record.
+- **NEPCO 84/2026** — engineering/design/supply/installation/commissioning to modify existing overhead transmission-line routes at crossings with the new phosphate railway and Ma'an Land Port; official index shows 13 Jan 2027 close and JOD1,080 document fee. Infrastructure/engineering package, not a general materials supply contract.
+- Official index: https://www.nepco.com.jo/en/tenders.aspx. Index metadata was checked; full signed tender dossiers and BOQs were not inspected in this pass.
+
+### 3. Construction-industry company and supplier watchlist — discovery only, not tender invitations
+- Jordan Chamber of Industry construction-industry sector page describes cement, ready-mix concrete, concrete products, reinforcing steel, metal structures, building stone, marble/granite/basalt, insulation, glass/fibreglass and prefabricated buildings. It reports JOD1.7 billion annual sector output. Use as an industry taxonomy / supplier discovery source, not procurement evidence: https://jci.org.jo/en/sector-services-department/construction-industries-sector/
+- Almoasron Group official website describes its industrial chain: Sigma white cement and building chemicals (tile adhesives, plasters, putties, paints, waterproofing and concrete admixtures); PP woven bags; Alpha ready-mix concrete; and rebar/grey cement/masonry mortar. This is a manufacturer watchlist, not a public tender register: https://www.almoasron.com/en/
+- Qatrana Cement official contact page exposes a Procurement Department contact (Procurement@qcc.jo). This confirms a procurement contact channel only; no public tender register or current invitation verified: https://qatranacement.com/
+- Jordan Cement Factories company profile is present in the Securities Depository Center directory, with Amman contact details; the directory does not establish a live tender portal: https://www.sdc.com.jo/en/companyInfo?member_info=141042
+- Industrial supplier discovery page identifies Jordanian manufacturers across steel, aluminium profiles, cables, pipes, concrete admixtures and construction chemicals, including ARAL, RAMCO Steel, Khlousi Steel, Al-Faiha and Apollo. It is an industry/company directory, not tender evidence: https://en.iac-jo.com/impact
+
+### 4. Secondary construction-material leads — not primary-verified
+- GlobalTenders' Jordan construction-material index showed leads with reported deadlines including cement rings for sewer-network maintenance (27 Dec 2026), supply of building materials and supplies (29 Dec), iron materials for passenger canopies (30 Dec), concrete pipes for Greater Irbid Municipality (27 Dec), and corrugated galvanized steel rainwater-harvesting tanks EOI (23 Dec). Individual official JONEPS/municipal invitations and signed documents were not retrieved; retain all as secondary leads only. Index: https://www.globaltenders.com/jordan/jo-construction-materials-tenders
+- The same index lists paint/coating materials for Jordan University Hospital with a 30 Dec deadline, but its detailed description is a third-party reproduction and the official UJ/JONEPS invitation has not been matched. Do not promote it to verified-open status: https://munaqasatai.com/en/tender/JUH-2026-226000134-1
+- Other entries in the index have 16–20 Dec deadlines and are deadline-day/expired candidates at this snapshot; do not carry them forward without checking the official register.
+
+### 5. TenderHub quality rules and action boundary
+- Separate construction goods (cement, steel, concrete, pipes, coatings, stone) from construction works, building maintenance, electrical equipment, and manufacturer/supplier directories.
+- Preserve source class (official primary / secondary aggregator / company directory), document-sale date, bid deadline and timezone, amendment evidence, document fee, bid bond, qualification, and whether the original signed invitation/BOQ was actually inspected.
+- Do not create an "active tender" from a company procurement email, a directory entry, an aggregator label, or an undated company page.
+- No supplier account registration, procurement email, document purchase, clarification, bid, payment, source activation, code integration, merge or deployment was performed.
