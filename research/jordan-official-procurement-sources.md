@@ -5109,3 +5109,36 @@ The 20 Dec snapshot from tender aggregators surfaced additional candidate record
 - For NEPCO 83/2026 and 88/2026, store exact 14:00 deadline and JONEPS electronic submission from their primary PDFs.
 - All aggregator leads above remain unverified and must not be shown as active/open in TenderHub until matched to the primary notice.
 - This update is research documentation only. No scraping code, source connector, scheduler, production activation, deployment or merge was performed.
+
+
+## GTD amendment reconciliation leads and NEPCO 86/2026 channel conflict (20 December 2026)
+
+### GTD central tender 127/2026 — amendment evidence is secondary, not yet primary-confirmed
+- JONEPS reference surfaced by aggregators: 2026004955-00, amended invitation.
+- A third-party mirror reports two amendments and changes both submission deadline and bid-opening time from 21 Dec to 30 Dec 2026; its displayed Amman deadline is 12:00 and opening is 13:00.
+- Another aggregator's live list also displays 30 Dec 2026.
+- Official JONEPS landing page is accessible in search indexing, but direct page opening was not available in this research pass; the exact official amended record and amendment documents were not independently retrieved.
+- Data handling: preserve the mirror's amendment history as an unverified lead. Do not label the 30 Dec date as officially confirmed or set a production countdown until the amended JONEPS record/PDF is checked.
+
+### GTD central tender 116/2026 — deadline mismatch remains unresolved
+- Reference surfaced as 2026004886-00.
+- One aggregator reports 21 Dec 2026; another list displays 23 Dec 2026. No official corrigendum/addendum was retrieved in this pass.
+- Do not choose either date. Mark as deadline conflict / manual verification required; do not calculate an open/closed status from the disputed date.
+
+### NEPCO 86/2026 — official listing/detail channel mismatch
+- Official NEPCO tender listing: https://www.nepco.com.jo/Tenders.aspx
+- Tender: transformer-oil testing devices; JONEPS reference 202600? (listing must be cross-checked for exact full reference); closing date 31 Jan 2027; document price JOD 50.
+- Official detail page: https://nepco.com.jo/en/TenderPage.aspx?q=w5D0OuxpR06mti%2B4AquaQQ6Z3uEEjAYcOakwKVkcl0y1BIikKBjrgLqzHn7WmyvayAaahuCvjXXHQgwffA7%2B5g%3D%3D&sig=yyiEa3TB3WfiEaDP7cHLlSD1lPCWIwnQYNokXOZ%2Fu1w%3D
+- The detail states offers should be submitted to the secretary of the purchasing committee at NEPCO's Zahran Street address, and that bid security of JOD 1,500 is a bank guarantee. The same notice text says tender documents/specifications and payment are handled through JONEPS and that the offers are submitted electronically, while also requiring physical delivery of the bid bond.
+- This is not necessarily a contradiction: electronic offer submission may coexist with physical bid-security delivery. Record the two channels separately: offer = JONEPS electronic; original bid guarantee = physical delivery to NEPCO. Confirm exact JONEPS tender reference and PDF wording before final source mapping.
+- Closing time in official detail: 31 Jan 2027 at 14:00 Amman time.
+
+### NEPCO 83/2026 and 88/2026 — bid-security details surfaced in third-party mirrors
+- NEPCO 83/2026 / JONEPS 2026005108: document fee JOD 25; mirror reports bid security JOD 370, validity 90 days ending 28 Mar 2027; official NEPCO listing confirms the JONEPS reference and 28 Dec closing date. Treat security amount as a mirror-derived lead until the original NEPCO PDF is inspected.
+- NEPCO 88/2026 / JONEPS 2026005116: document fee JOD 50; mirror reports bid security JOD 840, validity 90 days ending 28 Mar 2027; official NEPCO listing confirms the JONEPS reference and 28 Dec closing date. Treat security amount as a mirror-derived lead until the original NEPCO PDF is inspected.
+- Never promote third-party security values to verified official fields without checking the source document.
+
+### Evidence discipline
+- NEPCO official listing confirms 83/2026, 82/2026, 88/2026 and 86/2026 records and displayed close dates; official detail page for 86/2026 confirms the JOD 1,500 security and 14:00 close.
+- JONEPS is the authoritative procurement system for its own notices, but a search-indexed homepage or aggregator copy does not prove a particular amendment. Capture the official notice ID, amendment sequence, timestamp, and attachment hashes/URLs when available.
+- This is research documentation only; no scraper, scheduler, production source activation, deployment or merge was performed.
