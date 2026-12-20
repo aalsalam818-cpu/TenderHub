@@ -7525,3 +7525,42 @@ These are secondary-index observations; original JONEPS notices and item schedul
 - Separate medicines from diagnostic reagents, PCR/genetic/serology kits and laboratory equipment.
 - Treat 20–21 December entries as urgent date/status checks, not guaranteed still-open opportunities; recheck official portal status before displaying “open”.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — Royal Medical Services (JRMS/RMS): independent tender-channel discovery
+
+### Official authority and channel
+- The official Royal Medical Services website has a dedicated “Review Tenders” entry and a Tenders section under Electronic Services. This establishes that JRMS maintains a tender information channel, but the direct tender-list endpoint could not be opened/retrieved in this pass.
+- Official authority homepage: https://jrms.jaf.mil.jo/Default.aspx
+- Do not assume these JRMS opportunities are JONEPS records; preserve the issuing authority and source channel separately until the official tender detail page confirms the procurement reference.
+
+### Current secondary leads surfaced for JRMS
+The following are third-party index observations, not yet confirmed against the official JRMS tender page or original signed notices:
+- “Replacement of the medical suction system at Al-Hussein Hospital” — TenderZenith gives publication 15 Dec 2026, document fee JOD50, reference title in Arabic `ش م- ف- 2026- مستشفى الحسين`, and submission deadline 16 Jan 2027 15:00. TendersOnTime's authority list separately shows the same broad title with deadline 17 Jan 2027. Preserve the 16/17 January discrepancy; neither is primary-confirmed.
+- “Bone Allograft” — TendersOnTime lists deadline 17 Jan 2027; original notice/details not inspected.
+- “Surgical Soap” — TendersOnTime lists deadline 10 Jan 2027; original notice/details not inspected.
+- “Intraoperative Integrity Neurophysiological monitor” — TendersOnTime lists deadline 10 Jan 2027; original notice/details not inspected.
+- “One-year framework agreement for bone-tumor joint prostheses” — TendersOnTime lists deadline 10 Jan 2027; separate authority-index entry also appears under Jordan Armed Forces / JRMS. Original framework terms not inspected.
+- “Supply and installation of oxygen outlets for Prince Zaid bin Al-Hussein Hospital” — TendersOnTime lists 7 Jan 2027. The authority index contains two near-duplicate records with distinct TOT references; do not deduplicate until official tender number/document establishes whether they are the same notice or separate versions.
+- “Supply of Blue Waterproof Fabric” — TendersOnTime lists deadline 30 Dec 2026; original notice not inspected.
+- “Buying electrical appliances” — TendersOnTime lists deadline 13 Jan 2027; original notice not inspected.
+- “Sale of Unserviceable Items” — General Command / JRMS index lists deadline 20 Dec 2026. This is a disposal/sale notice, not a procurement opportunity; classify separately from tenders to buy goods or services.
+- “Re-introduction of tender for Conical lens convention” — General Command / JRMS index lists deadline 1 Apr 2027 and document price JOD75; exact translated title, scope and official tender reference need primary verification.
+
+### Additional JRMS lead with source mismatch
+- UPS batteries for the field hospital affiliated with Prince Rashid bin Al-Hassan Hospital: MunaqasatAI secondary record reports deadline 15 Dec 2026 and a scope for supply/installation of UPS batteries. That deadline is past as of this research date; no extension/reissue verified. Keep as historical/closed lead unless an official revised notice is found.
+- Secondary source: https://munaqasatai.com/tender/JRMS-2026-627A2C3?lang=en
+
+### Source evidence
+- Official JRMS homepage: https://jrms.jaf.mil.jo/Default.aspx
+- TendersOnTime JRMS authority list: https://www.tendersontime.com/jordan/authority/royal-medical-services-jordan-tenders-1184/
+- TendersOnTime General Command / Armed Forces list: https://www.tendersontime.com/jordan/authority/general-command-of-the-jordanian-armed-forces-tenders-11a7/
+- TenderZenith suction-system record: https://tenderzenith.com/tenders/b154871c-7984-43cc-9e86-21e7262b8301/replacement-of-the-medical-suction-system-at-al-hussein-hospital-jordan-jo_jrms_62567______2026/
+- JordanTenders generic JRMS notice: https://www.jordantenders.com/tender/royal-medical-services-927ede9.php
+
+### TenderHub ingestion decisions
+- Create a distinct source adapter candidate for JRMS official tender page; do not route JRMS notices through JONEPS by default.
+- Store original authority name, official source URL, publication timestamp, exact original-language tender title/reference, deadline/timezone, amendments and attachments independently.
+- Flag aggregator deadline conflicts (e.g. 16 vs 17 Jan 2027 for Al-Hussein suction-system replacement) for manual verification; do not auto-select the later date.
+- Distinguish procurement from disposal/sale notices, framework agreements, supplies, equipment installation and services.
+- No source activated, integrated, merged or deployed. Research documentation only.
