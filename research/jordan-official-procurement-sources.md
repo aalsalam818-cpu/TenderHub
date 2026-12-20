@@ -7893,3 +7893,36 @@ The official available-tenders page displayed three records:
 - JAF-MEPS launch announcement confirms first phase with broader gradual rollout across Armed Forces procurement entities: https://www.jaf.mil.jo/NewsViewEn.aspx?NewsId=62156
 - The official JRMS list remains a distinct channel. JAFDOP list absence and lack of a matching public JAF-MEPS result do not prove no procurement exists.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — NEPCO official detail verification and portable-power lead recheck
+
+### NEPCO 86/2026 — transformer-oil testing equipment (official detail inspected)
+- Official list: https://www.nepco.com.jo/Tenders.aspx
+- Official detail: https://www.nepco.com.jo/TenderPage.aspx?q=KJvluaOufcBqa%2BaTw%2BeDleT40ozwB08xaKvogkMQdxu%2FrodnqbojaRa%2BG1jF1LJrXnN526%2FCW7mTAnmQxrS6Cg%3D%3D&sig=wNMP0%2BmcrRzdAZX7FG11V%2BrXYP9xCwREmeFnbOLnXbc%3D
+- Notice published 30 Nov 2026. Copy price JOD50; bid deadline 31 Jan 2027 at 14:00; bid security JOD1,500 by bank guarantee or certified cheque. Bid submission is electronic through JONEPS, while bid security is delivered to NEPCO procurement office. NEPCO detail page links one attachment PDF, but the PDF endpoint was inaccessible to this retrieval; technical specification contents remain uninspected.
+- List page maps it to JONEPS ref `2026005180`? Correction: the same list shows tender 82/2026 as JONEPS `2026005180`; 86/2026 list row has no JONEPS number in its visible text. Do not assign `2026005180` to 86/2026.
+
+### NEPCO 84/2026 — overhead transmission-line route modifications (official detail inspected)
+- Official detail: https://www.nepco.com.jo/TenderPage.aspx?q=vxMHGOPTxtarBNfJ1tQcv1OIG5sYC0mMvp%2FxbGhG5UtUPn9wkvFqBP7cc7NetC0zSS%2BHTg6o7vfqLUkvrkQ5UA%3D%3D&sig=0mRBwssZGczfpI%2B5%2FiNLknh9Y30orDr%2BIiWO%2FDKtfbs%3D
+- Notice published 25 Nov 2026. Scope: design, engineering, supply, installation and commissioning of modifications to existing overhead transmission-line routes at crossings with the new phosphate railway and Ma'an dry port project. Document price JOD1,080; deadline 13 Jan 2027 at 14:00; bid security JOD158,000. One attachment is listed but its contents were not inspected. This confirms the previously recorded deadline and security directly from NEPCO, not merely a secondary source.
+
+### NEPCO official current-list snapshot — other records
+- Official list: https://www.nepco.com.jo/Tenders.aspx
+- `88/2026` general safety materials: closing 28 Dec 2026; copy JOD50; list says JONEPS ref `2026005116` and payment via eFAWATEERcom.
+- `83/2026` central HVAC/ventilation filters: closing 28 Dec 2026; copy JOD25; JONEPS ref `2026005108`; electronic bid and payment route noted on list.
+- `87/2026` computer consumables/toners: list shows closing 20 Dec 2026; copy JOD25; JONEPS submission and electronic payment. Treat as closing today in the 20 Dec snapshot; confirm local cutoff time from JONEPS before any status claim.
+- `82/2026` power inverters: closing 31 Jan 2027; copy JOD125; JONEPS ref `2026005180`; eFAWATEERcom payment. Detail/specification not opened in this pass.
+- `72/2026` replacement/addition of 132kV busbar isolators at Ishtafina substation: closing 20 Dec 2026; copy JOD125. Treat as closing today in the 20 Dec snapshot; exact cutoff time not captured.
+- `60/2026` design, supply, installation, testing and commissioning of Marka Al-Jadida and Abu Nseir 132/33kV substations: closing 1 Feb 2027; copy JOD5,000. Detailed requirements not inspected in this pass.
+- The official NEPCO page is a separate first-party source but points some procurements to JONEPS. Keep NEPCO as source-of-announcement and JONEPS as transaction/document channel where indicated; do not create duplicate opportunities when matching by official reference.
+
+### Portable power stations — still secondary only
+- TendersOnTime page: https://www.tendersontime.com/tenders-details/procurement-portable-power-stations-power-banks-with-capacity-2000-watts-or-more-9276bb4/
+- The page now exposes publication date 8 Dec 2026, purchaser label General Command of the Jordanian Armed Forces–Arab Army, generic description “portable power stations (power banks) 2000 watts or more”, goods/ICB, and claimed deadline 10 Jan 2027. It hides the purchaser's document reference and tender notice behind login; it provides no public official source URL or original notice.
+- A targeted search of JAFDOP, JAF/JAF-MEPS and JONEPS public indexing still did not locate a matching official notice. Status remains `secondary_discovery_lead_only`; do not publish as verified/active and do not infer end-user, technical purpose, or operational details.
+
+### Evidence status and ingestion notes
+- NEPCO 84 and 86: official detail metadata inspected; attachments listed but not inspected. NEPCO 82/83/87/88/72/60: official list-level metadata only in this pass.
+- Keep `publisher_source`, `procurement_platform`, and `original_document_status` as separate fields; NEPCO notices explicitly identify JONEPS for some tender numbers.
+- No source activated, integrated, merged or deployed. Research documentation only.
