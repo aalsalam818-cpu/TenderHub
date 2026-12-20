@@ -2796,3 +2796,63 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - GPD explicitly says its general tender information is historical/archived and directs users to JONEPS for current invitations. Its medicine/supplies openings, referrals, archives and procurement plans must be ingested as separate lifecycle/document streams, not mislabeled as current invitations.
 - Keep PPP RFQ/PQ/RFP opportunities distinct from ordinary tenders; preserve stage transitions and document access restrictions.
 - Research only: no source adapter, polling schedule, production activation, merge, or deployment was performed.
+
+
+## Jordan transport, communications, energy regulators and municipal smart-mobility source verification — 20 December 2026
+
+### Ministry of Transport — official current/archive tender module
+- Official current tenders page: https://www.mot.gov.jo/ar/modules/tenders
+- The page separates currently offered tenders from expired tenders and provides notice titles, publication dates, and closing dates.
+- Search snapshot showed 2026 maintenance invitations for radar station buildings in Zarqa, Shobak, Baqoura and Salt, and vehicle parking maintenance. The displayed closing dates were in November 2026; these examples are expired as of 20 December 2026 and must not appear as open.
+- Adapter decision: credible direct source for Ministry of Transport-issued invitations and its expired archive. Parse individual detail pages and attachments; verify latest extensions and status before feed inclusion.
+- Evidence: official Ministry of Transport tender module surfaced 20 December 2026.
+
+### Land Transport Regulatory Commission (LTRC) — official tender PDF and JONEPS cross-post
+- Official notice PDF: https://www.ltrc.gov.jo/EBV4.0/Root_Storage/AR/EB_News/الاعلان.pdf
+- Notice: local tender 3/2026, legal consulting, legal audit and legislative-gap analysis services for the Land Transport Regulatory Commission.
+- The notice states publication/availability from 28 October 2026, final submission deadline 12 November 2026 at 12:30, and bid opening at 13:00. It explicitly directs applicants to the Commission website or JONEPS.
+- This proves LTRC publishes direct tender documents and cross-posts through JONEPS. The example is expired. The direct PDF is an announcement/document, not a demonstrated complete listing feed.
+- Adapter decision: retain LTRC as a buyer and direct-document source lead; deduplicate against JONEPS using exact buyer + tender reference 3/2026; do not count the PDF and JONEPS copy as two tenders.
+- Evidence: official LTRC PDF surfaced 20 December 2026.
+
+### Government Tenders Department (GTD) — central transport infrastructure notice and beneficiary distinction
+- Official GTD PDF example: https://www.gtd.gov.jo/ebv4.0/root_storage/ar/eb_tenders/e19bcd17-a400-4de3-951a-5dada3e87f97.pdf
+- Central tender 2026/93 concerns construction of a new departure and arrival center in Zarqa Governorate. The notice identifies the Land Transport Regulatory Commission as the beneficiary and JONEPS invitation reference 2026003999-00.
+- The issuer/procuring body is GTD, while LTRC is the beneficiary. Preserve these roles separately; do not attribute the tender as a direct LTRC-issued invitation.
+- The notice's publication/availability began in October 2026 and is historical by this research date unless an official extension is found.
+- Evidence: official GTD notice PDF surfaced 20 December 2026.
+
+### Civil Aviation Regulatory Commission (CARC) — direct tender evidence
+- Official CARC tender notice page: https://www.carc.gov.jo/en/node/1507
+- The official page contains procurement instructions for CARC's Supplies and Procurement Directorate, including document collection, fees, bid submission and guarantees. This is direct evidence of an official CARC procurement notice route.
+- A separate current JONEPS result identifies CARC as buyer for tender 2026004658-01, maintenance and insulation works for the Queen Alia International Airport air traffic control tower; its listed deadline was 13 December 2026, now passed.
+- Adapter decision: use the official CARC notice route when a canonical current listing is resolved, and use JONEPS as a central discovery/notice source meanwhile. Deduplicate exact references.
+- Evidence: official CARC page and JONEPS result surfaced 20 December 2026.
+
+### Greater Amman Municipality — international smart mobility tender
+- Official international tenders page: https://www.gamtenders.gov.jo/internationaltenders.aspx
+- The page labels a tender for supply, installation and operation of smart cameras and a traffic-management/monitoring platform as current, with tender date 7 December 2026 and listed tender number 1/1/2027. The page states that documents displayed online are for viewing and that bidders must obtain the official copy from the Tenders Directorate.
+- This is a current candidate at the snapshot date, but the page's stated date and tender number should be captured exactly as separate fields; do not infer an opening deadline from the tender date. Verify the detailed notice and document-access terms before displaying a submission deadline.
+- Adapter decision: this is a distinct official international-tender listing, separate from GAM local tenders. Preserve tender class (international), reference, issue date, official document acquisition requirement and detail page.
+- Evidence: official GAM tender portal surfaced 20 December 2026.
+
+### Telecommunications Regulatory Commission (TRC) — regulator, tender feed not verified
+- Official commission profile: https://www.trc.gov.jo/EN/Pages/About_the_Commission
+- The official profile confirms TRC's regulatory role over telecommunications, ICT and postal services. This is not evidence of a procurement feed.
+- This pass did not resolve a canonical official tenders listing. Keep TRC as an agency/source discovery lead only; do not activate a tender crawler from the institutional profile.
+- Evidence: official TRC profile surfaced 20 December 2026.
+
+### Energy and Minerals Regulatory Commission (EMRC) — regulator, tender feed not verified
+- Official electricity-sector profile: https://www.emrc.gov.jo/EN/Pages/Electricity_Sector
+- The official page describes electricity-sector regulation, generation, transmission and distribution responsibilities. It does not establish a tender notice listing.
+- Keep EMRC distinct from the Ministry of Energy and Mineral Resources and from electricity utilities such as NEPCO and distribution companies. No standalone EMRC tender feed was verified in this pass.
+- Evidence: official EMRC sector page surfaced 20 December 2026.
+
+### Adapter and lifecycle decisions
+- Verified direct listing candidate: Ministry of Transport.
+- Verified official direct-document routes / notices: LTRC and CARC; their complete listing endpoints still require mapping.
+- Verified central issuer/beneficiary distinction: GTD-issued central tender with LTRC as beneficiary.
+- Verified separate current international listing candidate: Greater Amman Municipality.
+- Not verified as tender feeds: TRC and EMRC official profiles.
+- Do not infer tender availability from regulator mandates or institutional homepages. Deduplicate direct and JONEPS cross-posts by buyer + exact tender reference, preserve the original source URLs, and classify international tenders separately.
+- Research only: no source adapter, polling schedule, production activation, merge, or deployment was performed.
