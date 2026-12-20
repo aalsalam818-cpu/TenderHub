@@ -8355,3 +8355,31 @@ The official available-tenders page displayed three records:
 - Keep `procurement_feed_status` distinct from procurement activity: `not_found_in_review` means the public endpoint was not identified in this review and does not mean the company has no procurement.
 - Any later lead must be promoted only after inspecting the company's first-party procurement page or an original notice/document. Preserve exact source URL, publication date, deadline, amendments, and attachment-inspection status.
 - No live food/pharma/chemical company tender was verified in this pass. Research documentation only: no source activation, integration, merge, or deployment.
+
+
+## 20 Dec 2026 continuation — Jordan pharma and food manufacturers: Hikma supplier portal and first-party buyer checks
+
+### Hikma Pharmaceuticals — verified supplier onboarding channel
+- Hikma's official Suppliers page explicitly provides a supplier portal and supplier code of conduct: https://www.hikma.com/responsibility/suppliers/
+- Hikma's official document hub lists both "Supplier FAQ V2" and "Hikma Ivalua Supplier Portal V3": https://www.hikma.com/document-hub/
+- Hikma's Supplier FAQ describes Source-to-Contract (S2C) and a dedicated supplier portal for suppliers to collaborate with Hikma; it identifies Ivalua as the platform. FAQ PDF: https://www.hikma.com/media/efzb0wx0/supplier-faq_v2.pdf
+- Classification: `official_supplier_onboarding_portal_verified`, not `public_tender_feed_verified`. This is a supplier registration/engagement route, not evidence of an open tender list. No registration or account creation attempted.
+
+### Nabil Foods — supplier approval process and official contact
+- Nabil's official company story states raw-material suppliers undergo a tailored approval process, and raw materials are tested in its laboratories. Source: https://nabilfoods.com/our-story/
+- Nabil's official contact page gives the Jordan contact number +962 6 402 2004 and a web contact form: https://nabilfoods.com/contact/
+- The reviewed first-party pages do not expose a public tender register or an openly accessible supplier portal. Classification: `supplier_approval_process_described` and `official_buyer_contact_verified`, but `public_tender_feed_not_found_in_review`. This does not mean Nabil has no procurement.
+
+### Siniora Food Industries — official Jordan factory contact
+- Siniora's official company overview confirms its Jordan factory in Sahab and provides the Jordan factory contact email `info@siniorafood.com`, phone +962 6 402 3772: https://siniorafood.com/about-us/
+- Official subsidiaries page repeats the Jordan factory details: https://siniorafood.com/about-us/our-subsidiaries/
+- No public tender/procurement register or supplier portal was identified in the reviewed first-party pages. Classification: `official_buyer_contact_verified`; `public_tender_feed_not_found_in_review`, not no procurement.
+
+### Jordan Pharmaceutical Manufacturers discovery cross-check
+- The Jordan Association of Pharmaceutical Manufacturers' official member directory lists Amman Pharma, Dar Al Dawa, Hayat Pharmaceutical, Hikma, JOSWE, Misk Pharma, Pharma International, Pella, Sukhtian, Sana, JPM, TQ-Pharma and United: https://japm.com/node/40
+- The association's member list is a discovery directory, not a tender feed. Individual first-party procurement portals must be checked separately before adding tender records.
+
+### TenderHub data-quality rules reinforced
+- Distinguish `supplier_portal` / `supplier_onboarding` from `public_tender_feed`; a vendor portal may be private/login-only and must not be represented as a public tender listing.
+- Distinguish `buyer_contact` from `open_opportunity`; a phone number or email is not a tender.
+- No live manufacturer tender was verified in this pass. Research only; no account creation, supplier registration, source activation, integration, merge, or deployment.
