@@ -7165,3 +7165,41 @@ A third-party water-sector tracker refreshed 19 December 2026 lists the followin
 - C-T-26-0098-A/2026 is a secondary lead with a reported closed document-sale window; do not mark fully verified.
 - No new Miyahuna/WAJ item in this pass qualifies as a confirmed, safely accessible open opportunity.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — Government Tenders Department and JONEPS municipal/health snapshot
+
+### JONEPS official list — selected rows and deadline controls
+- Official JONEPS listing snapshot exposes 776 results over 78 pages; this is a paginated search result, not a complete verified tender inventory.
+- Selected rows visible in the official listing:
+  - 2026005156-00 — New Rehab Municipality, Tender 13/2026, construction of a multipurpose hall in Ain locality (second re-tender); listed deadline 30 December 2026.
+  - 2026005084-00 — Ministry of Health, works for establishing a specialist dental centre at Al-Tawal Al-Janoubi Health Centre, Balqa; listed deadline 22 December 2026.
+  - 2026005120-00 — University of Jordan, supply, installation, operation and maintenance of medical equipment for the Anaesthesia and Recovery Department at University Hospital; listed deadline 4 January 2027.
+  - 2026005146-00 — Government Procurement Department, cardiac electrophysiology/ablation consumables, pacemakers and paediatric interventional catheterization supplies for Prince Hamzah Hospital; listed deadline 3 January 2027.
+- The same listing contains expired municipal/agency records and a cancelled Al-Husseiniyeh Municipality roads tender (2026004623-00). Presence in the result set does not mean open.
+- Evidence level: official JONEPS list rows only; detail pages, BOQs, bid securities and addenda not inspected for the selected records.
+- Official list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- Filtered official listing: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&subMenuId=EP03020100&upperMenuId=EP03020000
+
+### Government Tenders Department — Central Tender 123/2026, Wadi Mukhayris
+- Official invitation dated 18 November 2026, central tender 123/2026, JONEPS reference 2026004888-00.
+- Scope: engineering studies and design for repairs to concrete protection structures and failures along Wadi Mukhayris channel, for the Ministry of Public Works and Housing.
+- Eligibility: engineering offices/consultants classified by GTD in roads category Grade 1(A).
+- Non-refundable document fee: JOD 125. Document purchase payment cutoff: 3 December 2026 at 23:59; clarification cutoff: 6 December 2026 at 15:30.
+- Official PDF specifies electronic bid submission only through JONEPS; physical paper bids are not accepted. Original bid security had to be delivered before bid deadline.
+- Official PDF states original bid-security delivery and technical bid opening by 16 December 2026 at 12:00 noon. Closed by 20 December 2026.
+- Evidence level: original Government Tenders Department invitation PDF inspected; page 3 confirms electronic-only submission and bid-security delivery instructions.
+- Official invitation PDF: https://www.joneps.gov.jo/um/attachment/e4b60867-a4c1-405d-a8e7-bd6c440c683f/download
+
+### Near-term municipal and central tender leads — secondary discovery only
+- A third-party JONEPS tracker snapshot lists multiple deadlines on 20–21 December 2026, including Irbid/Jerash/Sahab municipal procurement, central road tenders 120/2026 and 121/2026, and central tenders 130/2026 and 131/2026.
+- These records are urgent discovery leads only. Their official JONEPS detail pages and original invitations/addenda must be opened before asserting exact scopes, deadlines, document-sale status or eligibility.
+- The tracker itself reports that JONEPS was not readable at its latest crawl, so its “open today” page is not proof of current status.
+- Secondary index: https://tenderdaleel.com/app?lang=en&source=joneps
+- Separate daily tracker: https://trinta.ai/tenders-open-today/jordan
+
+### Operational safeguards
+- Treat JONEPS list rows as primary evidence only for the fields actually displayed (reference, buyer, type, publication date, listed bid deadline and visible status).
+- Treat the signed/official tender invitation and amendments as controlling for purchase windows, eligibility, bid securities, submission method, technical scope and revised deadlines.
+- Record cancellation status explicitly; never leave cancelled tenders in the open feed.
+- No source activated, integrated, merged or deployed. Research documentation only.
