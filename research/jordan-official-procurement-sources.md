@@ -3135,3 +3135,41 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Do not rely on third-party claims that the Social Security Corporation has a large independent “live tender feed” unless a matching SSC-hosted notice or official procurement portal record can be verified. The MoDEE page above is an official buyer-side record for one SSC-related competition, routed to JONEPS.
 - JONEPS annual plans, prequalification, EOI, invitations, opening results, preliminary/final awards and cancellations should be stored as separate record types.
 - No source activated in production; research documentation only. No merge or deployment.
+
+
+## Jordan source audit — central procurement, municipal and donor channels — 20 December 2026
+
+### Government Procurement Department (GPD) — current vs archived records
+- Official Arabic home: https://gpd.gov.jo/Default/Ar
+- Official English home: https://www.gpd.gov.jo/Default/EN/
+- The department's own pages explicitly state that the bids information on its legacy tender pages represents previous/archived bids and direct users to JONEPS for current bids.
+- The site separately exposes medicines tenders, supplies tenders, bid-opening minutes, live broadcasts, referrals, archived tenders, annual purchase plans and purchase-complaint review decisions. These are useful lifecycle/history and procurement-governance sources, not a substitute for the current JONEPS invitation feed.
+- GPD describes its remit as centralized medicines and medical supplies for the public health sector, including the Ministry of Health, Royal Medical Services and university hospitals. Preserve the distinction between central purchasing entity and beneficiary institution.
+- This official clarification is stronger evidence than third-party directory claims that GPD's legacy pages are a current live tender portal.
+
+### JONEPS — live central public invitation page
+- Official public list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- The captured list exposes reference, title, buyer, tender type, publication date, deadline, status stages and paging. Current snapshot: 776 results / 78 pages; this is only a dated view of this particular list.
+- Example rows in the 20 Dec snapshot include New Rihab Municipality 13/2026 (deadline 30 Dec 2026), University of Jordan medical equipment 2026005120-00 (deadline 4 Jan 2027), and GPD cardiac/electrophysiology supplies for Prince Hamzah Hospital 2026005146-00 (deadline 3 Jan 2027).
+- The same list includes cancelled records and already-passed deadlines. A status label alone is not enough; derive lifecycle from deadline plus later amendments, cancellation, opening and award evidence.
+- Official homepage also links annual procurement plans and the Open Contracting Data Standard (OCDS) page. Treat these as separate structured datasets / notice families; do not assume a public link automatically means a supported API or permission for bulk reuse.
+
+### Ministry of Local Administration (MoLA) — municipal source discovery
+- Official ministry site: https://www.mola.gov.jo/
+- Third-party directory pages list MoLA as a portal for municipal tenders, but this pass did not verify a stable official MoLA-hosted consolidated tender index or a usable municipal tender detail feed.
+- Therefore MoLA remains a candidate discovery/coordination source only. For actual tender records, prefer each municipality's own official page or its exact JONEPS buyer record. Do not import the third-party directory's claimed counts as official data.
+- Municipality-level sources already separately verified in this research file include Greater Amman, Greater Salt, Ma'an, Madaba announcements/works section, Irbid, and JONEPS buyer records for other municipalities; keep them distinct and do not infer all municipalities share one portal.
+
+### UNGM — Jordan-related donor and UN procurement
+- Official United Nations Global Marketplace public notices: https://www.ungm.org/Public/Notice
+- UNGM is an official UN procurement notice platform and a valid discovery source for notices issued by UN organizations. Search/filter by country Jordan and issuing UN organization; retain the actual UN agency as issuer and UNGM as the publication platform.
+- Do not classify UNGM as a Jordanian government tender portal. UNDP, UNOPS, UNICEF, UNHCR, WFP and other organizations are separate issuers; donor-funded work published by them is not automatically a Government of Jordan procurement.
+- A Jordan-specific notice should be included only when its notice detail confirms Jordan as the delivery/location country or a Jordan-based procurement, not merely because a supplier or project mentions Jordan.
+
+### Source governance conclusions
+- Current central public invitations: JONEPS.
+- Legacy GPD medicine/supplies pages: archive, opening, referral and governance records; current bids are routed to JONEPS.
+- Independent official channels: JAF-DOP, ADC, company/utility and entity-specific portals where independently verified.
+- International/UN procurement: UNGM, categorized separately from national government procurement.
+- Municipal coverage: entity-by-entity verification; MoLA third-party directory counts are not authoritative.
+- No source activated in production. This is a research update only; no merge or deployment.
