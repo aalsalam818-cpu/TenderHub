@@ -73,6 +73,30 @@ def main():
         text, flags=re.I
     )))
 
+    # Associate each visible NEPCO listing card with its own JONEPS reference.
+    # Candidate crosswalk only; do not merge records on tender number alone.
+    tender_headers = list(re.finditer(
+        r"(?:عطاء\s+رقم\s*[:：]?\s*|Bidding\s+No\.?\s*:\s*)([A-Z0-9/-]+)",
+        text, flags=re.I
+    ))
+    crosswalk = []
+    for index, match in enumerate(tender_headers):
+        end = tender_headers[index + 1].start() if index + 1 < len(tender_headers) else len(text)
+        card_text = text[match.end():end]
+        ref_match = re.search(
+            r"(?:JONEPS|الشراء\s+الإلكتروني\s+الموحد)[^\n]{0,100}?([0-9]{10,})",
+            card_text, flags=re.I
+        )
+        date_match = re.search(
+            r"(?:تاريخ\s+الإغلاق\s*[:：]?\s*|Close\s+Date\s*:\s*)(\d{4}-\d{2}-\d{2})",
+            card_text, flags=re.I
+        )
+        crosswalk.append({
+            "nepco_tender_number": match.group(1),
+            "joneps_reference_number": ref_match.group(1) if ref_match else None,
+            "close_date": date_match.group(1) if date_match else None,
+        })
+
     report = {
         "checked_at_utc": datetime.now(timezone.utc).isoformat(),
         "source": "National Electric Power Company (NEPCO)",
@@ -87,6 +111,10 @@ def main():
         "detail_links_detected": len(detail_links),
         "detail_links_sample": detail_links[:12],
         "joneps_reference_numbers_detected": joneps_refs,
+        "nepco_to_joneps_crosswalk_candidates": crosswalk,
+        "crosswalk_items_with_joneps_ref": sum(
+            1 for item in crosswalk if item["joneps_reference_number"]
+        ),
         "parser_guard": {
             "has_tender_numbers": bool(numbers),
             "has_close_dates": bool(close_dates),
