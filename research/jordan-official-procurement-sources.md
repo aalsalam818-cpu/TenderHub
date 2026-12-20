@@ -3040,3 +3040,36 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Deduplicate utility notices cross-posted on JONEPS by matching issuer/buyer plus exact tender reference; keep both portal URLs and their separate IDs.
 - Separate document-sale deadline from bid-submission deadline, and retain document price, bid security, eligibility/geographic code, delivery method, and amendment history.
 - Research only: no production adapter, polling schedule, source activation, merge or deployment was performed.
+
+
+## Jordan transport, ports, aviation and railway source refresh — 20 December 2026
+
+### Aqaba Development Corporation (ADC) — official procurement portal
+- Official procurement index: https://www.adc.jo/procurement-tenders?page=1
+- The portal is a first-party source for ADC procurement notices and includes tender detail pages. It mixes invitations with bid-opening/financial-result announcements and other procurement lifecycle notices; classify by notice type rather than treating every listing as a live invitation.
+- Tender 100/A/2026, “Execution of the Access Road Works Leading to the New Aqaba Port for Marine Services”, official detail: https://adc.jo/procurement-tenders/tender-no-100a2026. Published 22 Nov 2026; stated submission deadline 21 Dec 2026 at noon Jordan time. Snapshot as of 20 Dec 2026: deadline is upcoming, but the page's earlier document-purchase and site-visit windows have passed; do not infer eligibility or document availability. Recheck for amendments/cancellation before displaying as open.
+- Tender 90/A/2026, New Oil Terminal marine works, official detail: https://adc.jo/procurement-tenders/tender-no-90a2026. Official page shows deadline 16 Dec 2026, although its status label still says “Open for Bidding” in the captured page. As of 20 Dec 2026 the displayed deadline has passed; treat the lifecycle as deadline-passed / status-conflict pending an official amendment or result, not as open.
+- ADC index and individual pages should be monitored for amendments, extensions, opening results, awards and cancellations. The page snapshot also includes closed notices and results, confirming lifecycle mixing.
+
+### Jordan Hejaz Railway Corporation — official tender archive
+- Official tender archive: https://jhr.gov.jo/tenders-archive
+- The page lists tender number, title and date range. Example: tender 8/2026 for maintenance of the engineers' building / Amman station, listed 18–25 Nov 2026; expired by the 20 Dec snapshot.
+- Other 2026 records include locomotive spare parts, legal services, cleaning, investment/BOT, bridge works, and electrical/network lighting. Preserve the distinction between procurement invitations, investment/BOT opportunities and service requests; archive records must not be presented as open.
+- No evidence in this pass of a live railway tender as of 20 Dec 2026.
+
+### Aqaba Airports Company — King Hussein International Airport
+- Official company profile: https://aac.jo/Page/about-us identifies Aqaba Airports Company as a wholly owned subsidiary of ADC responsible for management, operation and development of King Hussein International Airport.
+- Official contact page: https://aac.jo/Page/contact-us lists a “Tenders” quick link, but a stable public tender listing/detail endpoint was not verified in this pass. Keep as a candidate source requiring endpoint validation; do not scrape the contact page as a tender feed.
+- A third-party listing reported a CIP lounge management/investment opportunity with deadline 6 Jan 2027, but the underlying first-party notice was not verified in this pass. Discovery lead only; do not ingest as an official tender record until the original AAC/ADC notice is located.
+
+### Civil Aviation Regulatory Commission (CARC) — current/archive separation
+- Official tender landing page: https://carc.gov.jo/index.php/en/tenders exposes separate “Current Tenders” and “Tenders archived” sections.
+- JONEPS search result for tender 2026004658-01, maintenance and waterproofing of the Queen Alia International Airport air traffic control tower roof, identifies CARC as the purchasing entity and shows a submission deadline of 13 Dec 2026. It is past as of this snapshot; preserve the JONEPS buyer identity and do not classify it as open.
+- The CARC landing page itself was crawled from an older snapshot; verify live contents and detail links before relying on it for automated current status.
+
+### Source governance / ingestion notes
+- Keep ADC, Aqaba Airports Company, CARC and Jordan Hejaz Railway Corporation as distinct issuers/buyers; do not collapse airport owner/operator, regulator, infrastructure developer and railway corporation.
+- For every record retain issuer/buyer, exact tender reference, original title, original URL, published date, document-purchase window, site-visit window, clarification deadline, bid-submission deadline, amendments, opening/result/award/cancellation notices and attachment metadata as separate fields.
+- A portal badge such as “Open for Bidding” must not override a passed deadline or contradictory latest evidence. On conflict, flag for review and preserve both source status and derived lifecycle status.
+- Third-party tender aggregators are discovery leads only and are not authoritative sources for production ingestion.
+- Research only: no source was activated in production, no code deployment or branch merge was performed.
