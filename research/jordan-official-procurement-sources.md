@@ -625,3 +625,46 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - ADC's tender portal can include projects for port infrastructure and oil-terminal works; retain ADC as publisher and separately record the project/beneficiary/operator when explicitly stated.
 - Do not treat social-media announcements as an authoritative recurring feed unless the organization itself confirms that channel as its official publication route and the notice is traceable to an official source.
 - No source in this section has been enabled in production. This update is research documentation only on feature/jordan-joneps-source; no merge, tender import or Pages deployment.
+
+
+## Telecom operators and independent ICT authorities — source audit (2026-12-20)
+
+### Telecommunications Regulatory Commission (TRC)
+- Official commission profile confirms it is an independent governmental regulator for telecommunications, IT and postal services: https://www.trc.gov.jo/EN/Pages/About_the_Commission
+- Official current-licensees directory identifies licensed operators including Zain, Orange Jordan, Umniah and Jordan Telecommunications Company / Jordan Telecom Group: https://trc.gov.jo/EN/List/Current_Licensees
+- TRC's official tender-document directory contains an RFP for the Mobile Number Portability Clearinghouse. The document specifies a response deadline of 2026-07-05, so it is historical by the date of this audit and must not be displayed as open.
+- Status: government buyer/regulator and official tender-document path confirmed; no stable public live tender-list page or feed/pagination endpoint verified. Search-indexed PDFs can be historical. Monitor only after identifying an official listing page and current status.
+- Evidence: https://trc.gov.jo/EBV4.0/Root_Storage/AR/EB_Tenders/MNP_RFP_after_resolving_all_MNOs_comments_after_inserting_dates_21052026_CLEAN.pdf
+
+### Zain Jordan
+- Official supplier registration portal: https://www.jo.zain.com/english/Pages/ProspectiveSupplier.aspx
+- The page invites prospective suppliers to submit company profiles into Zain's supplier database and explicitly says registration is not approval and does not itself create a procurement relationship.
+- Classification: supplier onboarding / vendor registration, not a public tender listing. Do not ingest the registration form as an opportunity and do not automate submissions.
+- Status: official supplier portal confirmed; public tender feed not verified.
+
+### Orange Jordan
+- Official corporate website and investor-relations page identify the company and its sourcing/supply-chain function, but this audit did not verify a public procurement tender list or public supplier registration portal.
+- Official investor-relations page: https://orange.jo/en/corporate/investors-relations
+- Status: no verified public tender feed. Keep as a discovery lead only; do not use third-party tender mirrors as authoritative source.
+
+### Umniah
+- TRC's official licensee directory confirms Umniah Mobile Company as a licensed operator. This audit did not verify an official public tender-list page or supplier portal for Umniah.
+- Status: operator identity confirmed, procurement source not verified. Discovery lead only.
+
+### Jordan Telecom Group
+- TRC's licensee directory identifies Jordan Telecommunications Company and lists the Jordan Telecom Group website. This confirms the regulated entity but not a tender feed.
+- Status: no official public tender list verified in this pass. Discovery lead only.
+
+### Jordan Enterprise Development Corporation (JEDCO)
+- Official JEDCO profile states it is a government independent corporation supporting private-sector/SME development: https://www.jedco.gov.jo/EN/Pages/About_JEDCO
+- Official news page includes procurement-related announcements, including a Procurement Specialist vacancy for a donor-funded program. This is a recruitment notice, not a procurement tender; do not classify jobs as opportunities to bid.
+- JEDCO launched SMEHub with government partners in December 2026 according to Petra's report. Treat SMEHub as a business-support / government-contract access platform lead, not a confirmed tender feed until its public opportunity data and official operator documentation are inspected.
+- Status: government corporation and procurement-related news confirmed; a public recurring tender listing was not verified. Research lead only.
+- Evidence: https://www.jedco.gov.jo/EN/Modules/News and https://www.jedco.gov.jo/EN/Pages/About_JEDCO
+
+### Data classification rules
+- Separate public-sector buyer entities (e.g. TRC, JEDCO) from privately operated telecom licensees (Zain, Orange, Umniah, Jordan Telecom Group).
+- Supplier registration portals are vendor onboarding tools, not tender feeds. Preserve their URL only as a supplier-registration reference, not as a bid opportunity.
+- Recruitment for procurement staff, corporate news, regulatory consultations and historical RFP PDFs must not be mixed into open tenders.
+- Only ingest telecom-company procurement opportunities when an official public notice/listing is verified and its current status/deadline can be checked without login or access-control bypass.
+- No source in this section has been enabled in production. Documentation only on feature/jordan-joneps-source; no tender import, merge or Pages deployment.
