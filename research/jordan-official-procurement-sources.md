@@ -1305,3 +1305,39 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Do not treat an RFI/statement of interest, an open-data archive resource, an EOI, a procurement plan or a third-party aggregator card as an active tender invitation.
 - Prefer JONEPS for current tender status where the entity uses it; preserve the buyer and requesting-entity fields exactly as the central record shows.
 - No customs/lands/security adapter, production import, merge or Pages deployment was performed. Findings remain research-only pending notice-level parser tests, network access, and terms/reuse review.
+
+
+## Oversight, geospatial and transport regulators — verification pass (2026-12-20)
+
+### Audit Bureau (ديوان المحاسبة)
+- Official site navigation exposes a dedicated “Tenders” section: https://www.audit-bureau.gov.jo/Default/EN/
+- The current indexed homepage exposes the menu but not the tender-list contents (the page snapshot remains at a loading placeholder). No actual notice, date, attachment, or working listing endpoint was verified in this pass.
+- The Bureau's mandate covers ministries, departments, agencies, public institutions, municipalities and government-owned companies with at least 50% government shareholding; this is useful for institutional identity/coverage, not proof that every auditee is a buyer or publishes tenders on its own website.
+- Classification: potential direct source, not yet notice-verified. Search JONEPS buyer records first; do not create an active-feed adapter from a menu label alone.
+- References: https://www.audit-bureau.gov.jo/Default/EN/ ; https://ab.gov.jo/en/Pages/Contact_Us
+
+### Royal Jordanian Geographic Centre (RJGC)
+- Official homepage has a combined “Tenders and Announcements” feed: https://rjgc.gov.jo/?lang=en
+- The indexed page shows a 17 September 2026 notice titled “Sale tender for unserviceable supplies at the Royal Jordanian Geographic Centre / 2026”. This is an asset-disposal/sale notice, not a purchase opportunity. Other entries on the same feed include recruitment notices, which must be filtered out as non-procurement.
+- The official Procurement Department description confirms it handles direct purchases, requests for quotations, tender/solicitation referral decisions, and purchases through the General Supplies Department: https://rjgc.gov.jo/index.php/en/node/100
+- Classification: official combined announcements feed and procurement function confirmed; this sample verifies a sale/disposal only, not an active procurement invitation. Parse announcement category/type and buyer identity; don't ingest jobs as tenders.
+- Automation, attachment extraction and republication terms not tested.
+
+### Civil Aviation Regulatory Commission (CARC)
+- Official current/archive tender hub: https://carc.gov.jo/index.php/en/tenders
+- A specific official 2026 notice states the tender was published on JONEPS and that all tender procedures are to be conducted through JONEPS, with only bid guarantees deposited at the Commission: https://carc.gov.jo/index.php/ar/node/1641
+- This confirms the intended canonical current-tender route is JONEPS even though CARC also retains a local current/archive landing page. The local page is supplementary and useful for historical context/attachments; JONEPS controls current submission and status.
+- Do not assume old CARC website notices are current. Verify exact tender number, latest JONEPS record, addenda and deadline before display.
+
+### Land Transport Regulatory Commission (LTRC)
+- Official domain and procurement correspondence are evidenced in LTRC tender documents, including the Commission's tender committee address and procurement email: https://ltrc.gov.jo/sites/default/files/rfp_its_final.pdf
+- Older official invitation documents also direct procurement correspondence to Tender@ltrc.gov.jo: https://epayment.ltrc.gov.jo/sites/default/files/letter_of_invitation6-9.pdf
+- This pass did not establish a current official tender listing page or a current 2026 notice. Treat the PDFs as evidence of procurement function only, not as a current feed.
+- A search result that appeared to identify an LTRC “Currently Offered Tenders” page actually resolves to the Ministry of Awqaf domain; it is a false/misindexed result and must not be recorded as LTRC's page.
+- Classification: procurement function confirmed historically; current channel and automated retrieval unverified. Search JONEPS buyer name and obtain an official current notice before building an adapter.
+
+### Royal Jordanian Geographic Centre, Audit Bureau and CARC ingestion cautions
+- Separate procurement invitations from disposal/sale notices, jobs, general announcements and historical tender archives.
+- For CARC, use JONEPS as the canonical current status when the Commission itself directs bidders there.
+- A dedicated navigation item or a PDF mentioning a procurement department is not enough to mark a source as a functioning current tender feed.
+- No production source was enabled, no adapter was written, and no merge/deployment was performed. This section is research-only pending detail-level, pagination, attachment, automation and terms/reuse checks.
