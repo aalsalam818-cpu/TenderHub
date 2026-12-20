@@ -1952,3 +1952,47 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - This is a research prioritization, not a claim that every listed source has been recently live-tested.
 - Tier A means the official publication channel was evidenced in the sector research; it does not mean automated access or republishing permission is approved.
 - No live scraper, adapter, cron/scheduler, background polling, production import, merge, deployment or paid service was started. Documentation only.
+
+
+## JONEPS public-access and automation feasibility review — 2026-12-20
+
+### Public listing observations
+- Official public homepage: https://www.joneps.gov.jo/
+- Homepage exposes a public notice feed with categories (works, supplies, services, technical services, medicines), search inputs, recent notice headlines and dates, plus links to tender invitations, annual procurement plans, dashboards and the Open Contracting Data Standard (OCDS) section.
+- Public prequalification listing: https://www.joneps.gov.jo/ep/invt/selectListPQAL.do?menuId=EP03000000 . The indexed public table exposes invitation reference, title, purchasing entity, tender type and publication date; deadline may be blank for prequalification records. Do not apply ordinary tender closing-date rules to a prequalification stage.
+- Official dashboard pages expose aggregate purchasing statistics and buyer participation, but aggregate charts are not a substitute for an individual tender record.
+- Official user manual explicitly says detailed search of tender invitations under the supplier “Bidding” workflow requires login. Therefore distinguish the publicly visible homepage/list snippets from authenticated supplier transaction/detail workflows. Do not automate authenticated access or use supplier credentials for a public-feed adapter.
+
+### Open Contracting Data Standard (OCDS) discovery
+- Official JONEPS page “About the Open Contracting Data Standard” states that JONEPS prepared experimental OCDS data in machine-readable JSON, linking procurement planning, tendering, awards, standing offers/supply arrangements, contract history and implementation information using unique identifiers; the page describes coverage of procurement data since 2018.
+- This is a promising official structured-data route, but the public page reviewed describes an experimental dataset and does not itself establish a current stable API endpoint, complete real-time coverage, refresh frequency, license, or permission for automated reuse.
+- Required next check before implementation: locate the actual downloadable JSON dataset/endpoint and metadata; record publication/update timestamps, schema version, coverage gaps, stable IDs, license/reuse conditions, and whether current 2026 notices are included. If no current endpoint or reuse permission is confirmed, treat OCDS as a research/reference dataset, not a production feed.
+
+### Terms and access restrictions
+- JONEPS homepage links to “Terms of Use”. Official published terms prohibit accessing data not intended for the user, logging into unauthorized accounts/servers, vulnerability testing without written authorization, and actions that overload or disrupt the service.
+- The public terms document found in this review has a 2022 policy date; confirm the current live terms page before any production adapter. This review does not establish that bulk scraping or republication is permitted.
+- The official user manual states that tender-invitation detail search in the supplier bidding workflow requires login. Access to that workflow is not part of this public-source assessment.
+- No CAPTCHA bypass, login automation, endpoint probing, vulnerability scan, high-volume requests or stress test was performed.
+
+### Preliminary feasibility decision
+- **Public homepage feed:** feasible for a manual/read-only prototype assessment only; not yet approved for unattended scraping or republishing.
+- **Public prequalification list:** visible in public indexed output; may be suitable for low-rate read-only testing after terms and stability review. Model it as prequalification, not an open tender invitation.
+- **Authenticated bidding details:** not suitable for a public unattended adapter based on current evidence; require official API/access authorization or a separate written agreement.
+- **OCDS JSON:** strongest candidate for structured ingestion if the actual dataset, current coverage, license and update cadence can be verified. Endpoint and reuse permission remain unresolved.
+- **Annual plans, dashboards and award/opening results:** useful as separate procurement lifecycle records, not as additional open tender opportunities.
+
+### Proposed JONEPS fixture tests (not executed against live production)
+1. Store public homepage snapshot as a permitted local fixture and assert that categories, notice reference/title/date and original URL are captured without assuming the page's full contents are exposed.
+2. Store one public prequalification example and assert its stage is “prequalification”; a blank response deadline must remain null, not be guessed.
+3. If an OCDS JSON export is located and licensed, validate JSON schema, release IDs, tender/award/contract linkage, buyer IDs, dates, amendments and update timestamps.
+4. Compare JONEPS reference and buyer's original reference; preserve both and do not deduplicate on title alone.
+5. Confirm that opening result, preliminary referral, final award, contract and implementation are lifecycle events attached to the original procurement, not duplicate opportunities.
+6. Simulate an expired date, extension, cancellation, empty feed, delayed update, duplicate record and source outage using local fixtures only.
+7. Require manual approval before enabling any polling, ingestion, public redistribution or production display.
+
+### JONEPS audit conclusion
+- Official public information and procurement lifecycle documentation are confirmed.
+- The portal provides a public homepage feed and a public prequalification listing; detailed supplier bidding search requires login according to its own manual.
+- JONEPS describes experimental OCDS JSON data, but a stable current public API/export, refresh schedule and reuse license were not verified in this pass.
+- Do not mark JONEPS as “automatic integration ready” yet. Current status: **official source confirmed; public low-rate prototype feasibility pending; production automation and republication permission unapproved**.
+- No scraper, API client, polling job, scheduler, production import, merge, deployment or paid service was started. Research/documentation only.
