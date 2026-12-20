@@ -5342,3 +5342,39 @@ Source: `https://alion.io/open-tenders/jordan/construction`; snapshot ref `turn5
 - Retain official issuer index snapshots with observed timestamp; retain source-specific current dates and original document dates separately.
 - Treat deadline-day records as “needs immediate recheck” rather than automatically closed; local time zone and addendum status matter.
 - A secondary lifecycle listing can guide discovery but cannot certify an official award or deadline.
+
+
+## Jordan water-sector next-deadline discovery leads and NEPCO official index refresh (20 December 2026)
+
+### Yarmouk Water — additional notices discovered
+The official Yarmouk Water tender table is the primary target for record retrieval. A fresh sector index refreshed 19 Dec 2026 lists these Yarmouk Water notices and deadlines; treat this index as discovery evidence until each issuer row and attachment is checked:
+- `C-T-W-2026-095`: water connection to New Deir Al-Sa'neh School and Jajjin Mixed Basic School, Irbid Governorate; listed deadline 23 Dec 2026.
+- `O-T-S-2026-192`: withdrawal and lowering of operating wells at Yarmouk Water Company; listed deadline 23 Dec 2026.
+- `C-T-W-2026-083`: replacement water well, Wadi Al-Arab A10, third call; listed deadline 28 Dec 2026.
+- Previously captured `C-T-W-2026-092`: replacement of three pumps and rehabilitation of Hofa Pump Station; listed deadline 28 Dec 2026, document fee JOD 125.
+- `O-T-S-2026-179` Hakama Well 9 remains listed with 21 Dec 2026 deadline; preserve the earlier original-PDF vs current issuer-table discrepancy and pending addendum extraction.
+- Sector-index source: `https://menawaterreview.com/data/tenders/jordan` (refreshed 19 Dec 2026; discovery index, not issuer).
+- Additional secondary detail page for 092: `https://munaqasatai.com/en/tender/YWC-C-T-W-2026-092`. Its expanded scope/classification claims must be checked against the actual official BOQ and notice before ingestion.
+
+### Water Authority of Jordan — external discovery leads
+The same 19 Dec sector index lists:
+- `44/2026`: rehabilitation of water supply networks in Al-Naseem Municipality, Jerash Governorate; listed deadline 23 Dec 2026; index attributes notice to Ministry of Water and Irrigation / Water Authority of Jordan.
+- `6/SW/2026`: engineering consultancy for design of water primary systems for Amman Governorate; listed deadline 23 Dec 2026.
+- These are third-party index leads only. Retrieve the original MWI/WAJ notice and attachments to confirm issuer, deadline, submission channel, bid security, and any addenda.
+
+### NEPCO official index refresh
+- Official NEPCO tender index rechecked 20 Dec 2026 continues to list 88/2026 general safety materials, JONEPS reference `2026005116`, closing 28 Dec 2026, document price JOD 50.
+- Same official index lists 86/2026 transformer-oil testing devices, closing 31 Jan 2027, document price JOD 50; it says offers are submitted electronically through JONEPS and original bid security is delivered to NEPCO.
+- 84/2026 remains listed by NEPCO with 13 Jan 2027 close and JOD 1,080 document price; original 277-page PDF still contains 23 Dec 2026. Formal addendum not retrieved; retain conflict.
+- Official source: `https://www.nepco.com.jo/Tenders.aspx`.
+
+### JONEPS feed snapshot
+- A fresh secondary TenderDaleel snapshot reports 779 indexed notices across 298 buyers and 71 JONEPS items in its current-filter view. It shows several closing 20–21 Dec, including Ministry of Local Administration, Ministry of Transport, University of Jordan, GTD, and municipalities.
+- This is not an official JONEPS count and must not be hardcoded or used as proof of completeness. Counts are volatile and the index is a discovery layer only.
+- Source: `https://tenderdaleel.com/app?active=1&country=JO&lang=en&page=1&sort=deadline_asc&source=joneps`.
+
+### Ingestion rules
+- Create separate candidate records for each tender reference; do not merge 095, 192, 083, and 092 because they share a buyer.
+- Mark third-party sector-index dates as `secondary_discovery`; only the issuer's current notice/addendum can promote deadline verification.
+- Preserve exact Arabic source title and link, plus translated title as a separate field.
+- Never infer a bid bond, value, eligibility, or technical scope from an aggregator summary; require the official notice/BOQ.
