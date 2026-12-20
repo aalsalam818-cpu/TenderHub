@@ -2124,3 +2124,27 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - The portal catalogue is useful for discovering official datasets, but its dataset-level “active” status and 2025 metadata timestamps must not be misrepresented as current tender activity.
 - Actual CSV bytes for the services resource have not been downloaded or parsed; headers, row count, dates, references, encoding, and completeness remain unknown.
 - Next research path: inspect the 2023 annual report and GPD's current JONEPS-facing public notices for any separately published newer tender-invitation data or official export/API. Do not create a production adapter or infer live data from historical CSVs.
+
+
+## Return to current JONEPS public listings — live 2026 evidence (2026-12-20)
+
+### Current primary source evidence
+- GPD's current official homepage explicitly states that its own tender pages are previous/archived and directs visitors to JONEPS for current tender information. This confirms JONEPS, not GPD's old tender archive, as the current primary portal.
+  - GPD: https://www.gpd.gov.jo/default/ar
+- JONEPS public homepage currently exposes a recent tender-notice feed with visible entries dated 07/12/2026 across works, supplies and other categories. The displayed examples include road/municipal works, medical supplies, and maintenance/equipment supply. This is human-visible evidence of recent notices; each item still needs its own detail-page check for exact reference, buyer, deadline, attachments, amendments, and status.
+  - Homepage: https://www.joneps.gov.jo/
+- JONEPS public annual procurement plan listing displays 2026 records and fields: plan number, institution/buyer, fiscal year, and publication date. Visible examples include Greater Mafraq Municipality (A4202600030-00), Cities and Villages Development Bank (A4202600029-00), National Electric Power Company (A4202600005-00), Ministry of Foreign Affairs (A4202600027-00), Ministry of Agriculture (A4202600026-00), National Agricultural Research Center (A4202600024-00), and others. The page reports 69 results across seven pages. Annual plans are forward-looking procurement plans, not actual tender invitations; model them as a separate record type.
+  - Listing: https://www.joneps.gov.jo/ep/prpn/selectListPrcureAnnuPlanAL.do?menuId=EP03000000&subMenuId=EP03010100&upperMenuId=EP03010000
+- JONEPS public prequalification listing displays eight records, including 2026 entries for the Ministry of Digital Economy and Entrepreneurship (SANAD AI interactive chatbot platform) and Jordan Customs (operations/control center systems and equipment). It exposes prequalification reference, title, buyer, type, publication date, and closing date (blank for some records). A prequalification must be modelled as its own stage/type; a blank deadline must remain unknown, not inferred.
+  - Listing: https://www.joneps.gov.jo/ep/invt/selectListPQAL.do?menuId=EP03000000
+- JONEPS dashboard pages expose procurement statistics and buyer/category dimensions, but statistical dashboard values are not individual tender notices and must not be imported as notices.
+  - Dashboard example: https://www.joneps.gov.jo/ds/genral/ObjSuppStatistic.do?menuId=DS10000000&sub=&upperMenuId=DS10100000
+- The 2023 GPD annual report contains a section describing JONEPS public-facing homepage components, including tender invitations, annual procurement plans, and the Open Contracting Data Standard link. This corroborates the distinction between notices, plans, and structured-data pages; it does not establish a current stable public API.
+  - Report: https://gpd.gov.jo/ebv4.0/root_storage/ar/eb_list_page/annual_reports_2023-1_compressed.pdf#page=68
+
+### Updated source decision
+- Highest-priority current public source: JONEPS public tender-notice feed and its public detail pages, subject to terms, rate limits, stable page behavior, and permitted reuse checks.
+- Separate record types required: tender invitation, prequalification, expression of interest, annual procurement plan, amendment/extension, opening/award/cancellation, and statistics.
+- The current public evidence is stronger than the historical 2022 CSVs for finding 2026 procurement activity. It is still browser-visible evidence only: anonymous machine-readable export/API, unattended collection permission, and robust change detection remain unverified.
+- Do not derive tender closing dates from annual plans or dashboard statistics. Do not treat prequalification as a normal tender. Preserve exact source wording and links.
+- Next safe work: map the public tender-list/detail navigation and fields for a small manually reviewed sample, then compare the portal's current Terms of Use and reuse conditions before any automated read-only adapter. No crawler, scheduled polling, production ingestion, merge, or deployment has been started.
