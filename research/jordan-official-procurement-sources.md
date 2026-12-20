@@ -8973,3 +8973,48 @@ Research date: 20 December 2026 (Jordan time). This pass found a historical IsDB
 - Do not label the IsDB JOR1038 consultancy open; the official IsDB page marks it Closed with a 6 Sep 2026 deadline.
 - No open AFESD tender was verified in the checked official pages. The National Water Carrier financing agreement is a pipeline signal only.
 - No supplier registration, portal subscription, grant request, email, EOI, bid, payment, source activation, code integration, merge or deployment was performed.
+
+
+## 20 Dec 2026 continuation — EU/TED and EU-co-funded opportunities relevant to Jordan
+
+### 1. EUSEEDS_A_3.3.1_0173 — university employability-centre equipment (open, urgent)
+- Issuer: Jordan Youth Innovation Forum (JYIF), under the EU-co-funded EUSEEDS project, implemented through Interreg NEXT MED.
+- Official issuer notice: https://jyif.org/re-launched-call-for-procurement-tender-equipment-euseeds-project
+- Reference: EUSEEDS_A_3.3.1_0173. The prior reference EUSEEDS_A_3.3.1_0172 was cancelled on 20 Oct 2026 and relaunched under the new number; prior applicants must submit a fresh offer under the new dossier.
+- Scope: supply and delivery of IT, audio-visual, printing equipment, furniture and innovation-lab equipment for university employability centres in Jordan, Lebanon and Cyprus.
+- Deadline: 24 Dec 2026, 23:59 Amman, as stated in the issuer's extension notice (earlier 10 Dec). This is an active short-deadline lead as of the 20 Dec research snapshot.
+- Official notice page lists the full tender PDF, BOQ/specification Excel, financial offer form, declaration of honour and corrigendum. The linked files were not downloaded or inspected in this pass; exact quantities, qualification criteria, bid security, delivery terms and whether a supplier must cover all three countries remain unverified.
+- Classification: EU-co-funded project procurement by a Jordanian civil-society/project entity; not a direct European Commission procurement contract. The issuer's own notice is the primary source. Secondary listing: https://www.tenderjo.com/tender/1313169/supply-and-delivery-of-the-necessary-devices-and-equipment-to-equip-university-employment-centers-in-jordan-lebanon-and-cyprus-within-the-euseeds-project
+
+### 2. TED 827204-2026 — CASEVAC/MEDEVAC 4x4 ambulances for Jordan (open; French-language procedure)
+- Buyer: Expertise France. The procurement notice identifies Jordan as the country of execution and is published in TED; the contract is EU-funded according to the notice data reproduced by procurement indexes.
+- Scope: two lots — supply/conversion/delivery/testing/commissioning/training/after-sales support for four CASEVAC 4x4 ambulances and two fully equipped MEDEVAC 4x4 ambulances.
+- Published 27 Nov 2026; tender deadline 31 Dec 2026 at 17:30 Central European time (18:30 UTC; 19:30 Amman).
+- Primary tender dossier/submission portal shown in the notice reproduction: https://www.marches-publics.gouv.fr/app.php/entreprise/consultation/3093157?orgAcronyme=s2d
+- TED notice identifier: https://ted.europa.eu/en/notice/827204-2026 (TED page could not be opened by the research browser; metadata/details were cross-checked against the notice reproduction at https://www.lacentraledesmarches.com/marches-publics/Paris-EXPERTISE-FRANCE-Supply-Conversion-Delivery-Testing-Commissioning-Training-and-After-Sales-Support-service-contract-of-Four-4-CASEVAC-4x4-Ambulances-and-Two-2-Fully-Equipped-MEDEVAC-4x4-Ambulances/642955 and https://eutenders.initask.com/notice/827204-2026).
+- The notice reproduction states that participation is not reserved and electronic submission is allowed, but offers must be in French. Do not infer that every Jordanian bidder qualifies: verify nationality/eligibility, technical specifications, vehicle homologation, experience, financial criteria, and all tender documents on the official French portal before considering participation.
+- Classification: direct procurement by Expertise France for execution in Jordan; not a Jordanian public tender and not evidence that all EU tenders are open to Jordanian firms.
+
+### 3. TED 877189-2026 — equipped ambulances, Jordan GPD (open; national procurement surfaced on TED)
+- Buyer: Jordan Government Procurement Department (GPD), Amman; supplies, CPV 34114121.
+- Published 17 Dec 2026; notice index reports open procedure and deadline 16 Feb 2027 at 12:00 (time zone not specified in the retrieved index; preserve raw time and do not normalize).
+- Scope: purchase of equipped ambulances with medical devices. The index reports an estimated value of EUR 990,000 excluding VAT; this estimate and all detailed conditions remain secondary-index data pending inspection of the official TED notice and JONEPS tender dossier.
+- Discovery record: https://eutenders.initask.com/notice/877189-2026. TED notice URL: https://ted.europa.eu/en/notice/877189-2026 (not accessible in this browser pass).
+- Official JONEPS tender-list search endpoint: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do. Exact JONEPS record number and full dossier were not established in this pass.
+- Classification: Jordan national procurement notice also indexed by TED; do not tag it as EU-funded or as a direct EU procurement.
+
+### 4. EU Delegation / Funding & Tenders Portal monitoring
+- EU Delegation Jordan notice for ICT support services, reference EEAS/DELJORA/2026/003, anticipated a negotiated framework procurement in Oct 2026, but expression-of-interest deadline was 4 Oct 2026. Historical/closed lead only: https://www.eeas.europa.eu/delegations/jordan/call-expression-interest-provision-ict-support-services_en
+- EU Delegation Jordan security-services call EEAS/DELJORA/2026/CPN/0002 had a 31 Jul 2026 deadline and is closed: https://www.eeas.europa.eu/delegations/jordan/security-services-delegation-european-union-jordan_en
+- EC-MENA/AMM/2026/EA-RP/0039, technical assistance for Jordan public administration and government service performance, estimated EUR 3m, restricted service procurement; requests to participate closed 7 Dec 2026 14:00 Amman. Eligibility required an average annual turnover of at least EUR1.2m, at least 50 relevant personnel and three comparable contracts each at least EUR1.2m. Not a realistic small-supplier lead and not open now. Secondary detail page: https://www.subsdy.com/grants/technical-assistance-for-priority-human-resources-and-government-service-performance
+- Official EC external-action tender guidance explains that nationality and goods-origin eligibility depend on the applicable funding instrument and tender documents; open procedures are not automatically open to every country. Official guide: https://international-partnerships.ec.europa.eu/funding-and-technical-assistance/looking-funding/tenders_en
+- Official Global Gateway business-opportunity guidance directs businesses to the EU Funding & Tenders Portal, TED, EU Member State tender sites and relevant Jordanian executing-agency sites: https://international-partnerships.ec.europa.eu/policies/global-gateway/global-gateway-business-opportunities_en
+- TED and EU Funding & Tenders Portal are discovery channels, not a blanket eligibility guarantee. For each record preserve contracting authority, country of performance, funding instrument, nationality rule, goods-origin rule, submission portal/language, deadline/time zone and original notice/dossier URL.
+
+### 5. Source and status rules for TenderHub
+- Separate (a) EU institution procurement, (b) EU-funded procurement executed by a Jordanian or partner entity, (c) Jordan national procurement merely published/indexed in TED, and (d) general EU project/grant announcements.
+- Store TED notice number and the actual buyer; do not infer funding from TED publication alone.
+- For EU-funded external-action contracts, eligibility is notice/funding-instrument specific; retain nationality and origin clauses from the dossier rather than a generic “international tender” flag.
+- Store both the original deadline string and normalized local time only when the timezone is explicit. For 827204-2026, 31 Dec 2026 17:30 CET = 19:30 Amman. For 877189-2026, timezone was not exposed in the retrieved index; retain 12:00 as raw time pending primary verification.
+- For EUSEEDS, preserve the cancelled old reference 0172 separately from the re-launched 0173; do not merge them as one tender or carry over the old deadline.
+- No EU Login/PIC, French portal, UNGM, JONEPS or supplier registration was performed. No EOI, bid, email, payment, source activation, code integration, merge or deployment was performed.
