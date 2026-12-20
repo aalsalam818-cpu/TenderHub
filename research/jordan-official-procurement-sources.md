@@ -2216,3 +2216,28 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - The request is prepared as a draft only; no email, web form, or phone call has been sent or made.
 - Do not begin automated polling, downloading restricted attachments, or republishing metadata until JONEPS/GPD provides the relevant technical documentation and written reuse conditions.
 - If no API exists, ask whether a low-frequency read-only public-list integration is permitted and what access pattern they recommend.
+
+
+## Government Tenders Department (GTD) official document cross-check (2026-12-20)
+
+### Official tender-document evidence
+- A first-party GTD-issued PDF hosted on the official JONEPS domain is available for Central Tender 2026/115, “Irbid Ring Road – Phase 1 – Part 3”, beneficiary Ministry of Public Works and Housing.
+- The official announcement identifies GTD as issuer, Ministry of Public Works and Housing as beneficiary, gives reference 2026/115 and JONEPS tender reference 2026004955-00 is a separate tender (do not conflate these). The PDF describes contractor eligibility/classification, document fee, e-payment, site visit, clarification deadline and directs applicants to obtain the invitation through GTD or JONEPS.
+- This demonstrates that GTD tender announcements can be published as official downloadable documents linked from JONEPS, with richer eligibility and procurement conditions than the list row. It does not establish that every attachment is publicly downloadable or reusable.
+  - Official PDF: https://www.joneps.gov.jo/um/attachment/5207c301-62d5-4b9b-ae97-a7015c8a961c/download
+- GTD's official Tenders Opening page displays historic opening-result entries (including 2024 tenders) and attached result documents. This is a distinct lifecycle source for opening/evaluation stages, not a current invitation feed.
+  - Official page: https://www.gtd.gov.jo/EN/modules/tendersopening
+
+### Deadline/amendment conflict — important validation case
+- Third-party discovery sources report Central Tender 127/2026, JONEPS reference 2026004955-00, as amended twice, with a revised closing date of 30 December 2026. One other third-party result reports an earlier date of 21 December 2026. These are discovery leads only; neither overrides the official JONEPS/GTD notice or amendment.
+- As of 20 December 2026, the official source must be checked for the latest amendment before any display of “open” status. Until verified, mark the deadline/status as “needs official confirmation” rather than choosing either date.
+  - Third-party comparison leads: https://freetender.net/tender/tender-jo-2026004955-00 and https://munaqasatai.com/en/tender/2026004955-00
+- GTD's official opening-result page currently indexed in this review exposes older 2024 rows; it may be useful for retrospective lifecycle research, but no 2026 result coverage was verified there.
+
+### Source architecture decision
+- Keep GTD as the issuing/contracting department where stated; keep beneficiary agency separately.
+- Store both the GTD tender number (e.g. 2026/115) and JONEPS electronic tender reference (when both exist) as distinct identifiers with source context. Never assume they are interchangeable.
+- Store official notice PDFs and amendments as source-linked documents only when accessible under permitted use; preserve their publication date and document version.
+- Treat third-party portals as alerts/discovery signals only. They can reveal possible amendments or date conflicts but must trigger a check against the latest official JONEPS/GTD document.
+- No automated retrieval, ingestion, or status change was implemented. No deployment or live application changes were made.
+- Next step: review GTD's current official tender pages and public amendment/announcement document patterns, then document a safe source-by-source verification rule.
