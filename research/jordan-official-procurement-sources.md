@@ -3656,3 +3656,25 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - JONEPS homepage snapshot shows notices dated 7 Dec 2026, including works, supplies and services, supporting continued use as the central current public procurement feed: https://www.joneps.gov.jo/
 - Petra's 15 Dec 2026 report describes SMEHub as a JEDCO-led platform for SME classification, support, financing and connection to government-contract opportunities; it is a business-support/supplier-access platform, not itself a verified tender notice feed: https://petra.gov.jo/webftp/index.php/en/news/jedco-launches-smehub-to-expand-business-access-to-government-contracts
 - Third-party directory counts for SSC, EDCO, JEPCO, Miyahuna and other portals are not primary evidence and must not be imported as verified live-source counts. Confirm each claimed portal on the issuer's own domain before adding an adapter.
+
+ 
+## Jordan water utilities — Aqaba Water and Miyahuna official evidence; EDCO limitation — 20 December 2026
+
+### Aqaba Water Company (AW)
+- First-party tenders archive: https://aw.jo/العطاءات/ (English/Arabic URL encoding may be required by clients); category archive: https://aw.jo/category/العطاءات/
+- The official archive has multiple pages (5 pages in the snapshot) and records original notices, re-tenders, extensions, and separate contract/project announcements. Latest visible items in the 20 Dec 2026 snapshot include extension of sale for tender 27/A/2026 (posted 2 Nov 2026), legal services tender 72/A/2026 (28 Oct 2026), re-tender 64/A/2026 (28 Oct 2026), and construction/water tenders 2026/4/66, 2026/4/64, 2026/4/63 (18 Oct 2026). Do not mark any as open without reading the linked notice PDF and checking deadline/amendments.
+- Example first-party PDF for tender 114/M/2026 shows sale deadline 24 Sep 2026, clarification deadline 27 Sep, and submission deadline 6 Oct 2026; expired by the current snapshot. Preserve exact Arabic/Latin reference variants and distinguish extension/re-tender events.
+- Source suitability: verified first-party archive with pagination and downloadable attachments; adapter candidate after testing article pagination, detail pages, PDF extraction and update behavior. No production activation.
+
+### Jordan Water Company — Miyahuna
+- Official domain: https://www.miyahuna.com.jo/
+- Official-domain tender documents exist under /ebv4.0/root_storage/ar/eb_tenders/, e.g. historical tender documents from 2024/2025. A public procurement announcement dated Aug 2026 hosted by Al-Rai lists Miyahuna notices C-P-26-047-A, O-P-26-091-A, O-P-26-070-A and O-P-26-022-A, and directs bidders to the company's official site and electronic registration. This is discovery evidence only; the newspaper copy is not the issuer's canonical notice.
+- World Bank procurement notice JO-MWC-107-1-CW-RFP identifies Miyahuna as employer for Al Hizam DZ02 water-network design/build, deadline 20 May 2026 (expired). This confirms a separate financier/project notice route, not a current general Miyahuna tender feed.
+- Do not yet mark Miyahuna's official listing as a verified live feed: the exact first-party index/listing endpoint and current pagination have not been confirmed in this pass. Search first-party domain for each notice and retain the official PDF URL as canonical only when matched.
+
+### Electricity Distribution Company (EDCO) — unresolved
+- The previously identified route https://edco.jo/BidsPages/BidsAndTenders could not be independently inspected for current list rows in this pass. Search results surfaced third-party aggregator entries and blocked/denied EDCO pages; these are not sufficient to certify a first-party active tender feed.
+- Status: research lead only, not a verified source adapter. Do not import third-party claimed live counts or tender rows as official.
+
+### Verification boundary
+- Aqaba Water is now a confirmed first-party tender archive. Miyahuna has first-party historical document evidence but its live index remains unverified. EDCO remains unresolved. Keep source states distinct: verified_official_archive, official_document_only, and unverified_lead; none of these labels means production-integrated or active.
