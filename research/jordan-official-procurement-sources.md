@@ -6254,3 +6254,41 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 - NEPCO's current index and detail pages are stronger evidence than aggregator summaries. Store exact source URL, date/time/timezone, document price, bond amount/type, submission channel and attachment inspection state independently.
 - Do not infer technical scope from a title, or copy security values from aggregators when the official source has not been checked.
 - No source activated, merged or deployed.
+
+
+## 2026-12-20 — Critical deadline discrepancy on NEPCO 84/2026 and new official-index leads
+
+### NEPCO 84/2026 — preserve both original and currently listed deadlines
+- The original 277-page invitation PDF, page 30, states submission by 23 Dec 2026 at 14:00 Amman local time.
+- NEPCO's current official tender-detail page separately states last submission at 14:00 on 13 Jan 2027 and gives the document fee JOD 1,080 and bank-guarantee security JOD 158,000.
+- The current official tender index also displays 13 Jan 2027.
+- No signed addendum/extension document was retrieved in this pass. The discrepancy is therefore documented as: original PDF deadline 23 Dec; current official detail/index deadline 13 Jan; extension/addendum evidence pending. Do not discard either value or mark 13 Jan as backed by an inspected signed addendum.
+- Original PDF page 30: https://nepco.com.jo/store/DOCS/finance/Tender%2084-2026%20.pdf#page=30
+- Current official detail: https://nepco.com.jo/en/TenderPage.aspx?q=vj7Fey3%2FTncz19VKcrHa9q%2FXtdtdJy33J%2BA5HFDlFuoitp%2B%2FbP2WdK00CTWgitdXcCv%2B7yFoCvKBeHjVVLuDsQ%3D%3D&sig=HOx9lyLNKQbjZFXbM7dUQ8DpuH4DI4MqTIuQWFqe8yA%3D
+- Classification: official current listing says 13 Jan; original invitation says 23 Dec; formal extension document not yet inspected.
+
+### JONEPS official index — additional current and upcoming leads
+- Official JONEPS list snapshot includes:
+  - 2026005156-00 — New Rehab Municipality, multi-purpose hall in Ain village; publication 9 Dec 2026; deadline 30 Dec 2026.
+  - 2026005084-00 — Ministry of Health, dental specialty centre at Al-Tawal Al-Janoubi health centre; publication 9 Dec 2026; deadline 22 Dec 2026.
+  - 2026005120-00 — University of Jordan Hospital, medical equipment for anaesthesia and intensive care; publication 9 Dec 2026; deadline 4 Jan 2027.
+  - 2026005146-00 — Government Procurement Department, cardiac electrophysiology/ablation, pacemaker and paediatric interventional catheterisation consumables; deadline 3 Jan 2027.
+- JONEPS official list also displays expired/cancelled records and date anomalies. Example: 2026004623-00 has publication date 9 Dec 2026, deadline 17 Nov 2026 and status cancelled. Keep lifecycle/status and raw dates separate.
+- Official list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&subMenuId=EP03020100&upperMenuId=EP03020000
+- Status: official index-level evidence only; detail pages and attachments still need inspection.
+
+### Additional JONEPS / international-financier discovery leads
+- Third-party indexes identify possible near-term records:
+  - JONEPS 2026005149-00, Greater Jerash Municipality, rainwater drainage lines, culverts/grates and retaining wall; secondary listing deadline 23 Dec 2026 at 12:30 Amman.
+  - World Bank project JO-SRSSP-GO-RFQ-005, supply and installation of meeting-room furniture at Ministry of Social Development; secondary index deadline 21 Dec 2026.
+  - World Bank project JO-SRSSP-GO-RFQ-006, supply and installation of IT equipment at Ministry of Social Development; secondary index deadline 21 Dec 2026.
+  - EBRD / WAJ Shallala wastewater treatment plant rehabilitation and expansion works including O&M; prequalification deadline 12 Jan 2027.
+  - TED 877189-2026, General Procurement Department, purchase of equipped ambulances; deadline 16 Feb 2027.
+- These are discovery leads only until the buyer/funder original notice and attachments are fetched and checked. Distinguish World Bank RFQs, EBRD prequalification, and TED contract notices from ordinary JONEPS tenders.
+- Secondary discovery pages: https://trinta.ai/tenders-open-today/jordan and https://freetender.net/tender/24-2026-jo-2026005149-00
+- EBRD project notice details should be checked directly on ECEPP; no original ECEPP attachment inspected in this pass.
+
+### NEPCO closing-day records
+- Official NEPCO index snapshot lists tender 72/2026 (132 kV busbar disconnectors at Ishtafina substation) with close date 20 Dec 2026. Because no closing time/current portal status was confirmed, classify as closing-date-today / exact cutoff unknown, not verified-open.
+- Official NEPCO list: https://nepco.com.jo/tenders.aspx
+- No source activated, merged or deployed.
