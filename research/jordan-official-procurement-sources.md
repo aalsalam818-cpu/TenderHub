@@ -7086,3 +7086,41 @@ A third-party water-sector tracker refreshed 19 December 2026 lists the followin
 - Do not treat a third-party “open” label as proof that a bidder can still purchase documents or submit. Distinguish document-sale deadline, clarification deadline, and bid-submission deadline.
 - Do not promote secondary leads to verified notices without the official JONEPS/agency/UNGM/AFD source and any addenda.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — Primary-source verification: Yarmouk Water live tender register
+
+### Official publication channel and monitoring rule
+- Yarmouk Water's official notice dated 21 June 2026 states that it has stopped publishing tender announcements in local newspapers; all tender announcements and related correspondence are to be published on the company's website and the Tenders & Procurement Directorate notice board.
+- This supersedes any assumption that newspaper monitoring is sufficient for Yarmouk Water. The official tender register is the primary monitoring endpoint.
+- Official notice: https://www.yw.com.jo/News.aspx?ID_Contant=6303
+- Official tender register: https://yw.com.jo/Tenders.aspx
+
+### Officially listed: O-T-S-2026-179 — Hakama Well 9 maintenance and treatment
+- Official Yarmouk Water tender register displays: document-sale start 8 December 2026; document-sale end 20 December 2026; bid submission deadline 21 December 2026; notice copy fee JOD 25.
+- As of 20 December 2026, document sale is at its final stated day; do not describe this as safely accessible to a new bidder without confirming office/online purchase cutoff and any extension.
+- Evidence level: official tender-register row verified; linked notice and full technical dossier not inspected.
+
+### Officially listed: C-T-W-2026-092 — Hofa Pump Station
+- Scope: replacement of three pumps and rehabilitation of Hofa Pump Station.
+- Official register displays document-sale period 6–21 December 2026, bid submission deadline 28 December 2026, notice copy fee JOD 125.
+- As of 20 December, document purchase remains within the displayed period, subject to the official purchasing instructions and any updates.
+- Evidence level: official tender-register row verified; linked notice and full technical dossier not inspected.
+
+### Official register cross-checks — expired Yarmouk Water notices
+- C-T-W-2026-090 — water pipeline extension in Al-Adasiyah / Northern Jordan Valley: official PDF confirms document-sale cutoff 10 December and bid deadline 16 December 2026; closed by 20 December.
+- C-T-W-2026-093 — lifting sewer manholes and replacing covers in Mafraq: official register shows bid deadline 16 December; closed.
+- C-T-G-2026-168 — critical well spare materials (submersible pumps, motors, cables): official register shows bid deadline 14 December; closed.
+- These examples demonstrate that the official register includes expired rows; always use the individual deadline, not presence in the list, to decide current status.
+- Official C-T-W-2026-090 notice PDF: https://yw.com.jo/ImageUpload/C-T-W-2026-090%20%281%29.pdf#page=3
+- Official register: https://yw.com.jo/Tenders.aspx
+
+### Secondary-only leads retained, not promoted
+- C-T-W-2026-095 (water connection to New Deir Al-Sa'neh and Jajjin schools), O-T-S-2026-192 (withdrawal/lowering of operating wells), and YWC-FARA-IV-2.3.1/2026 (PE pipes) appeared in third-party trackers, but were not located in the captured official-register rows during this check. Retain as leads pending official detail retrieval.
+- The third-party index also contains conflicting or malformed dates (for example a February 2026 date on a row otherwise labelled 2026); never normalize such dates silently.
+- Secondary index: https://menawaterreview.com/data/tenders/jordan
+
+### TenderHub evidence-state update
+- Yarmouk Water official register and the June 2026 publication-channel notice qualify as primary-source evidence for listing and monitoring policy.
+- Individual technical requirements, bid securities, eligibility, and amendments remain unverified until linked tender notices and complete dossiers are inspected.
+- No source activated, integrated, merged or deployed. Research documentation only.
