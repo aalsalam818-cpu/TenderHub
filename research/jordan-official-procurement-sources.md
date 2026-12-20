@@ -6781,3 +6781,48 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 - A generic buyer-portal notice must not be converted into a tender record without an identifiable procurement reference and original notice.
 - A portal list deadline and the invitation's original deadline must remain separate immutable observations until a signed amendment is located.
 - No source activated, integrated, merged or deployed.
+
+
+## 2026-12-20 — Jordan renewable energy and grid investment pipeline refresh
+
+### Four announced competitive investment opportunities — pipeline, not yet four open tenders
+- Petra report dated 06/12/2026 and Jordan Times report dated 07/12/2026 quote the Energy and Mineral Resources Minister announcing four upcoming open competitive opportunities:
+  - 200 MW solar PV plant.
+  - 100 MW wind project.
+  - 100 MW battery energy storage system with four-hour duration (400 MWh is a simple capacity-duration calculation, not an official stated capacity unless the source explicitly says so).
+  - 450 MW / seven-hour pumped-storage hydropower project.
+- The announcement says these will be offered through competitive tenders, but the announcement itself is not an invitation and provides no submission deadlines. Register as pipeline/announced, not as open tenders.
+- Petra: https://petra.gov.jo/s40/index.php/en/news/energy-minister-pushes-local-energy-growth-green-hydrogen-in-talks-with-norway
+- Jordan Times: https://jordantimes.com/jordantimes/uploads/pdf/2026/12/07/-20261207-1.pdf#page=3
+
+### Al-Mujib 450 MW pumped-storage project — live RFQ, official primary notice
+- Ministry of Investment / PPP Unit official RFQ notice dated 15/10/2026 confirms the Al-Mujib 450 MW pumped hydro energy storage project, seven hours at full load, adjacent to Al-Mujib Dam, under BOOT / PPP.
+- Qualification application deadline: 18/01/2027 at 12:00 noon Jordan local time.
+- RFQ documents require a non-refundable fee JOD1,000 (or USD1,410) by bank transfer and email request to PHES.PPP@moin.gov.jo with applicant/company registration certificate and transfer receipt.
+- This is a project-finance / PPP prequalification opportunity for eligible applicants, not an ordinary goods/works tender. Preserve type PPP_RFQ and stage qualification.
+- Official notice: https://www.pppu.gov.jo/En/NewsDetails/Request_for_Qualification_RFQ_Announcement
+
+### Ministry of Energy solar procurement — closed notices, not active
+- Re-tender 1/م/أشغال/2026: design, supply, installation, operation and maintenance of grid-connected solar systems and inverters for 500 homes of families of martyrs across Jordan, within the licenses of the three distribution companies. Official MEMR PDF dated 22/10/2026 states online document purchase 25–29/10/2026 at 14:00; earlier research verified bid deadline 05/11/2026. Mark closed, not open.
+- Official PDF: https://www.memr.gov.jo/EBV4.0/Root_Storage/AR/EB_Tenders/TN1-M-Works-2026-EA.pdf
+- 250 kW solar PV project for Jabal Bani Hamida Municipality, Madaba: secondary report states bid deadline 10/12/2026, document purchase 22–26/11/2026 and JOD125 fee / JOD4,000 bid bond. As of 20/12/2026, this is past deadline; original MEMR notice/PDF still needs primary retrieval, so record as secondary historical lead only.
+- Secondary report: https://cleantech.media/jordans-ministry-of-energy-tenders-250-kw-solar-power-system-in-madaba/
+
+### NEPCO grid infrastructure — current official list snapshot
+- Official NEPCO list currently shows:
+  - 60/2026 — design, manufacture, supply, installation, testing and commissioning of new Marka and Abu Nseir 132/33 kV substations; close 01/02/2027; copy price JOD5,000.
+  - 88/2026 — general safety materials, JONEPS ref 2026005116; close 28/12/2026; copy price JOD50.
+  - 83/2026 — central HVAC/ventilation filters, JONEPS ref 2026005108; close 28/12/2026; copy price JOD25.
+  - 86/2026 — transformer-oil testing equipment; close 31/01/2027; copy price JOD50.
+  - 82/2026 — power inverters, JONEPS ref 2026005180; close 31/01/2027; copy price JOD125; security JOD3,300 per official detail page.
+  - 84/2026 — NEPCO list close 13/01/2027; original invitation clause still says 23/12/2026 14:00. No signed extension retrieved; preserve conflict.
+- Official list: https://nepco.jo/en/Tenders.aspx
+- Official 82/2026 detail: https://www.nepco.com.jo/en/TenderPage.aspx?q=FOK7eeYTThMjrPvXyQQtkoA9QN9ze2bFRCI4mK%2B3HvGHFq9%2Bp4DnFfsrQCeR77ZzIvP6SRpHWGof2UpiK5fjKg%3D%3D&sig=s0Fl%2FJSd%2FvR0brmKVPs9laBaP4nZBnkfo5ikGgLovrQ%3D
+- Treat NEPCO procurement as transmission/grid buyer, separate from distribution utilities and private generation IPPs.
+
+### Ingestion classification
+- Announced four-project pipeline: pipeline/announced, not open.
+- Al-Mujib: PPP_RFQ/qualification, official and open per notice.
+- Solar notices with past deadlines: closed.
+- NEPCO list entries: official_portal_listed; inspect original dossier/addenda before marking fully verified.
+- No source activated, integrated, merged or deployed.
