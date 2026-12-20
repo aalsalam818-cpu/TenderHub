@@ -9250,3 +9250,34 @@ Research date: 20 December 2026 (Jordan time). This pass found a historical IsDB
 - For NEPCO 84/2026, do not promote secondary security/hour fields to verified facts until the official tender document is inspected.
 - For Aqaba railway, do not fabricate procurement lots or assume a public tender is open from project launch agreements.
 - No supplier account, EOI, bid, email, fee payment, tender-document purchase, source activation, integration, merge, or deployment was performed in this continuation.
+
+
+## 20 Dec 2026 continuation — JPMC and Arab Potash Company procurement watchlist for Aqaba railway supply chain
+
+### 1. Jordan Phosphate Mines Company — official active tender listings
+- Official Arabic tender page was opened and lists the following records as current at the 20 Dec 2026 snapshot: https://www.jpmc.com.jo/ar/tender
+- **T2026/55 SH** — open-pit mining and financing, design, construction, operation and transfer of phosphate beneficiation plant Areas 1, 2 and 3 at Shidiya under BOOT. Listing dates 13 Dec 2026–31 Jan 2027. This is a major investment/concession opportunity, not a routine supply RFQ. Official page title/date verified; full detail/eligibility and tender dossier not inspected.
+- **T2026/51 SH** — investment opportunity to use phosphogypsum to produce sulfuric acid at Shidiya, Ma'an under BOOT. Official extension listing dates 13–28 Dec 2026. Deadline is 28 Dec in the official index snapshot; check the detail notice for hour and participation conditions. This is industrial project investment, not a confirmed railway package.
+- Other visible JPMC listings are closed: T2026/54 A vehicle auction (disposal), T2026/52 F bus rental (6 Dec), T2026/46 SH and T2026/53 SH phosphate screening/loading/transport (2 Dec), T2026/43 ALL sea/air freight (12 Nov). Keep as historical demand signals, not open opportunities.
+- Official list source: https://www.jpmc.com.jo/ar/tender
+
+### 2. Arab Potash Company — official active tenders
+- Official APC Active Tenders page opened; the visible current snapshot lists:
+- **IFB 202604166/EB** — Digital Twin Framework and Deployment Enablement consultancy; purchase 21 Dec 2026, closing 10 Jan 2027; document JOD116; bid bond JOD5,500. Vendor qualification: specialist consultancy with digital-twin experience aligned to ISO 19650. Potential industrial/asset-information relevance, but not identified as a railway contract. Official listing: https://arabpotash.com/EN/Modules/Tenders
+- **IFB 202604128/ZM** — supply 600 radial tubeless tires for semi-trailers; purchase 21 Dec, closing 10 Jan 2027; document JOD116; bid bond JOD9,750. Freight/logistics supply-chain relevance, not explicitly a railway tender.
+- **IFB 202603994/NA** — design, manufacture, test and supply package substations for township; closing 27 Dec 2026; document JOD232; bid bond JOD17,500. Electrical supply opportunity at APC, not confirmed to be railway infrastructure.
+- **IFB 202603609/NA** — two-year supply agreement for C30+C40 ready-mixed concrete; official visible closing date 20 Dec 2026, therefore treat as closing/closed at snapshot; document JOD116; bid bond JOD6,300.
+- APC official list page: https://arabpotash.com/EN/Modules/Tenders
+
+### 3. Aqaba railway project status and procurement boundary
+- Official Social Security Investment Fund announcement confirms a 50/50 Jordan–UAE joint investment project company, approximately USD2.3bn, 360km network, railway infrastructure including tracks, tunnels and bridges, with financial close expected early 2027 and a five-year execution phase: https://www.ssif.gov.jo/news.aspx?group_key=news&id=106064&lang=en
+- Official Ministry of Investment announcement describes routes connecting Shidiya and Ghor Al-Safi production sites to Aqaba industrial port and anticipated early-2027 financial close: https://www.moin.gov.jo/En/NewsDetails/Prime_Minister_Jaafar_Hassan_and_Sheikh_Mansour_bin_Zayed_Witness_Signing_of_Agreements_to_Launch_Aqaba_Port_Railway_Project
+- Petra report dated 19 Oct 2026 reports that an initial contract of approximately USD10m had already been awarded for access roads to railway sites, tunnels and bridges; main construction expected early 2027. This is a reported award, not an open invitation: https://petra.gov.jo/vc/index.php/en/news/25-billion-aqaba-railway-project-to-transport-16-million-tons-of-minerals-annually-create-5000-jobs
+- A secondary MEED report from 6 Jan 2026 described a tender for the second section Ghor Al-Safi–Aqaba and ongoing first-section tendering. This is historical/secondary and must not be represented as currently open: https://guest.meed.com/jordan-tenders-second-section-of-the-phosphate-rail-line/
+- Monitor JPMC, APC, the Jordan–UAE Railway Company, Ministry of Investment, ASEZA and NEPCO for future formally published packages: civil works, bridges/tunnels, signalling, telecoms, traction/power, rolling stock, terminals, freight handling, maintenance and O&M. Do not infer that current JPMC/APC tenders are railway packages without explicit scope confirmation.
+
+### 4. Classification and status controls
+- JPMC T2026/55 SH and T2026/51 SH are BOOT investment/concession opportunities; store as investment opportunities with eligibility and financing requirements pending dossier review, not ordinary procurement.
+- APC IFB 202604166/EB is consultancy; IFB 202604128/ZM is goods; IFB 202603994/NA is electrical equipment/supply; C30+C40 concrete is a supply framework. Keep buyer, dates, fees and bid bonds as separate fields.
+- All values above are taken from official buyer listing snapshots; attachments, amendments, submission method, qualification detail and exact deadline times have not been independently inspected unless explicitly stated.
+- No supplier registration, document purchase, EOI, bid, email, fee payment, source activation, code integration, merge or deployment was performed.
