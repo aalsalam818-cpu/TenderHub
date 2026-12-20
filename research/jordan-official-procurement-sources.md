@@ -4703,3 +4703,86 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Preserve every separate ECEPP exercise ID under a project parent; a works prequalification and a consultancy procurement are not duplicates.
 - Preserve original portal timezone and original source URL. For any display-time conversion, retain source timestamp and timezone as canonical fields.
 - Third-party tender aggregators may provide discovery clues, but do not create a record from an aggregator-only notice (e.g., alleged World Bank RFQ-006) until a first-party source confirms the notice number, buyer, scope and deadline.
+
+
+## Jordan UNGM / UNRWA / FAO / UN-Women / TED cross-check (20 December 2026)
+
+### UNRWA solar PV renewable-energy certificates — active EOI
+- First-party UNGM notice: https://www.ungm.org/Public/Notice/325762
+- Issuer: UNRWA; notice type Request for EOI; reference UNRWA/CSSD/AK/001/2026; published 15 December 2026; beneficiary countries/territories field says Jordan; deadline 10 January 2027 09:00 GMT+3 (Amman local time).
+- Scope: prequalify and shortlist suppliers to register, issue, commercialize and broker International Renewable Energy Certificates (I-REC(E)) for UNRWA's existing and planned solar PV systems in one or more of its fields of operation.
+- Important scope caveat: beneficiary country is listed as Jordan, but description says one or more UNRWA fields; do not assert the resulting service is exclusively Jordan-only without reviewing full documents.
+- Classify as EOI/prequalification for professional/market services linked to solar PV environmental attributes, not a solar plant EPC/construction tender.
+- UNRWA states on its own procurement page that it publishes ITBs, RFPs, RFIs and EOIs on UNGM, and that some opportunities use In-Tend integrated with UNGM; vendors must register and submit through the portal where specified. Official guidance: https://www.unrwa.org/procurement/tenders .
+
+### FAO Jordan laboratory equipment and kits — active ITB
+- First-party UNGM notice: https://www.ungm.org/Public/Notice/325388
+- Reference 2026/FNJOR/FNJOR/139290; issuer FAO; notice type Invitation to Bid; published 10 December 2026; beneficiary country Jordan.
+- Scope: laboratory equipment and kits delivered to Amman, Karak and Irbid.
+- Deadline 16 January 2027 23:59 GMT+3.
+- FAO requires at least UNGM Basic Registration; bids are accepted only through the UNGM portal, not by email or paper.
+- Documents are accessed under the UNGM Documents tab following the attached bidder instructions; contact FAO-JO@fao.org.
+- Classify as active international-organization procurement in Jordan, not a Jordan government buyer notice.
+
+### UN Women Jordan market assessment — active RFP
+- First-party UNGM notice: https://www.ungm.org/Public/Notice/325639
+- Reference UNW-JOR-2026-00092; issuer UN Women; notice type Request for Proposal; published 14 December 2026; beneficiary Jordan; basic registration level.
+- Deadline displayed by UNGM as 10 January 2027 04:00 GMT-5. Retain this original timezone exactly; the corresponding Jordan time is 10 January 2027 12:00 noon GMT+3 (8-hour difference).
+- Solicitation documents are accessed through the UNDP/UN Women Quantum supplier workflow; new suppliers register in the Quantum supplier portal, existing suppliers log in. Notice contact: jordan.procurement@unwomen.org.
+- Scope is market assessment/product selection; do not infer the specific market/product without reading the restricted solicitation package.
+
+### UNRWA Jordan medical consumables and information requests
+- First-party UNGM ITB: https://www.ungm.org/Public/Notice/325900
+  - Reference ITB#3426000057; reusable/disinfectable nebulizer sets for adult and pediatric patients, Jordan Field, local suppliers in Jordan only.
+  - Published 16 December 2026; deadline 11 January 2027 13:00 GMT+3 / Amman time.
+  - ITB; vendors register on UNGM, select UNRWA and express interest to access documents; bids submitted online through the portal.
+- First-party UNGM RFI: https://www.ungm.org/Public/Notice/325584
+  - Reference RFI/UNRWA/CSSD/(SH)/165/2026; request for information on pharmaceutical items for Jordan Field, local suppliers only.
+  - Published 13 December 2026; deadline 12 January 2027 15:00 GMT+3.
+  - This is market research/RFI, not a bid invitation or awardable tender; store as RFI and do not mix into active bid counts.
+
+### UNRWA construction prequalification roster
+- First-party UNGM notice: https://www.ungm.org/Public/Notice/325990
+- Reference EOIW-26-001; Request for EOI; published 17 December 2026; deadline 31 December 2027 13:00 GMT+3.
+- UNRWA HQ Amman seeks eligible construction, renovation, maintenance and civil-works contractors for a roster for future Jordan operations projects.
+- This is a long-lived vendor roster / prequalification, not a specific works contract. Preserve its roster validity/deadline and future-procurement relationship separately from later project tenders.
+
+### UNRWA official procurement page — direct feed and lifecycle
+- First-party page: https://www.unrwa.org/procurement/tenders
+- The page states UNRWA publishes opportunities on UNGM and some use In-Tend integrated with UNGM; vendors must register and submit via the relevant portal.
+- Snapshot examples on the official page:
+  - TBW-3526000035-(MI), construction of a new co-ed school at Marka Camp; publish date 3 December 2026; close 30 December 2026 13:00 Amman time. The official page links the tender PDF.
+  - ITBS-3326000008-(BR), printer/multifunction device maintenance and genuine spare parts; close 21 December 2026 13:00 Amman time; linked to UNGM RFI 324583, with clarification deadline 10 December 2026. Preserve RFI/ITB linkage and the distinct clarification/submission dates.
+- Treat the UNRWA page as an official discovery/index source, and UNGM/In-Tend as the response and amendment channel. Poll both; do not assume the HTML page contains all attachments or latest addenda.
+
+### UNOPS / Royal Medical Services — medical equipment tender with unresolved amendment deadline
+- First-party UNGM notice: https://www.ungm.org/Public/Notice/323860
+- Reference ITB/2026/65229; issuer UNOPS; beneficiary King Hussein Medical Center / Royal Medical Services, Jordan; scope supply, installation and commissioning of medical equipment for Princess Muna Al-Hussein Maternity Hospital.
+- Published 26 November 2026; notice header shows 5 January 2027 09:00 GMT+0, but amendment #1 dated 10 December says bid and clarification deadlines were extended by two additional weeks and directs bidders to UNOPS eSourcing for revised schedule and documents. Another clarification on 14 December says new deadline will be published shortly.
+- Therefore do NOT treat 5 January as confirmed current deadline. Mark deadline_conflict/amendment_pending; fetch current UNOPS eSourcing package or a later amendment before computing lifecycle. This is a useful test case for detecting change-notice text that supersedes the headline deadline.
+- Portal requirement: UNOPS eSourcing via UNGM; supplier must be registered with UNOPS and logged in. Technical amendment includes revised Schedule of Requirements REV 1 for Lot 4 item 23; preserve document version and amendment history.
+
+### UNDP Amman regional hub building maintenance — active RFQ
+- First-party UNGM notice: https://www.ungm.org/Public/Notice/326011
+- Reference UNDP-R47-00370; issuer UNDP Regional Bureau for Arab States; Request for Quotation; published 17 December 2026; beneficiary Jordan.
+- Deadline 4 January 2027 03:00 GMT-5, equivalent to 4 January 2027 11:00 GMT+3 Jordan time; retain source timezone as canonical.
+- Scope: long-term agreement for general building maintenance at UNDP RBAS Hub in Amman, including aluminum/windows, carpentry/glass, boilers/heating, sanitary/pest control, minor construction, electrical, air conditioning, decontamination and solar panel maintenance.
+- Submission via UNDP procurement system as instructed in solicitation documents. This is an international-organization procurement, not a Jordan government tender.
+
+### WHO Jordan hotel framework agreement — active RFP
+- First-party UNGM notice: https://www.ungm.org/Public/Notice/324869
+- Reference EM/ACO/JOR/P/0009869; issuer WHO; published 16 December 2026; deadline 4 January 2027 12:00 GMT+3.
+- Scope: long-term agreement with hotels; notice explicitly says deadline was extended to 4 January and offers must be submitted through e-tendering portal.
+- Preserve amendment/extension as a lifecycle event and not just a static date.
+
+### GPD / TED ambulance notice — discovery candidate pending direct TED verification
+- Third-party index reports TED publication 877189-2026, buyer General Procurement Department (GPD), Jordan, “Purchase of equipped ambulances”, supplies, CPV 34114121, publication 17 December 2026, deadline 16 February 2027 12:00, estimated value EUR 990,000 excluding VAT.
+- Candidate direct TED URL based on TED's documented notice URL pattern: https://ted.europa.eu/en/notice/-/detail/877189-2026 . It was not retrievable in this check, so keep this record as unverified discovery lead until TED itself or the signed notice XML/PDF is accessible.
+- Do not promote third-party-only metadata to a verified active government tender. The TED help explains latest change notices supersede earlier versions; store notice version/publication number and related notice chain: https://ted.europa.eu/en/help/notice-view .
+
+### Data-model implications from these notices
+- Add source_family values for UNGM, UNRWA first-party procurement index, UNOPS eSourcing, UNDP Quantum/Jaggaer, WHO e-tendering, TED and EBRD ECEPP.
+- Add notice_type distinctions: ITB, RFP, RFQ, RFI, EOI, prequalification roster, GPN and award; only ITB/RFP/RFQ and live competitive prequalification should count as open bid opportunities, with explicit rules for EOI/RFI.
+- Add fields: original_deadline, original_timezone, normalized_deadline_utc, displayed_local_deadline, amendment_id/version, deadline_conflict, access_registration_level, submission_portal, submission_method, geographic_scope_text, beneficiary_countries, and source_verification_level.
+- A Jordan beneficiary tag is not necessarily an exclusive Jordan delivery footprint: retain the notice's stated geographic scope text, especially for UNRWA multi-field or regional solicitations.
+- Use official UNGM notice IDs as stable identifiers; link issuer-specific portal exercises (In-Tend, Quantum, UNOPS eSourcing) as child submission records rather than creating duplicate tenders.
