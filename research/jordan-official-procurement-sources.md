@@ -3105,3 +3105,33 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Keep source type explicit: primary tender portal, official issuer announcement, archive/results portal, bidder-support platform, or third-party discovery directory.
 - Never convert a portal's index date into a submission deadline. Extract deadline only from the official notice/detail page or its latest official amendment.
 - No source was activated in production; this update is research documentation only.
+
+
+## Jordan defense procurement and central procurement workflow verification — 20 December 2026
+
+### Jordan Armed Forces — Defense Procurement Directorate (JAF-DOP)
+- Official tender portal: https://jafdop.jaf.mil.jo/Home/Bidding
+- Official directorate homepage: https://jafdop.jaf.mil.jo/
+- Official Armed Forces announcement of the electronic procurement pilot: https://www.jaf.mil.jo/NewsView.aspx?NewsId=62102
+- Official Armed Forces announcement on the first phase of the Jordan Armed Forces Military E-Procurement System (JAF-MEPS): https://www.jaf.mil.jo/NewsViewEn.aspx?NewsId=62156
+- The Armed Forces announced on 8 June 2026 that the Defense Procurement Directorate had launched an electronic tender-purchase pilot on its own subdomain, and described suppliers viewing available tenders and downloading/purchasing tender documents there. The Armed Forces separately announced the first phase of JAF-MEPS on 23 June 2026.
+- Captured official tender list at https://jafdop.jaf.mil.jo/Home/Bidding displayed:
+  - Tender 1270 — sale of iron boxes and copper metal waste.
+  - Tender 1269 — sale of electronic waste / electrical devices.
+  - Tender 1265 — re-announcement of tender for network materials.
+- Important classification: this is a separate defense procurement channel, not assumed to be covered fully by JONEPS. Its list includes disposals/sales of surplus or waste as well as purchasing tenders. Classify “sale/disposal” separately from procurement invitations. Some tender documents require electronic payment to purchase; public listing does not mean free access to full documents.
+- The Armed Forces described the online service as a pilot and subject to technical updates in its June announcement. Record the source's pilot status and recheck portal operation before any production integration.
+
+### JONEPS — notice families and annual plans
+- Official invitation list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- Official prequalification invitations: https://www.joneps.gov.jo/ep/invt/selectListPQAL.do?menuId=EP03000000
+- The JONEPS navigation separately exposes annual procurement plans, prequalification invitations, tender invitations, and requests for expressions of interest. These are different notice families and must not be merged into one tender feed.
+- JONEPS public invitation search includes tender reference, title, purchasing entity, tender type, publication date, submission deadline, status, procurement method, funding source, requesting entity and stage. Preserve buyer and requesting entity separately.
+- Current page snapshot returned 776 results across 78 pages. This is a dated snapshot of the visible invitation list, not an official total of all procurement opportunities in Jordan and not a stable API guarantee.
+- Example on the snapshot: Social Security Corporation process-reengineering competition 25/eGovt/2026 is listed on the Ministry of Digital Economy and Entrepreneurship's official tender detail page, with the page explicitly directing participation through JONEPS. It is marked “Bids Evaluation”; its 22 July 2026 submission date has passed. This supports classifying SSC as the beneficiary/client for this particular procurement while MoDEE is the purchasing entity shown on the detail page; do not invent a separate SSC tender feed from this example.
+
+### Source governance update
+- Defense Procurement Directorate is a distinct official source and should be inventoried separately from JONEPS, GTD and GPD.
+- Do not rely on third-party claims that the Social Security Corporation has a large independent “live tender feed” unless a matching SSC-hosted notice or official procurement portal record can be verified. The MoDEE page above is an official buyer-side record for one SSC-related competition, routed to JONEPS.
+- JONEPS annual plans, prequalification, EOI, invitations, opening results, preliminary/final awards and cancellations should be stored as separate record types.
+- No source activated in production; research documentation only. No merge or deployment.
