@@ -7564,3 +7564,36 @@ The following are third-party index observations, not yet confirmed against the 
 - Flag aggregator deadline conflicts (e.g. 16 vs 17 Jan 2027 for Al-Hussein suction-system replacement) for manual verification; do not auto-select the later date.
 - Distinguish procurement from disposal/sale notices, framework agreements, supplies, equipment installation and services.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — Jordan Armed Forces: official Defense Procurement Directorate portal verified
+
+### Official independent channel
+- The Jordan Armed Forces / General Command Defense Procurement Directorate operates a dedicated portal: https://jafdop.jaf.mil.jo/
+- Official “Available Tenders” page: https://jafdop.jaf.mil.jo/Home/Bidding
+- The portal describes electronic tender services for viewing available tenders, purchasing tender copies and checking payment status. This is a distinct military procurement channel; do not assume its notices are JONEPS records.
+- The Jordan Armed Forces announced that the first phase of its Military E-Procurement System (JAF-MEPS) was launched on 23 June 2026, with broader rollout planned gradually across procurement entities. This supports treating the portal as a developing, dedicated system and monitoring its official announcements for changes.
+- Official announcement: https://jaf.mil.jo/NewsViewEn.aspx?NewsId=62156
+
+### Official live-list snapshot retrieved in this pass
+The official available-tenders page displayed three records:
+- Tender `1265` — re-tender for purchase of network materials; book reference `م ش 5 /50 /2026`. Original tender details/closing date were not visible in the retrieved list text.
+- Tender `1269` — sale of electronic waste / electrical devices; book reference `م ش 5 /4 /ب /2026`. This is a disposal/sale notice, not a supplier opportunity to sell goods to the Armed Forces.
+- Tender `1270` — sale of iron boxes and copper metal; book reference `م ش 7 /13/ ب /2026`. This is a disposal/sale notice, not a procurement opportunity.
+
+### Primary invitation PDF inspected — Tender 1270
+- Official PDF: https://jafdop.jaf.mil.jo/Home/DownloadPdf/1270?isReoffer=False
+- Title: sale of iron boxes and copper metal.
+- Quantity stated: 100 metric tonnes of iron boxes (16 kg per box) and 10 metric tonnes of copper metal, located at the ammunition dismantling centre.
+- Copy price: JOD75, non-refundable.
+- Submission deadline: 5 January 2027 at 13:00.
+- Bid security: 3% of offer value; offer and security validity 60 days.
+- Access/inspection requires coordination with the named procurement contact in the official notice. The PDF says companies must be registered in the national e-invoicing system to purchase the invitation.
+- Classify as disposal/sale of surplus material, not as a goods-supply tender. Do not promote it in a supplier's “new tenders to bid” feed unless a separate sale/disposal filter is enabled.
+
+### Evidence and system rules
+- The official list endpoint was readable in search results, but direct page opening failed in this retrieval session; preserve the list as a dated snapshot, not a continuous live-feed guarantee.
+- The official PDF for 1270 was readable and confirms its sale nature, quantities, fee, deadline and security terms.
+- Create a separate source adapter candidate for JAF-DPD/JAF-MEPS. Preserve tender number, book reference, notice type (purchase vs disposal/sale), attachments, payment flow, and official source URL.
+- Portal states electronic purchase/payment is part of the workflow. Do not attempt payment, create supplier accounts, or purchase any tender documents.
+- No source activated, integrated, merged or deployed. Research documentation only.
