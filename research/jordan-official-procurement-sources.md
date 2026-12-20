@@ -1368,3 +1368,37 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - A business-support portal, supplier-registration page, procurement plan or contract-access service is not automatically a tender listing.
 - Count a tender only after verifying a specific notice and its buyer/issuer, notice type, deadline, source URL and current lifecycle status.
 - No production adapter, automated schedule, merge or deployment was performed in this pass. All additions are research/classification only; automation and reuse permissions remain untested.
+
+
+## UNDP, UNGM and World Bank procurement — verification pass (2026-12-20)
+
+### UNDP Jordan
+- Official country procurement page: https://www.undp.org/jordan/procurement
+- The page explains UNDP procurement methods (RFQ, ITB, RFP and micro-purchasing) and points users toward procurement announcements. It is a useful country landing page, but current notice-level discovery is more complete through UNGM and the linked UNDP Quantum procurement notice.
+- A UNGM public notice for UNDP Jordan was verified: UNDP-JOR-00741,1, “Supply, Delivery, Installation, Testing, Commissioning, and Training Services”, RFQ; published 1 November 2026; stated deadline 30 December 2026 04:00 GMT-5. The notice page was edited 7 December 2026 and reports no revisions at that point. It links to the UNDP procurement notice and Quantum negotiation, supplier registration and supporting documents.
+- Because the deadline is displayed in GMT-5 while the solicitation is for Jordan, preserve the timezone exactly and verify the solicitation document's authoritative submission time before converting/displaying a local deadline. At the 20 December 2026 research snapshot, this notice is a candidate open opportunity, but final status should be refreshed from UNGM/Quantum and its documents.
+- UNGM is the public notice discovery surface; UNDP Quantum is the submission/negotiation system. Keep the notice URL, linked negotiation ID, source owner and submission channel separately.
+
+### UNGM — international procurement discovery
+- UNGM public notice example for UNDP Jordan: https://www.ungm.org/Public/Notice/320720
+- This verifies that UNGM can expose Jordan-beneficiary procurement notices from international organizations with notice type, reference, publication date, deadline, beneficiary country, revisions and links to solicitation/submission systems.
+- Classification: international organization opportunities, separate from Jordanian government procurement. A notice beneficiary country of Jordan does not make the issuer a Jordanian government buyer.
+- For ingestion, filter by beneficiary country and issuer separately; retain notice reference, notice type, revision timestamp, exact deadline/timezone, source link and the official submission route. Avoid treating supplier-registration links or generic procurement policy pages as opportunities.
+
+### World Bank — Jordan project procurement notices
+- Official World Bank procurement detail page: https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00473889
+- Verified notice OP00473889 under project P512635, “Support to Resilient and Sustainable Social Protection in Jordan”: Request for Expression of Interest, published status shown by the portal, borrower reference JO-SRSSP-CS-INDV-008, individual consultant selection, organization/department Ministry of Planning and International Cooperation, submission deadline 19 October 2026.
+- This is an individual consultant EOI, not a goods/works tender. The deadline has passed as of the 20 December 2026 research snapshot; retain it as historical/closed unless a formal extension/reissue is found.
+- Classification: donor-financed project procurement / consulting opportunity. The World Bank portal is the discovery source, while the borrower/government agency is the implementing or contracting entity. Preserve both identities and project ID.
+- The World Bank page provides a useful structured notice record; no automated API/feed, attachment parsing or republication rights were tested in this pass.
+
+### UNOPS Jordan
+- Official country profile: https://www.unops.org/jordan
+- The country page confirms UNOPS operations and projects in Jordan, including health, water, education and infrastructure, but this pass did not verify a Jordan-specific current tender feed or notice listing on the country page.
+- Classification: potential international source owner; do not enable a Jordan tender adapter based on a country profile alone. Search UNGM and UNOPS' official procurement notice channels for specific Jordan-beneficiary notices before recording a live opportunity.
+
+### Integration and status rules
+- Keep at least four issuer classes distinct: Jordanian government/public entities; UN agencies (e.g. UNICEF, UNDP, UNOPS); international/donor procurement portals (e.g. World Bank); and private/NGO issuers.
+- For donor-financed procurement, distinguish the financier/project, borrower/implementing agency, issuer, beneficiary country and submission platform. They are not interchangeable buyer fields.
+- Classify notice types explicitly: ITB, RFP, RFQ, EOI/REOI, individual consultant, prequalification, contract award and cancellation. Do not flatten all into “tender”.
+- No production adapter, scheduled fetch, merge or deployment was performed. Research only; status refresh, API/feed availability, attachment parsing, automation and terms/reuse checks remain pending.
