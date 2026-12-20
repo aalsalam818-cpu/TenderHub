@@ -3539,3 +3539,33 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - ADC: official portal and detail verified; stale status badge documented; deadline must be authoritative unless amendment exists.
 - GTD transport example: official PDF verified; buyer/beneficiary distinction recorded.
 - No transport/aviation/maritime source activated in production; no deployment performed.
+
+
+## Royal Jordanian, Queen Alia Airport and Hejaz Railway — verified source routes (20 December 2026)
+
+### Royal Jordanian (RJ) — direct procurement portal
+- Official portal: https://procurement.rj.com/Home.aspx
+- The portal exposes a searchable request-announcements table with request subject, category/sector, type, enquiries deadline, closing date/time, extension and remaining-time fields. This is a strong direct source for RJ procurement opportunities, separate from JONEPS.
+- Snapshot examples observed on 20 December 2026 include a refurbished ramp passenger bus (closing 24 Dec 2026), cloud contact-centre/agentic AI platform (22 Dec 2026), employee entrance construction (26 Dec 2026), facility tools (21 Dec 2026), and forklift 20 ton (23 Dec 2026). Treat these as dated snapshots and re-fetch each detail before display.
+- Individual request detail pages expose description, purchase-before date, enquiry deadline, closing datetime, buyer and closed/open state. Example historical record: Alia Complex Solar System, tender 5/2026, explicitly marked closed; its description stated an 18 Aug 2026 closing and a JOD 100 document fee.
+- Integration notes: retain request ID/number where available, exact subject, category, request type, enquiry deadline, purchase-before date, closing datetime, extension, remaining-time snapshot, detail URL, and current portal state. A published extension supersedes the original deadline; preserve both. Do not assume every request is a public tender; portal types and access rules differ.
+- Access may involve registration or paid tender documents; discovery/display does not imply document access or permission to republish attachments.
+
+### Airport International Group (AIG) — Queen Alia International Airport operator
+- Official tender opportunities page: https://www.aig.aero/en/commercial-tenders-items/
+- Official registration route: https://www.aig.aero/en/tenders-form/
+- AIG states that interested proponents must register through its e-tender portal and that registration is mandatory to be considered for current or future tender opportunities. Commercial opportunities at QAIA are subject to a tender process; registrants are notified by email when a tender is called for their category.
+- The public tender-items index showed one commercial opportunity in the 20 Dec 2026 snapshot: master concessionaires for commercial offerings at QAIA, covering Food & Beverage, Duty Free and Convenience, with a formal RFP expected in coming months. Treat it as an EOI / upcoming RFP lead, not an issued RFP until the formal request appears.
+- Integration notes: index and detail-page monitoring can discover public notices, but the registration portal includes reCAPTCHA and may gate access. Do not automate account creation, CAPTCHA, or restricted content. Keep the official registration requirement visible to users.
+
+### Jordan Hejaz Railway Corporation — consolidated official tender pages
+- Current tenders route: https://jhr.gov.jo/ar/tenders
+- Archive route: https://jhr.gov.jo/tenders-archive
+- The current Arabic page displayed “no current tenders” in the observed snapshot; the archive exposes individual records with title, reference, dates and notice content.
+- Examples in archive: tender 8/2026 for maintenance of the engineers' building / Amman station (18–25 Nov 2026); locomotive D398 spare parts tender (Oct 2026); legal consultancy/collection services tender (Oct 2026); and a land investment opportunity using BOT (Sep–Oct 2026).
+- Classification is important: include procurement invitations, but classify BOT land investment separately from ordinary supply/works procurement. Preserve expired notices as archive/history, not as open opportunities.
+
+### Aqaba Container Terminal (ACT / APM Terminals) — procurement route not yet verified
+- Official ACT page: https://akamai.apmterminals.com/en/aqaba
+- Official terminal overview confirms ACT is operated through the ADC/APM Terminals arrangement, but the pages reviewed did not expose a public tender/RFP listing.
+- Status: operator identity and official website verified; tender-feed endpoint not verified. Do not ingest ACT as an active source until a first-party procurement route or JONEPS buyer records are independently confirmed.
