@@ -9804,3 +9804,55 @@ Research date: 20 December 2026 (Jordan time). This pass found a historical IsDB
 - Separate container supply from collection services; paper/cardboard recovery from equipment procurement; MBT works/DBO from routine waste collection; and future zero-waste programmes from published tenders.
 - Keep 2026005101-00 as a secondary-only lead until its JONEPS primary record and addenda are inspected. Keep 2026004678-00 closed. Keep the older GAM MBT tender cancelled.
 - No supplier registration, JONEPS login, document purchase, bid, inquiry, email, payment, draft response, source activation, code integration, merge or deployment was performed.
+
+
+## 21 Dec 2026 continuation — Jordan water networks, pumps, wells and wastewater procurement audit
+
+### 1. Yarmouk Water — official pipe invitation resolves deadline conflict
+- Reference YWC-FARA-IV-2.3.1/2026, official invitation title “Supply of HDBE Pipes”. Official PDF: https://yw.com.jo/ImageUpload/Invitation%20for%20Bid.pdf
+- Official PDF states document purchase cutoff 29 Nov 2026 14:00; bid submission deadline 7 Dec 2026 12:00 noon; JOD200 document fee; 3% bid security valid 120 days; US Government funding and Geographic Code 937 eligibility; valid Jordan commercial registration and professional licence required.
+- A secondary live tracker lists 21 Dec, but the official PDF's 7 Dec deadline takes precedence absent a signed extension. Classify **closed**, not open. Preserve both dates and conflict-resolution note.
+
+### 2. Yarmouk Water — potential late-December opportunities (secondary-only)
+- **C-T-W-2026-092:** replace three pumps and rehabilitate Hofa Pump Station; supply/install/test/commission pumps, electrical control panels, suction/discharge pipes and valves. Secondary deadline 28 Dec 2026; fee JOD125; eligibility reportedly GTD Water & Wastewater or Electromechanical classification, JCCA, tax and Social Security clearances, JoFotara; 10% performance guarantee. Bid security per BOQ, not verified. Secondary: https://munaqasatai.com/en/tender/YWC-C-T-W-2026-092
+- **C-T-W-2026-083:** third re-tender for replacement well Wadi Al Arab A10, Irbid; secondary deadline 28 Dec. Drilling depth, yield, contractor class, fees and security not verified.
+- **C-T-W-2026-095:** connect water to New Deir Al-Sa'neh School and Jajjin Mixed Basic School, Irbid; secondary deadline 23 Dec.
+- **O-T-S-2026-192:** withdraw/lower operating wells for Yarmouk Water; secondary deadline 23 Dec.
+- **O-T-S-2026-179:** maintenance/treatment of Hakama Well 9; secondary deadline 21 Dec (deadline-day; do not call open without live portal check).
+- **C-T-G-2026-176 / C-T-G-2026-50:** chlorine dioxide injectors for Wadi Al Arab 2 / chemicals for laboratory directorate; secondary deadline 21 Dec. Preserve both IDs until confirmed whether one notice or separate lots.
+- **C-T-G-2026-168:** submersible pumps, motors and power cables for wells; secondary deadline 14 Dec, closed.
+- Official YWC register: https://yw.com.jo/Tenders.aspx ; secondary tracker: https://menawaterreview.com/data/tenders/jordan
+- Except the official pipe invitation above, these entries remain secondary-level pending original notices and addenda.
+
+### 3. WAJ — Al-Naseem water-network rehabilitation, Tender 44/2026
+- Rehabilitation/upgrading/restructuring of distribution networks in Al-Naseem Municipality, Jerash. KOICA financing up to USD7,558,653 plus WAJ USD1,452,000; total project ceiling USD9,010,653.
+- Secondary notices report bid deadline 23 Dec 2026, but document purchase cutoff was 30 Nov 09:00–12:00 and site visit 1 Dec 09:00. Thus it may remain at bid stage for firms that already purchased documents, but is **not a fresh entry opportunity** for bidders who missed the purchase window.
+- Document fee JOD700. Scope includes labour, materials, equipment, testing, commissioning, training and temporary/permanent works.
+- Official signed dossier/addenda not retrieved in this pass; details remain secondary-reproduced. Sources: https://www.dgmarket.co.za/Notice/118268836 ; https://jordan.tendertiger.com/Tenderdetailbrief.aspx?SrNo=105484143&tenders=Pipeline+Project+tenders
+
+### 4. UNDP — rainwater-harvesting tanks EOI (official)
+- **UNDP-JOR-00765**, Request for EOI for construction of corrugated galvanized steel rainwater-harvesting tanks.
+- Official UNGM: https://www.ungm.org/Public/Notice/324301
+- Published 1 Dec 2026; deadline 23 Dec 2026 04:00 GMT-5 = 12:00 noon Amman; Jordan beneficiary; Basic Registration. This is an EOI to identify interested suppliers for a future solicitation, not the final bid invitation.
+- UNDP asks interested suppliers to create a draft response to signal intent and receive amendments; no draft response or portal action was made. Quantities, sites and detailed qualifications require the negotiation documents.
+
+### 5. Miyahuna — wastewater pipes and Zara-Ma'in surface pump (secondary-only)
+- **C-T-26-0094-A/2026:** supply/extension of wastewater pipelines for parcel 1381, basin 4, Al-Mustanadat and Umm Za'roura. Secondary deadline 22 Dec; document sale 6–17 Dec; JOD75 fee. Purchase window and inquiry cutoff passed; BOQ/security not inspected. https://munaqasatai.com/en/tender/MIYAH-2026-48675
+- **C-T-26-0102-A/2026:** supply of surface pump for Zara-Ma'in Station. Secondary deadline 28 Dec; document sale through 23 Dec; inquiry cutoff 20 Dec; JOD75 fee. Technical dossier and bond not independently checked. https://munaqasatai.com/en/tender/MIYAH-2026-91228
+- Official company site: https://www.miyahuna.com.jo/
+
+### 6. EBRD — Shallala Wastewater Treatment Plant
+- EBRD project 56399, ECEPP ID 45743808, WAJ client. Official notice: https://ecepp.ebrd.com/delta/viewNotice.html?accessCode=NDE97GG5HH
+- Invitation for Prequalification; design-and-build works including rehabilitation/expansion, new treatment train and operation/maintenance. Two-stage open tender with PQQ.
+- Published 28 Sep 2026; closing date 12 Jan 2027 10:00 as displayed in ECEPP. Confirm timezone in portal before scheduling. This is a major works/prequalification opportunity; detailed requirements and submission procedure are in ECEPP.
+
+### 7. National Water Carrier / treatment plants — project pipeline only
+- Jordan Times (4–5 Dec 2026) reports WAJ finalizing network designs and expecting tenders by end-2026/early-2027; planned expansion of Abu Alanda WWTP, a facility in eastern Balqa (~50,000 m³/day), a Zarqa plant (~110,000 m³/day), and projects in Madaba, southern Amman, Wadi Zarqa and Balqa.
+- These are programme/project pipeline statements, not tender notices. Do not invent tender IDs, deadlines, packages or awards. Source: https://jordantimes.com/jordantimes/uploads/pdf/2026/12/04/-20261204-1.pdf#page=3
+
+### 8. Data-quality and action boundary
+- Separate pipe supply from network rehabilitation; pump supply from pump-station works; well drilling from well maintenance; rainwater-tank EOI from future ITB; and WWTP design-build-O&M from utility maintenance.
+- For YWC-FARA-IV-2.3.1/2026, official PDF deadline 7 Dec overrides secondary 21 Dec unless a signed extension is found.
+- For WAJ 44/2026, record the future bid deadline alongside earlier document-purchase/site-visit cutoffs; future bid date does not mean new bidders can enter.
+- Secondary Yarmouk/Miyahuna listings are not primary-verified without official PDFs/addenda.
+- No registration, UNDP draft response, document purchase, bid, inquiry, email, payment, source activation, code integration, merge or deployment was performed.
