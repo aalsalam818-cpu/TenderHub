@@ -3173,3 +3173,35 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - International/UN procurement: UNGM, categorized separately from national government procurement.
 - Municipal coverage: entity-by-entity verification; MoLA third-party directory counts are not authoritative.
 - No source activated in production. This is a research update only; no merge or deployment.
+
+
+## Jordan Royal Medical Services, Water Authority and Social Security verification — 20 December 2026
+
+### Royal Medical Services (RMS) — official website tender feed
+- Official RMS site: https://jorms.jaf.mil.jo/Website/
+- The official homepage has a Posts section with a dedicated “Tenders” category and a rendered tender table with ID, tender name and detail action. In the captured page the table displayed ID 2006 for “Autopsy table with built in aspirator” and “Surgical light, ceiling mounted, single head”.
+- This confirms an official RMS-hosted tender announcement surface distinct from the general JAF-DOP portal. The visible table is dynamically rendered and the current snapshot exposes only a limited row; pagination, stable detail URLs, attachments, and a complete feed endpoint remain to be tested before production ingestion.
+- Keep RMS as a distinct source candidate and compare its notice IDs/references with JONEPS and JAF-DOP to avoid duplicates. Do not use third-party RMS tender directories as authoritative records.
+
+### Royal Medical Services — UN procurement is separate
+- UNGM notice ITB/2025/57065 was issued by UNOPS for supply of medical equipment for RMS hospitals in Jordan, published 16 Apr 2025 with deadline 27 May 2025; it is expired and is a UNOPS procurement, not an RMS-issued government tender.
+- UNGM contract award RFQ/2026/62487 records UNOPS supply of medical equipment to RMS, award date 23 Jul 2026, value USD 134,000. This is an award record, not a current invitation.
+- Store the actual issuer (UNOPS), beneficiary (RMS), platform (UNGM/eSourcing) and notice lifecycle separately.
+
+### Water Authority of Jordan (WAJ) — official issuer identity confirmed, feed still pending
+- Official entity domain referenced in the official procurement notice is http://www.waj.gov.jo; the authority is the buyer for donor-financed water and wastewater works.
+- AFD-hosted notice for IFB 49/2026/SW-C1 identifies Water Authority of Jordan as buyer and names the Irbid water-distribution project. The notice's deadline fields conflict between its metadata and embedded original text (metadata shows 28 Oct 2026; original notice text says 28 Sep 2026). Both are past as of the 20 Dec 2026 snapshot. This is an explicit example of why TenderHub must retain source variants and flag conflicting dates instead of choosing one silently.
+- The notice is hosted on an AFD procurement portal and relates to AFD/KfW/EU financing; it is not proof of a complete WAJ first-party tender feed. Add WAJ as an issuer/buyer entity, but keep the first-party public tender-feed endpoint unverified until confirmed on WAJ's own domain.
+- Third-party buyer directories are discovery-only and must not be used as the canonical record source.
+
+### Social Security Corporation (SSC) — no independent live feed verified
+- SSC-related procurement example: Ministry of Digital Economy and Entrepreneurship official tender detail “Business Process Reengineering Social Security Corporation (SSC)”, tender 25/eGovt/2026. The page lists MoDEE as purchasing entity, SSC as the subject/beneficiary, status “Bids Evaluation”, and says participation is through JONEPS. The submission deadline shown is 22 Jul 2026, already passed.
+- This single buyer-side record does not prove an independent SSC tender portal or support third-party claims of a large recurring SSC tender feed.
+- A third-party directory currently claims 112 indexed SSC notices and shows multiple suspiciously uniform closing dates; none of these counts or individual notices is adopted as official data. Require an SSC-hosted source page or exact JONEPS/official buyer record for each item before ingestion.
+
+### Verification and ingestion decisions
+- RMS: official tender category verified; complete feed and machine-readable detail endpoint pending.
+- WAJ: official buyer identity and donor-funded procurement notice verified; first-party tender feed pending; date conflict must be preserved.
+- SSC: one official MoDEE/JONEPS-linked SSC-related competition verified; independent SSC live feed not verified.
+- GPD: continues to identify JONEPS as current source and its own historical bid pages as archived; do not duplicate archive listings as current invitations.
+- No source activated in production. This is research documentation only; no merge or deployment.
