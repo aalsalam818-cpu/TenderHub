@@ -5722,3 +5722,45 @@ Selected notices whose displayed deadlines are still upcoming on the 20 Dec snap
 - MWI/WAJ/JVA: official ministry tender index and official WAJ invitation PDF identified; issuer roles must be separated.
 - Miyahuna: recurring tender channel evidenced, but latest detailed notices remain secondary until issuer originals are fetched.
 - Do not mark any water-sector source production active. This is research only; no scraper/API integration, deployment, or public activation was performed.
+
+
+## Jordan water sector: JVA dam-safety EOI, 2026 procurement plans and project lifecycle records (20 December 2026)
+
+### Jordan Valley Authority: new dam-safety individual consultant EOI
+- A current discovery lead is JO-JVA-113-CS-INDV, “Individual technical support for JVA, Dam Safety expert”, published 8 December 2026 with a stated submission deadline of 11 January 2027 at 12:00 Jordan time. The notice is associated with the World Bank-financed water-sector project and identifies Jordan Valley Authority as buyer.
+- A specialist tender index reproduces the notice text and submission details, but the official ministry tender-detail page/document should be retrieved and stored before the record is considered primary-source verified. Third-party notice: https://www.humanitariantenders.org/en/notice/individual-technical-support-for-jva-dam-safety-expert-326f3e8/
+- The same listing says the terms of reference are available from the MWI tender page; treat this as a pointer to the issuer, not a substitute for the official TOR. Do not infer eligibility beyond the actual official REOI/TOR.
+- MWI official tender index: https://mwi.gov.jo/AR/Modules/tenders
+
+### MWI tender detail pages expose lifecycle artifacts
+- Official MWI detail page for “New deep exploratory well at Mukhayba”, FARA-8-2026, exposes both the invitation and an extension link. This is a strong source pattern: store the invitation and every addendum/corrigendum as separate linked artifacts under one tender record.
+- Official detail page: https://mwi.gov.jo/Ar/TendersDetails/حفر_بئر_في_المخيبة
+- Official MWI detail page for “Rehabilitation of Irrigation Systems in Jordan Valley” exposes invitation, prequalification, notice, Addenda 1–4, bid-opening results, shortlisted consultant list, and shortlisted firms. This is a lifecycle-rich record, not a single notice. Preserve each event/document and its event date rather than flattening it into one tender row.
+- Official detail page: https://www.mwi.gov.jo/Ar/TendersDetails/Rehabilitation_of_Irrigation__Systems_in_Jordan_Valley
+
+### Official 2026 procurement plans: JVA and WAJ
+- MWI official “Procurement Plans” page lists separate 2026 plans for Jordan Valley Authority and Water Authority of Jordan, as well as older plans. This confirms that planning records can be collected separately from live tender invitations and tied to the named implementing agency.
+- Official plans page: https://www.mwi.gov.jo/AR/List/خطط_الشراء?View=129
+- The existence of a plan item does not establish that a specific planned procurement has been advertised, funded, or remains scheduled. Treat plan entries as “planned” and link them to later notices only when exact reference/title/buyer match.
+- The World Bank procurement plan for Jordan Water Sector Efficiency Project P176619 identifies JVA as executing agency in the retrieved version. A later restructuring paper states the implementing agencies include WAJ, JVA, MWI and the three water companies. Record project/financier and actual contracting entity as separate fields; do not label every financed package a World Bank-issued tender.
+- World Bank plan: https://documents1.worldbank.org/curated/en/099022125161031106/pdf/P176619-821097f3-ab7a-44b0-acd0-936c6ada7c53.pdf
+- World Bank restructuring paper: https://documents1.worldbank.org/curated/en/099032726042556066/pdf/P176619-571b6c70-055a-418f-a03b-dc64477e960f.pdf
+
+### Water-sector pipeline context (not a tender notice)
+- Petra reported on 26 November 2026 that WAJ approved an 11-project infrastructure portfolio associated with transporting/distributing desalinated water, with designs and tender documents at different completion stages and further tendering expected during 2026–2027. This is pipeline context only; it is not evidence that those packages are currently advertised or open.
+- Petra report: https://petra.gov.jo/account/index.php/en/news/jordan-cuts-water-energy-costs-expands-rainwater-harvesting-national-carrier-prep-over-two-years
+- A World Bank/GCFF project page states the Water Sector Efficiency Project remains under implementation and describes design-supervision contracts and procurement of design-build works. This is useful to discover upcoming packages, but each procurement must be traced to its actual implementing agency and official notice.
+- Project context: https://www.globalcff.org/gcff_project_cpt/jordan-water-sector-efficiency-project/
+
+### New Yarmouk Water discovery leads: preserve as unconfirmed until issuer attachments checked
+- A current third-party water-sector index reports Yarmouk Water C-T-G-2026-176 / C-T-G-2026-50 (polyethylene pipes) with a 21 December 2026 deadline, and YWC-FARA-IV-2.3.1/2026 (HDPE pipes) published 13 December 2026, deadline not fully established in the retrieved official PDF excerpt.
+- The official Yarmouk PDF for YWC-FARA-IV-2.3.1/2026 confirms the employer is Yarmouk Water Company, the subject is supply of HDPE pipes, bidders need valid Jordanian commercial registration and professional licence, and the document fee is JOD 200. It does not, in the retrieved excerpt, establish a closing date. Preserve the official PDF as primary and the third-party deadline separately.
+- Official PDF: https://yw.com.jo/ImageUpload/Invitation%20for%20Bid.pdf
+- Third-party index: https://menawaterreview.com/data/tenders/jordan
+- Do not merge this HDPE pipe tender with the polyethylene-pipe tender merely because both concern pipes; their references differ.
+
+### Source/data handling conclusions
+- Add a distinct “procurement plan” record type, separate from tender invitation, addendum, prequalification, EOI, opening result, shortlist, award, and archive.
+- Use the named contracting authority on each official notice as issuer/buyer; use financier and project implementing agency as linked roles, not substitutes.
+- Treat JO-JVA-113-CS-INDV and the new Yarmouk pipe references as leads pending full official source documents and date checks.
+- No source in this section has been integrated into TenderHub or marked production active. Research-only update; no deployment or public activation.
