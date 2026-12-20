@@ -6380,3 +6380,26 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 - Keep index snapshot time, detail-page fetch time, source document publication date, document sale cutoff, clarification cutoff, bid deadline/timezone, lifecycle status and attachment checks as separate fields.
 - 21 Dec 2026 records require a same-day status refresh; the existence of an index row is not enough to establish still-open.
 - No source activated, merged or deployed.
+
+
+## 2026-12-20 — Jordan generation-company ownership and procurement discovery (East Amman / Amman Asia / AES-Nebras)
+
+### Official sector classification
+- NEPCO's official sector-structure page identifies East Amman Generating Company, Qatrana Generating Company, Amman Asia Power Company (IPP3), and AES Levant Holding/B.V. Jordan (IPP4) among Jordan's generation-sector companies. This is a sector classification, not proof that any of these companies currently has an open tender. Source: https://www.nepco.com.jo/en/SectorStructure.aspx
+- The same NEPCO page describes NEPCO as the state-owned transmission/offtake company; do not conflate NEPCO procurement with procurement by an independent power producer.
+
+### East Amman / AES Jordan / Nebras Power Jordan
+- Nebras Power Jordan's official About Us page states that it is a joint venture owned by Qatar Electricity and Water Company, Mitsui & Co., and The AES Corporation, and describes operation of a 693 MW dual-fuel and solar portfolio east of Amman. Source: https://nebras-power.com.jo/en/about-us
+- Nebras Power's portfolio page describes Amman East IPP as a 381 MW gas-fired facility, with Nebras Power holding a 23.4% equity stake and AES Corp and Mitsui as other partners; electricity is purchased by NEPCO under a long-term PPA until 2034. Source: https://nebras-power.com/assets/listing/amman-east
+- Record legacy name AES Jordan / Amman East as an alias/history field, not as a separate duplicate buyer without evidence. Current company/portfolio naming should be checked against each notice issuer.
+
+### Amman Asia Power Company (IPP3)
+- Wärtsilä's project reference identifies Amman Asia Electric Power Company as customer for a 572 MW power plant at Al Manakher, and describes its consortium ownership as KEPCO, Mitsubishi Corporation, and Wärtsilä. Source: https://www.wartsila.com/energy/learn-more/references/ipps/ipp3-power-plant
+- Treat this as company/project identity evidence only; no current official procurement notice or tender document was verified in this research pass.
+
+### Qatrana
+- NEPCO's sector-structure page confirms Qatrana Generating Company as part of the generation sector. No current official Qatrana tender portal or open notice was verified in this pass. Keep as a source-discovery target, not an active source.
+
+### Procurement classification and status
+- NEPCO's current official tender page lists NEPCO tenders including 84/2026 (current listed close date 13 Jan 2027), 83/2026, 82/2026 and others. These belong to NEPCO, not automatically to East Amman/Nebras, Amman Asia, or Qatrana. Source: https://www.nepco.com.jo/en/Tenders.aspx
+- This pass verified company identities, ownership/portfolio context, and sector classification only. It did not verify a current open tender issued by East Amman/Nebras, Amman Asia, or Qatrana. No source is activated or integrated by this research note.
