@@ -2421,3 +2421,41 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - JONEPS remains the central public discovery/listing route for participating municipal buyers. Use exact buyer name and tender reference for cross-linking; never merge on title similarity alone.
 - News coverage (Petra) and third-party aggregators are discovery/verification leads, not canonical source records.
 - No crawler, polling schedule, production source activation, merge, or deployment was performed.
+
+
+## 2026-12-20 research update — Jerash, Ajloun, Mafraq and Tafileh
+
+### Greater Jerash Municipality
+- JONEPS public tender listing contains buyer-issued records for Greater Jerash Municipality. Example indexed row: tender 2026003194-04, road reconstruction/paving, published 08/09/2026; its displayed deadline in that snapshot is 09/09/2026, therefore it is historical and must not be shown as open.
+- Another JONEPS-linked notice discovered by a third-party index is reference 2026005110-00, a municipal building meeting-room/offices project, with a stated deadline on 20 Dec 2026. Because the third-party page is not the official record and the date is today, do not show it as open/closed without resolving the current official JONEPS detail and any amendment.
+- JONEPS official listing: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- No independent Greater Jerash Municipality tender portal was verified in this pass. Use JONEPS as the verified public source, and revisit the municipality site for supplementary notices.
+
+### Greater Ajloun Municipality
+- An announcement published in Al-Rai on 13 Aug 2026, attributed to Greater Ajloun Municipality, directs interested contractors to JONEPS and identifies municipal tender 13/2026 for rehabilitation of the Anjara–Rajeb road infrastructure, with electronic reference printed as 2026-029-700.
+- Source copy: https://alrai.com/alraijordan/uploads/images/2026/08/13/762285.pdf
+- This is a newspaper-hosted copy of a municipal announcement, not the canonical issuer page. Use it only as a discovery lead; resolve notice, documents, status and amendments on JONEPS before ingestion.
+- No separate official municipal tender portal was confirmed in this pass.
+
+### Greater Mafraq Municipality
+- Official JONEPS annual procurement plan listing shows Greater Mafraq Municipality plan A4202600030-00, fiscal year 2026, published 16 May 2026.
+- Official plan list: https://www.joneps.gov.jo/ep/prpn/selectListPrcureAnnuPlanAL.do
+- Third-party indexes show several Mafraq Municipality tender records in 2026, but those are discovery-only and should be resolved against the official JONEPS notice before ingestion. Example JONEPS reference surfaced by discovery: 2026004911-01 for rainwater drainage/box and pipe culverts; aggregator records indicate deadline 26 Nov 2026, which is past as of 20 Dec 2026.
+- No independent Greater Mafraq Municipality tender portal was confirmed in this pass.
+
+### Tafileh Governorate / Greater Tafileh Municipality
+- No dedicated official Greater Tafileh Municipality tender list or verifiable municipality-specific JONEPS notice was confirmed in this search pass.
+- Do not infer absence of procurement from missing indexed results. Keep as “coverage gap / research pending”; check the municipality's official channels and query JONEPS by buyer name in a later pass.
+
+### Ministry of Local Administration (MOLA) cross-check
+- Official MOLA current-tenders page:
+  https://mola.gov.jo/AR/Modules/Tenders
+- The page has a four-page listing and includes an item titled “اختيار مدربين” with date range 02/06/2026–14/07/2027, alongside older 2025, 2024 and 2023 entries. This demonstrates that the page is a mixed ministry/project tender listing, not a consolidated feed of all municipalities.
+- Treat MOLA as an issuer/source for its own procurements and project-funded municipal support only; do not label its listing as complete municipal coverage.
+
+### Coverage and ingestion rules
+- Jerash, Ajloun and Mafraq have official procurement evidence through JONEPS (Ajloun's separate newspaper copy is only discovery evidence); Mafraq's 2026 annual plan is a plan, not a tender invitation.
+- Tafileh remains an explicit unverified coverage gap.
+- Never promote third-party aggregator deadlines/status to official data. Resolve against JONEPS detail and latest amendment/cancellation before display.
+- Keep annual procurement plans, tender invitations, amendments, bid-opening records and awards as separate record types.
+- No crawler, polling schedule, production source activation, merge, or deployment was performed.
