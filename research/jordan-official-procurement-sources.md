@@ -5226,3 +5226,28 @@ Scope: re-check of the two previously unresolved Government Tenders Department (
 - NEPCO current tender index: `https://nepco.com.jo/tenders.aspx` (84/2026 listed with close date 2027-01-13).
 - NEPCO 84/2026 PDF: `https://www.nepco.com.jo/store/DOCS/finance/Tender%2084-2026%20.pdf` (PDF pp. 9, 30, and 51 state 23 Dec 2026).
 - Conclusion: do not mark the 84/2026 discrepancy resolved until the formal addendum itself is retrieved and archived.
+
+
+## Jordan first-party follow-up: Yarmouk Water deadline and NEPCO 84 current issuer detail (20 December 2026)
+
+### Yarmouk Water — O-T-S-2026-179, Hakama Well 9
+- The company's current official Arabic tenders table lists last deposit date **21 Dec 2026**, document-sale end date **20 Dec 2026**, and a dedicated `ملاحق` (addenda) link for the notice.
+- The company's official English tenders-under-assignment table repeats the same deadline and has a separate addenda link. This is first-party evidence for the current listed deadline of 21 Dec, not merely an aggregator report.
+- The originally published tender PDF still states document sale ends 29 Nov and bid submission ends 30 Nov 2026. That PDF is the original version and does not itself establish the later date.
+- Current official table plus the visible addenda link strongly indicate a revised procurement schedule, but the actual linked addendum PDF has not yet been opened/compared in this pass. Store both values: original PDF deadline 30 Nov; current issuer-table deadline 21 Dec; addendum retrieval pending.
+- Official sources: `https://www.yw.com.jo/Tenders.aspx`; `https://www.yw.com.jo/en/Tenders.aspx/water.aspx`; original PDF `https://www.yw.com.jo/ImageUpload/O-T-S-2026-179%20%D9%85%D8%B9%D8%AF%D9%84%201%20%2810-11-2026%29.pdf`.
+
+### NEPCO — 84/2026, OHTL route modifications
+- NEPCO's current official English tender-detail page now explicitly states submission by **13 Jan 2027 at 14:00**, tender document fee JOD 1,080, and bank-guarantee security JOD 158,000; offers are to be physically submitted to the purchasing committee secretary at NEPCO's Zahran Street address.
+- NEPCO's current Arabic tender index and English index also list 13 Jan 2027. This confirms the issuer's currently published deadline as 13 Jan, rather than an aggregator-only claim.
+- The original 277-page PDF still states 23 Dec 2026 at 14:00 and authorizes extensions by amendment. The specific amendment attachment was not inspected/retrieved in this pass. Keep the record as: current issuer listing = 13 Jan; original tender PDF = 23 Dec; amendment document = pending. The deadline conflict is not fully document-resolved.
+- Official sources: `https://www.nepco.com.jo/tenders.aspx`; `https://www.nepco.com.jo/en/Tenders.aspx`; official detail page surfaced at `https://www.nepco.com.jo/en/TenderPage.aspx`; original PDF `https://nepco.com.jo/store/DOCS/finance/Tender%2084-2026%20.pdf`.
+
+### GTD 116/2026 and 127/2026 — caution
+- Fresh search results still show 21 Dec on TenderDaleel for both notices, while FreeTender continues to report 23 Dec for 116 and 30 Dec for 127 with an amended-notice label. This reinforces the need to retrieve the JONEPS amendments themselves.
+- No first-party amendment PDF was retrieved for either GTD notice in this pass. Keep their amended deadlines provisional and do not auto-mark them live based on secondary indexes alone.
+
+### System rules
+- Prefer the issuer's current structured table as the best available current-deadline evidence, but retain the original PDF value and a pending-addendum flag whenever the two disagree.
+- A visible addenda link must be captured as an attachment relation, not treated as proof of its contents until downloaded and parsed.
+- For each deadline, store `source_type`, `source_observed_at`, `document_version`, `deadline_value`, `timezone`, and `verification_status`.
