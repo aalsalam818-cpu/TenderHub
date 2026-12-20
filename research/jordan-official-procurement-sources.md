@@ -1095,3 +1095,37 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Distinguish notice PDFs, amendments, bid deadlines, opening minutes and awards. A PDF found by search does not prove current open status.
 - SMEHub is a discovery interface; JONEPS and the named procuring entity remain the authoritative record.
 - No economic/industrial adapter, production import, merge or Pages deployment was performed.
+
+
+## Municipalities and local authorities — JONEPS cross-check (2026-12-20)
+
+### JONEPS municipality buyer coverage
+- Central official invitation search: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- The captured official list shows 776 invitations over 78 pages and explicitly exposes buyer, tender number, title, type, publication date and submission deadline. This is a key discovery channel for municipalities that lack independent tender portals.
+- Municipal buyer examples visible in the captured official list:
+  - بلدية الباسلية — 2026005164-00, street paving/culverts, displayed deadline 17 Dec 2026 (past at 20 Dec checkpoint).
+  - بلدية رحاب الجديدة — 2026005156-00, multipurpose hall in Ain village, second invitation, displayed deadline 30 Dec 2026.
+  - بلدية حوشا — 2026005147-00, computer equipment, displayed deadline 15 Dec 2026 (past).
+  - بلدية الحسينية — 2026004623-00, road construction/maintenance, marked cancelled despite a displayed historical date. Never infer status from date alone.
+- The list includes procurement buyer field and a separate requesting entity field; store both independently.
+- Status: official JONEPS listing snapshot confirmed; every notice detail, amendment and current status must be rechecked before publication.
+
+### Ma'an, Jerash and Sahab — secondary discovery leads
+- Third-party listing identifies Ma'an Greater Municipality tender 2026005106-00, opening and paving streets, displayed deadline 23 Dec 2026; Jerash Greater Municipality tender 2026005149-00, drainage hot spots, displayed deadline 23 Dec 2026; Sahab Municipality tender 2026005103-00, lighting maintenance, displayed deadline 20 Dec 2026.
+- These are discovery leads only, not primary evidence. Resolve each exact reference on JONEPS and inspect its official notice and amendments before adding any tender record.
+- Third-party listings may misstate countdowns/time zones or translated titles. Preserve Arabic original from JONEPS; do not ingest machine translations as original text.
+
+### Greater Amman Municipality (GAM)
+- Official tender portal: https://www.gamtenders.gov.jo/internationaltenders.aspx
+- Official portal notice states documents shown online are for viewing only; bidders must obtain the formal version from GAM's Tendering Department, even when the displayed copy is free.
+- The portal currently lists the Smart Traffic Management and Monitoring / Smart Violation procurement (Tender No. 1/1/2027). Search snapshots and newspaper notices show inconsistent dates across copies: portal table displays 7 Dec 2026 as tender date and a separate date field; a newspaper notice dated 2 Dec gives 7 Dec 2026 as an RFP/document-related deadline, while a later 3 Dec publication gives 1 Feb 2027 as proposal submission deadline. Do not normalize this conflict or publish an open/closing status until the latest official portal notice and amendments are checked.
+- Classification: GAM is a direct public municipal procurer with its own portal and official tendering department. Preserve official notice version and amendments, and mark displayed web copies as view-only.
+- Status: official portal and notice existence confirmed; exact deadline conflict unresolved; automated retrieval not tested.
+
+### Municipal feed design and safeguards
+- Use JONEPS as the common discovery layer for municipalities with no independently verified public feed.
+- Add a municipality-specific source only after verifying an official page and stable notice detail URLs.
+- Maintain separate authority identities: Greater Amman Municipality, Greater Irbid Municipality, Greater Zarqa Municipality, Greater Ma'an Municipality, Jerash Greater Municipality, Sahab Municipality, and each smaller municipality as distinct buyers where JONEPS names them.
+- Keep municipal notices, public works directorate notices, municipal auctions/sales/leasing, and municipal procurement plans as separate event classes.
+- Do not assume every municipality has a public tender page or that all municipality procurement is published on a municipality website.
+- No municipal adapter, production import, merge or Pages deployment was performed in this pass.
