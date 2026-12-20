@@ -1226,3 +1226,41 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Preserve original Arabic titles and exact official deadlines; do not rely on machine-translated third-party listings.
 - For SSC, distinguish contracting authority, beneficiary, publisher website and electronic procurement platform.
 - No funds/cooperative/social-security adapter, production import, merge or Pages deployment was performed in this pass. Findings remain research-only pending parser, access and reuse review.
+
+
+## Regulators and standards authorities — verification pass (2026-12-20)
+
+### Jordan Standards and Metrology Organization (JSMO)
+- Official current-tenders page: https://www.jsmo.gov.jo/AR/Modules/tenders
+- Official expired-tenders archive: https://jsmo.gov.jo/Ar/Modules/ArchivedTenders
+- Official organizational-unit page explicitly identifies a Tenders and Procurement Section responsible for purchasing materials/services, tender follow-up, guarantees and annual procurement plans: https://www.jsmo.gov.jo/AR/ListDetails/الوحدات_التنظيمية/1204/10
+- The current page currently renders a loading/empty placeholder in the indexed snapshot, so no current live invitation was verified from that page. The archive shows tender 1/2026 for desktop computers with dates 7–21 October 2026; JSMO announcements show preliminary referral dated 1 November 2026. Treat as a completed lifecycle, not an open tender.
+- Classification: independent public standards institution and direct buyer for its own procurement.
+- Status: official current page, archive, procurement unit and lifecycle notice confirmed; live list payload, detail attachments, pagination, automation and reuse permission not tested.
+
+### Energy and Minerals Regulatory Commission (EMRC)
+- Official current-tenders page: https://emrc.gov.jo/Ar/Modules/Tenders
+- The official page exposes a 6 July 2026 re-invitation to sell damaged materials, supplies and various batteries (1/2026). This is a sale/disposal event, not a procurement opportunity.
+- Official profile describes EMRC as a government authority with legal personality and financial/administrative independence: https://www.emrc.gov.jo/AR/Pages/نبذة_عن_الهيئة
+- Classification: independent regulator and direct buyer for its own purchases; classify sales/disposals separately.
+- Status: official tender page and a dated notice confirmed, but no current procurement invitation verified in this snapshot. The listing has a loading placeholder and may be dynamically populated. Detail documents, automation and reuse permission not tested.
+
+### Jordan Securities Commission (JSC)
+- Official tender announcement: https://www.jsc.gov.jo/News/ar/12748
+- Tender 9/2026 for purchase and supply of computers was published 3 November 2026. The notice stated document-purchase deadline 9 November 2026 and bid-submission deadline 29 November 2026 at noon; documents cost JOD 50 and bid guarantee was 3% of the total offer.
+- This notice is expired as of 20 December 2026. The announcement demonstrates a direct JSC procurement channel through its official news/announcement system, but does not prove a dedicated recurring tender-list/feed.
+- Classification: financial-market regulator and direct buyer for its own procurement.
+- Status: one official detailed historic tender verified; no recurring tender feed, pagination, machine-readable interface or reuse permission confirmed.
+
+### Telecommunications Regulatory Commission (TRC)
+- Official authority profile: https://www.trc.gov.jo/AR/Pages/نبذة_عن_الهيئة identifies TRC as an independent government regulator of telecommunications, IT and postal sectors.
+- Official homepage/current-licensee directories are institutional/regulatory content; this pass did not verify a public recurring tender list or a current TRC procurement notice.
+- Classification: independent regulator and potential direct buyer, but not yet a verified tender source.
+- Status: institutional identity confirmed; no standalone current public tender feed established. Use JONEPS buyer search and official announcements as discovery routes; do not enable a TRC-specific adapter without a tender notice/list and stable detail URLs.
+
+### Regulator-source handling rules
+- Do not classify regulatory licences, consultation papers, enforcement notices, market reports or licensee directories as procurement opportunities.
+- JSMO archive and JSC notice demonstrate direct procurement announcements, but their old deadlines must remain closed/archived.
+- EMRC's documented 2026/07/06 notice is an asset sale, not a buyer-side tender.
+- A regulator with procurement authority is only a candidate buyer until an actual procurement invitation or stable official listing is found.
+- No regulator adapter, production import, merge or Pages deployment was performed in this pass. All findings remain research-only pending dynamic-page inspection, parser tests, access and reuse review.
