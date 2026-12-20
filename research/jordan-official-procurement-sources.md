@@ -3627,3 +3627,32 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 ### Central procurement source boundaries
 - GPD official homepage explicitly says its displayed bids are previous/archived and current bid information is on JONEPS: https://www.gpd.gov.jo/Default/EN/
 - JONEPS remains the central current invitation source; preserve its separate invitation, prequalification, EOI, and annual-plan families rather than collapsing them into one undifferentiated tender stream.
+
+
+## Jordan electricity distribution, NEPCO refresh and procurement platform boundaries — 20 December 2026
+
+### Irbid District Electricity Company (IDECO)
+- Official tenders page: https://www.ideco.com.jo/ideconewsite/Tenders
+- The official listing exposes 10 available tenders in the snapshot and document-download links. Examples include 104/2026 and 105/2026 closing 13 Jan 2027, call-off contracts 94/2026 and 90/2026 closing 30 Dec 2026, and 103/2026 closing 6 Jan 2027.
+- The page states publication dates are unspecified for these entries and bidder participation requires purchasing documents, guarantees, and physical submission requirements. Preserve publication_date as unknown; capture deadline and document link separately. Verify current details/attachments before declaring open.
+- Source suitability: first-party listing verified; adapter candidate after pagination, details/downloads, and refresh tests. No production activation.
+
+### Electricity Distribution Company (EDCO)
+- A third-party company profile confirms EDCO is a Jordan electricity distribution utility and describes its operating area, but it is not a tender notice source: https://www.kec.jo/electricity-distribution-company-edco
+- EDCO's alleged official bids route surfaced as https://edco.jo/BidsPages/BidsAndTenders, but current list content was not independently verified in this pass. Keep it as a pending verification lead, not an active source.
+
+### National Electric Power Company (NEPCO) — refreshed direct/JONEPS cross-listing
+- Official direct tender list: https://www.nepco.com.jo/Tenders.aspx
+- Snapshot checked 20 Dec 2026 includes 83/2026 (filters; closing 28 Dec 2026; JONEPS 2026005108), 82/2026 (power converters; closing 31 Jan 2027; JONEPS 2026005180), and 60/2026 (Marka New and Abu Nuseir 132/33 kV substations; closing 1 Feb 2027). Other current entries include 88/2026 (safety materials; JONEPS 2026005116; closing 28 Dec 2026) and 84/2026 (transmission-line modifications at phosphate railway crossings; closing 13 Jan 2027).
+- A second result page also showed 72/2026 with closing date 20 Dec 2026 and 87/2026 with closing date 20 Dec 2026; treat deadlines as day-sensitive and recheck live page before presenting availability.
+- Dedup rule: where NEPCO direct notice explicitly gives JONEPS number, retain one procurement record with both official source URLs and exact NEPCO/JONEPS identifiers. Preserve direct-page and central-platform details as provenance, not duplicate opportunities.
+
+### Jordan Ministry of Water and Irrigation — pagination and stale-current safeguards
+- Official page: https://mwi.gov.jo/AR/Modules/tenders
+- The page labels itself currently offered and links separately to ended tenders; the snapshot shows 40 pages and includes older notices dated Sep/Oct 2026 alongside preliminary referral notices. A “current” section label is not sufficient to mark every row open.
+- Adapter must classify invitation vs preliminary referral, inspect detail/amendment/deadline, paginate all 40 pages, and mark expired records from deadlines unless an official extension/cancellation changes lifecycle. No production activation.
+
+### JONEPS central current feed and SMEHub boundary
+- JONEPS homepage snapshot shows notices dated 7 Dec 2026, including works, supplies and services, supporting continued use as the central current public procurement feed: https://www.joneps.gov.jo/
+- Petra's 15 Dec 2026 report describes SMEHub as a JEDCO-led platform for SME classification, support, financing and connection to government-contract opportunities; it is a business-support/supplier-access platform, not itself a verified tender notice feed: https://petra.gov.jo/webftp/index.php/en/news/jedco-launches-smehub-to-expand-business-access-to-government-contracts
+- Third-party directory counts for SSC, EDCO, JEPCO, Miyahuna and other portals are not primary evidence and must not be imported as verified live-source counts. Confirm each claimed portal on the issuer's own domain before adding an adapter.
