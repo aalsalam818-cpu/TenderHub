@@ -7203,3 +7203,46 @@ A third-party water-sector tracker refreshed 19 December 2026 lists the followin
 - Treat the signed/official tender invitation and amendments as controlling for purchase windows, eligibility, bid securities, submission method, technical scope and revised deadlines.
 - Record cancellation status explicitly; never leave cancelled tenders in the open feed.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — Central road tenders: deadline-conflict and original-document review
+
+### Central Tender 115/2026 — Irbid Ring Road, Phase 1, Part 3
+- Official Government Tenders Department invitation PDF identifies JONEPS reference 2026004880-00.
+- Scope: construction of Irbid Ring Road from station 14+000 to 19+200, including earthworks, pavement layers, lighting and hydrological protection.
+- Eligible bidders: Jordanian road contractors classified Grade 1 in construction and maintenance of roads.
+- Non-refundable document fee: JOD 1,140.
+- Document-purchase payment cutoff: 30 November 2026 at 23:59; site visit 1 December 2026; clarification cutoff 2 December 2026 at 15:30.
+- Status: closed for new document purchase by 20 December; original invitation inspected.
+- Official PDF: https://www.joneps.gov.jo/um/attachment/5207c301-62d5-4b9b-ae97-a7015c8a961c/download
+
+### Central Tender 116/2026 — Central Region asphalt maintenance
+- JONEPS reference: 2026004886-00.
+- Scope in published notice: asphalt maintenance on roads in Central Region, including Al-Areen–Al-Muhammadiyah connection, water-structure protection, rainwater drainage and road-safety works.
+- A third-party mirror reports two amendments and a revised bid deadline of 23 December 2026 at 12:00 Amman time, with bid opening at 13:00; it also exposes an earlier original deadline of 21 December 2026 at 12:00.
+- The official invitation/corrigendum establishing the revised date was not retrieved in this pass. Therefore record both dates and flag the 23 December date as secondary-reported amendment pending primary confirmation; do not overwrite the original date.
+- Secondary detail: https://freetender.net/tender/1162026-jo-2026004886-00
+
+### Central Tender 127/2026 — South Region asphalt maintenance
+- JONEPS reference: 2026004955-00.
+- Scope: asphalt maintenance in the South Region, water-structure protection, rainwater drainage and road-safety works.
+- Third-party mirror reports two amendments and a revised bid deadline of 30 December 2026 at 12:00 Amman time, opening 13:00; it exposes an earlier original deadline of 21 December 2026 at 12:00.
+- Official signed corrigendum was not retrieved in this pass. Preserve original and reported revised values separately; revised date remains unconfirmed at primary-document level.
+- Secondary detail: https://freetender.net/tender/tender-jo-2026004955-00
+
+### Other central-road references requiring primary retrieval
+- 117/2026 — JONEPS 2026004853-00; secondary mirror reports revised bid deadline 28 December 2026 at 12:00 for North Region road/asphalt maintenance.
+- 118/2026 — secondary indexes report deadline 23 December 2026 for rehabilitation/maintenance of asphalt mixtures on Azraq–Jafr–Ma'an road; original notice/corrigendum not inspected.
+- 120/2026 — JONEPS 2026004859-00; secondary index reports deadline 27 December 2026 for Desert Road maintenance from Al-Ittihad area toward Wadi Al-Yutum customs and sections/back roads; official detail and amendments not inspected.
+- 121/2026 — JONEPS 2026004883-00; secondary index lists completion of part of the Tayyiba/Aghwar road; exact deadline and original notice not verified.
+- Keep these as leads until each official invitation and amendment is retrieved.
+
+### JONEPS list snapshot — current visible sample
+- Official JONEPS first-page snapshot includes 2026005156-00 (New Rehab Municipality multipurpose hall, deadline 30 December), 2026005084-00 (Ministry of Health dental centre, 22 December), 2026005120-00 (University of Jordan Hospital medical equipment, 4 January 2027), and 2026005146-00 (Prince Hamzah Hospital cardiac supplies, 3 January 2027).
+- The same page includes already expired entries and a cancelled tender, confirming that status/deadline must be evaluated per record.
+- Official list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+
+### Research integrity
+- Official invitation PDF inspected for Tender 115/2026 and Tender 123/2026; the latter was documented in the previous section.
+- For Tenders 116/2026 and 127/2026, the reported extensions remain secondary-only until official corrigenda are obtained.
+- No source activated, integrated, merged or deployed. Research documentation only.
