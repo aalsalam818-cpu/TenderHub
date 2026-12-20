@@ -312,3 +312,15 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - GitHub Actions lookup for this commit/event returned no workflow run. Therefore the runner test has **not** been confirmed and no HTTP/parser result from GitHub Actions is available yet.
 - Web-indexed official Arabic listing currently shows 40 pages and mixed notice types, while the English mirror says there are no current tenders. This is an index snapshot, not a runner test; page count and live status must be read from the actual page at execution time.
 - Source state: official listing confirmed; read-only probe committed on research branch; automated execution pending; production import disabled.
+
+
+### Government Tenders Department (GTD) — source review and runner probe prepared (2026-12-20)
+
+- Official domain: https://www.gtd.gov.jo/
+- Official tender announcements are published as PDF documents under the GTD domain; an official PDF result includes a 2026/93 central tender announcement and directs bidders to obtain documents through GTD or JONEPS.
+- Added `scripts/probe_gtd.py` and `.github/workflows/probe-gtd.yml` on this research branch. The probe is read-only: it requests the candidate official tender module page, checks domain/department identity, and lists PDF/tender-related links; it does not download documents, import records, or publish.
+- Corrected the PDF URL matcher after reviewing the saved script.
+- The page URL used for the runner probe is `https://www.gtd.gov.jo/AR/Modules/Tenders`; its exact live response remains to be verified by GitHub Actions.
+- Important distinction: the Government Procurement Department (GPD) English page says its bids information is previous/archived and points users to JONEPS for current bids. Do not mix GPD archive entries with current GTD notices.
+- Latest GTD probe workflow commit: `400390cc856d5c04da3fb50a283f2711887eb83c2a80e34e437b5d0fee7c7bb1`. GitHub Actions lookup returned no run, so runner connectivity and parsing remain unverified.
+- Source state: official GTD PDF evidence confirmed; candidate listing page and read-only probe prepared; no production import, merge, or deployment.
