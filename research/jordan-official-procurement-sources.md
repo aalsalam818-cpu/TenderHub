@@ -1640,3 +1640,46 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - For listings with past close dates still shown in “Active Tenders”, calculate lifecycle from deadline plus official extension/cancellation/award evidence; flag discrepancies for review.
 - Do not rely on tender aggregators as primary sources. They may identify leads but every notice must be confirmed on the issuer's own portal or original signed solicitation.
 - No adapter, schedule, production import, merge or deployment was performed. Research-only; automated retrieval, attachment integrity, revision monitoring and reuse permissions remain pending.
+
+
+## Industrial estates, Aqaba ports and logistics — verification pass (2026-12-20)
+
+### Aqaba Development Corporation (ADC) — port and logistics procurement
+- Official procurement portal: https://www.adc.jo/procurement-tenders?lang=en . The portal provides 53 result records in the current indexed snapshot, with reference, publication date, deadline, category, detail page and attachments. It mixes invitations, pre-announcements, amendments, bid-result announcements and other procurement lifecycle records; do not treat every row as a live bid.
+- Actual notice 100/A/2026: access road works leading to the new Aqaba Port for Marine Services; published 22 Nov 2026, submission deadline 21 Dec 2026 at noon Jordan local time. The notice includes GTD contractor classification and tender security. Detail: https://www.adc.jo/procurement-tenders/tender-no-100a2026 .
+- Tender 90/A/2026 marine works for new oil terminal had deadline 16 Dec 2026 and is closed as of this verification date, despite portal status text “Open for Bidding”; detail: https://adc.jo/procurement-tenders/tender-no-90a2026 .
+- EPC pre-announcement for the new oil terminal (27 Sep 2026) is explicitly a pre-announcement anticipating formal RFP release, not the RFP itself: https://www.adc.jo/procurement-tenders/announcement-epc-tender-new-oil-terminal .
+- Official ADC news in late 2026 confirms an EPC tender has been issued for marine civil works and a specialized EOT operator tender is expected to follow. News is contextual corroboration; create tender records only from formal solicitation notices.
+- Classification: official portal and actual notices confirmed; lifecycle labels can be stale and must be recomputed from deadlines, addenda and award/cancellation notices. Automation, attachment validation and reuse permissions remain untested.
+
+### Aqaba Special Economic Zone Authority (ASEZA)
+- Official notice PDF for supplies tender 136/2026: supply of various vehicles. Issued 18 Nov 2026; bid submission deadline 22 Dec 2026 at 12:00 noon; sale of tender documents ends 21 Dec 2026. Official PDF: https://www.aseza.jo/EBV4.0/Root_Storage/AR/EB_Tenders/العطاءات/2026/136/اعلان_دعوة_العطاء_لوازم_رقم_136-2026.pdf .
+- ASEZA is the issuing authority for this tender, distinct from ADC. Keep the two buyer entities separate even when projects are in Aqaba and ADC operates port infrastructure.
+- Classification: official original notice PDF and deadline verified; listing/feed automation and amendments still need checking.
+
+### Aqaba Company for Ports Operation and Management (ACPOM)
+- Official company page: https://www.acpom.com.jo/Default/En ; official About Us: https://www.acpom.com.jo/EN/Pages/About_Us .
+- Official page includes a “Tenders” navigation link, but this pass did not verify the destination listing or a current notice. The About Us page says ACPOM manages, operates and maintains port assets and was converted in 2017 into a limited-liability company wholly owned by the government. ADC describes it as state-backed and as operating assets owned by ADC.
+- Classification: buyer/operator identity and government ownership context verified; a working first-party tender feed and current notices remain unverified. Do not assume ADC notices are ACPOM tenders.
+
+### Jordan Industrial Ports Company (JIPC)
+- Official homepage: https://www.jipc-jo.com/ identifies JIPC as an Aqaba-based industrial port company focused on fertilizer commerce, vessel services, cargo handling, storage and port maintenance.
+- This pass did not locate a working official tender listing or verify an actual 2026 JIPC tender invitation. Do not treat its corporate services or homepage as a tender source.
+- Classification: company and port-operator identity confirmed; tender feed/current notice pending.
+
+### Aqaba Container Terminal (ACT)
+- Official operator/terminal information is available through https://www.apmterminals.com/aqaba and terminal documents hosted on APM Terminals' domain. A 2025 newspaper-hosted notice shows ACT issued a 2025 tender and provides Procurement/Supply Chain contact, but no first-party ACT 2026 tender notice or public tender-list page was verified in this pass.
+- Treat the newspaper PDF as historical discovery evidence only; do not register it as a first-party source. Verify any future notice against ACT/terminal procurement channels and original solicitation.
+- Classification: terminal identity and historical tender activity confirmed; current first-party listing and 2026 opportunities not verified.
+
+### Industrial estates / other logistics channels
+- ADC's official transport and logistics page describes port and logistics infrastructure, operating concessions and partners including APM Terminals, AD Ports Group, JPMC, Jordan Industrial Ports Company and NEPCO. This is an ecosystem map, not proof that each partner has a public tender feed.
+- No current first-party tender listing for Jordan Industrial Estates Company (JIEC) was verified in this pass. Keep it pending rather than deriving procurement activity from industrial-estate operations.
+- No adapter should be inferred for AD Ports Group, APM Terminals or concession operators from ADC's own tender portal; each legal entity needs its own issuer/source verification.
+
+### Port and logistics integration rules
+- Keep ADC, ASEZA, ACPOM, JIPC, ACT, JIEC and concession operators as distinct legal buyers/publishers. Do not merge all Aqaba notices into one buyer.
+- Preserve formal notice type: pre-announcement, RFQ/EOI, RFP/ITB, addendum, deadline extension, bid-result announcement, award, cancellation, concession/BOOT/EOT opportunity.
+- “Open for Bidding” is not authoritative where the deadline has passed. Calculate status from the latest official deadline and verified lifecycle events; raise a review flag on conflict.
+- Distinguish port construction procurement from long-term concession/investment opportunities and from routine port service tariffs/procedures.
+- No adapter, schedule, production import, merge or deployment was performed. Research-only; automated retrieval, attachment integrity, revision monitoring and reuse permissions remain pending.
