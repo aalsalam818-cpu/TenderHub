@@ -1341,3 +1341,30 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - For CARC, use JONEPS as the canonical current status when the Commission itself directs bidders there.
 - A dedicated navigation item or a PDF mentioning a procurement department is not enough to mark a source as a functioning current tender feed.
 - No production source was enabled, no adapter was written, and no merge/deployment was performed. This section is research-only pending detail-level, pagination, attachment, automation and terms/reuse checks.
+
+
+## SME access platforms and international organizations in Jordan — source classification (2026-12-20)
+
+### Jordan Enterprise Development Corporation (JEDCO) and SMEHub
+- Petra's official news report dated 15 December 2026 confirms launch of SMEHub by JEDCO in partnership with the Ministry of Industry, Trade and Supply, with Government Procurement Department and Government Tenders Department cooperation: https://petra.gov.jo/ourwebftp/index.php/en/news/jedco-launches-smehub-to-expand-business-access-to-government-contracts
+- SMEHub is described as a digital platform for SME classification, business support, financing and access to government-contract opportunities; the report does not establish that it publishes a public tender notice feed.
+- Classification: procurement-market access/support platform, not a tender source unless a dedicated public opportunity listing and its records are independently verified. Do not create a tender scraper for SMEHub based solely on the launch announcement.
+
+### UNICEF Jordan — international organization opportunities (separate collection)
+- Official UNICEF Jordan supply and procurement page: https://www.unicef.org/jordan/supply-and-procurement
+- The official page currently lists multiple 2026 requests for proposals, including local transportation services (LRPS 2026-9204949), courier services (LRPS 2026-9204701), office furniture (2026-9204092), WASH programme evaluation (2026-9203926), and other services.
+- These are UNICEF procurement opportunities in Jordan, not Jordanian government tenders. Keep a separate source-owner category (UN agency/international organization) and separate buyer IDs, eligibility, currency, deadlines, document links and submission routes.
+- Before presenting any listed opportunity as open, inspect the individual notice for closing date, amendments and cancellation. The page-level list alone is not enough to establish current status.
+- This is a useful expansion beyond government procurement, but it should be an optional “international organizations” collection, not merged into the national government-tender total.
+
+### Current official source cross-check — central channels
+- JONEPS public home snapshot dated 7 December 2026 shows recent tender titles and a range of buyer agencies; its tender-list pages expose tender reference, buyer, type, publication date and submission deadline. This reinforces JONEPS as the central discovery source, but a list snapshot is not a complete national buyer directory.
+- Government Tenders Department official page currently lists central bids including 80/2026, 69/2026, 74/2026 and 94/2026; the dedicated “Tenders Under Offering” page exposes fields for tender number, title, issue date, submission date, documents, attachments, addenda and announcement. These are two related but distinct central-government source interfaces.
+- Government Procurement Department explicitly states that its website's tender information is previous/archived and directs users to JONEPS for current tenders. Preserve its medicines/supplies archive, opening minutes, live broadcasts, referrals and annual purchase plans as lifecycle/history datasets, not as the current live invitation feed.
+- Reference pages: https://www.joneps.gov.jo/ ; https://gtd.gov.jo/Default/Ar/ ; https://gtd.gov.jo/AR/Modules/TendersUnderOffering ; https://www.gpd.gov.jo/default/ar
+
+### Classification rules
+- Keep Jordan government buyers, municipalities/public authorities, state-owned companies, UN agencies and other international organizations as distinct source-owner classes.
+- A business-support portal, supplier-registration page, procurement plan or contract-access service is not automatically a tender listing.
+- Count a tender only after verifying a specific notice and its buyer/issuer, notice type, deadline, source URL and current lifecycle status.
+- No production adapter, automated schedule, merge or deployment was performed in this pass. All additions are research/classification only; automation and reuse permissions remain untested.
