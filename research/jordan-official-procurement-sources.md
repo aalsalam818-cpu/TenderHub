@@ -5378,3 +5378,51 @@ The same 19 Dec sector index lists:
 - Mark third-party sector-index dates as `secondary_discovery`; only the issuer's current notice/addendum can promote deadline verification.
 - Preserve exact Arabic source title and link, plus translated title as a separate field.
 - Never infer a bid bond, value, eligibility, or technical scope from an aggregator summary; require the official notice/BOQ.
+
+
+## Jordan JONEPS indexed live-snapshot and NEPCO deadline-day recheck (20 December 2026 evening)
+
+### JONEPS official invitation list — indexed first-party snapshot now surfaced
+- The official JONEPS invitation list URL is now indexed with a rendered table snapshot (the direct open tool still returns an internal retrieval error, so this is indexed first-party content rather than a fully navigable page session).
+- The result snapshot includes:
+  - `2026004658-01`, Civil Aviation Regulatory Commission, airport control-tower roof maintenance/insulation; published 9 Dec 2026; deadline 13 Dec 2026 (expired by 20 Dec snapshot).
+  - `2026005164-00`, Al-Basiliya Municipality street paving/asphalt/culverts; published 9 Dec; deadline 17 Dec (expired).
+  - `2026004572-02`, Government Procurement Department, Oracle database technical support renewal; published 9 Dec; deadline 23 Dec 2026 (upcoming).
+  - Ministry of Health medicine notices `2026005155-00`, `2026005056-02`, `2026005059-02`, `2026005070-02`, each displayed with deadline 14 Dec 2026 (past by snapshot; do not present as open).
+- The JONEPS list page exposes lifecycle controls/labels for clarification, submission, open, preliminary award, and final award. Treat these as workflow states, not separate tender opportunities.
+- Source: official JONEPS invitation list `https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?currentPageNo=1&recordCountPerPage=50`; indexed snapshot ref `turn716328search0`. Direct page open attempt returned an internal retrieval error; do not interpret that as portal outage.
+
+### NEPCO — exact official index recheck
+- The official NEPCO index confirms 88/2026 safety materials closes 28 Dec 2026 (JONEPS 2026005116, document fee JOD 50).
+- 87/2026 computer consumables/toners closes 20 Dec 2026 (JOD 25); the page says offers are submitted electronically through JONEPS and bid guarantees physically delivered to NEPCO. As of the evening snapshot, this is deadline-day; no closing hour or extension was established by the index snippet, so do not mark closed solely from date.
+- 86/2026 transformer-oil testing devices closes 31 Jan 2027 (JOD 50); electronic JONEPS offer with original guarantee delivered at NEPCO.
+- 84/2026 remains listed at 13 Jan 2027 (JOD 1,080), while the original 277-page tender PDF says 23 Dec 2026 at 14:00. Conflict remains pending formal addendum.
+- 83/2026 central HVAC filters closes 28 Dec (JONEPS 2026005108, JOD 25).
+- 82/2026 power conversion devices closes 31 Jan 2027 (JONEPS 2026005180, JOD 125).
+- 72/2026 132kV busbar disconnectors at Ishtafina closes 20 Dec 2026 (JOD 125); deadline-day, exact hour/extension not confirmed in index.
+- 60/2026 new Marka/Abu Nseir substations closes 1 Feb 2027 (JOD 5,000).
+- Sources: NEPCO official index `https://nepco.com.jo/tenders.aspx` and `https://www.nepco.com.jo/en/Tenders.aspx`; snapshot refs `turn487726view2`, `turn716328search1`, `turn716328search2`, `turn716328search6`.
+
+### NEPCO detail-page retrieval caution
+- Clicking the index's “Details” link for 84/2026 produced an archived/generic historical page in the rendered extraction, not the expected current 84/2026 detail body. Do not cite that generic page as current 84/2026 tender details.
+- The current index row is reliable evidence of the issuer's currently displayed close date; the original PDF remains evidence of its original deadline. The formal extension attachment remains uninspected.
+
+### Yarmouk Water — next-day closing
+- The official Yarmouk Water table currently lists `O-T-S-2026-179` (Hakama Well 9 maintenance/treatment) with final submission date **21 Dec 2026**, document sale ending 20 Dec, and separate “Addenda” link.
+- The official table also lists `C-T-W-2026-092` (replacement of three pumps and rehabilitation of Hofa pumping station) with final submission date **28 Dec 2026**; document-sale end date 21 Dec 2026; price JOD 125.
+- The current official table is first-party evidence of issuer-displayed dates. The addenda files themselves were not extracted in this pass.
+- Source: `https://yw.com.jo/Tenders.aspx`; indexed first-party snapshot ref `turn716328search4`. Direct open attempt failed in the retrieval tool; not evidence of issuer outage.
+
+### GTD regional asphalt tenders — secondary discovery only
+- FreeTender detail pages report 116/2026 (`2026004886-00`) amended to 23 Dec 2026 12:00 Amman, bid opening 13:00, two amendments; and 127/2026 (`2026004955-00`) amended to 30 Dec 2026 12:00 Amman, bid opening 13:00, two amendments.
+- The same pages preserve conflicting original text in parts of the extracted record. These are detailed secondary-source records, not first-party addendum PDFs. Keep both revised dates as provisional until exact JONEPS amendments are retrieved.
+- Sources: `https://freetender.net/tender/1162026-jo-2026004886-00` and `https://freetender.net/tender/tender-jo-2026004955-00`; refs `turn120176view0`, `turn120176view1`.
+
+### New GTD leads
+- FreeTender lists GTD 117/2026 North Region asphalt rehabilitation/maintenance closing 28 Dec 2026, and Desert Highway maintenance from Al-Ittihad area to Wadi Al-Yutum customs and scattered sections closing 27 Dec 2026. These remain secondary discovery leads until matched to exact JONEPS invitation and documents.
+- Source: FreeTender 116/2026 detail page “More from this buyer” section, ref `turn120176view0`.
+
+### Data handling
+- Distinguish “issuer index displayed date” from “deadline confirmed by signed addendum”.
+- For deadline-day tenders with no displayed hour, status must be “deadline date today — exact cutoff/extension needs recheck”, not automatically open or closed.
+- For JONEPS indexed results, preserve the retrieval method (indexed snapshot) and avoid claiming full pagination or all 50 rows were parsed from this one snapshot.
