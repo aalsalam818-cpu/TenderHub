@@ -3073,3 +3073,35 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - A portal badge such as “Open for Bidding” must not override a passed deadline or contradictory latest evidence. On conflict, flag for review and preserve both source status and derived lifecycle status.
 - Third-party tender aggregators are discovery leads only and are not authoritative sources for production ingestion.
 - Research only: no source was activated in production, no code deployment or branch merge was performed.
+
+
+## Jordan procurement platform and SME access refresh — 20 December 2026
+
+### JONEPS — current central invitation list recheck
+- Official invitation search: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- The public search exposes fields for tender reference, title, purchasing entity, tender type, publication date, bid-submission deadline, lifecycle stage, funding source and procurement method. It also exposes buyer and requesting-entity fields separately; preserve both.
+- Snapshot returned 776 results across 78 pages. Treat this as a dated page snapshot, not a stable API, complete national count, or guarantee of all public procurement outside JONEPS.
+- Example records on the captured page include New Rihab Municipality tender 2026005156-00, reference 13/2026, deadline 30 Dec 2026; Jordan University tender 2026005120-00, medical equipment for the Anesthesia and Recovery Department, deadline 4 Jan 2027; and Government Procurement Department tender 2026005146-00 for cardiac/electrophysiology supplies for Prince Hamzah Hospital, deadline 3 Jan 2027. These examples are time-sensitive and must be rechecked against the live notice and any amendments before display.
+- The page also shows cancelled records and stages such as inquiry, submission, preliminary award and final award. Store lifecycle transitions rather than flattening every record into “open”.
+
+### Greater Amman Municipality — newly observed 2027-numbered notices
+- Official local and international tender portal: https://www.gamtenders.gov.jo/
+- The captured portal lists local tender 2/1/2027 for central surveillance-camera infrastructure and international tender 1/1/2027 for smart cameras / traffic management. The index provides tender identifiers and publication dates but the captured snippet does not establish bid-submission deadlines; do not infer that they are still open without opening the full official notice.
+- The portal explicitly warns that posted documents are for viewing and bidders must obtain the official tender copy from the Tender Directorate, even when the online copy is free. Preserve this participation caveat on the source record.
+
+### Jordan Enterprise Development Corporation (JEDCO) / SMEHub — procurement opportunity discovery, not a tender issuer
+- JEDCO official announcement: https://jedco.gov.jo/En/NewsDetails/JEDCO_launches_the_National_Portal_for_SMEs_in_Jordan
+- SMEHub official platform: https://www.smehub.jo/
+- Petra news agency reported on 15 Dec 2026 that SMEHub was launched by JEDCO in partnership with the Ministry of Industry, Trade and Supply, with cooperation from the Government Procurement Department and Government Tenders Department. It is intended to improve SME access to government contracts, support services, financing and business-development opportunities.
+- Classification: SMEHub is a business-support / opportunity-discovery and access platform, not itself a primary tender notice feed. Do not ingest its service listings or SME support programmes as procurement invitations. Use it as contextual information and a possible bidder-support link; retain JONEPS, GTD and the actual buying entity as the authoritative tender sources.
+- The JEDCO announcement describes SME support services, provider information and account-based matching. The 15 Dec 2026 Petra report adds public-procurement access and coordination context. Verify any specific procurement notice at the issuing buyer's official portal.
+
+### Third-party source directory — leads only
+- A third-party directory claims to monitor many Jordanian procurement portals and displays indexed-notice counts by portal. These counts are not official government statistics and are not adopted as project coverage metrics.
+- Use directories only to discover candidate official domains. Verify each candidate directly at the government entity, public corporation, utility or recognized procurement platform before adding it to the authoritative source inventory.
+
+### Ingestion policy reaffirmed
+- JONEPS is a central source for its covered public procurement, but it is not proof that every public corporation, utility, donor-funded procurement or independent authority publishes all notices there.
+- Keep source type explicit: primary tender portal, official issuer announcement, archive/results portal, bidder-support platform, or third-party discovery directory.
+- Never convert a portal's index date into a submission deadline. Extract deadline only from the official notice/detail page or its latest official amendment.
+- No source was activated in production; this update is research documentation only.
