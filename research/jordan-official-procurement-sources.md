@@ -4786,3 +4786,65 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Add fields: original_deadline, original_timezone, normalized_deadline_utc, displayed_local_deadline, amendment_id/version, deadline_conflict, access_registration_level, submission_portal, submission_method, geographic_scope_text, beneficiary_countries, and source_verification_level.
 - A Jordan beneficiary tag is not necessarily an exclusive Jordan delivery footprint: retain the notice's stated geographic scope text, especially for UNRWA multi-field or regional solicitations.
 - Use official UNGM notice IDs as stable identifiers; link issuer-specific portal exercises (In-Tend, Quantum, UNOPS eSourcing) as child submission records rather than creating duplicate tenders.
+
+
+## JONEPS live-list snapshot, GPD source routing, MWI page limitations, and World Bank notice verification (20 December 2026)
+
+### JONEPS central invitation list — direct first-party snapshot
+- Official live invitation search: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- A crawl of the official JONEPS list (snapshot observed 20 December 2026) showed 776 results over 78 pages. This count is volatile and must never be hardcoded as a permanent total.
+- Search form exposes tender number/name, local/international type, subtype, funding source, sections, status, fiscal year, procedure method, purchasing/requesting entity, submission-deadline range, publication-date range, classification and tender stage. This is useful for building a structured discovery adapter, but the form does not by itself prove an open/closed status.
+- Visible first-page examples (all showed publication date 9 December 2026; retain Arabic title and exact reference):
+  - 2026005156-00 — New Rehab Municipality, works: “13/2026 تنفيذ قاعة متعددة الاغراض بلدة عين / بلدية رحاب / للمرة الثانية”; deadline 30 December 2026. This is a second-call works invitation; preserve “second time” in title/event lineage.
+  - 2026005084-00 — Ministry of Health, works: dental specialist centre at Al-Tawal Al-Janoubi health centre, Balqa; JONEPS reference title includes local tender ص/2026/88; deadline 22 December 2026.
+  - 2026005120-00 — University of Jordan, supplies: supply, install, operate and maintain anaesthesia/recovery medical equipment for University of Jordan Hospital; deadline 4 January 2027.
+  - 2026005146-00 — Government Procurement Department, supplies: cardiac electrophysiology/ablation consumables, pacemakers and paediatric interventional catheterization supplies for Prince Hamzah Government Hospital; deadline 3 January 2027.
+  - 2026005164-00 — Al-Basiliya Municipality, works: roads paving/asphalt and culverts; deadline 17 December 2026 (past at 20 Dec snapshot; do not count as open absent extension).
+  - 2026004658-01 — Civil Aviation Regulatory Commission, works: maintenance and roof insulation for Queen Alia Airport control tower; deadline 13 December 2026 (past at snapshot).
+  - 2026004623-00 — Al-Husseiniya Municipality road construction/maintenance listing displayed deadline 17 November 2026 and status “cancelled”; preserve cancellation and original deadline as separate lifecycle fields.
+  - 2026005147-00 — Hosha Municipality computers; deadline 15 December 2026 (past at snapshot).
+  - 2026003555-10 — Ministry of Health plain male latex condoms; deadline 14 December 2026 (past at snapshot).
+- The list renders generic lifecycle labels such as inquiry, submission, open, preliminary award, final award; labels must be captured from each record/detail and not inferred from the presence of the word “open” in a shared status legend.
+- Adapter design: poll the official invitation list and follow tender detail pages to obtain exact attachments, addenda, submission channel, status and timestamps. Store snapshot retrieval time, page number, raw HTML/text, source URL and per-record change hash. Pagination should continue until the current last page; do not assume 78 pages remains stable.
+- Evidence: first-party JONEPS list https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do (search-engine crawl snapshot; direct page opening was not available in this check).
+
+### World Bank RFQ-005 — first-party confirmation
+- World Bank notice OP00486196 is first-party verified: https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486196?lang=en
+- Project P512635, Support to Resilient and Sustainable Social Protection in Jordan; status Published; notice type Invitation for Bids; procurement method RFQ; borrower reference JO-SRSSP-GO-RFQ-005; published 8 December 2026; deadline 21 December 2026 11:00.
+- Procuring entity = Ministry of Planning and International Cooperation; beneficiary = Ministry of Social Development / SRSSP; World Bank = financier.
+- Scope: supply, installation and furnishing of custom office furniture for a meeting room. Submission by signed/stamped sealed envelope at MoPIC, Amman; bid security 3% of total bid value; documents free via official MoPIC link https://goto.jo/9a8f4fb9-8 . This is not an online World Bank portal submission.
+- Use the World Bank notice as the canonical source for the tender and its deadline; the World Bank notice contains the full scope, submission instructions, bid security and contact details.
+
+### World Bank RFQ-006 — aggregator discovery lead, not yet first-party verified
+- A third-party listing reports borrower reference JO-SRSSP-GO-RFQ-006, supply and installation of IT equipment for the meeting room at MoSD, publication 8 December 2026, deadline 21 December 2026, financed by World Bank, with an official MoPIC short link https://goto.jo/220d9198-c .
+- The short link and World Bank procurement-detail record could not be independently retrieved/confirmed as a first-party notice in this check. Keep RFQ-006 as discovery_candidate / verification_pending; do not add it to verified active notices or present it as confirmed until the World Bank or MoPIC page is accessible and confirms the reference, scope and deadline.
+- Distinguish from verified RFQ-005: RFQ-005 is office furniture, while RFQ-006 is reported as IT equipment. Never merge them because both relate to the same meeting room/program.
+- Discovery source only: https://www.humanitariantenders.org/en/notice/supply-and-installation-of-it-equipment-for-the-meeting-room-at-mosd-8080492/ .
+
+### Government Procurement Department (GPD) — explicit current/archived split
+- Official GPD page: https://www.gpd.gov.jo/Default/En
+- GPD explicitly says its website's general “Bids” information represents previous and archived bids, and directs users to JONEPS for current bid information.
+- GPD still exposes separate medicines tender ads, supplies tender ads, bid-opening minutes, live broadcast, referrals, archived tenders, annual purchase plans and complaint-review decisions.
+- Ingestion rule: use JONEPS as the current invitation source for GPD buyer records; use GPD medicines/supplies pages for historical evidence, openings, referrals, award and archive lifecycle events. Do not ingest the GPD homepage archive as a current tender feed.
+- The official GPD page identifies its role in joint procurement of medicines and medical supplies for the public health sector, including Ministry of Health and Royal Medical Services. Buyer/beneficiary must be retained separately when the JONEPS record identifies a hospital or end-user.
+- Evidence: https://www.gpd.gov.jo/Default/En .
+
+### Ministry of Water and Irrigation (MWI) — live page is dynamic and its crawl is stale
+- Official page: https://mwi.gov.jo/AR/Modules/tenders
+- The page itself offers a selector for MWI tenders, Water Authority tenders and Jordan Valley Authority tenders, plus a separate ended-tenders route. It also exposes pagination; the opened page snapshot displayed 23 pages.
+- Search-engine indexed content recently showed page-one items such as fuel supply to Water Authority, Tender 37-Supplies-2026 (listed 25 October 2026); JVA consultancy JO-JVA-064-CS-QCBS; FARA-8-2026 and FARA-10-2026; well drilling and wastewater operation/supply tenders. However, the actual opened HTML snapshot exposed older page-one records dated January/February 2026 and the site's “last modified” stamp was 12 February 2026.
+- Therefore the indexed October 2026 list and the rendered page are inconsistent snapshots. Do not treat the MWI page-one indexed list as a reliable real-time open-tender register without selecting the authority, checking each notice, deadline, amendment and ended-tender counterpart.
+- The page's selector and separate ended route suggest at least three distinct buyer streams (MWI, WAJ, JVA); store each issuing entity separately even though they share a portal.
+- Adapter requirement: inspect the page's dynamic network-backed list and selected authority state; crawl every page and preserve the ended list and event links. Until that is tested, source status = official_index_found / dynamic_feed_unverified, not production-ready.
+- Evidence: https://mwi.gov.jo/AR/Modules/tenders .
+
+### Other World Bank/JVA consultant notices — discovery only
+- A third-party Jordan opportunities page lists World Bank-financed Jordan Valley Authority individual-consultant EOIs JO-JVA-113-CS-INDV (Dam Safety expert, reported deadline 11 January 2027) and JO-JVA-114-CS-INDV (Hydrologist, reported deadline 18 January 2027).
+- First-party World Bank procurement detail pages for these exact references were not located in this verification pass. Retain as discovery leads only; do not count them as verified current opportunities until World Bank or JVA first-party notice records are found.
+- Do not classify individual consultant EOI as a company tender; it is an individual consultant recruitment opportunity and should have its own eligibility/audience category.
+
+### Source-quality and dashboard implications
+- Distinguish source feed freshness from notice freshness: a recently crawled page can expose stale content; record page-level last-modified time and each notice's publication/update time separately.
+- Distinguish official index found, official notice verified, attachments verified, amendments checked, and automated polling tested. Do not collapse these into a single “verified” boolean.
+- Keep an opportunity visible with a warning when a portal is official but its current data cannot be independently refreshed; never infer current/open from a stale “current tenders” page label.
+- For World Bank-funded procurements, borrower reference and World Bank notice ID are separate identifiers; retain both and link the public agency as procuring entity and the World Bank as financier.
