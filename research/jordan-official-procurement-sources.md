@@ -1604,3 +1604,39 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - A future project announcement is not a live tender. An RFQ is not an RFP. A listing titled “currently offered” does not override contradictory date or lifecycle evidence.
 - Where dates conflict (EDAMA final deadline; third-party JPRC listings vs official “no current tenders”), show a review flag and avoid inventing a corrected date/status.
 - No adapter, schedule, production import, merge or deployment was performed. Research-only; automation, revision checks, attachment retrieval and reuse permissions remain pending.
+
+
+## Mining, phosphate, potash and fertilizers — verification pass (2026-12-20)
+
+### Jordan Phosphate Mines Company (JPMC)
+- Official Arabic tender portal: https://www.jpmc.com.jo/ar/tender ; official English tender portal: https://www.jpmc.com.jo/en/tender .
+- The official live listing snapshot retrieved 2026-12-20 shows:
+  - T2026/51 SH, phosphogypsum utilization to produce sulfuric acid under BOOT at Shidiya; extension notice shows closing date 2026-12-28.
+  - T2026/55 SH, open-pit mining and financing/design/construction/operation/transfer of phosphate beneficiation plants for Areas 1, 2 and 3 at Shidiya under BOOT; published 2026-12-13, closing 2027-01-31. Detail page: https://www.jpmc.com.jo/ar/tender/tender-announcement-no-t202655-sh-open-pit-mining-and-the-financing-design-construction-operation-and-transfer-of-a-phosphate-beneficiation-plant-area-1-area-2-and-area-3-shidiya-hashemite-kingdom-of-jordan-build-own-operate-and-transfer-b .
+  - T2026/46 SH and T2026/53 SH are mining/screening/handling works with past December deadlines in the snapshot; do not show open absent verified extensions.
+  - T2026/52 F staff transport and T2026/43 ALL sea/air freight notices have past deadlines in the snapshot.
+- The portal has separate current and ended tender categories. Preserve Arabic and English title, exact reference, tender category (including SH/F/ALL), original detail URL, dates and extensions. Distinguish BOOT investment/concession tenders from ordinary supply or works procurement.
+- Petra reports JPMC signed a USD 100m contract on 2026-12-16 to build a DAP production unit and storage warehouse with a local consortium. This is a signed contract/award news item, not an open tender; do not create a live invitation from the news report.
+- Classification: official portal and actual current 2026/27 invitations confirmed; detail pages and amendments must be monitored for final status. Automation, attachment download and reuse permissions remain untested.
+
+### Arab Potash Company (APC)
+- Official active tenders page: https://www.arabpotash.com/EN/Modules/Tenders ; official supplier e-service page: https://www.arabpotash.com/EN/Pages/Eservice . The e-service page confirms supplier registration and secured supplier lifecycle portal, and explicitly directs suppliers to the public Active Tenders page for open notices.
+- Official active-tender snapshot:
+  - IFB 202604166/EB, Digital Twin Framework and Deployment Enablement consultancy; purchase date 2026-12-21, closing 2027-01-10, document price JOD 116, bid bond JOD 5,500.
+  - IFB 202603994/NA, package substations for township; closing date shown on the official portal 2026-12-27 in the current snapshot.
+  - Other visible notices include IFB 202604008/NA radial tubeless tires and earlier 2026 construction, gas pipeline protection and equipment tenders; each must be checked individually because some listed “active” records have historical/past close dates.
+- The APC portal includes a link to awarded tenders. Keep award notices distinct from active invitations. Supplier registration/e-service is not itself a public tender notice.
+- Classification: official tender listing and supplier portal confirmed, with actual live notices; automation, pagination coverage, detail/addendum reconciliation and reuse permissions remain untested.
+
+### Jordan Advanced Company for Specialty Fertilizer Industries (JASFert)
+- A third-party tender index reports JAS 01-2026 for basic engineering services for the Phosphoric Acid and Specialty Fertilizers Complex, with bid deadline 2026-10-26 (closed). It describes JASFert as a joint venture established by JPMC and APC and gives a tender contact at tender@jasfert.com. Source: https://www.globaltenders.com/freetenders-detail/Basic-Engineering-Services-For-The-Phosphoric-Acid-And-Speciality-Fertilizers-Complex-GTF027946 .
+- Petra confirms JPMC and APC signed a partnership agreement on 2026-07-19 to develop an integrated industrial complex and establish JASFert. Official Petra report: https://petra.gov.jo/dotcleen/index.php/en/news/arab-potash-phosphate-mines-companies-to-establish-integrated-fertilizer-industrial-complex .
+- No first-party JASFert tender listing or original solicitation document was independently verified in this pass. Treat JAS 01-2026 as a discovery lead only, not a primary-source verified tender. Do not activate a JASFert adapter until a first-party domain/document or official buyer confirmation is obtained.
+
+### Mining and fertilizer source classification rules
+- Keep JPMC and APC as distinct buyers with independent tender portals. JASFert is a separately incorporated joint venture/project company only after its legal identity and first-party procurement channel are verified.
+- Separate ordinary procurement, mining/beneficiation works, BOOT/PPP investment concessions, auctions/sales, supplier registration, addenda and award/contract news.
+- Do not treat a signed contract or strategic investment announcement as a tender invitation.
+- For listings with past close dates still shown in “Active Tenders”, calculate lifecycle from deadline plus official extension/cancellation/award evidence; flag discrepancies for review.
+- Do not rely on tender aggregators as primary sources. They may identify leads but every notice must be confirmed on the issuer's own portal or original signed solicitation.
+- No adapter, schedule, production import, merge or deployment was performed. Research-only; automated retrieval, attachment integrity, revision monitoring and reuse permissions remain pending.
