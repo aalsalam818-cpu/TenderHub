@@ -2346,3 +2346,41 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Local bid-opening/results page: https://gamtenders.gov.jo/adopenloctenders.aspx
 - Archive: https://gamtenders.gov.jo/adlocalenarchive.aspx
 - Official GAM public announcements: https://media.ammancity.gov.jo/AR/ListDetails/الاعلانات/1095/10150
+
+
+## 2026-12-20 research update — Jordan municipalities: Irbid, Zarqa, Aqaba
+
+### Greater Irbid Municipality — independent official tender pages
+- Official municipality website: https://irbid.gov.jo/
+- Official “Tenders and Bids” page: https://irbid.gov.jo/?page_id=7050
+- Official tenders category/list: https://irbid.gov.jo/?page_id=9263
+- The official site has separate navigation for tenders, bids, and announcements. The indexed tender list shows individual notices with titles and publication dates; examples include galvanized sheet, traffic-record books, printing, ink, maintenance and other supplies, with visible entries from 2025 and earlier.
+- The category/list is an independent municipal source, but the indexed page does not establish a dependable live feed or current 2026 open notices. Treat as supplementary/legacy source until pagination, detail records, attachments, update cadence and reuse permissions are verified.
+- Keep Irbid-issued reference and JONEPS reference separate; cross-link only after exact reference/document evidence confirms same procurement.
+
+### Greater Zarqa Municipality — JONEPS evidence; independent portal not confirmed
+- The official JONEPS tender list is the primary verified public source for notices issued by Greater Zarqa Municipality. Example records indexed by third-party discovery services include JONEPS refs 2026004783-00 and 2026004784-00; these examples are already past their published deadlines by 20 Dec 2026 and must not be shown as open.
+- JONEPS listing: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- Third-party aggregators are discovery-only. Their descriptions suggest Zarqa notices are submitted through JONEPS, but do not treat aggregator pages as official evidence or use them as the canonical source.
+- No separate official Greater Zarqa Municipality tender portal/list was verified in this research pass. Do not invent or assume one. Re-check the municipality's official website/contact route in a later pass.
+- The Ministry of Public Works and Housing has a separate official “Zarqa Works Directorate tenders” list:
+  https://mpwh.gov.jo/AR/List/عطاءات_مديرية_اشغال_الزرقاء
+  This is NOT the Greater Zarqa Municipality. It lists ministry/directorate works tenders, with its own reference series (e.g. ش ز-2-2027 and ش ز-1-2027). Keep issuer attribution distinct.
+
+### Aqaba — ASEZA independent official portal and automation platform
+- Current tenders page: https://aseza.jo/AR/Modules/Tenders
+- Tender automation platform information page: https://aseza.jo/AR/Pages/منصة_أتمتة_عطاءات_السلطة
+- The authority's official site has a categorized current-tenders page, a route to ended tenders, and a dedicated tender automation platform with user guidance for registration and buying tender documents.
+- Official tender PDFs can contain addenda and specific clarification/submission deadlines. Example official PDF indexed for a works tender (ref 39/هــ/2026) gives a written-questions deadline of 22 Dec 2026 and a bid submission deadline of 11 Jan 2027 at 12:00 noon. These dates apply only to that notice and must be rechecked against any later addenda/cancellation before display.
+- Example PDF: https://www.aseza.jo/EBV4.0/Root_Storage/AR/EB_Tenders/عطاءات%20هندسيه/2026/39/اعلان_دعوة_39.pdf
+- The same PDF tells bidders to monitor the authority website for later addenda/committee decisions and states that bidders must be registered in the national e-invoicing system. Do not convert these bidder obligations into a TenderHub requirement.
+- Portal guidance shows registration and document-purchase workflows; do not assume anonymous access to all attachments or automated access is authorized.
+- Model ASEZA as a distinct issuing authority and source, not as a municipality or JONEPS mirror. Preserve ASEZA's own tender reference, any linked electronic reference, source PDF, amendments, and status.
+
+### Source classification and data-quality decisions
+- Irbid: official independent supplementary source; current-feed reliability and reuse permission unverified.
+- Zarqa Municipality: JONEPS is the verified primary public tender source in this pass; no independent municipal tender feed confirmed.
+- Zarqa Works Directorate (MPWH): separate official issuer/source; do not confuse with Zarqa Municipality.
+- ASEZA: independent official authority portal plus tender automation platform; attachments/registration and reuse conditions need verification.
+- Never rely on a third-party aggregator for official status, deadlines, or source permission. Use it only to discover a reference, then resolve against JONEPS or the issuer's own portal.
+- No crawler, scheduled polling, production source activation, merge, or deployment was performed.
