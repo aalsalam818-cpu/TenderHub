@@ -2992,3 +2992,51 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Prioritize verified official direct company portals (JPMC, APC) alongside JONEPS; keep buyer identity and original reference intact.
 - Distinguish ordinary tenders, investment opportunities, BOOT/PPP concessions, awarded notices and expired notices as separate types/states.
 - Research only: no production adapter, polling schedule, source activation, merge or deployment was performed.
+
+
+## Jordan electricity and water utility procurement portals — 20 December 2026
+
+### National Electric Power Company (NEPCO) — verified official live tender page
+- Official Arabic listing: https://nepco.com.jo/tenders.aspx
+- Official English listing: https://www.nepco.com.jo/en/Tenders.aspx
+- The official page exposes tender number, title/description, first/re-tender indication, closing date, document price and a detail link. It also links to closed tenders and the 2026 procurement plan.
+- Snapshot examples: 88/2026 general safety materials, closing 28 December 2026, document price JOD 50, JONEPS reference 2026005116; 86/2026 transformer-oil testing devices, closing 31 January 2027, JOD 50; 84/2026 engineering and modification works on overhead transmission-line routes, closing 13 January 2027, JOD 1,080; 82/2026 power converters, closing 31 January 2027, JOD 125.
+- Some NEPCO notices explicitly state that the procurement is through JONEPS and provide the JONEPS reference, while other notices have their own details. Store the NEPCO tender number and JONEPS reference as separate identifiers; do not duplicate them as unrelated opportunities.
+- The listing also showed 87/2026 and 72/2026 closing 20 December 2026. Treat them as deadline-day records and recheck the official detail/JONEPS status before presenting as open.
+- Adapter decision: strong dedicated official source; parse list and detail pages, preserve document cost, closing date, tender number, JONEPS reference, and closed/current status.
+
+### Jordan Electric Power Company (JEPCO) — verified official current-tenders route, but stale snapshot
+- Official current tenders page: https://www.jepco.com.jo/ar/Home/عرض-المناقصات-الحالية
+- Official tender invitation route: https://www.jepco.com.jo/ar/Home/Tender-Invitation
+- The official current page provides tender number, description, non-refundable document price and delivery deadline; it also provides links to specifications and previous tenders.
+- Search snapshot showed 2026 items 42/2026, 72/2026, 73/2026 and 74/2026 with deadlines in November 2026. These are already past as of 20 December 2026; do not surface them as open without a fresh page/detail check.
+- Older invitation pages show amendments and clarifications posted on the same tender route. Capture each amendment as a dated event and retain the original tender record.
+- Adapter decision: official endpoint verified; freshness/pagination and archive behavior need testing before enabling alerts. Treat dates in stale cached pages as requiring detail-page revalidation.
+
+### Yarmouk Water Company (YWC) — official-hosted notice PDF verified; canonical list still pending
+- Official-hosted notice: https://yw.com.jo/ImageUpload/Invitation%20for%20Bid.pdf
+- Notice contract YWC-FARA-IV-2.3.1/2026 concerns supply of HDPE pipes and states a JOD 200 non-refundable document fee, 3% bid security, US Government geographic-code eligibility, and a bid submission deadline of 7 December 2026.
+- The stated deadline has passed as of 20 December 2026. This is a verified official notice, but it must be classified expired unless a later extension/re-tender is found.
+- The PDF establishes the official document host and procurement contact, but this pass did not verify a stable public index of all current YWC notices. Do not infer a complete feed from a third-party aggregator.
+- Adapter decision: retain direct official PDF notices discovered via the official site/JONEPS and seek a canonical listing route; do not build a full-feed scraper yet.
+
+### Miyahuna (Jordan Water Company) — official portal route not yet independently confirmed
+- The company's official domain is miyahuna.com.jo, but this pass did not confirm a stable public tender-listing endpoint or current official detail page.
+- Third-party listings and newspaper-hosted tender advertisements may be used only as discovery leads. Do not ingest their aggregated live counts, status labels or IDs as verified company feed data without matching the original notice on Miyahuna's own domain or JONEPS.
+- Status: official company identified; direct tender-list endpoint pending.
+
+### Electricity Distribution Company (EDCO) and other distribution utilities — no tender feed verified in this pass
+- EDCO official domain: https://www.edco.jo/
+- This pass found official corporate/annual-report material but did not establish a canonical public tender listing. Do not infer a tender feed from the company's existence or from third-party portal directories.
+- Status: source discovery pending; search official domain and JONEPS buyer records before onboarding.
+
+### Water-sector PPP opportunity — distinguish from ordinary utility tenders
+- Ministry of Investment/PPPU official archived notice for the Non-Revenue Water Reduction Project (performance-based contract) identifies cooperation with Water Authority of Jordan and Miyahuna and describes a two-stage RFQ/RFP process: https://www.moin.gov.jo/En/ArchivedTendersDetails/Water
+- The qualification deadline shown in that notice is 23 April 2026 and is past. Classify as PPP/performance-based procurement and archived/expired, not as a current open tender.
+- Preserve the Ministry of Investment/PPPU as the issuing procurement authority and WAJ/Miyahuna as cooperating entities; do not reassign issuer to the utility.
+
+### Utility source integration rules
+- Treat NEPCO as the strongest new dedicated official source in this pass; JEPCO is a verified but stale listing requiring freshness checks; YWC has an official notice but no complete index verified.
+- Deduplicate utility notices cross-posted on JONEPS by matching issuer/buyer plus exact tender reference; keep both portal URLs and their separate IDs.
+- Separate document-sale deadline from bid-submission deadline, and retain document price, bid security, eligibility/geographic code, delivery method, and amendment history.
+- Research only: no production adapter, polling schedule, source activation, merge or deployment was performed.
