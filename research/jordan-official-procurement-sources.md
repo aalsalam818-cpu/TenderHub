@@ -9767,3 +9767,40 @@ Research date: 20 December 2026 (Jordan time). This pass found a historical IsDB
 - Mark GAM MBT as pipeline-only until an official invitation and procurement reference appear.
 - Preserve both the original and amended dates for Tender 72/2026, with source provenance and amendment-verification status.
 - No registration, portal action, draft response, document purchase, bid, email, inquiry, payment, source activation, code integration, merge or deployment was performed.
+
+
+## 21 Dec 2026 continuation — Jordan waste containers, paper/cardboard recovery and MBT status cross-check
+
+### 1. Middle Shouneh Municipality — 300 metal waste containers (potentially open)
+- JONEPS reference reported by secondary trackers: **2026005101-00**; buyer: Middle Shouneh Municipality (بلدية الشونة الوسطى); goods procurement for **300 metal containers, 1,100 litres each**, without wheels and without lids, conforming to Jordanian standard GS1210 and compatible with locally used lifting systems.
+- Secondary notices report publication 6 Dec 2026 and submission deadline **27 Dec 2026 at 10:00 Amman** (bid opening 10:30); clarification cutoff 13 Dec 15:00 has passed; online submission through JONEPS; document fee JOD50; bid validity 120 days.
+- Another secondary tender-detail page reports 3% bid security valid 150 days, 0.6% stamp duty, 10% performance bond and 16% sales tax; these financial conditions are not independently verified against the signed official dossier.
+- Status: **secondary-only live lead** as of 21 Dec snapshot. Confirm the exact municipality name, item count/specification, addenda and deadline on JONEPS before any user-facing "confirmed open" claim. Do not buy documents or submit anything.
+- Sources: https://freetender.net/tender/1100-jo-2026005101-00 ; https://munaqasatai.com/ar/tender/2026005101-00
+
+### 2. Ministry of Industry and Trade — damaged paper/cardboard recycling (closed)
+- Tender **52-2026-49**, JONEPS reference **2026004678-00**, for recycling damaged paper and cardboard from the Ministry building and affiliated directorates in governorates, for the period 2027–2029.
+- Published 12 Nov 2026; secondary tender records report deadline **30 Nov 2026**. Treat as **closed/historical**, not a current opportunity.
+- This is a service/material-recovery arrangement, not a purchase of recycling equipment. The public listing does not disclose volumes, collection frequency, data-security requirements or whether the Ministry receives revenue for recovered material; these must not be inferred from generic recycling practice.
+- Sources: https://tenderdaleel.com/tender/17549 ; https://ar.dgmarket.com/tenders/np-notice.do?keywords=&noticeId=118032991
+
+### 3. Greater Amman Municipality — Al-Ghabawi MBT tender status correction
+- GAM's official international-tenders page still displays the Al-Ghabawi Design-Build-Operate Mechanical-Biological Treatment Plant notice dated 13 Jan 2025. However, a KfW-funded cancellation notice dated **31 Jul 2026** states the tender was cancelled because the sole bid was non-compliant and its price substantially exceeded available funding.
+- Therefore, the displayed 2025 GAM listing is **not an active tender**. Do not present it as open or as a fresh tender being prepared unless a new official notice is issued.
+- A Petra report published in late 2026 says GAM is preparing a tender for an intensive-labour MBT facility, but it may describe a subsequent/reworked procurement concept; the relationship to the cancelled KfW tender is not established. Keep the future concept as pipeline only, pending a new formal notice.
+- Official/secondary sources: https://www.gamtenders.gov.jo/internationaltenders.aspx ; https://www.gtai.de/en/trade/jordanien/tenders/design-build-and-operate-of-a-mechanical-biological-waste-treatment-plant--1828876 ; https://org.petra.gov.jo/Include/InnerPage.jsp?ID=91283&cat=en_news&lang=en&name=en_news
+
+### 4. Jordan solid-waste sector outlook — pipeline, not tender notices
+- Petra reported that the Northern Jordan integrated solid-waste project aims to serve 34 municipalities across Jerash, Ajloun, Irbid and parts of Mafraq, with a target of using about 90% of waste through reuse, recycling and energy production. The report also mentions central-Jordan initiatives involving Al-Azraq and Al-Ekaider landfills and a new transfer station.
+- This is a programme/project outlook and does not establish procurement dates, packages, budgets, concession terms or eligibility. Monitor Ministry of Local Administration, JONEPS, GAM, ASEZA, KfW and AFD channels for formal notices.
+- Source: https://org.petra.gov.jo/Include/InnerPage.jsp?ID=93334&lang=en&name=en_news
+
+### 5. Official buyer responsibilities and classification
+- The Waste Management Framework Law No. 16 of 2020 assigns distinct waste-management responsibilities across Greater Amman Municipality, ASEZA, municipalities/joint services councils, the Ministry of Agriculture and the Ministry of Public Works, and permits competent authorities to involve the private sector. Use the law to map buyer responsibility, not as evidence of a live tender.
+- GAM's official Solid Waste Treatment and Management Directorate describes functions including containers, collection/transport, sorting, landfilling, recycling, transfer stations, MBT and landfill-gas energy recovery. This supports a buyer/category watchlist, not a procurement notice.
+- Sources: https://www.moenv.gov.jo/ebv4.0/root_storage/en/eb_list_page/waste_management_framework_law_no_16_of_2020-1.pdf#page=7 ; https://media.ammancity.gov.jo/EN/ListDetails/Sectors_and_Directorates/1099/11
+
+### 6. Data-quality and action boundary
+- Separate container supply from collection services; paper/cardboard recovery from equipment procurement; MBT works/DBO from routine waste collection; and future zero-waste programmes from published tenders.
+- Keep 2026005101-00 as a secondary-only lead until its JONEPS primary record and addenda are inspected. Keep 2026004678-00 closed. Keep the older GAM MBT tender cancelled.
+- No supplier registration, JONEPS login, document purchase, bid, inquiry, email, payment, draft response, source activation, code integration, merge or deployment was performed.
