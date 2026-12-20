@@ -7480,3 +7480,48 @@ All entries below are discovery leads only; they have not been independently mat
 - Government Procurement Department's official site explicitly says its bids information is previous/archived and directs users to JONEPS for current bid information: https://www.gpd.gov.jo/Default/EN/
 - Do not promote secondary index entries to “officially verified” without the matching JONEPS record and original invitation/corrigendum.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — Jordan pharmaceuticals: fresh deadline-index scan and classification
+
+### JONEPS-linked public index records (list-level evidence)
+A live secondary index filtered to JONEPS records surfaced these entries and deadlines. Preserve them as index observations until each exact record is matched on the JONEPS public list and its invitation/BOQ is inspected:
+- `2026004993-00` — University of Jordan, Gas Chromatograph / GC System for scientific research, deadline shown 21 December 2026. Laboratory equipment, not a pharmaceutical.
+- `2026005118-00` — Ministry of Health, PCR reagents / Prince Hamzah Government Hospital, deadline shown 21 December 2026.
+- `2026005123-00` — Ministry of Health, genetic detection reagents / Prince Hamzah Government Hospital, deadline shown 21 December 2026.
+- `2026005117-00` — Ministry of Health, serology and viral detection reagents / Prince Hamzah Government Hospital, deadline shown 21 December 2026.
+- `2026004440-01` — Government Procurement Department, reagents and consumables for expatriate viral screening analysers, deadline shown 20 December 2026.
+- `2026004983-03` — Phenytoin sodium injection 250 mg, Ministry of Health, deadline shown 21 December 2026.
+- `2026004973-03` — Labetalol hydrochloride ampoules 5 mg/ml, 20 ml, Ministry of Health, deadline shown 21 December 2026.
+- `2026004947-03` — Chloroquine tablets 150 mg, Ministry of Health, deadline shown 21 December 2026.
+- `2026004840-04` — Cladribine injection 10 mg, Ministry of Health, deadline shown 21 December 2026.
+- `2026004551-06` — Cisplatin injection 50 mg, Ministry of Health, deadline shown 21 December 2026.
+- `2026004532-06` — Pancreatin capsules/tablets, Ministry of Health, deadline shown 21 December 2026.
+- `2026004531-06` — Penicillamine capsules 250 mg, Ministry of Health, deadline shown 21 December 2026.
+- `2026004528-06` — Phytomenadione (Vitamin K1) injection 2 mg, Ministry of Health, deadline shown 21 December 2026.
+- `2026004510-08` — Letrozole tablets 2.5 mg, Ministry of Health, deadline shown 21 December 2026.
+- `2026004375-07` — Anastrozole tablets 1 mg, Ministry of Health, deadline shown 21 December 2026.
+- `2026004370-07` — Phenobarbital tablets 15 mg, Ministry of Health, deadline shown 21 December 2026.
+
+### Additional GPD pharmaceutical call-offs shown for 23 December
+A JONEPS-filtered index lists these GPD call-offs with a 23 December 2026 deadline:
+- `2026003990-00` — call-off from 2026 immunosuppressant / organ-transplant medicines tender.
+- `2026003875-03` — CLADRIBINE 10 MG injection call-off from 2025 immunology/cancer medicines tender.
+- `2026005045-00` — respiratory, nasal, ear and throat medicines for 2026.
+- `2026005049-00` — call-off from 2026 cancer medicines tender.
+- `2026005020-00` — polio vaccine for Ministry of Health.
+These are secondary-index observations; original JONEPS notices and item schedules remain to be inspected.
+
+### Source links and interpretation
+- JONEPS-filtered TenderDaleel live index: https://tenderdaleel.com/app?active=0&country=JO&lang=en&page=305&sort=deadline_asc&source=joneps
+- Arabic JONEPS-filtered index: https://www.tenderdaleel.com/app?active=1&country=JO&lang=ar&page=2&sort=deadline_asc&source=joneps
+- MunaqasatAI pharmaceutical/lab index: https://munaqasatai.com/en/tenders/pharmaceuticals-lab-jordan
+- Secondary details for respiratory/ENT medicines `2026005045-00`: https://tenderimpulse.com/government-tenders/jordan/procurement-of-respiratory-nasal-ear-and-laryngeal-medicines-for-2026-16962781
+- Secondary details for anaesthesia tools `2026005134-00`: https://freetender.net/tender/tender-jo-2026005134-00
+
+### TenderHub data rules
+- Store pharmaceutical active ingredient, strength, dosage form and pack size as separate fields only when extracted from the official BOQ; never infer pack size from title.
+- Preserve full JONEPS suffixes (`-01`, `-03`, `-06`, `-07`, `-08`) as part of the unique record key. The aggregator notes these may denote split call-offs/lots rather than re-tenders; verify each on the primary portal.
+- Separate medicines from diagnostic reagents, PCR/genetic/serology kits and laboratory equipment.
+- Treat 20–21 December entries as urgent date/status checks, not guaranteed still-open opportunities; recheck official portal status before displaying “open”.
+- No source activated, integrated, merged or deployed. Research documentation only.
