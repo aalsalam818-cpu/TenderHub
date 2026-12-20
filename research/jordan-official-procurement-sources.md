@@ -6092,3 +6092,26 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 - Keep both as secondary-source leads pending original documents. Their document-sale cutoff is listed as 17 Dec 2026; preserve that separately from the bid deadline. Do not infer that the bid deadline is extended merely because an aggregator continues to show the record.
 - Secondary URLs: https://munaqasatai.com/en/tender/MIYAH-2026-48675 and https://munaqasatai.com/en/tender/MIYAH-2026-85489
 - No source activated, merged or deployed.
+
+
+## 2026-12-20 — Jordan tender document-access and deadline-conflict audit
+
+### Yarmouk Water — C-T-W-2026-092 (Hofa Pump Station)
+- Rechecked the official Yarmouk tender-under-assignment page. It lists the tender, title, document-sale period ending 21 Dec 2026, bid-deposit deadline 28 Dec 2026, and JOD 125 advertisement-copy fee.
+- The official page exposes separate “Copy of the Declaration” and “Appendices” links for the row, but the page extraction available in this pass did not expose the target attachment URLs or their contents. Do not fabricate attachment links or infer BOQ details from the table.
+- Secondary MunaqasatAI description says three existing pumps are to be dismantled and three new high-efficiency pump units supplied, installed, tested and commissioned, with electrical/control, suction/discharge piping, valves and structural support works. This is secondary scope text only; official BOQ and eligibility clauses remain to be checked.
+- Status: official listing confirmed; original notice and appendices not inspected; listing is not proof of technical source integration or production activation.
+- Official page: https://www.yw.com.jo/en/Tenders.aspx/ContactUs.aspx
+- Secondary record: https://munaqasatai.com/en/tender/YWC-C-T-W-2026-092
+
+### WAJ — IFB 49/2026/SW-C1, Greater Irbid water network
+- EEAS / EU Delegation Jordan notice dated 5 Aug 2026 identifies WAJ as the procuring entity, AFD/KfW/EU as funders, and gives the original bid deadline as 28 Sep 2026 at 12:00 Jordan time. It specifies physical submission.
+- AFD/dgMarket record crawled in this pass displays a later publication date of 26 Nov 2026 and a 29 Dec 2026 deadline, but the reproduced original invitation text within that same record still states the earlier 28 Sep 2026 deadline. Its attachments include later-dated files (through 26 Nov), but their contents and any signed extension could not be inspected here.
+- This is a material internal deadline conflict, not a confirmed extension. Do not classify as open or use 29 Dec as authoritative until the later official addendum/notice is retrieved and checked.
+- Original EU notice: https://www.eeas.europa.eu/delegations/jordan/invitation-bids_en
+- AFD/dgMarket record: https://afd.dgmarket.com/tender/112563388
+- Classification: conflicting deadline evidence; original 28 Sep deadline established; possible later amendment unresolved.
+
+### Yarmouk page data-quality observation
+- The same official table snapshot contains other rows with dates that appear chronologically inconsistent with their listed start dates (for example C-T-G-2026-189 shows a December 2026 start but February 2026 sale/deposit dates). Preserve raw source fields and flag for manual review; do not silently normalize dates or infer a correction.
+- No source activated, merged or deployed.
