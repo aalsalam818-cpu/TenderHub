@@ -5508,3 +5508,33 @@ Selected notices whose displayed deadlines are still upcoming on the 20 Dec snap
 - This JONEPS search result is a rendered indexed snapshot, not a complete extraction of all 78 pages or a live API feed. Store observation time and pagination metadata; do not assume the first page represents the entire national market.
 - The table's generic workflow header lists stages (clarification, submission, open, preliminary award, final award); per-row statuses and dates must be parsed individually.
 - Preserve revision suffixes such as `-00`, `-01`, `-02` as part of the notice identifier. Re-tenders and revisions are not duplicate copies unless the official portal explicitly links them as the same procurement event.
+
+
+## Jordan official-source status and lifecycle snapshot (20 December 2026)
+
+### JONEPS: preserve issuer lifecycle state, not just dates
+- The official JONEPS invitation-list snapshot at `https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?currentPageNo=1&recordCountPerPage=50` exposes both the invitation fields and lifecycle labels (including cancelled and award-stage labels). This supports a separate normalized `source_status` field alongside the raw source label; do not derive status solely from deadline.
+- Example: `2026004623-00`, Husseiniyeh Municipality road construction/maintenance, is explicitly labelled `ملغي` (cancelled) in the official indexed list even though the displayed publication/deadline values appear inconsistent. Preserve the raw values and flag the date anomaly; do not present as open.
+- Same snapshot confirms `2026004572-02` Oracle support renewal: GPD, services, published 09/12/2026, deadline 23/12/2026, with the standard JONEPS lifecycle labels visible. Its previous `-01` revision is a separate record; never merge the two IDs.
+- The indexed snapshot is a first-party discovery snapshot, not a complete live export or evidence of every page. Recheck the individual notice before treating any record as currently open.
+
+### Oracle 2026004572-02: attachment gap remains
+- JONEPS official list confirms the tender identity and date, but the accessible official attachment bundle has not yet been independently fetched and read in this research pass.
+- MunaqasatAI currently displays three purported PDFs (latest Oracle support agreement, JONEPS general conditions, terms of reference) and transcribes one-year support with a possible six-month extension, 3% bid security, 10% performance security, and eligibility requirements. These remain secondary-source leads only until the actual JONEPS PDFs are retrieved and checked. Do not treat the transcription as authoritative procurement terms.
+- Previous record `2026004572-01` is shown by the same secondary service as closed on 09/12/2026; use the official JONEPS `-02` row as the current identity, while retaining the distinction between revision IDs.
+
+### NEPCO 84/2026: conflicting dates unresolved
+- NEPCO's current official English and Arabic tender indexes display close date 13/01/2027 and copy price JOD 1,080.
+- The original 277-page tender PDF remains evidence of an earlier date in its tender instructions. The PDF's general clause allowing extensions of tender validity is not itself an addendum changing the bid-submission deadline.
+- No formal issuer-issued deadline-extension addendum was retrieved in this pass. Store both the current index date and the original-document date, mark `date_conflict_pending_addendum`, and do not infer the amendment's terms or effective date.
+
+### Yarmouk Water O-T-S-2026-179: revised document found, addendum still unverified
+- An issuer-hosted PDF titled as the amended version 1 of tender `O-T-S-2026-179` (Hakama Well 9 treatment-plant maintenance), dated 10/11/2026, is discoverable on the Yarmouk Water website.
+- This confirms an amended tender document exists, but the extracted landing text alone does not establish the later 21/12/2026 submission date or which clauses were changed. The full PDF and its date clauses still need direct inspection before status normalization.
+- Keep the original tender PDF's earlier date, the official issuer-list currently displayed date, and the amended PDF identity as distinct source observations until clause-level comparison is complete.
+
+### Implementation notes for TenderHub
+- Store `raw_status_label`, `normalized_status`, `source_status_checked_at`, `raw_publication_date`, `raw_deadline`, and `date_conflict_flag` independently.
+- Keep every observation with its source URL and retrieval timestamp; do not overwrite earlier values when a notice changes.
+- Treat aggregator attachment descriptions and commercial summaries as discovery hints only. Official issuer PDFs or JONEPS documents are required before promoting detailed terms into verified tender fields.
+- Research only; no scraper integration, production activation, merge, or deployment was performed.
