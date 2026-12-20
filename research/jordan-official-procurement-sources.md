@@ -1566,3 +1566,41 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Keep “tender invitation”, “clarification/addendum”, “bid opening”, “referral/award”, “sale/disposal” and “supplier registration” as separate event types.
 - Ownership is not inferred from historical establishment by government. Record the contradictory official SEPCO descriptions pending shareholder verification.
 - No adapter, scheduler, production import, merge or deployment was performed. Research-only; automated retrieval, revision monitoring, attachment parsing and reuse permissions remain pending.
+
+
+## Renewable energy, petroleum and gas — verification pass (2026-12-20)
+
+### Ministry of Energy and Mineral Resources (MEMR) — oil, gas and renewables
+- Official ended-tenders archive: https://www.memr.gov.jo/En/Modules/ArchivedTenders ; official tender navigation exposes both “Currently Offered Tenders” and “Ended Tenders”.
+- The archive contains actual 2026 notices and lifecycle events: re-tender 11/M/WORKS/2026 for technical services to optimize oil and petroleum-products storage (15–25 Oct 2026); tender 5/M/WORKS/2026 for gas transmission pipeline technical services; tender 3/M/WORKS/2026 for drilling an oil well in Jafr (28 Apr–1 Jun 2026); and an explicit cancellation of the 200 MW solar project's EOI (23 Dec 2025–31 Jan 2026).
+- Petra's 18 Oct 2026 report independently confirms the re-issuance of 11/M/WORKS/2026 and describes the scope and qualification requirements. It is closed; do not surface it as open.
+- MEMR announced upcoming competitive tenders for a 200 MW solar project, 100 MW wind project, 100 MW/4-hour battery storage, and 450 MW/7-hour pumped-storage hydropower. These are forward-looking investment announcements, not issued tender invitations yet; do not create tender records until formal solicitation documents are published.
+- Classification: official archive and multiple actual notices verified; archive snapshot on the site says last updated 31/07/2026 and may not reflect all later events, so use page/detail timestamps and Petra corroboration. Automated polling and reuse permissions remain untested.
+
+### Jordan Petroleum Refinery Company (JPRC / JoPetrol)
+- Official current tender page: https://www.jopetrol.jo/En/Modules/Tenders . On the 2026-12-20 retrieval snapshot, the page explicitly states “There are no current tenders”.
+- The official page includes date-range filters and the company’s e-services/supplier portal. The page also displays shareholder count and paid capital; do not infer state ownership from the company name or energy-sector role.
+- 2026 tender announcements are discoverable in newspaper PDF archives and third-party aggregators. One August 2026 newspaper notice listed works, supplies, bids and an auction with September deadlines; these are historical/closed. Aggregator listings currently show apparent December 2026/January 2027 opportunities, but they conflict with the official current page's “no current tenders” snapshot. Do not mark those aggregator records open until the corresponding live official JPRC tender detail and current addendum are verified.
+- Classification: official listing endpoint confirmed and current snapshot says no current tenders; historical public notices confirmed; live open tenders not confirmed in this pass. Keep the official page as monitored source and use third-party sources only as discovery leads.
+
+### National Petroleum Company (NPC)
+- An official-looking newspaper PDF announcement identifies National Petroleum Company PLC and tender SPV-04/2026 for field surveying, underground utilities detection and geotechnical investigations for a pipeline route, with a stated deadline of 30 August 2026.
+- The notice is closed and the newspaper PDF is not the company's own web domain. This pass did not verify a first-party NPC tender listing or document URL. Treat it as a historical lead only; do not register a verified first-party adapter until the company source is located.
+
+### Public–Private Partnership Unit (PPPU) — Al-Mujib pumped hydro
+- Official PPPU notice: https://www.pppu.gov.jo/En/NewsDetails/Request_for_Qualification_RFQ_Announcement ; Request for Qualification for Al-Mujib 450 MW Pumped Hydro Energy Storage Project under BOOT/PPP.
+- The notice is dated 15 Oct 2026. It says RFQ applications are due 18 Jan 2027 at 12:00 PM Jordan local time. This is a current qualification stage, not a final construction bid invitation; only shortlisted applicants progress to RFP. RFQ documents require a JOD 1,000 (or USD equivalent) fee and company registration evidence.
+- Classification: official RFQ and procurement stages verified. Keep project sponsor/client, PPPU procurement authority and eventual project company/implementer as distinct roles. Do not classify the RFQ as an ordinary goods/services tender.
+
+### EDAMA — energy, water and environment opportunity board
+- Official opportunities page: https://edama.jo/tenders/ ; EDAMA explicitly says it lists its own RFP/RFQ opportunities and opportunities related to Jordan's energy and environment sector.
+- Current listing includes Industrial Symbiosis Implementation Expert, reference A_T_2.4_0393_5, announced 15 Dec 2026. The detail page https://edama.jo/tor-is-implementation-expert/ contains a date conflict: “Final Submission on: January 14, 2026” despite announcement date 15 Dec 2026, and clarification questions are accepted until 2 Jan 2027. Do not infer the final deadline is 14 Jan 2027; flag the date contradiction for human review and request issuer clarification.
+- Other listed items include Stakeholders Zoning Expert (27 Oct 2026), Service Provider Assignment (11 Oct 2026), and renewable-energy labour-market research (15 Sep 2026). Verify each detail page and closing date individually; list publication alone is not proof of current openness.
+- Classification: independent sector opportunity discovery board confirmed; issuer varies by opportunity. Preserve EDAMA as publisher/platform and actual contracting organization as buyer where specified. No automated ingestion or reuse permissions verified.
+
+### Energy and petroleum integration rules
+- Distinguish MEMR government procurements/investment RFQs, PPPU PPP qualification processes, JPRC company procurement, NPC notices, and EDAMA/sector opportunity listings.
+- Preserve procurement stage exactly: investment announcement, EOI/REOI, RFQ/qualification, RFP, ITB/tender, addendum, cancellation, award, auction/sale.
+- A future project announcement is not a live tender. An RFQ is not an RFP. A listing titled “currently offered” does not override contradictory date or lifecycle evidence.
+- Where dates conflict (EDAMA final deadline; third-party JPRC listings vs official “no current tenders”), show a review flag and avoid inventing a corrected date/status.
+- No adapter, schedule, production import, merge or deployment was performed. Research-only; automation, revision checks, attachment retrieval and reuse permissions remain pending.
