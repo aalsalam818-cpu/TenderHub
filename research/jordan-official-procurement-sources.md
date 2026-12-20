@@ -301,3 +301,14 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Do not treat the indexed dates/records as a verified live feed.
 - The page appears to include a loading step and a selector for Ministry / Water Authority / Jordan Valley Authority; dynamic loading and filter behavior need direct runner inspection.
 - Status remains: official page confirmed; current dynamic listing, pagination, detail access, and automated retrieval unverified.
+
+
+### MWI read-only runner probe prepared (2026-12-20)
+
+- Added `scripts/probe_mwi.py` and `.github/workflows/probe-mwi.yml` on `feature/jordan-joneps-source`.
+- The probe requests only the first official Arabic listing page, caps the response at 4 MiB, records visible detail-like links and pagination text, and uploads a short-lived report. It does not fetch tender documents, log in, import, or publish.
+- Corrected the whitespace regexes after reviewing the saved script.
+- Latest script commit: `c2b894cf5f72b2ebced31d6ae1998eaeabc076d825584eb4ef432525e8512411`.
+- GitHub Actions lookup for this commit/event returned no workflow run. Therefore the runner test has **not** been confirmed and no HTTP/parser result from GitHub Actions is available yet.
+- Web-indexed official Arabic listing currently shows 40 pages and mixed notice types, while the English mirror says there are no current tenders. This is an index snapshot, not a runner test; page count and live status must be read from the actual page at execution time.
+- Source state: official listing confirmed; read-only probe committed on research branch; automated execution pending; production import disabled.
