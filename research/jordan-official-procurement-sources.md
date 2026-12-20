@@ -8329,3 +8329,29 @@ The official available-tenders page displayed three records:
 - Jordan Cement Factories and Jordan Steel have identifiable first-party/company registry pages but no verified public tender feeds in this pass.
 - JIEC is a directory/discovery route to industrial buyers, not a tender feed.
 - No tender was marked open solely from these pages. No source activated, integrated, merged or deployed; research documentation only.
+
+
+## 20 Dec 2026 continuation — Jordan food, pharmaceutical and chemical manufacturers: buyer discovery and source-quality pass
+
+### Sector scale and discovery directories
+- Petra's 18 Oct 2026 report on the National Food Industry Strategy 2027–2029 states that Jordan's food manufacturing sector includes approximately 2,600 industrial enterprises, with annual gross output around JOD 4.5 billion and exports reaching more than 109 countries. These are sector statistics and strategic context, not evidence of procurement notices. Source: https://petra.gov.jo/cspmum/index.php/en/news/national-food-industry-strategy-highlights-25b-output-102-five-year-export-growth
+- The official "Made in Jordan" factory directory exposes food-manufacturing subcategories and company profiles, including NutriDar, Qurina Food and Kasih Food Production, with company contact details and websites. Treat this as a buyer-discovery directory only; it is not a tender feed. Source: https://madeinjordan.jo/factories.aspx?subCatId=42
+- Jordan Exports' processed-food sector page lists potential suppliers including Al Kasih, Nabil Factory, Durra, Modern Flour Mills & Macaroni Factories and others. This is export/supplier discovery, not evidence that those companies publish open tenders. Source: https://jordanexports.jo/processed-foods/
+- The Jordan Chamber of Industry official therapeutic and medical supplies sector page reports 151 establishments and 10,000+ workers, and describes pharmaceutical, veterinary, medical-supply and laboratory subsectors. Use it to expand the buyer watchlist, not as a procurement source. Source: https://jci.org.jo/en/sector-services-department/therapeutic-and-medical-supplies-industries-sector/
+
+### Pharmaceutical manufacturers reviewed
+- Jerash Pharmaceuticals' first-party website confirms manufacturing in Amman and describes liquid/semisolid medicines and hospital disinfectants; the inspected homepage did not expose a public tender/procurement register. Classify `official_buyer_site_procurement_feed_not_found_in_review`, not no procurement. Source: https://jerashpharma.com/
+- Retaj Pharmaceuticals' first-party website confirms pharmaceutical manufacturing at Al-Mafraq and provides company contact details; no public tender register was identified on the inspected pages. Classify as no public feed found in this review, not no procurement. Source: https://retajpharma.com/
+- Jordan Pharmaceutical Manufacturing (JPM) is described by the Jordan Association of Pharmaceutical Manufacturers as a Jordanian manufacturer established in 1978, with pharmaceutical, natural-products and biotech-diagnostics activities. The association profile is a company discovery source, not a buyer tender feed. Source: https://japm.com/index.php/node/17
+- 3R Pharmaceutical Industries' first-party site describes its focus on pharmaceutical secondary packaging and its facility in Sahab; no public procurement/tender endpoint was identified in the inspected page. Classify as no public feed found in this review, not no procurement. Source: https://www.3rpharmaindustries.com/
+- OHTS-Jordan's client page names multiple pharmaceutical and food-sector companies (including Hikma, APM, Dar Al Dawa, Hayat, JOSWE, Nabil Foods, Siniora, Teeba, Hammoudeh, NutriDar, Durra and Kasih). This is a private service provider's client list and is only a secondary discovery lead; it does not establish procurement activity or official endorsement. Source: https://www.ohts-jordan.com/clients.html
+
+### Chemical manufacturers and distributors
+- DETEX 2026 exhibitor directory lists Jordan-based chemical manufacturers/distributors including Consolidated Sulphochemicals & Detergents Industries (CSDI), Lamis Detergent Manufacturing, Universal Chemicals Additives, Target Chemicals, Goussous Chemicals and others. The directory is an event exhibitor/supplier discovery list, not a procurement portal. Source: https://detex.jo/EXHIBITORS/Exhibitors-2026
+- No company in this pass was promoted to `official_open_tender_verified` based solely on a directory, exhibitor listing, or company homepage. Company tender endpoints and live notice details require separate first-party verification.
+
+### Operational implications for TenderHub
+- Add these records to a company/source watchlist with source types such as `industry_directory`, `export_supplier_directory`, `association_sector_profile`, `company_homepage`, and `event_exhibitor_directory`; do not ingest them as tender notices.
+- Keep `procurement_feed_status` distinct from procurement activity: `not_found_in_review` means the public endpoint was not identified in this review and does not mean the company has no procurement.
+- Any later lead must be promoted only after inspecting the company's first-party procurement page or an original notice/document. Preserve exact source URL, publication date, deadline, amendments, and attachment-inspection status.
+- No live food/pharma/chemical company tender was verified in this pass. Research documentation only: no source activation, integration, merge, or deployment.
