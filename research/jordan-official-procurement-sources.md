@@ -2562,3 +2562,57 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Preserve official tender reference, exact title, original language, source URL, publication date, bid deadline, procurement category and attachment URLs.
 - Check for cross-posting between JONEPS and GTD/GPD/direct issuer pages; deduplicate by buyer + exact tender reference, retain every verified official source URL.
 - No ministry emails sent; no accounts created; no crawler or scheduled polling enabled; no production source activated; no merge or deployment performed.
+
+
+## 2026-12-20 research update — Jordan utilities, universities and medical services
+
+### National Electric Power Company (NEPCO) — verified independent official tender page
+- Official Arabic tenders page: https://www.nepco.com.jo/Tenders.aspx
+- Official English page: https://nepco.com.jo/en/Tenders.aspx
+- The page exposes tender number, title, issue/reissue indication, closing date and document price.
+- Current snapshot showed NEPCO tender 83/2026 (HVAC/ventilation filters) explicitly cross-posted through JONEPS as 2026005108, closing 28 Dec 2026; tender 82/2026 (power converters) cross-posted as JONEPS 2026005180, closing 31 Jan 2027. It also showed NEPCO 60/2026 for Marka/Abu Nseir substations closing 1 Feb 2027, and 72/2026 with close date 20 Dec 2026.
+- Ingestion: NEPCO is an issuer-specific official source, useful for detailed notices and document access. When the same exact reference is on JONEPS, create one procurement record and attach both official source URLs; do not duplicate.
+- Recheck date and amendments at fetch time. A deadline on 20 Dec 2026 is same-day and cannot be assumed open after local closing time.
+
+### Ministry of Water and Irrigation (MWI) / Water Authority of Jordan (WAJ) — verified current-tenders page
+- Official current tenders page: https://www.mwi.gov.jo/ar/modules/tenders
+- The page reports 40 pages and mixes tender invitations, preliminary referrals and other lifecycle notices. Example titles include fuel supply for Water Authority, wells, dam-safety consultancy and Jordan Valley water-system planning.
+- Do not ingest the page as invitations-only. Classify each item by its exact stage/type and follow detail pages for reference, date, attachments and amendments.
+- The ministry is the source/issuer for its own notices; Water Authority of Jordan, Jordan Valley Authority and utility companies may appear as requesting/beneficiary entities. Keep issuer and beneficiary separate.
+- Jordan's national water strategy identifies Miyahuna, Yarmouk Water Company and Aqaba Water Company as the three water utilities. That source is institutional context, not a procurement feed.
+- Official MWI strategy PDF: https://www.mwi.gov.jo/EBV4.0/Root_Storage/AR/EB_Ticker/National_Water_Strategy_2023-2040_Summary-English_-ver2.pdf
+
+### Yarmouk Water Company — direct notice evidence; dedicated full listing still to verify
+- Official company domain: https://yw.com.jo/
+- Officially hosted tender PDF example: https://yw.com.jo/ImageUpload/Invitation%20for%20Bid.pdf
+- The PDF is an invitation for bids for contract YWC-FARA-IV-2.3.1/2026, supply of HDPE pipes, funded by the US Government. It states bid submission deadline 7 Dec 2026; this is historical as of 20 Dec 2026.
+- The notice provides the Procurement Directorate route and company contact. Do not treat the single PDF as proof of a complete, paginated current tender feed.
+- Verify current notice index and reuse/attachment access before implementing a dedicated collector.
+
+### Public universities — verified institution-specific tender example
+- Jordan University of Science and Technology (JUST) official tender announcement:
+  https://www.just.edu.jo/News/Lists/New%20Tenders/display.aspx?ContentTypeId=0x010400CAA0184EDC00D749A0C4197BDCA6A47A00DE6F66DDAFDF50408B4BE2C367C4D1D5&ID=1537&List=cdfc7bf7-a587-4994-9758-1dd157eaab70
+- The page publishes institution-issued tender announcements and attachments; example tender 26/2026 for design/development of an innovation platform, with document conditions and tender contact. Its exact deadline and latest status must be read from the attached official notice before display.
+- This verifies a separate university channel worth tracking in addition to JONEPS. Check each university independently; do not assume one university portal covers all public universities.
+- Ministry of Higher Education and Scientific Research current-tenders page:
+  https://mohe.gov.jo/EN/Modules/Tenders
+- The ministry page snapshot stated “There are no current tenders”; this is a page status snapshot, not proof that universities have no tenders.
+
+### Royal Medical Services (RMS) — tender route visible; exact feed endpoint pending
+- Official RMS homepage: https://jrms.jaf.mil.jo/Default.aspx
+- The official homepage exposes a “Review Tenders” / “Tenders” navigation entry. This verifies an official tender route exists, but the exact destination, list completeness, anonymous attachment access and update behavior were not resolved in this pass.
+- Keep RMS as a source-discovery task; do not invent or guess the destination URL. Check exact navigation target and any JONEPS cross-posts before ingestion.
+- GPD's official remit includes unified medicines and medical supplies for the public health sector, including Ministry of Health and Royal Medical Services; use GPD for its unified procurement role and JONEPS for current invitations when published there.
+
+### Utility coverage routing — initial map
+- Electricity: NEPCO has a direct official tender page; cross-check exact references against JONEPS. Distribution companies (JEPCO, IDECO, EDCO) not independently verified in this pass.
+- Water: MWI current-tenders page is verified; Yarmouk Water Company has an official hosted notice PDF, but a complete live listing is not yet verified. Dedicated procurement feeds for Miyahuna and Aqaba Water Company remain to be checked.
+- Universities: JUST has an institution-specific tender announcements list; University of Jordan and other public universities still require official endpoint verification. Third-party buyer hubs are not canonical sources.
+- Hospitals/medical services: RMS has an official tender navigation route but exact list URL remains unresolved. GPD and JONEPS are central procurement sources; do not infer they capture every hospital's independent purchases.
+
+### Integration safeguards
+- Exact buyer/issuer, requesting entity, beneficiary, funder and delivery/site must be separate fields.
+- Cross-posted NEPCO/JONEPS notices should deduplicate by exact issuer + tender reference while retaining both source URLs and source-specific identifiers.
+- Distinguish tender invitation, results, preliminary/final award, archive, annual plan and project notice.
+- Never claim all utility companies or public universities are covered based on one example.
+- No crawler, polling schedule, production source activation, merge, or deployment was performed.
