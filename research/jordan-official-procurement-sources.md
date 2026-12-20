@@ -8160,3 +8160,28 @@ The official available-tenders page displayed three records:
 - Store official listing dates, individual notice dates, amendments and deadline timestamps as separate fields. A corporate listing snapshot does not prove that all attached documents were downloaded or reviewed.
 - Do not treat secondary aggregator details as primary verification; follow the official company detail and attached documents.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## Jordan Bromine, CEGCO and NEPCO — official-channel review (20 Dec 2026)
+### Jordan Bromine Company (JBC)
+- Official corporate website: https://www.jordanbromine.com/ . The company identifies itself as Jordan's bromine and bromine-derivatives manufacturer and describes its Safi production site and Aqaba export terminal.
+- The official pages surfaced in this research do not expose a public tender/active procurement list or a named supplier tender portal. Do not infer that JBC has no procurement: record the company as a relevant industrial buyer/possible private-sector procurement channel, but its public tender-feed status is `not_found_in_review`, not `no_tenders`.
+- JBC is a joint venture between Arab Potash Company and Albemarle; it is not a government procurement entity merely because it operates in Jordan. Petra's 1 June 2026 coverage describes announced JBC investment projects (NEBO, EAGLE, LAVA), which are company capital projects and not invitations to suppliers: https://petra.gov.jo/icinga-web/index.php/en/news/king-inaugurates-arab-potash-jordan-bromine-vital-projects-in-ghor-al-safi
+- Follow-up discovery route: corporate contact/supplier-relations inquiry through the official website; do not invent a supplier portal URL or scrape private systems. Publicly visible investment announcements must not be classified as tender notices.
+### Central Electricity Generating Company (CEGCO)
+- Official company website: https://cegco.com.jo/ . The homepage navigation explicitly exposes a “Tenders” section alongside annual reports and company information, confirming a distinct company-level discovery endpoint.
+- This pass did not retrieve the tender-list page contents or an individual active notice. Register the official Tenders navigation as a source candidate requiring a follow-up crawl; current open-tender status is unknown, not empty.
+- CEGCO describes its role as electricity generation and operation/maintenance of power plants. Treat CEGCO as a separate procuring company from NEPCO and distinguish plant operation/maintenance tenders from grid transmission tenders.
+### NEPCO — latest official list cross-check
+- Official tender list: https://www.nepco.com.jo/en/Tenders.aspx
+- Current surfaced records include `84/2026` (overhead-line route modifications at crossings with the new phosphate railway and Ma'an land port), closing 13 Jan 2027; `83/2026` HVAC filters, closing 28 Dec 2026 and cross-posted to JONEPS `2026005108`; and `82/2026` power inverters, closing 31 Jan 2027 and cross-posted to JONEPS `2026005180`.
+- The official tender document for `84/2026` was surfaced and inspected at page 11; it states the bid security is JOD158,000 and bidders must tender for the whole project scope. It also describes consortium/JV participation and a local contractor requirement after award. Document: https://nepco.com.jo/store/DOCS/finance/Tender%2084-2026%20.pdf#page=11
+- NEPCO list also shows `72/2026` closing 20 Dec 2026 (132 kV busbar disconnectors at Ishtafina substation) and `60/2026` closing 1 Feb 2027 (new Marka and Abu Nseir 132/33 kV substations). These are list-level records; full detail and amendments still require inspection.
+### Al-Samra Electricity Generation Company
+- Secondary buyer profile on dgMarket shows past October 2026 notices for electrical control/low-voltage components, mobile inventory system and computers, with deadlines in early November. These are closed and secondary-only; no official current tender page or primary notice was retrieved in this pass. Do not elevate them to verified open opportunities.
+- Discovery page: https://pl.dgmarket.com/tenders/adminShowBuyer.do?buyerId=7803523
+### Source-model implications
+- Maintain separate first-party source candidates for JBC, CEGCO, NEPCO and Al-Samra; distinguish private industrial/company procurement from government procurement and JONEPS.
+- Source states should support `active_list_found`, `source_page_found_status_unknown`, `not_found_in_review`, and `explicitly_empty` as distinct outcomes. Never convert a missing tender page into an empty list.
+- Preserve official company tender IDs and any JONEPS cross-reference independently; deduplicate only after entity and exact reference matching.
+- No source activated, integrated, merged or deployed. Research documentation only.
