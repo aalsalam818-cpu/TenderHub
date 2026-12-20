@@ -6443,3 +6443,34 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 - Northern Green Substation: general procurement notice / pipeline only, not directly actionable.
 - Al-Shams 100 MW: signed project agreement, not an open tender.
 - No renewable developer/company source is activated or integrated by this research note. Continue monitoring MEMR, PPPU, JPRC and ECEPP for original solicitations and addenda.
+
+
+## 2026-12-20 — Jordan water infrastructure pipeline and procurement validation
+
+### National Water Carrier readiness — official programme pipeline
+- Petra reported on 15 Dec 2026 that Jordan launched an infrastructure investment programme exceeding USD 1.5bn covering 26 projects to prepare water networks for National Water Carrier supplies, wastewater collection/treatment and treated-water reuse.
+- Drinking-water package estimated at approximately USD 850m, comprising transmission pipelines, reservoirs and pumping stations. Construction expected to begin in 2027 after final designs; this programme announcement is not itself a tender notice.
+- National Water Carrier readiness unit under the Ministry of Water and Irrigation is to coordinate implementation with water companies and financing partners.
+- Official news agency source: https://petra.gov.jo/dlg/cent/index.php/en/news/jordan-launches-15-billion-plus-investment-program-for-national-water-carrier
+- Separate Petra report (26 Nov 2026) says WAJ has an 11-project infrastructure portfolio; designs/tender documents at different completion stages and tendering expected during 2026–2027. Keep this as pipeline intelligence only; do not infer that each package is already advertised.
+- Source: https://petra.gov.jo/zabbix/index.php/en/news/jordan-cuts-water-energy-costs-expands-rainwater-harvesting-national-carrier-prep-over-two-years
+
+### Water Authority procurement leads — secondary index only, primary documents pending
+- A third-party tender index currently lists the following WAJ/MWI records with 28 Dec 2026 as the displayed closing date: Tender M-60-2026 (Hakama exploratory well 10); FARA-10-2026 (Jordan Valley water systems master plan/investment roadmap); FARA-8-2026 (new deep well at Mukheiba); 30/Supplies/2026 (air compressors); 27/Supplies/2026 (analytical instruments); 26/Supplies/2026 (operation and maintenance of Al-Jafr well water treatment plant); and JO-JVA-064-CS-QCBS (dam-safety archiving/information-management/decision-support consultancy).
+- Secondary index page: https://munaqasatai.com/entity/ministry-of-water-irrigation-mwi?flt=all&lang=ar
+- These are discovery leads only. Original WAJ/JVA notices, closing-time details, amendments, fees, bid securities and attachment packages have not yet been retrieved. Do not label them primary-verified or active in production. In particular, aggregator display date may reflect document-sale or listing metadata rather than bid closing; verify against original notice.
+
+### National Water Carrier procurement lifecycle distinction
+- The National Water Carrier BOT procurement itself is not a new open tender: Petra reported on 11 Jun 2026 that the Meridiam–Suez consortium was the sole consortium to submit a final bid after qualification; later reporting says financial close was reached and implementation is expected to start in early 2027.
+- Keep the main carrier concession as awarded/financial-close implementation, and track the separate WAJ network-readiness packages as future/ongoing procurement opportunities.
+- Source: https://www.petra.gov.jo/GetSimple/index.php/en/news/water-ministry-meridiam-suez-sole-bidder-for-national-water-carrier-project
+
+### Current JONEPS cross-check — snapshot limitations
+- Official JONEPS list page exposes buyer/requesting entity, funding source, status, stage, publication date and bid-deadline filters. Source: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- Snapshot includes 2026005084-00 (Ministry of Health dental specialty centre; deadline shown 22 Dec 2026), 2026005120-00 (University of Jordan Hospital anaesthesia/recovery medical equipment; deadline 4 Jan 2027), 2026005146-00 (cardiac electrophysiology/ablation and related consumables; deadline 3 Jan 2027), and 2026005156-00 (New Rehab Municipality multipurpose hall; deadline 30 Dec 2026).
+- Preserve these as list-level records until each detail page and original documents are checked; no inference about open status beyond the portal snapshot.
+
+### Classification / integration status
+- New verified official information in this pass is programme/pipeline context, not a new original water-sector solicitation.
+- Third-party WAJ listing entries remain unverified leads pending original documents.
+- No new source activated, integrated, merged or deployed. Continue prioritizing official WAJ/JVA/Ministry pages and original tender PDFs/addenda.
