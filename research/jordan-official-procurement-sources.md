@@ -2061,3 +2061,28 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - GPD archived tender page: historical reference only.
 - JONEPS remains the primary current invitation source. Public access is confirmed at a human-viewable level; anonymous stable structured feed, update cadence, and automated reuse permission remain unverified.
 - No resource CSV was downloaded or parsed, no API client/poller was implemented, and no production ingestion or deployment was started.
+
+
+## Government open-data CSV inspection — metadata verified, file contents pending (2026-12-20)
+
+### Official dataset and resource evidence
+- The Jordan Open Government Data Portal identifies the Government Procurement Department (GPD) as publisher of a dataset titled “Tender invitations of supplies” / Arabic “عطاءات اللوازم المطروحة على نظام الشراء الالكتروني”. The dataset page exposes the Jordanian Open Government Data License and a CKAN `package_show` API guide.
+  - Dataset/API guide: https://opendata.gov.jo/en/dataset/api_guide/tender-invitations-of-supplies-2414-2022
+  - Dataset ID: `tender-invitations-of-supplies-2414-2022`
+  - Resource download URL shown in the API guide's example response: https://opendata.gov.jo/dataset/MIGRATED-2414-2022/resource/0d4841bf-5ac9-413f-a5ea-20640e25d13b/download/-2022.csv
+  - The example metadata reports CSV, size 131,950 bytes, package/resource metadata updated 2025-07-16, and resource URL as an upload. The example response is documentation evidence, not proof that the current file bytes were downloaded or parsed.
+- The GPD organization page lists 50 datasets overall; examples include supplies and services tender invitations, procurement contracts/purchase orders, estimated costs, award decisions for supplies/services in 2022, and annual statistics. These are different data types and must not all be treated as open tender notices.
+  - Organization listing: https://opendata.gov.jo/ar/organization/gpdgov-migrated_2165
+- The 2022-filtered organization page lists eight datasets, including tender invitations of services and supplies, estimated cost, procurement contracts, annual procurement-method statistics, objections statistics, and a tender-award dataset. A 2022 year filter and 2025 migration/update timestamps indicate historical datasets, not a current 2026 feed.
+- The portal user manual says downloads are available without sign-in, data is reusable under the Jordanian Open Government Data License, API endpoints include `package_show` and `package_search`, and users should respect rate limits / avoid bursts of requests.
+  - Manual: https://ogd.echo.jo/en/pages/user-manual
+- GPD's 2023 annual report states 15 datasets were published to the government open-data platform and enumerates 2023/2022 CSVs for purchase orders and estimated costs. This supports historical/open-data publication, not live tender synchronization.
+
+### Inspection status and schema decision
+- Confirmed from official portal metadata: publisher, dataset title, license label, dataset identifier, CSV format, one example resource URL, example file size, and metadata update timestamp.
+- Not verified: actual CSV header row, row count, encoding/delimiter, date formats, tender-reference coverage, whether the CSV is an individual notice register or a summary/export, completeness, current file bytes, or whether a newer resource exists. Do not invent field names or describe contents as inspected.
+- The dataset title “tender invitations of supplies” makes it a stronger historical fixture candidate than the earlier financial-value-only dataset, but it is explicitly associated with 2022 and should not power current alerts.
+- The dataset titled “tenders of government entities and units benefiting from GPD” has an example CSV resource described as annual financial values by beneficiary; treat it as financial statistics, not a tender-notice list.
+- Tender award data, purchase orders/contracts, and estimated-cost datasets should be modelled as separate procurement lifecycle / financial records, linked to tender notices only when exact reference identifiers are present and verified.
+- No actual CSV file was downloaded or parsed during this research step. The CSV schema and record-level suitability remain pending.
+- Safe next step: obtain and inspect the public CSV bytes in a controlled, low-rate manner, then record exact headers, sample row structure, row count, date/reference coverage, and encoding. Do not ingest historical records as current tenders. No polling, production adapter, or deployment has been started.
