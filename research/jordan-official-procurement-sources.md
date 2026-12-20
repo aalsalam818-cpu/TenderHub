@@ -8276,3 +8276,25 @@ The official available-tenders page displayed three records:
 - Treat company register cards as official listing evidence; treat individual detailed pages as official detail evidence; record attachments as pending until actually retrieved and reviewed.
 - JPMC BOOT/investment opportunities, operational supply/service contracts, and asset auctions must remain separate categories.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## Jordan fertilizer and industrial companies — KEMAPCO, JIFCO and sector leads (20 Dec 2026)
+### Arab Fertilizers and Chemicals Industries Ltd. (KEMAPCO)
+- Official currently offered tenders page: https://kemapco.com/En/Modules/Tenders . The page snapshot explicitly states “There are no current tenders” (Page 1 of 0). This is an explicit empty-state result for that retrieval snapshot, not proof that the company never publishes tenders.
+- Official archived tender `24/2026` — server-room infrastructure upgrade, virtualization/HCI or traditional platform deployment for main and disaster-recovery sites. The detail page redirects to an expired-content page in the current retrieval; the original announcement metadata says document sale started 30 Sep 2026. Treat as archived/closed, not current. Discovery: https://kemapco.com/En/ArchivedTendersDetails/Invitation_to_Tender_No_24_2026
+- Official archived `25/2026` — supply of new PCs, laptops and printers; document sale started 4 Oct 2026, and the page is in the currently offered/archived historical content. Not a live opportunity. https://www.kemapco.com/En/TendersDetails/2026_25_دعوة_لإعلان_طرح_عطاء_رقم
+- Official archive includes `19/2026` maintenance of embankment-dam sides and roads inside evaporation ponds, plus `16/2026` laboratory instruments, `15/2026` server-room/HCI/PCs, `14/2026` RO pretreatment/filtration, `13/2026` security-camera systems, and `5/2026` steel pipes/fittings. These are archived historical notices; do not surface as open. Example original page: https://www.kemapco.com/En/ArchivedTendersDetails/2026_16_دعوة_لإعلان_طرح_عطاء_رقم
+- Data-quality anomaly: Arabic archive entry labelled `22/2026` displays English invitation `16/2025` for a centrifugal pump; its body gives submission deadline 13 Oct 2026 but Arabic block says 13 Oct 2025. Preserve conflicting raw fields and mark `year_conflict`; do not create a live tender from it. Official page: https://kemapco.com/Ar/ArchivedTendersDetails/22_2026_دعوة_لإعلان_طرح_عطاء_رقم
+### Jordan India Fertilizer Company (JIFCO)
+- JPMC's official associate/subsidiary page confirms JIFCO is a Jordan-India joint venture with IFFCO, established in 2008 to produce phosphoric acid at Eshidiya; JPMC share 48%. Official page: https://www.jpmc.com.jo/en/our-partner
+- A secondary GlobalTenders notice reports two international LSTK invitations under `JIFCO/2026-27/SAP` and `JIFCO/2026-27/PAP` for sulphuric-acid/captive-power and phosphoric-acid plant expansion. It describes experienced local/international engineering and construction companies, JVs and consortia. No JIFCO first-party invitation or closing date was retrieved in this pass; keep as `secondary_project_lead_primary_pending`, not a verified open tender. Discovery: https://www.globaltenders.com/freetenders-detail/Sulphuric-Acid-Plant-Captive-Power-and-Phosphoric-Acid-Plant-GTF027966
+- JIFCO is an industrial project buyer, not a government procurement department. Search for first-party tender notices and exact submission dates before alerting users.
+### Additional industrial-company discovery
+- Nippon Jordan Fertilizer Company (NJFC) official about page confirms a Jordan-Japan fertilizer joint venture supported by JPMC and APC, with Amman and Aqaba operations/contact points. No public tender register was found in this pass; classify `industrial_buyer_no_public_tender_endpoint_found_in_review`, not no procurement. https://www.njfc-jo.com/about-us/
+- Indo-Jordan Chemicals Company (IJC), Jordan Industrial Ports Company and Al Roya land-transport company are identified on JPMC's official associate/subsidiary page. This is an entity-discovery source only; no separate tender feeds verified here. https://www.jpmc.com.jo/en/our-partner
+- JEDCO launched SMEHub in December 2026 with Government Procurement Department and Government Tenders Department participation. This is an SME support/classification/access platform, not a tender feed; keep separate from JONEPS and source discovery. Petra report: https://petra.gov.jo/webftp/index.php/en/news/jedco-launches-smehub-to-expand-business-access-to-government-contracts
+### Classification / source status
+- Keep KEMAPCO's explicitly empty current-tenders page separate from archived notices.
+- Keep JIFCO LSTK expansion as a secondary project lead until a first-party invitation and deadline are obtained.
+- Keep NJFC/IJC/industrial subsidiaries as buyer-discovery candidates, not assumed live tender sources.
+- No source activated, integrated, merged or deployed. Research documentation only.
