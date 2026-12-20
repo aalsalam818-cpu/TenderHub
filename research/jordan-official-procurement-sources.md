@@ -8590,3 +8590,62 @@ Review scope: official UNGM notice pages and UNRWA's official procurement-tender
 - EOI/prequalification roster is not a guaranteed tender award; a general title without an inspected solicitation must remain scope_unverified.
 - UNRWA printer maintenance deadline is 21 Dec 2026 13:00 Amman; mark urgent and do not silently roll it into a later date.
 - Research/documentation only. No supplier registration, expression of interest, bid submission, emails, payments, source activation, code integration, merge or deployment.
+
+
+## 20 Dec 2026 continuation — UN agencies in Jordan: building maintenance, supply, market assessment and implementing-partner opportunities
+
+Research date: 20 December 2026 (Jordan time). This pass checks Jordan-beneficiary notices on UNGM. UNGM notice pages are primary published procurement records; solicitation attachments were not downloaded or evaluated unless explicitly stated below.
+
+### Verified open notices
+
+1. **UNDP-R47-00370 — LTA for RBAS premises general building maintenance**
+   - Official UNGM notice: https://www.ungm.org/Public/Notice/326011
+   - Published 17 Dec 2026; deadline displayed as 4 Jan 2027 03:00 GMT-5, equivalent to **4 Jan 2027 11:00 Amman time**.
+   - UNDP Regional Bureau for Arab States hub in North Abdoun, Amman seeks a one-year LTA renewable for up to two further years, subject to performance, need and funding.
+   - Scope explicitly includes aluminium windows/roller shutters, carpentry and glass, boiler/heating, sanitary works and pest control, minor construction/whitewashing, electrical works, air-conditioning, decontamination and solar-panel maintenance.
+   - Supplier offers must be submitted through the UNDP system. Notice lists supplier registration and negotiation-document links; no account created and no documents downloaded.
+   - Status: official open notice verified; full solicitation requirements, site visit, eligibility, pricing schedule and mandatory credentials remain uninspected.
+
+2. **UNDP-JOR-00741,1 — Supply, delivery, installation, testing, commissioning and training services**
+   - Official UNGM notice: https://www.ungm.org/Public/Notice/320720
+   - Published 1 Nov 2026; deadline displayed as 30 Dec 2026 04:00 GMT-5, equivalent to **30 Dec 2026 12:00 Amman time**.
+   - Notice identifies Jordan as beneficiary and requires submission directly in the UNDP system. It records an online pre-bid meeting on 8 Nov and a site visit on 16 Nov 2026; both dates have passed.
+   - The public notice does not expose the actual goods/equipment or detailed scope in its accessible text. Keep the category as **supply/installation — scope unverified** until the solicitation documents are inspected; do not infer what is being supplied.
+   - Status: official open notice verified; solicitation attachments not inspected.
+
+3. **UN Women — RFP for Market Assessment, Product Selection (UNW-JOR-2026-00092)**
+   - Official UNGM notice: https://www.ungm.org/Public/Notice/325639
+   - Published 14 Dec 2026. The currently opened notice page displays deadline **10 Jan 2027 04:00 GMT-5 = 10 Jan 2027 12:00 Amman time**.
+   - Search-index snapshot seen in this research pass displayed a different deadline, 26 Dec 2026 03:47 GMT-5. Because the index and opened notice disagree, preserve both raw observations and require checking the live Quantum solicitation/revisions before treating 10 Jan as final.
+   - Public text confirms an RFP for market assessment and product selection but does not expose the product category or full ToR. Do not assume this is a supply contract; classify as **market-assessment consultancy / product scope unverified**.
+   - The notice directs vendors to UN Women’s Quantum supplier portal and negotiation documents. No registration or response was made.
+   - Status: official open listing/page observed; deadline conflict and detailed scope require verification.
+
+4. **WHO — RFP/EM/JOR/12/03, operational implementing partner for medical evacuation support**
+   - Official UNGM notice: https://www.ungm.org/Public/Notice/325596
+   - Reference: EM/ACO/JOR/P/0009895. Published 13 Dec 2026; deadline **31 Dec 2026 15:00 Amman time**.
+   - Seeks an operational implementing partner under a Grant Letter of Agreement to support comprehensive medical evacuation services for patients from Gaza, including care coordination, logistics, accommodation, and mental-health/psychosocial support.
+   - Submission must be through WHO's e-tendering portal; other submission methods are invalid. Shortlisted partners undergo implementing-partner assessment and due diligence.
+   - Classification: **implementing-partner/grant opportunity, not an ordinary vendor tender**. Eligibility and legal form must be checked in the ToR; do not assume a commercial transport or warehouse company is eligible.
+   - Contact shown: emjorgsmpo@who.int. No application or email sent.
+
+### Relevant but closed notices — historical demand only
+
+- **IOM — LTA-JO10-2026-07 / 30000035839, warehousing and transportation services in Jordan**: official UNGM notice https://www.ungm.org/Public/Notice/323277; published 22 Nov 2026; deadline 10 Dec 2026 12:00 GMT (15:00 Amman). Closed. This is a directly relevant demand signal for warehousing and transport, but it is not open on the research date.
+- **UNOPS — ITB/2026/62422, cleaning service and cleaning consumables for UN agencies in Jordan (LTA)**: https://www.ungm.org/Public/Notice/302781; published 2 Jun 2026; deadline 28 Jun 2026 09:00 GMT, expired. Shows pooled/multi-agency facilities demand; historical only.
+- **UNHCR — RFP/UNHCR/JOR/2026/3145, cleaning, janitorial, gardening, pest control and minor maintenance**: https://www.ungm.org/Public/Notice/306276; published 7 Jul 2026; deadline 11 Aug 2026 23:59 GMT+3, expired. Historical only.
+- **IOM — 30000020499, customs clearance and transportation services**: https://www.ungm.org/Public/Notice/291222; deadline 3 Mar 2026, expired. Historical only.
+- **UNICEF — LRPS-2026-9207656, local transportation LTA for authorized ride-service providers**: https://www.ungm.org/Public/Notice/324524; deadline header 23 Dec 2026 00:00 GMT+3, while notice body says 23 Dec 2026 11:59 AM Amman. Preserve the conflict; the inquiry cutoff 9 Dec has passed. Open as of research date, subject to resolving the notice's inconsistent times. Technical and financial proposals must be separate, and technical proposal must contain no pricing.
+- **UN Women — UNW-JOR-2026-00090, vehicle procurement**: https://www.ungm.org/Public/Notice/323407; deadline 1 Dec 2026, expired.
+- **FAO — 2026/FNJOR/FNJOR/138646, vehicle for FAO Jordan office**: https://www.ungm.org/Public/Notice/318902; deadline 15 Nov 2026, expired.
+- **FAO — 2026/FNJOR/FNJOR/138657, local market-access services for Jordan Valley horticulture farmers**: https://www.ungm.org/Public/Notice/318377; deadline 19 Nov 2026, expired.
+- **UNDP — UNDP-JOR-00740, roster for investment project preparation/bankability firms**: https://www.ungm.org/Public/Notice/320121; deadline 22 Nov 2026, expired. Roster/EOI is not a guaranteed contract.
+
+### TenderHub source and classification notes
+
+- Treat UNGM as a discovery and official-notice source for participating agencies, while retaining each agency's actual response system (UNDP Quantum, WHO e-tendering, UNOPS eSourcing/Market+, IOM supplier portal, or UN Women Quantum) as the submission channel named in that notice.
+- Keep separate fields for beneficiary country, issuing agency, notice reference, opportunity type (goods/services/RFP/ITB/EOI/implementing partner), raw deadline text, raw timezone, normalized Amman deadline, and source URL.
+- Never infer a notice's detailed scope from a generic title. UNDP-JOR-00741,1 and UNW-JOR-2026-00092 remain scope_unverified until the solicitation documents are inspected.
+- Preserve deadline conflicts instead of silently selecting one. UN Women UNW-JOR-2026-00092 has a discrepancy between search-index output and the currently opened notice page; UNICEF LRPS-2026-9207656 has a discrepancy between its header and body.
+- Mark IOM/UNOPS/UNHCR/FAO closed notices as historical demand, not active opportunities. Mark WHO's call as implementing_partner, not ordinary_supplier_tender.
+- No supplier accounts, registrations, EOIs, bids, emails, payments, source activation, code integration, merge, or deployment were performed in this research pass.
