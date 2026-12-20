@@ -9355,3 +9355,34 @@ Research date: 20 December 2026 (Jordan time). This pass found a historical IsDB
 - ASEZA 145/2026 is official-index listing only; do not promote it to fully verified without the detail page/BOQ.
 - Do not treat preliminary awards, financial-opening results, port customer service procedures or supplier-watchlist profiles as open tenders.
 - No supplier registration, account creation, document purchase, site visit, EOI, bid, email, fee payment, source activation, code integration, merge or deployment was performed.
+
+
+## 20 Dec 2026 continuation — ASEZA detailed register audit and Aqaba logistics procurement status
+
+### 1. Official ASEZA current tender register re-check
+- Official current-tenders page snapshot: https://www.aseza.jo/Ar/Modules/Tenders
+- The page mixes invitations, amendments, preliminary awards and financial-opening results. Only entries explicitly titled invitation to bid are candidate open tenders; results/awards are not new opportunities.
+- **139/2026 (e-tender 303)** — amended invitation for supply, installation and equipping of ASEZA data centre room; official register published 26 Nov and displayed date range to **28 Dec 2026**. The detailed amended invitation was not downloaded in this pass; status official-register listing, scope title verified, BOQ/eligibility/fees not inspected. Secondary notice: https://www.tenderdaleel.com/tender/18199?lang=en
+- **140/2026 (e-tender 304)** — supply, installation and operation of electronic collection and financial receivables-management system; official register published 24 Nov and displayed date range to **29 Dec 2026**. Detail/BOQ and technical requirements not inspected. Secondary notice: https://www.tenderdaleel.com/tender/18097?lang=en
+- **141/2026 (e-tender 305)** — design and development of ASEZA website; official register published 24 Nov and displayed date range to **29 Dec 2026**. Scope title verified; technical specifications and eligibility not inspected. Secondary notice: https://www.tenderdaleel.com/tender/18098?lang=en
+- **145/2026 (e-tender 310)** — supply of various building materials, supplies and tools; official register displayed **29 Dec 2026** (not 28 Dec as a prior secondary listing implied). Secondary detail describes commercial registration, valid profession licence, National E-Invoicing registration, bid bond and Aqaba tax regime; exact bond and document fee remain per official dossier. Secondary page: https://munaqasatai.com/ar/tender/ASEZA-2026-19161
+- **137/2026 (e-tender 301)** — supply of miscellaneous electrical supplies; official-register date range 23 Nov–29 Dec 2026 in the current snapshot. Secondary index classifies electrical cables/transformers; BOQ and exact scope not inspected. Secondary page: https://www.tenderdaleel.com/tender/18012?lang=en
+- **144/2026** — supply and installation of sculptures/decorations across Aqaba; official register shows date range 1–22 Dec 2026, so deadline 22 Dec is imminent. This is event/urban decoration supplies, not port/logistics. Official register title; detailed notice not inspected.
+- Official register source: https://www.aseza.jo/Ar/Modules/Tenders
+
+### 2. Correct treatment of non-invitation records in ASEZA portal
+- The same official current page snapshot shows: preliminary award for 32/هـ/2026, preliminary award for 34/هـ/2026, technical evaluation results for 21/هـ/2026, and preliminary award for 29/هـ/2026 in later snapshot listings. These are procurement lifecycle/result records, not fresh invitations; do not display as open opportunities.
+- Official page also shows amendment to 28/هـ/2026 maintenance of Al-Karama neighbourhood office with date range 9–14 Dec; closed.
+- Portal pagination shows four pages; this pass reviewed visible first-page search result only, not a full exhaustive crawl of all pages. Do not claim all ASEZA current tenders were exhausted.
+
+### 3. Aqaba customs and land-transport channel review
+- Jordan Trade Portal procedure pages for transporters, shipping agents, customs clearance and Aqaba container terminal describe regulatory/licensing and operational workflows; they are not procurement invitations.
+- ACT/port ship-arrival notification workflow is for shipping agents, not a vendor tender: https://tradeportal.customs.gov.jo/procedure/403/step/9358?l=en
+- Land transport carrier licensing and shipping company procedures are regulatory references, not tender notices: https://tradeportal.customs.gov.jo/procedure/1748/step/10749?l=en and https://tradeportal.customs.gov.jo/procedure/1748/step/9083?l=en
+- No new official open customs-clearance, freight-forwarding, trucking or port-handling supplier tender was verified in this pass. Keep Jordan Customs, Land Transport Regulatory Commission, Aqaba ports/ADC and JIPC on the buyer/source watchlist; do not fabricate opportunities from licensing pages.
+
+### 4. Deadline and evidence-quality notes
+- For 139/2026, 140/2026, 141/2026, 145/2026, 137/2026 and 144/2026, official ASEZA current-register page provides the invitation title/date range; exact time, document price, bid security, eligibility, submission method and amendments require each original notice/dossier.
+- Use the official register date end as displayed date only; don't silently add a time zone or submission hour.
+- The secondary 145/2026 listing says 29 Dec 2026, correcting the previous pass's tentative 28 Dec date.
+- No supplier account, document purchase, e-invoicing registration, site visit, bid, email, payment, source activation, integration, merge or deployment was performed.
