@@ -3349,3 +3349,46 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - EDCO: official portal URL identified from a company tender advertisement; endpoint/list content still unverified.
 - University of Jordan: JONEPS buyer records verified; direct tender document route exists, but a complete current first-party list endpoint remains unverified.
 - Continue checking EDCO access and remaining university procurement pages before declaring Jordan coverage complete.
+
+
+## Jordan public universities — JUST, GJU, University of Jordan and Ministry of Higher Education (20 Dec 2026)
+
+### Jordan University of Science and Technology (JUST)
+- Official first-party tender announcement list verified: https://www.just.edu.jo/News/Lists/New%20Tenders/AllItems.aspx (individual announcement pages are hosted under the same official JUST site).
+- Example official notice 26/2026, re-tender for design/development of the ReTour-MED Innovation Hub platform, was published 28 Jun 2026 and closed 1 Jul 2026. It is expired and must not appear as open.
+- JUST announcement pages expose tender number, subject, status, document price, deadlines, attachments, and bidder instructions; some document delivery requires email and payment. Do not infer a current opportunity from an old announcement.
+- Contact address shown by the official notice: tenders@just.edu.jo. Treat the announcement page as a first-party source, but test pagination and current feed freshness before building an automated connector.
+
+### German Jordanian University (GJU)
+- Official tender document page route verified: https://www.gju.edu.jo/content/tenders-11022
+- Official 2026 tender PDF example 1/ل/2026 concerns maintenance materials and supplies; listed document-sale period ended 27 Aug 2026 and submission deadline 9 Sep 2026. Historical/expired, not an active opportunity.
+- Official tender inquiry contact page: https://www.gju.edu.jo/content/contact-information-tender-inquiries-11157
+- GJU tender invitation documents state that bids for relevant public procurement are submitted through JONEPS and bidder registration is required; this supports JONEPS as a procurement channel, but does not prove every GJU procurement is exclusively on JONEPS.
+- Preserve GJU's own document URL alongside JONEPS notice ID when a matching record is confirmed.
+
+### University of Jordan (UJ) and Jordan University Hospital
+- JONEPS invitation list currently shows UJ as purchasing entity on notice 2026005120-00 for medical equipment for the Anesthesia and Resuscitation Department at Jordan University Hospital, published 9 Dec 2026 with listed deadline 4 Jan 2027.
+- JONEPS URL: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000
+- UJ-hosted tender document route exists at https://tenders.ju.edu.jo/Tenders/21-2026.pdf; that example is historical (2026/21, closed 16 Feb 2026), not evidence of a complete current feed.
+- Use JONEPS as source of record for notices published there. Do not assume separate hospital requisitions and university procurement notices are duplicates unless their references and buyer details match.
+
+### Ministry of Higher Education and Scientific Research
+- Official current tenders page verified: https://mohe.gov.jo/EN/Modules/Tenders
+- The observed page stated there were no current tenders. This is a valid zero-current-items snapshot, not proof that the ministry never publishes tenders or that the page is a complete historical archive.
+
+### Hashemite University, Mutah University and Al al-Bayt University — existing verified routes
+- Hashemite University official announcements route previously verified: https://hu.edu.jo/en/tenders_anno.aspx?t=0 ; keep central and sub-tenders/archives distinct.
+- Mutah University official list previously verified: https://www.mutah.edu.jo/Lists/Tenders/Tenders.aspx ; individual items expose tender references, titles, dates and attachments.
+- Al al-Bayt University official tenders department and announcements previously verified: https://aabu.edu.jo/en/departments/tenders/pages/default.aspx and https://www.aabu.edu.jo/en/departments/tenders/pages/AllAnnouncements.aspx
+
+### Yarmouk University and Al-Balqa Applied University — gaps
+- Yarmouk University's tender portal https://tendering.yu.edu.jo/ was observed under construction in the earlier 20 Dec 2026 check. Do not treat it as a working live feed until retested.
+- Al-Balqa Applied University official website has a tenders/referrals route, but the exact stable listing endpoint and completeness remain unverified. Continue investigation; do not use third-party copies as source-of-record evidence.
+
+### Integration and coverage status
+- JUST and GJU: first-party announcement/document routes research-verified; examples captured above are historical/expired, and no connector is technically integrated.
+- UJ: JONEPS current buyer listing verified; direct tender-document route exists, but full current UJ portal feed remains unverified.
+- Ministry of Higher Education: official page currently reported no current tenders in the observed snapshot.
+- Hashemite, Mutah and AABU: retain previously verified first-party routes, but recheck freshness and paging before integration.
+- Yarmouk and Balqa: remain open research gaps.
+- No university source has been activated in production. Preserve source provenance, dates, attachment access, and JONEPS cross-references; do not infer missing fields.
