@@ -7761,3 +7761,37 @@ The official available-tenders page displayed three records:
 - Preserve official close/extension dates as controlling over conflicting secondary aggregators, while keeping secondary variance in audit metadata.
 - Add Logistics Supply Directorate as a distinct official announcement source candidate with manual/physical purchase workflow; monitor official JAF news announcements. Current sample is expired and does not establish a live feed/API.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — JRMS tender-list refresh and logistics-source inventory
+
+### JRMS official tender list refreshed (20 Dec 2026)
+- Official current list: https://jrms.jaf.mil.jo/Tendersar.aspx
+- `P28-2026-D-66` — medicines/treatments; official detail https://jrms.jaf.mil.jo/TendersView.aspx?Id=62552; start 29 Nov 2026; close/extension 23 Dec 2026; copy fee JOD200; detail page shows both “الوصف و القوانين الخاصة” and “الشروط العامة”. This is a near-term open listing as of the 20 Dec snapshot, but attachments were not retrieved; do not claim technical scope beyond the official title.
+- `P61-2027` — surgical soap; list close 10 Jan 2027. Detail/attachments not inspected in this pass.
+- `P1-2026-5` — cardiac surgery drapes; list close 10 Jan 2027. Detail/attachments not inspected in this pass.
+- `P700-2026-6` — one-year agreement for bone-tumour joint prostheses; list close 10 Jan 2027. Detail/attachments not inspected in this pass.
+- `ش م-ف-2026-مستشفى الأمير زيد` — supply and installation of oxygen outlets at Prince Zaid Hospital; list close 7 Jan 2027. Detail/attachments not inspected.
+- `ش م-ف-2026-مستشفى الحسين` — replacement medical suction system at Al-Hussein Hospital; list close 17 Jan 2027. Detail/attachments not inspected.
+- `P17-2027-B-10` — conical lenses agreement; official list shows close 13 Dec 2026, so closed as of 20 Dec; do not list as open.
+- `ل11-عطاءات2026-8` — purchase of electrical equipment / unserviceable items (sale/disposal context); list shows 13 Jan 2026, and separate disposal listing “بيع غير الصالح” closed 20 Dec 2026. Classify disposal/sale separately from supplier procurement and validate dates before any display.
+- `ل9-4-عطاءات المؤتمر الحادي عشر/وسائط النقل` — rental of transport means; official list shows close 17 Dec 2026, closed by snapshot date. Generic service category only; do not infer operational routes or movements.
+- `P100-2027-E-PFA` — PFA-device consumables; official list close 8 Dec 2026, closed by snapshot date.
+- Official list includes older/expired records and a mixture of procurement, rental, and disposal. Status must be calculated from each record's own close/extension date and notice type; never assume all listed rows are open.
+- Listing-level records above remain listing-only unless a detail page and original files are retrieved and checked. `P28-2026-D-66` is official-detail-inspected; attachment contents remain uninspected.
+
+### Logistics Supply Directorate — additional official examples, all closed
+- `م ت4/أثاث/28/2026`: 250 units 55-inch screens; official announcement dated 21 Jun 2026; copy fee JOD50; sale cutoff 12 Jul 2026; bid close 13 Jul 2026; bid security 3%. Official notice: https://www.jaf.mil.jo/Announcement.aspx?NewsId=62143
+- `م ت4/أثاث/36/2026`: 250 luxury table sets (2 small + 1 medium) and 300 two-door filing cabinets; official announcement dated 1 Sep 2026; copy fee JOD50; sale cutoff 27 Sep 2026; bid close 28 Sep 2026; bid security 3%. Official notice: https://jaf.mil.jo/NewsView.aspx?NewsId=62398
+- Previously recorded `م ت4/أحبار/7/2026`: ink materials, sale cutoff 23 Sep 2026; close 24 Sep 2026; fee JOD50; 3% security. Official notice: https://www.jaf.mil.jo/NewsView.aspx?NewsId=62414
+- The examples show the Logistics Supply Directorate publishes supplier notices through the Armed Forces official news/announcement pages and requires in-person purchase with valid professional licence and commercial registration, then sealed physical bid submission. No public structured API/feed was verified.
+
+### JAFDOP list refresh
+- Official available-tenders page snapshot on 20 Dec 2026 lists 1270 and 1269 as sales/disposals, and 1265 as purchase of network materials. It does not show 1267 or 1266. Source: https://jafdop.jaf.mil.jo/Home/Bidding
+- The 1265 official PDF has a sale cutoff on 20 Dec 2026 and submission cutoff on 21 Dec 2026; its underlying notice number differs from the list's reference. Preserve that discrepancy in source data rather than normalizing silently: https://jafdop.jaf.mil.jo/home/DownloadPdf/1265#page=1
+
+### TenderHub classification rules reinforced
+- Distinguish tender title, procurement object, and notice type (goods / works / services / rental / sale-disposal / agreement / framework).
+- Keep separate states for list-only, official-detail-inspected, attachment-downloaded, and attachment-reviewed.
+- Use official detail date and any official extension as controlling; keep conflicts as explicit warnings. Do not call an item “open” merely because it appears on a current page.
+- No source activated, integrated, merged or deployed. Research documentation only.
