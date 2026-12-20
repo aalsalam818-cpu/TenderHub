@@ -849,3 +849,35 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - JSMO is confirmed as a public procuring entity but no standalone public tender listing was verified in this pass.
 - GPD's general tender list is archived and directs users to JONEPS for current invitations. Its medicines/supplies sections expose historic notices and procurement lifecycle information; they are not to be treated as current open tenders without a current dated notice.
 - These are registry and classification corrections only. No new scraper, source adapter, production import, merge or Pages deployment was performed.
+
+
+## Additional verified Jordan tender publishers and procurement discovery channels (2026-12-20)
+
+### Samra Electric Power Company (SEPCO)
+- Official company profile: https://www.sepco.com.jo/en/about-us
+- Official tenders landing page: https://www.sepco.com.jo/en/tenders
+- Open tenders listing: https://www.sepco.com.jo/en/tenders/1
+- Tender news / clarification and opening-result history: https://www.sepco.com.jo/en/tenders-news
+- The company states it was established by the Government of Jordan and is wholly government-owned. Its official open-tenders page exposes tender reference, title, guarantee, document price, publication date, document-purchase deadline, closing date, status, extensions and details/attachments.
+- The captured listing contained multiple 2026 notices whose displayed closing dates were in November 2026. These are historical by the 20 December 2026 research checkpoint and must not be shown as open without a fresh current listing and detail check.
+- Classification: government-owned company / direct procurement publisher; distinguish its invitations from tender news, clarifications and opening results.
+- Status: public listing structure confirmed in web research; automated GitHub Actions fetch, pagination completeness and attachment parsing have not been tested. Do not enable in production yet.
+
+### Jordan Securities Commission (JSC)
+- Official tender information page: https://www.jsc.gov.jo/NewsGroup/en/information
+- The official page exposes a searchable tender-information category with subject, publication date and valid-until fields.
+- Classification: public regulatory authority / potential direct buyer source.
+- Status: official tender listing page confirmed, but no current notice details or downloadable attachments were validated in this pass; no automated fetch test. Check JONEPS buyer records and the detail pages before creating an adapter.
+
+### JEDCO SMEHub — procurement discovery / bidder-support channel
+- Official platform: https://www.smehub.jo/
+- JEDCO and Jordan's official news agency announced SMEHub's launch on 15 December 2026. The platform describes a section for viewing government tenders and applying through the official system under each tender's conditions; it also provides enterprise registration, classification and support-program discovery.
+- Classification: bidder-support and opportunity-discovery portal, not the authoritative issuer for government invitations. Preserve the actual buying entity and original JONEPS/source URL; do not create a second tender record merely because the same opportunity is surfaced on SMEHub.
+- Status: platform homepage and tender-navigation function confirmed; the tender catalogue's underlying data, public accessibility, terms, API/feed and automated retrieval were not tested. JONEPS remains canonical for government tender status.
+- Launch announcement: https://petra.gov.jo/index.php/ar/news/جيدكو-تدشن-المنصة-الوطنية-للمنشآت-الصغيرة-والمتوسطة
+
+### Source-priority and deduplication update
+- For public-sector invitations, query JONEPS first and use issuer pages (such as SEPCO or JSC) for supplementary details, documents, clarifications and amendments.
+- Treat SMEHub as a discovery surface only until its data provenance and reuse terms are documented. Do not treat its appearance of a tender as proof of a separate issuer.
+- A listing with an expired deadline is historical even if a page category or status badge says "Open"; recheck the detail, extensions and cancellation notices.
+- No adapter, production import, merge or Pages deployment was performed for these findings.
