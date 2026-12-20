@@ -2148,3 +2148,44 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - The current public evidence is stronger than the historical 2022 CSVs for finding 2026 procurement activity. It is still browser-visible evidence only: anonymous machine-readable export/API, unattended collection permission, and robust change detection remain unverified.
 - Do not derive tender closing dates from annual plans or dashboard statistics. Do not treat prequalification as a normal tender. Preserve exact source wording and links.
 - Next safe work: map the public tender-list/detail navigation and fields for a small manually reviewed sample, then compare the portal's current Terms of Use and reuse conditions before any automated read-only adapter. No crawler, scheduled polling, production ingestion, merge, or deployment has been started.
+
+
+## JONEPS public tender-list and detail-field mapping (2026-12-20)
+
+### Public list page: fields and observed behavior
+- Official public list URL: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- Search fields exposed on the page include tender reference, tender name, tender type, local/international, sub-type, funding source, sections, tender status, fiscal year, procurement method, purchasing entity, requesting entity, bid-submission deadline range, publication-date range, category/classification, and tender stage.
+- Result columns exposed publicly: tender reference, tender name, purchasing entity, tender type, publication date, and last date for bid submission.
+- The indexed public page snapshot reports 776 results over 78 pages. This is a snapshot count, not a stable API pagination contract; verify at runtime before relying on it.
+- Example rows in the public snapshot include:
+  - Reference 2026004658-01, maintenance/insulation of Queen Alia Airport air-traffic-control tower roof; Civil Aviation Regulatory Commission; works; published 09/12/2026; deadline 13/12/2026.
+  - Reference 2026005164-00, road paving/culverts for Al-Basiliya Municipality; works; published 09/12/2026; deadline 17/12/2026.
+  - Reference 2026005147-00, purchase of computers; Hosha Municipality; supplies; published 09/12/2026; deadline 15/12/2026.
+  - Reference 2026005146-00, cardiac consumables and devices for Prince Hamzah Government Hospital; GPD; supplies; published 09/12/2026; deadline 03/01/2027.
+  - A row appears with a blank reference and title blank in the extracted snapshot, while another row shows a cancelled tender. Treat incomplete extracted rows as unusable until manually checked; preserve cancellation as a lifecycle event/status, not a current open opportunity.
+  - Source: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- Dates above are copied from the public search snapshot. Since current date is 20 Dec 2026, the December 13, 15, and 17 deadlines are past unless a later official amendment extended them. Do not label them open based on their old list row alone.
+
+### Public detail-page field map
+- Official detail route surfaced by the portal: https://www.joneps.gov.jo/ep/invt/compareTendInvitPopup.do
+- The page labels sections for general information, tender information, price/participation guarantee, and attached documents.
+- Publicly exposed field labels include: tender reference, related tender reference, bid language, tender stage, tender status, submission method, local/international, purchasing entity, contract-management entity, buyer address, Arabic and English tender names, description, tender type/subtype, procurement method, e-shopping flag, participation type, maximum consortium members, consortium approval authority, clarification deadline, bid-submission start, bid-submission deadline, submission location, bid-opening date/location, bid validity, pre-bid meeting date/location, evaluation weight, delay penalties, sections, framework agreement, reverse auction, document price, and bid guarantee.
+- The detail page notes that bidders can view tender documents and special conditions through the site and that registration is required; it states registration is free. Therefore public metadata visibility does not mean attachments/specifications are anonymously downloadable.
+- The extracted detail page showed the attachment table headings (number, document name, file name) but no attachment rows in the indexed output. Do not claim that files are publicly downloadable.
+- Official user manual says detailed tender-invitation search is part of the authenticated supplier bidding workflow. This is a key distinction: public list snapshots expose a useful subset, while detailed records and documents may require registration/login.
+  - Manual: https://www.joneps.gov.jo/cm/manual/userManual.do?subMenuId=CM10210002
+
+### Safe TenderHub data model implications
+- Public-list fields can map to a provisional read-only discovery record: exact reference, exact title, buyer, type, publication date, displayed deadline, and canonical source URL.
+- Detailed-only fields must remain null/unavailable until anonymously and lawfully accessible or officially provided; do not infer them.
+- Store raw displayed status separately from derived lifecycle status. A past deadline, cancellation, extension, or later award can change the lifecycle; preserve amendment evidence and source timestamps.
+- Keep procurement method, buyer, requesting entity, contract-management entity, funder, and beneficiary as distinct entities/roles.
+- Treat attachments as metadata-only unless the portal explicitly permits anonymous download and reuse.
+- Current public evidence does not settle automated access permission, stable pagination, rate limits for this endpoint, or commercial redistribution rights. The portal's contact page lists joneps@gpd.gov.jo and helpdesk numbers; seek written permission/API details before unattended polling.
+  - Contact: https://www.joneps.gov.jo/pt/plm/moveSinglePageContactUs.do
+
+### Decision
+- Public listing is a credible manual discovery source with a useful minimum field set.
+- Public detail metadata is partially visible in the indexed page, but authenticated access requirements for deeper tender search and documents remain.
+- No crawler, scraper, polling schedule, production adapter, or automatic status derivation has been implemented or activated. No deployed app change has been made.
+- Next safe step: prepare a concise official request to JONEPS/GPD asking for a documented public API/OCDS export, anonymous fields/attachments access, update cadence, rate limits, and permission to store, translate, and republish notice metadata with attribution.
