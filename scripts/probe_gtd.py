@@ -46,7 +46,7 @@ def main():
     pdfs = [
         {"text": x["text"], "url": urljoin(final_url, x["href"])}
         for x in parser.items
-        if x["href"] and re.search(r"\\.pdf(?:$|[?#])", x["href"], re.I)
+        if x["href"] and re.search(r"\.pdf(?:$|[?#])", x["href"], re.I)
     ]
     details = [
         {"text": x["text"], "url": urljoin(final_url, x["href"])}
