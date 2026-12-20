@@ -5573,3 +5573,37 @@ Selected notices whose displayed deadlines are still upcoming on the 20 Dec snap
 - Store lifecycle state and state source URL separately from calculated deadline status.
 - For CEGCO, implement three lifecycle views and link records by tender ID; do not infer “open” solely from presence in Advertised Tenders without checking closing date and amendments.
 - For Nebras, create a supplier-channel record distinct from public notice feed until a public notice listing is found.
+
+
+## Jordan generation companies: Samra live-feed structure and East Amman/Qatrana source status (20 December 2026)
+
+### Samra Electric Power Company (SEPCO): verified first-party procurement feed
+- Official Samra site exposes an Open Tenders page and an Archived Tenders section, plus a separate Tender News/results page and supplier-registration form.
+- Open tenders: https://sepco.com.jo/en/tenders/1
+- Tender landing page: https://sepco.com.jo/en/tenders
+- Tender news / opening-results records: https://www.sepco.com.jo/en/tenders-news
+- Supplier registration: https://www.sepco.com.jo/en/suppliersreg
+- The official open-tenders page currently returns a list labelled “Open Tenders”, but the indexed rows surfaced in this pass have closing dates from 26 October through 15 November 2026 (including 107/2026, 108/2026, 101–106/2026, and earlier items). As of 20 December 2026 these dates are past. Therefore the page label is not sufficient evidence of a currently open opportunity; mark these records “deadline passed / current lifecycle unconfirmed” pending detail-page, extension, award, or archive checks.
+- The page schema is especially useful: tender number, name, guarantee, copy fee, publication date, last date to purchase, closing date, status, extensions, details, and attachments. Preserve each field and capture attachment/detail links.
+- Supplier registration classifies vendors by electrical/mechanical/control spare parts, chemicals, works, supplies, IT, and other specialties. This is a supplier onboarding channel, not a tender feed.
+- The Tender News page surfaces historical notices and bid-opening-results files; treat it as a lifecycle/result channel and join records by tender number, not as a second tender opportunity.
+- A March 2026 newspaper notice for SEPCO tenders 2026/19–21 is historical and not current; it corroborates that notices may also be advertised in print, but the company website directs applicants to its electronic tender system. Source: https://legacy.alghad.com/static/newspaper/2026/2026-03/2026-03-09.pdf#page=13
+
+### East Amman IPP: project/owner identity clarified, public notice feed not verified
+- Nebras Power's official portfolio page says it owns a 23.4% equity stake in Amman East IPP; other partners include AES Corp and Mitsui & Co. The 381 MW facility began commercial operation in 2009, and NEPCO purchases its electricity under a long-term PPA through 2034.
+- Official portfolio page: https://nebras-power.com/assets/listing/amman-east
+- This helps disambiguate Amman East IPP from the generic sector-map label “East Amman Generating Company”; retain project company, shareholder, operator, and buyer (NEPCO) as separate roles.
+- No public dated tender notice feed for Amman East was verified in this pass. Nebras supplier-management pages remain supplier governance information, not evidence of an active public tender feed.
+
+### Qatrana Electric Power Company (QEPC): identity evidence, procurement channel unresolved
+- NEPCO's official sector map includes Qatrana Generating Company in the Jordan generation sector. Official sector map: https://nepco.com.jo/en/SectorStructure.aspx
+- Xenel's company page describes QEPC as a 373 MW combined-cycle plant in Al Qatrana and a joint venture between Xenel and Korea Electric Power Corporation. Proparco's project page independently identifies QEPC as the customer/borrower for the financed plant project.
+- Xenel: https://xenelgroup.com/companies/qatrana-electric-power-company-qepc/
+- Proparco: https://www.proparco.fr/en/carte-des-projets/qepc-al-qatrana
+- These are identity/project sources, not procurement portals. No first-party public dated QEPC tender feed or supplier registration page was verified in this pass. Do not use Xenel/Proparco project pages as tender sources.
+- Next discovery route: official QEPC corporate contact/supplier channel, KEPCO international procurement only where the contracting entity is explicitly QEPC, and lender procurement notices only where the actual buyer/contracting entity is named.
+
+### Monitoring and status rules
+- Treat Samra's “Open Tenders” page as a source bucket, not a guaranteed live/open state. Reconcile closing date, extensions, details, award/results and archived records before displaying a live badge.
+- Distinguish opportunity feed, supplier registration, bid-opening results, archived records, project/ownership pages, and financier notices as separate source types.
+- No East Amman or Qatrana public tender feed is marked integrated or production active. Samra is identified as a first-party feed candidate only; no scraper/API integration or deployment has been performed.
