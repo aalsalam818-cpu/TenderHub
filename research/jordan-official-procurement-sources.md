@@ -9506,3 +9506,35 @@ Research date: 20 December 2026 (Jordan time). This pass found a historical IsDB
 - SSC fiber link remains secondary-only until original SSC notice and BOQ are retrieved; do not publish as confirmed active tender.
 - Keep closed network-switch tender and awarded 15 Gbps internet-capacity tender as historical demand signals only.
 - No company registration, account creation, email, enquiry, bid, payment, document purchase, source activation, code integration, merge or deployment was performed.
+
+## 20 Dec 2026 continuation — Jordan water, wastewater, pumping and treatment tender refresh
+
+### 1. Yarmouk Water Company — primary official register refresh
+- Official current tender register: https://www.yw.com.jo/Tenders.aspx
+- Official notice says all tender announcements and related correspondence are now published on Yarmouk Water's website and the Tenders & Procurement Directorate noticeboard, not local newspapers: https://www.yw.com.jo/News.aspx?ID_Contant=6303
+- C-T-W-2026-092 — Replacement of Three Pumps and Rehabilitation of Hofa Pump Station. Official register snapshot: documents available for sale 6–21 Dec 2026; last bid deposit 28 Dec 2026; document price JOD125. Secondary detail says three pump replacement, electrical/control-panel and associated electromechanical rehabilitation, but BOQ not inspected. Official listing is primary evidence of the tender and date; exact technical scope remains to verify from attachments. Secondary: https://munaqasatai.com/tender/YWC-C-T-W-2026-092?lang=en
+- O-T-S-2026-179 — Maintenance and treatment of Hakama Well 9. Official register snapshot: document sale 8–20 Dec; last deposit 21 Dec; copy price JOD25. Secondary title describes maintenance/rehabilitation of well treatment plant; no BOQ inspected. Treat deadline as 21 Dec, not 30 Nov as an inconsistent secondary page also states. Secondary: https://munaqasatai.com/tender/YWC-OTS2026-179?lang=en
+- Official register has other entries with date anomalies (e.g. C-T-G-2026-189 shows sale date 15/2/2026 despite 3/12/2026 start); preserve raw data and flag invalid chronology rather than correcting by inference.
+
+### 2. Miyahuna — secondary-indexed current opportunities, primary dossiers not inspected
+- Official buyer website: https://www.miyahuna.com.jo/ ; procurement contact shown on indexed tender detail pages: tenders@miyahuna.com.jo. No contact made.
+- O-T-26-0085-A/2026 — Maintenance Contract for Wastewater Treatment Plant Equipment. Secondary listing deadline 28 Dec 2026; document sale 8–23 Dec; clarification cutoff 20 Dec; fee shown JOD200 but same page contains conflicting JOD20 note. Bid bond/qualification per official BOQ; no BOQ inspected. Secondary: https://munaqasatai.com/en/tender/MIYAH-2026-25772
+- C-T-26-0101-A/2026 — Supply of Electromagnetic Flow Meters of Various Diameters. Secondary listing deadline 28 Dec; document sale 8–23 Dec; clarification cutoff 20 Dec; fee JOD125; bid bond per official BOQ. Secondary: https://munaqasatai.com/en/tender/MIYAH-2026-68176
+- C-T-26-0094-A/2026 — Supply and Extension of Wastewater Pipelines, Land Parcel 1381, Basin 4, Al-Mustanadat and Umm Za'roura. Secondary listing deadline 22 Dec; document sale 6–17 Dec; clarification cutoff 13 Dec; fee JOD75; BOQ not inspected. Secondary: https://munaqasatai.com/en/tender/MIYAH-2026-48675
+- Other indexed leads in Miyahuna feed: C-T-26-0099-A/2026 exploratory well Shafa Badran (29 Dec); O-T-26-0086-A/2026 liquid chlorine/fuel/lubricants/chemicals (28 Dec); C-T-26-0102-A/2026 surface pump Zara-Ma'in (28 Dec); C-T-26-0098-A/2026 water pipelines and household connections across Amman (22 Dec); C-T-26-0093-FARA/2026 programmed field survey and water leak detection (21 Dec); C-T-26-0026-Z/2026 pumping unit Khaw Station (22 Dec). All are secondary-index leads only pending matching official notices and attachments. Feed snapshot: https://munaqasatai.com/entity/miyahuna-water-amman?flt=all&lang=en
+
+### 3. WAJ / AFD / KfW / EU — Irbid water network project deadline discrepancy
+- IFB 49/2026/SW-C1 — Strengthening and restructuring of Greater Irbid City water distribution networks, Component A/Package 2, Irbid-C1.
+- Current dgMarket/AFD-hosted listing dated 26 Nov 2026 displays a revised deadline of 29 Dec 2026 12:00 local and lists five solicitation files, latest 26 Nov. It describes 32.278 km DI pipelines, 17.495 km HDPE pipelines, valves/meters/hydrants, pumping and booster stations, warehouse and SCADA. Eligibility: Jordanian GTD First Grade in water/wastewater networks, or international equivalent; JV permitted. https://afd.dgmarket.com/tender/112563388
+- Critical conflict: the reproduced original invitation text on the same page still states original submission 28 Sep 2026 12:00 and bid security JOD275,000; it also lists later document uploads through 26 Nov. The apparent 29 Dec date may be a later extension, but the signed official addendum/WAJ confirmation was not retrieved. Mark as deadline amendment unverified / high-priority verify; do not assert open without the latest official addendum.
+- WAJ official website: http://www.waj.gov.jo ; tender department contact displayed on the notice: Rua Al-Souab, +962 6 5652262. No call/email made.
+
+### 4. Other water procurement context
+- PPPU Non-Revenue Water (NRW) Reduction Project — Performance-Based Contract was an RFQ for private-sector operators with WAJ/Miyahuna in Amman. Official page states qualification deadline 23 Apr 2026 12:00 Amman; closed, not an active opportunity. https://pppu.gov.jo/En/ArchivedTendersDetails/Ministry_of_Investment_Announces_the_Tender_for_the_NonRevenue_Water_NRW_Reduction_Project_%E2%80%93_PerformanceBased_Contract_PBC
+- EBRD Shallala WWTP rehabilitation/expansion including O&M prequalification is historical/closed; do not reuse older deadlines from secondary indexes as current. Official ECEPP notice recorded in prior sections; secondary status: https://www.tendersontime.com/tenders-details/jordan-shallala-wastewater-treatment-plant-rehabilitation-and-expansion-works-including-operation-a-8f0eb58/
+
+### 5. TenderHub data-quality requirements and action boundary
+- Record each buyer's primary register and update cadence separately: Yarmouk Water website; Miyahuna official site; WAJ/financier tender notice; PPPU project procurement page.
+- Preserve document_sale_end, clarification_deadline, bid_submission_deadline, deadline_timezone, original_deadline, amendment_source, and amendment_verified as separate fields. Do not infer a revised deadline from a secondary listing alone.
+- For Yarmouk C-T-W-2026-092, official listing verifies 28 Dec deposit deadline but not BOQ/eligibility. For Miyahuna items and WAJ IFB 49/2026/SW-C1, treat details as secondary until primary dossier/addendum is retrieved.
+- No supplier registration, document purchase/download, clarification request, email, bid, payment, source activation, code integration, merge or deployment was performed.
