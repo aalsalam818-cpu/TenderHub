@@ -3678,3 +3678,26 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 
 ### Verification boundary
 - Aqaba Water is now a confirmed first-party tender archive. Miyahuna has first-party historical document evidence but its live index remains unverified. EDCO remains unresolved. Keep source states distinct: verified_official_archive, official_document_only, and unverified_lead; none of these labels means production-integrated or active.
+
+
+## Jordan JEPCO official tender list and source-status correction — 20 December 2026
+
+### Jordan Electric Power Company (JEPCO)
+- Official current-tenders route: https://www.jepco.com.jo/ar/Home/عرض-المناقصات-الحالية
+- First-party page exposes a structured tender table with reference, description, non-refundable document price and delivery deadline. Search snapshot surfaced tenders 42/2026, 72/2026, 73/2026 and 74/2026; all displayed deadlines were in November 2026 and had passed by 20 Dec 2026.
+- This corrects the earlier conservative note that JEPCO's page only showed old tenders: it is an official tender-list route and should be classified as a verified official listing/archive candidate, but the current snapshot did not prove any open opportunity. Recheck live rows and linked specifications before publishing availability.
+- No production integration or activation.
+
+### JONEPS and GPD cross-check — central procurement baseline
+- JONEPS invitation search: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- Search snapshot showed 776 results across 78 pages, with fields for tender number, title, purchasing entity, tender type, publication date and bid deadline. This is a snapshot only, not a stable API contract or permanent count.
+- The feed includes a mix of statuses and expired/cancelled notices; one visible example was marked cancelled despite a displayed date. Adapter must preserve explicit status, deadline, buyer and exact reference, and must not assume every row is open.
+- GPD's official site explicitly directs users to JONEPS for current tender information and identifies its own displayed bid information as previous/archived: https://www.gpd.gov.jo/Default/Ar
+- Therefore, avoid creating a second “current GPD feed” from the GPD archive pages; ingest current invitations from JONEPS and use GPD pages for historical notices, openings, referrals, and lifecycle evidence.
+
+### Current-source verification notes
+- JEPCO: first-party tender-list page verified; visible snapshot entries expired.
+- IDECO: first-party listing verified; current dates need live detail checks.
+- NEPCO: first-party listing verified and cross-references JONEPS tender IDs; deduplicate by exact procurement identity.
+- JONEPS: central invitation feed verified; 776/78 is snapshot metadata only.
+- No source in this section is production-active.
