@@ -395,3 +395,21 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Current status must be evaluated against the deadline and status shown at the time of retrieval; historical search-index snapshots must not be labelled open.
 - Keep tender package price/payment requirements as bidder-facing metadata only; never imply documents are free.
 - Treat source-page availability, parser success, current tender status, and permission to republish as four separate checks.
+
+
+#### Jordan University Hospital — separate buyer sub-source
+- Official hospital domain: https://hospital.ju.edu.jo/
+- Official Tenders and Supply Department PDFs are published under `/tender_sub/`; example: https://hospital.ju.edu.jo/tender_sub/226000002.pdf
+- The official PDF identifies the Tenders and Supply Department and gives a 2026-01-25 offer deadline. This example is historical and is not an open opportunity.
+- Hospital procurement notices should be treated as a distinct buying unit from the University of Jordan central tenders portal. Link/merge only when an exact JONEPS or hospital reference confirms the relationship.
+- PDF notice confirms official publication and contact/submission instructions; current listing endpoint and automated retrieval are not verified.
+
+#### University of Jordan portal access caveat
+- The official portal URL is https://tenders.ju.edu.jo/Home.aspx and is referenced by the university's own public tender announcements.
+- A web research request to the portal returned “Request Rejected”; this is a browser/research-access observation only, not proof that the portal is down or blocks all automated clients.
+- Do not build a scraper workaround or infer hidden endpoints. Use JONEPS public listing as a parallel official source and request an approved integration path if needed.
+
+#### Current primary-source cross-check
+- Official JONEPS listing is publicly searchable and exposes procurement ID, tender title, buyer, type, publication date, deadline, and status flags. Example current snapshot includes buyer “الجامعة الأردنية” with ID 2026005120-00 and deadline 04/01/2027.
+- Source: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- The snapshot is time-sensitive and must be fetched afresh at ingestion; do not reuse search-index dates as a current live status.
