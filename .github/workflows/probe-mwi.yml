@@ -1,0 +1,33 @@
+name: Probe Jordan MWI tender listing
+
+on:
+  push:
+    branches:
+      - feature/jordan-joneps-source
+    paths:
+      - "scripts/probe_mwi.py"
+      - ".github/workflows/probe-mwi.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Validate Python syntax
+        run: python -m py_compile scripts/probe_mwi.py
+      - name: Probe official MWI listing (read-only)
+        run: python scripts/probe_mwi.py | tee mwi-probe-report.json
+      - name: Upload diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mwi-probe-report
+          path: mwi-probe-report.json
+          if-no-files-found: ignore
+          retention-days: 7
