@@ -6748,3 +6748,36 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 - Current evidence is sufficient to register JEPCO and EDCO as monitored buyer/source candidates, but not to mark their listed opportunities as officially verified or active.
 - For any date conflict, store each source's raw deadline and observed timestamp; do not overwrite official dates without a signed amendment or official portal detail.
 - No source activated, integrated, merged or deployed.
+
+
+## 2026-12-20 — Fresh distributor and NEPCO status check
+
+### JEPCO — still not primary-verified
+- Current secondary buyer profile reports two JEPCO entries both dated 30/12/2026:
+  - JEPCO-2026-35206 is a generic “Current Tenders & Electronic Specifications Portal” notice, not a distinct procurement title/reference.
+  - JEPCO-2026-36347 is “Executive Senior Management Corporate Supplies and Support Requirements”.
+- The page links to the official JEPCO buyer portal and lists tenders@jepco.com.jo / +962 6 550 3600, but the original official portal records and tender documents were not independently retrieved in this check. Retain as unverified discovery records only.
+- Secondary profile: https://munaqasatai.com/ar/entity/jepco-jordan-electric-power
+
+### EDCO — conflicting status persists
+- DGMarket still lists 124/2026, automation of main distribution stations (supply and installation), deadline 30/12/2026, document cost JOD100.
+- Another aggregator's record for the same reference/title reports deadline 06/12/2026 and stage “technical and financial evaluation”. This discrepancy is unresolved; neither aggregator record substitutes for the signed EDCO/JONEPS notice.
+- EDCO buyer page currently reports one open record 2026-856216 closing 28/12/2026, but accessible excerpt does not expose a reliable original notice number/title. Do not import as a confirmed tender.
+- References: https://www.hr.dgmarketbd.com/Notice/118938503 ; https://munaqasatai.com/tender/EDCO-2026-6E998C5?lang=ar ; https://munaqasatai.com/entity/edco-electricity-distribution?flt=all&lang=ar
+
+### IDECO — official page 2 / 4 cross-check
+- Search-indexed official page 4 repeats the IDECO portal's standard bidder instructions and renders four page-2 records: RFI 107/2026 (07/01/2027), call-off 88/2026 (23/12/2026), tender 96/2026 (23/12/2026), tender 110/2026 (23/12/2026). Page says 10 results total; accessible rendering exposes only four records on this page. Do not infer remaining rows.
+- Official portal: https://ideco.com.jo/ideconewsite/Tenders?page=4&sort=latest&status=all&type=1
+
+### NEPCO 84/2026 — deadline conflict remains live
+- Official NEPCO current tender list now displays 13/01/2027 for tender 84/2026.
+- The original official 277-page invitation document, clause 17.1 on PDF page 30, explicitly states 23/12/2026 at 14:00 Amman local time and says the employer may extend only by amending the tender documents under clause 8.
+- No signed extension/addendum was retrieved in this check. Keep both values, source timestamps and status “official portal vs original dossier conflict”; do not label 13 January as a verified extension.
+- Official list: https://nepco.com.jo/en/tenders.aspx
+- Original PDF page 30: https://nepco.com.jo/store/DOCS/finance/Tender%2084-2026%20.pdf#page=30
+
+### Ingestion safeguards
+- Do not use aggregator's “open” badge as proof of live status.
+- A generic buyer-portal notice must not be converted into a tender record without an identifiable procurement reference and original notice.
+- A portal list deadline and the invitation's original deadline must remain separate immutable observations until a signed amendment is located.
+- No source activated, integrated, merged or deployed.
