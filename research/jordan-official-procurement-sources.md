@@ -5841,3 +5841,31 @@ Selected notices whose displayed deadlines are still upcoming on the 20 Dec snap
 - The plan is a schedule baseline, not a live invitation feed. Planned dates may shift. Actual notice, amendments, cancellation, award and signed-contract records supersede planned milestones when retrieved.
 - Petra's 26 November 2026 report describes an 11-project WAJ infrastructure portfolio for the National Water Carrier distribution network, with designs/tender documents at different completion percentages and tendering expected in 2026–2027. This is a separate project pipeline and must not be mislabelled as P176619 packages without an exact reference match.
 - No plan item in this section has been integrated into TenderHub or marked production active. Research-only update; no deployment or public activation.
+
+
+## Jordan P176619 individual JVA EOI leads and National Water Carrier readiness procurement pipeline (20 December 2026)
+
+### P176619: EOI notice leads discovered after the procurement-plan review
+- JO-JVA-113-CS-INDV — “Dams Expert / Chair of the Panel Nukheila and Tlal Al-Dahab Dams.” A full EOI transcription is discoverable on a third-party tender page and identifies P176619, STEP reference, individual consulting services, and the MWI/IBRD/GCFF/AFD financing context. This is a discovery lead, not the official MWI/STEP record. Third-party page: https://go.laise.app/tenders/jo/consulting/individual-technical-support-for-jva-dam-safety-expert-b7dfbd2/
+- The third-party transcription and tender indexes conflict on JO-JVA-113 closing date: an earlier index reports 11 January 2027, while a separate index/search result reports publication 8 December 2026 and other planned milestones. Do not display a definitive closing date until the official EOI and any corrigendum are retrieved.
+- JO-JVA-114-CS-INDV — Hydrologist. Third-party indexes report publication 8 December 2026 and closing 18 January 2027. Lead only; original official notice/attachment not retrieved. Example discovery page: https://www.biddetail.com/latest-tenders/121533223%24d4109d1e-7992-4ab1-bbf6-fae1b24d9026
+- JO-JVA-115-CS-INDV — Geotechnical Expert. Third-party indexes report publication 8 December 2026 and closing 25 January 2027. Lead only; original official notice/attachment not retrieved. Example discovery page: https://www.biddetail.com/latest-tenders/121533224%2414618c90-137f-432d-8bf9-10581337b8e1
+- The procurement plan's planned invitation milestone (7 January 2027 for individual experts) is not the same thing as an actual EOI publication date. Store separately as planned milestone, third-party reported notice date, and primary-source-confirmed notice date.
+- MWI's public tenders index remains a useful official navigation source but the visible first-page snapshot does not surface these new STEP-reference EOIs. It currently shows older water-sector items and pagination (40 pages); absence from the first page is not proof of no official detail page.
+
+### National Water Carrier network-readiness program: pipeline, not yet package-level tender records
+- Petra report dated 26 November 2026 says WAJ approved an 11-project portfolio of transmission lines, reservoirs and pumping stations, estimated around USD 850 million. Design/tender-document progress reported: 90% for packages 1–2, 50% for packages 3–4, and 30% for packages 10–11; remaining packages were still in consultancy-contracting phase. Reported tendering horizon was 2026–2027. This is project-pipeline context, not 11 independently verified tender notices.
+- Petra report dated 15 December 2026 says a wider USD 1.5bn+ readiness investment program comprises 26 projects in three broad packages: drinking-water infrastructure; wastewater collection/treatment; and treated-water reuse. The drinking-water portion is approximately USD 850m for conveyance lines, reservoirs and pumping stations. The National Water Carrier Readiness Unit under MWI's project management unit coordinates implementation. Carrier supply target stated as end-2030 and 300 million cubic metres/year.
+- Jordan Times report 4 December 2026 says three initial packages had already been tendered, with additional wastewater/treatment works and network packages being prepared; it reports tender issuance expected by year-end 2026 or early 2027. The report does not provide tender identifiers, buyer notice URLs, or full package scopes. Treat as secondary evidence of tendering activity only; do not create three synthetic tender records.
+- Government Executive Program 2026–2029 identifies “Program for preparing networks to receive water from the National Carrier (package 1)” with MWI as owner and 2027–2029 implementation period. This is an official program/project entry, not a bid invitation.
+- Primary/official discovery links:
+  - Petra 26 Nov portfolio report: https://petra.gov.jo/zabbix/index.php/en/news/jordan-cuts-water-energy-costs-expands-rainwater-harvesting-national-carrier-prep-over-two-years
+  - Petra 15 Dec 26-project readiness program: https://petra.gov.jo/dlg/cent/index.php/en/news/jordan-launches-15-billion-plus-investment-program-for-national-water-carrier
+  - Government Executive Program PDF: https://www.mop.gov.jo/EBV4.0/Root_Storage/AR/EB_HomePage/EMV_Executive_Program_2026-2029_-_English_version_updated_26_10_2026.pdf#page=90
+  - Jordan Times 4 Dec report: https://jordantimes.com/jordantimes/uploads/pdf/2026/12/04/-20261204-1.pdf#page=3
+- Next package-level retrieval task: obtain MWI/WAJ tender IDs and original invitation PDFs for the three reported initial packages; map each to the 11-project portfolio and 26-project program without assuming they are the same package taxonomy. Record buyer, project, financing, procurement method, official notice, STEP/contract reference, deadline and addenda separately.
+
+### Classification and publication rules
+- P176619 individual consultant EOIs are opportunities only when the official EOI is obtained and lifecycle/closing date confirmed; third-party listings remain unverified leads.
+- The National Water Carrier's BOT concession procurement and the WAJ distribution-network readiness packages are distinct procurements and must never be merged.
+- No records in this section are integrated into TenderHub's live feed or production-active. This is a research-only append; no deployment, merge or source activation.
