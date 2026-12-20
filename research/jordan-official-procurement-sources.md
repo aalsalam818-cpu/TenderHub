@@ -6337,3 +6337,46 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 - Separate procuring entity, beneficiary, funder, portal, notice type, procurement method, submission channel, timezone, bid security basis/type, and attachment-verification status.
 - Distinguish RFQ from open tender and prequalification; do not merge these into one undifferentiated “tender” category.
 - No source activated, merged or deployed.
+
+
+## 2026-12-20 — JONEPS latest snapshot: additional Jordan leads and status controls
+
+### Official JONEPS page recheck
+- Direct search snapshot of the official JONEPS invitation list shows 776 results across 78 pages and current first-page records. The list exposes buyer, tender type, publication date, bid deadline and lifecycle stages (inquiry, deposit, open, preliminary award, final award).
+- Official page: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- Reconfirmed index-level records:
+  - 2026005156-00 — New Rehab Municipality, multi-purpose hall in Ain village, deadline 30 Dec 2026.
+  - 2026005084-00 — Ministry of Health, dental specialist centre at Al-Tawal Al-Janoubi Health Centre, deadline 22 Dec 2026.
+  - 2026005120-00 — University of Jordan Hospital, anaesthesia and intensive-care medical equipment, deadline 4 Jan 2027.
+  - 2026005146-00 — Government Procurement Department, cardiac electrophysiology/ablation, pacemaker and paediatric interventional catheterisation consumables for Prince Hamza Hospital, deadline 3 Jan 2027.
+- Search snapshot also shows several expired records and one cancelled record with a deadline earlier than its publication date (2026004623-00: published 9 Dec 2026, deadline 17 Nov 2026, status cancelled). Keep raw dates and lifecycle state; flag impossible chronology and never normalize silently.
+
+### New JONEPS index-level leads (detail and attachments not yet inspected)
+- 2026004818-00 — Ministry of Transport, preparation and equipping of a studio at the Department of Meteorology / South Marka; deadline shown 21 Dec 2026.
+- 2026005015-00 — Government Tenders Department, studies/designs and tender documents for a health centre in Al-Hussein district / governorate; deadline shown 21 Dec 2026.
+- 2026004817-02 — Aqaba Governorate Public Works Directorate, construction of Shah Bridges in Aqaba Governorate, reference SG/2027/03; deadline shown 21 Dec 2026.
+- 2026005105-00 — Ministry of Health, MDA grant-related MDA machines; deadline shown 21 Dec 2026.
+- 2026004993-00 — University of Jordan, gas chromatograph / GC system for scientific research at the Faculty of Science; deadline shown 21 Dec 2026.
+- 2026004137-02 — University of Jordan, cleaning services for a building at the University Academy; deadline shown 21 Dec 2026.
+- 2026004825-00 — University of Jordan Hospital, 2027 packaging materials; deadline shown 21 Dec 2026.
+- 2026004859-00 — Government Tenders Department, Central Tender 120/2026 for maintenance/rehabilitation of Desert Road from Union area to Al-Tum customs and fragmented sections; deadline shown 21 Dec 2026.
+- 2026004883-00 — Government Tenders Department, Central Tender 121/2026, completion of part of Tiba/Aghwar road; deadline shown 21 Dec 2026.
+- 2026005077-00 — Government Tenders Department, Central Tender 130/2026, studies/designs for expansion building of Integrity and Anti-Corruption Commission; deadline shown 21 Dec 2026.
+- These are official index snapshot leads only. Given 21 Dec deadlines, exact submission times, current status, and any amendments must be verified from each JONEPS detail record and its documents before marking open.
+
+### World Bank RFQ-005 recheck
+- World Bank procurement notice OP00486196 / JO-SRSSP-GO-RFQ-005 still states deadline 21 Dec 2026 at 11:00 and identifies MoPIC as procuring entity, Ministry of Social Development as beneficiary, free tender documents, 3% bid security and sealed-envelope submission at MoPIC.
+- Primary notice: https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486196?lang=en
+- Attachments are listed in the notice (technical specifications/BoQ, special conditions, drawings/layouts, pricing schedule and forms) but were not downloaded/parsed in this pass. Deadline imminent; do not show as open after cutoff without a fresh status check.
+
+### Discovery-only leads from third-party indexes
+- A UNDP EOI for corrugated galvanized steel rainwater-harvesting tanks, reference UNDP-JOR-00765, is indexed with a 23 Dec 2026 deadline; original UNGM notice still not retrieved.
+- UNRWA copier/printer maintenance and spare-parts service is indexed with 21 Dec 2026 deadline; original UNRWA procurement notice not retrieved.
+- ILO cooperative finance facility implementing partner is indexed with 21 Dec 2026 deadline; original notice not retrieved.
+- UNICEF LITB 9207825 for printers/desktops is indexed with 20 Dec 2026 deadline; original UNICEF notice not retrieved.
+- Keep these as third-party discovery leads only; do not promote to verified opportunities without the issuing agency's notice.
+
+### Implementation rules reinforced
+- Keep index snapshot time, detail-page fetch time, source document publication date, document sale cutoff, clarification cutoff, bid deadline/timezone, lifecycle status and attachment checks as separate fields.
+- 21 Dec 2026 records require a same-day status refresh; the existence of an index row is not enough to establish still-open.
+- No source activated, merged or deployed.
