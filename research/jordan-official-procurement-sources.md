@@ -4896,3 +4896,37 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Keep portal timezone text, normalized timestamp, and normalization confidence as separate fields; never silently reinterpret a displayed GMT offset.
 - Keep expired and deadline-day records in lifecycle history; do not show as open without current official evidence.
 - No new production connector was implemented or activated by this research update.
+
+
+## Jordan deadline-sensitive JONEPS leads and cross-source validation limits (20 December 2026)
+
+### New discovery leads from third-party indexes — NOT yet first-party verified
+The following records were surfaced by independent tender aggregators on 20 Dec 2026. The official JONEPS invitation list URL was tested in this research session but was not accessible to the web retrieval tool. Therefore these entries are discovery leads only: do not label them verified/open or publish normalized deadlines until the exact JONEPS notice, amendments and submission instructions are retrieved.
+
+- JONEPS 2026005103-00, Sahab Municipality, maintenance/sustainability of lighting lines and installation of floodlights; aggregator snapshot shows 20 Dec 2026.
+- JONEPS 2026005041-00, National Electric Power Company (NEPCO), purchase of computer consumables/toner; snapshot shows 20 Dec 2026.
+- JONEPS 2026005100-00, Muath Bin Jabal Municipality, computers/servers/printers (third call); snapshot shows 20 Dec 2026.
+- JONEPS 2026005104-00, Umm Al-Basateen Municipality, cleaning works/land parcel-related request; snapshot shows 20 Dec 2026.
+- JONEPS 2026005085-00, Al-Quweira Municipality, cleaning workers and street/public-area cleaning; snapshot shows 20 Dec 2026.
+- JONEPS 2026004695-00, Ministry of Local Administration, supply of two 11–14 passenger buses; snapshot shows 21 Dec 2026.
+- JONEPS 2026004818-00, Ministry of Transport, preparation/equipment of a meteorology studio at South Marka; snapshot shows 21 Dec 2026.
+- JONEPS 2026004137-02, University of Jordan, cleaning services for an academy building; snapshot shows 21 Dec 2026.
+- JONEPS 2026004914-01, Mafraq Works Directorate, rural/secondary/main road construction and improvement; aggregator gives 22 Dec 2026 13:00 Amman time and clarification deadline 8 Dec. Third-party detail page reproduces notice fields but the official notice/PDF and amendments remain to be checked.
+- Additional aggregator leads include GTD central tenders 120/2026, 121/2026, 130/2026 and 131/2026, and Ministry of Health laboratory/diagnostic supply notices; capture exact JONEPS IDs and official documents before ingestion.
+
+### International procurement notices and classification leads
+- World Bank / Support to Resilient and Sustainable Social Protection in Jordan:
+  - JO-SRSSP-GO-RFQ-005, supply and installation of furniture for MOSD meeting room; aggregator indicates closing 21 Dec 2026.
+  - JO-SRSSP-GO-RFQ-006, supply and installation of IT equipment for MOSD meeting room; aggregator indicates closing 21 Dec 2026.
+  - These are distinct RFQs under a World Bank-supported project, not JONEPS records. Retrieve the official World Bank procurement notice and RFQ documents before presenting as confirmed.
+- TED notice 827204-2026, Expertise France, supply/conversion/delivery/testing/commissioning/training/after-sales support for four CASEVAC and two MEDEVAC 4x4 ambulances; aggregator indicates deadline 31 Dec 2026 16:30 UTC. Confirm the notice's place of performance and eligibility before associating with Jordan.
+- TED notice 877189-2026, General Procurement Department, purchase of equipped ambulances; aggregator indicates deadline 16 Feb 2027 10:00 UTC. Retrieve TED/official JONEPS record and check whether it is cross-posted; avoid duplicate records.
+- UNOPS medical-equipment opportunity at Princess Muna Al-Hussein Maternity Hospital was surfaced by an aggregator; verify original UNOPS notice, closing date and amendment before ingesting.
+- Arab Potash Company two-calendar-year blanket purchase agreement for ready-mixed concrete is a company procurement lead, not a government tender; keep in a separate buyer class and verify the company's own procurement notice.
+
+### Data quality / source-access result
+- Official JONEPS invitation list URL: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do — direct retrieval attempt returned an access/internal error in this research session. This is a limitation of the retrieval route, not evidence that the portal is down.
+- Third-party indexes disagree on whether some records close on 20 Dec or 21 Dec; keep raw date, source, timezone and retrieval timestamp separately.
+- On 20 Dec 2026 evening Jordan time, any deadline shown as 20 Dec must be treated as deadline-day/possibly closed until the official notice specifies the exact hour.
+- Never use aggregator labels such as “Open” as proof of current availability. Reconcile original tender reference, buyer, amendment number, official portal and deadline.
+- No connector, scraper, scheduler or production source was activated by this research update.
