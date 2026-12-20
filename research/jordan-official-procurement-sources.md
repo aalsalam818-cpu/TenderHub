@@ -188,3 +188,21 @@ The public JONEPS list includes Ministry of Health, Civil Aviation Regulatory Co
 - Preserve the distinction between procurement tenders, sale/auction notices, awards, amendments, procurement plans and document downloads.
 - Some institutions charge for tender documents or require bid guarantees; TenderHub should never imply that participation documents are free or that viewing a public notice constitutes eligibility.
 - UNICEF is an international organization, not a government procurement source. Keep it in a separate source category.
+
+
+## Independent authorities and Aqaba procurement (2026-12-20)
+
+| Entity | Official page / evidence | Status and handling |
+|---|---|---|
+| Aqaba Development Corporation (ADC) | https://www.adc.jo/procurement-tenders?lang=en — dedicated searchable procurement/tenders portal. Search indexing shows a catalogue with status/category/date fields and 2026 notices, alongside result announcements and pre-announcements. | Confirmed direct source. Parser must separate open invitations from pre-announcements, bid results and other announcements; validate pagination, detail links, deadlines and terms before ingestion. |
+| Aqaba Special Economic Zone Authority (ASEZA) | https://www.aseza.jo/ — official authority domain; tender notices/documents are published under its EBV4 tender storage paths. A 2026 engineering notice instructs bidders to follow the authority website for documents and addenda and gives an official tender contact. | Confirmed official document publication, but a stable searchable listing/feed URL was not confirmed in this pass. Do not treat document storage as a complete listing. Find and validate the authority's tender index first. |
+| Jordan Valley Authority (JVA) | https://www.mwi.gov.jo/AR/Modules/Tenders — Ministry of Water and Irrigation tender section; official 2026 invitation FARA/4/2026 is hosted on the ministry domain and identifies JVA as procuring authority. | Confirmed official tender-document publication for JVA via ministry site. Determine whether ministry tender list exposes JVA items consistently; avoid double-counting with JONEPS. |
+| Water Authority of Jordan (WAJ) | https://www.mwi.gov.jo/AR/Modules/Tenders — official ministry tender section; a 2026 WAJ procurement notice directs applicants to download prequalification documents from the Water Authority website. | Confirmed official tender-document path via ministry/authority, but standalone WAJ index/feed not verified. Check JONEPS and ministry listing before creating a separate source. |
+| Greater Amman Municipality (GAM) | https://www.gamtenders.gov.jo/internationaltenders.aspx — official tender portal shows a current tenders section and warns that online documents are for viewing only; bidders must obtain the official copy from the Tenders Department even if free. | Confirmed direct source. Do not label web-view copies as official bid sets or imply participation can be completed online. |
+
+### Source classification notes
+
+- JONEPS remains the central government-wide index and already lists public buyers such as the Civil Aviation Regulatory Commission and municipalities; use it for cross-government discovery and deduplicate direct authority pages against JONEPS by buyer + tender number + source URL.
+- ADC is a distinct corporate procurement publisher in Aqaba, not the same entity as ASEZA. Keep the publisher identity explicit.
+- ASEZA and JVA/WAJ have official tender documents confirmed, but a stable machine-readable list was not validated here; classify as "official documents found / listing unverified", not "automated feed ready".
+- For every source, distinguish invitation, prequalification, pre-announcement, addendum, cancellation, award/result and archived notice. A page showing a future or past deadline is not sufficient by itself to determine current status without checking the publisher's latest state.
