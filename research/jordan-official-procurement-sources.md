@@ -6932,3 +6932,46 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 - NEPCO's official generation-sector structure lists CEGCO, Samra Electric Power Company (SEPCO), East Amman Generating Company, Qatrana Generating Company, Amman Asia Power Company (IPP3), and AES Levant (IPP4). Keep each buyer/operator as a distinct source entity; do not assume all use JONEPS.
 - Official structure: https://nepco.com.jo/en/SectorStructure.aspx
 - For each company, separately track advertised/open tenders, tender-news/awards, supplier registration, and project-finance/PPP procurement. A stale or empty portal is a source-quality finding, not proof that the company has no procurement activity.
+
+
+## 2026-12-20 — NEPCO 84/2026 deadline resolved and private IPP procurement-channel review
+
+### NEPCO — 84/2026 deadline conflict resolved by official detail notice
+- The earlier discrepancy between the NEPCO listing and the original invitation clause is now resolved: NEPCO's official English tender-detail page explicitly gives the submission deadline as 14:00 on Wednesday 13 January 2027.
+- The same official detail notice confirms publication on 25 November 2026, non-refundable document fee JOD1,080, and tender security JOD158,000 in bank-guarantee form.
+- The work concerns design, engineering, supply, installation and commissioning of modifications to existing overhead transmission-line routes where they cross the new phosphate railway and Ma'an dry port project.
+- Replace the earlier unresolved deadline-conflict status with official_detail_confirms_2027-01-13; retain the original PDF's earlier clause date as source history, not the operative deadline.
+- Official detail: https://www.nepco.com.jo/en/TenderPage.aspx?q=JWSZLdEZ%2Bl6VLKpBsDmTq1mvL3JDAiFtLFBM%2Buj52NcMser2cr1qHd2NpCCEJ8Xc2H%2B3PdnMI5TY5qGeg6ncGA%3D%3D&sig=T5hvVRsIosAg8axQGcH8AkZZTaug5yniwtG026xz%2FSE%3D
+- Original 277-page invitation: https://www.nepco.com.jo/store/DOCS/finance/Tender%2084-2026%20.pdf
+
+### NEPCO — 83/2026 central HVAC and ventilation filters
+- Official listing identifies tender 83/2026, supply of filters for central air-conditioning and ventilation equipment, JONEPS reference 2026005108, close date 28 December 2026, document fee JOD25.
+- This is an official listed opportunity with a future date at the 20 December 2026 research cutoff. The detailed JONEPS record and any security/addenda were not independently inspected here.
+- Official listing: https://www.nepco.com.jo/en/Tenders.aspx
+
+### NEPCO — 72/2026 Ishtafina substation busbar disconnectors
+- Official NEPCO listing gives close date 20 December 2026 and document fee JOD125. Official detail notice states submission by 14:00 on 20 December 2026 and security JOD6,300.
+- At the research cutoff, this is a same-day deadline. Do not carry it forward as an upcoming tender; actual post-deadline status was not checked.
+- Official listing: https://www.nepco.com.jo/en/Tenders.aspx
+
+### Private generation IPPs — procurement channel findings
+- NEPCO's official generation-sector list includes CEGCO, Samra Electric Power Company, East Amman Generating Company, Qatrana Generating Company, Amman Asia Power Company (IPP3), and AES Levant (IPP4). These are separate legal buyer/operator records, not one procurement buyer.
+- Nebras Power Jordan's official company site now identifies the Amman East IPP1 (formerly AES Jordan) and IPP4 (formerly AES Levant) under the Nebras Power Jordan umbrella. It describes IPP1 as 400 MW CCGT and IPP4 as 241 MW tri-fuel; it also lists the 51.95 MW AM Solar project. Do not treat historical AES labels as proof that AES is the current procurement contact.
+- Nebras official overview: https://nebras-power.com.jo/en/about-us
+- Nebras projects: https://nebras-power.com.jo/en/projects
+- EBRD's IPP4 project page explicitly directs business opportunities/procurement enquiries to the client company and points users to the EBRD Procurement Portal for selected notices. This supports a company/EBRD-channel model, not an assumed public tender board.
+- EBRD IPP4 project: https://www.ebrd.com/home/work-with-us/projects/psd/44284.html
+- No public, current supplier-tender portal for East Amman/IPP1, IPP4, Qatrana, or Amman Asia Power was verified in this search. Mark procurement endpoint not_found_in_public_search, not no_tenders.
+- Qatrana company background source (Xenel): https://xenelgroup.com/companies/qatrana-electric-power-company-qepc/
+- Amman Asia East Generation company reference: https://grc-jordan.org/info_card/amman-asia-east-generation-company/
+
+### Samra / SEPCO — avoid treating news archive as live open list
+- Official Samra Tender News search result currently surfaces older archive records (including 6/2023, 3/2023 and 78/2022), while another crawl of the same official site previously surfaced 2026 news items. This inconsistency suggests dynamic rendering, pagination or index freshness problems.
+- Keep the official Tender News page as a monitored source, but require direct detail-page retrieval and an explicit current deadline/status before classifying any item as open.
+- Official Tender News: https://www.sepco.com.jo/en/tenders-news
+- Official Open Tenders: https://www.sepco.com.jo/en/tenders/1
+
+### Source ingestion implications
+- For NEPCO, the official tender list plus individual detail page can establish tender dates, document price and security; use the detail page as the primary status record when it is available.
+- For private IPPs, create a company procurement contact/source record and monitor company notices plus EBRD/IFC procurement disclosures where relevant. Do not invent supplier registration links or assume a public procurement API exists.
+- Preserve crawler observation timestamps and rendered-page freshness; a search-index snapshot and a live page may disagree.
