@@ -7282,3 +7282,45 @@ A third-party water-sector tracker refreshed 19 December 2026 lists the followin
 - Never promote an amended date to “officially confirmed” unless the actual JONEPS amendment/official addendum is captured and linked.
 - UI should show a clear “موعد معدل — يحتاج مطابقة مع وثيقة JONEPS” state when only secondary mirrors support the change.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — Official JONEPS list snapshot: Irbid maintenance buildings and municipal works
+
+### Official JONEPS public list snapshot
+- Retrieved the official JONEPS invitation-list page, first page, showing a mixed set of notices published 7–9 December 2026. This is a dated page snapshot, not a complete or continuously current national inventory.
+- Official list URL: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?currentPageNo=1&recordCountPerPage=50
+- The list displays tender number, title, buying entity, tender type, publication date, last bid-submission date and status indicators. It visibly includes cancelled and already-past-deadline entries; a visible row alone is not enough to declare an opportunity open.
+
+### Irbid maintenance station buildings — A/2027/4
+- JONEPS reference: 2026005148-00.
+- Official JONEPS list shows: Directorate of Irbid Public Works; works; published 8 December 2026; last submission date 22 December 2026.
+- Secondary notice gives further scope: maintenance of maintenance-station buildings in Irbid governorate, including metal fences/gates, floor tiles, wall/paint works, doors/windows and electrical/mechanical works. It reports submission at 13:00 Amman time and clarification cutoff 16 December 15:00.
+- Evidence level: tender identity, buyer, category, publication date and listed deadline are visible in official JONEPS list; detailed scope and exact time currently supported by secondary mirror only. Original invitation, BOQ, eligibility, security and amendments not inspected.
+- Secondary detail: https://freetender.net/tender/20274-jo-2026005148-00
+
+### Additional official-list leads (not yet individually inspected)
+- 2026005149-00 — Greater Jerash Municipality, “hot spots” / tender 24-2026; works; official list deadline 23 December 2026.
+- 2026005106-00 — Greater Ma'an Municipality, street opening; works; official list deadline 23 December 2026.
+- 2026005156-00 — New Rehab Municipality, tender 13/2026, multipurpose hall in Ain; second re-tender; works; official list deadline 30 December 2026.
+- 2026005084-00 — Ministry of Health, specialist dental centre at Al-Tawal Al-Janoubi Health Centre; works; official list deadline 22 December 2026.
+- 2026005121-00 — Wadi Araba Municipality street reconstruction/paving/asphalt tender (ش/2026/8); works; official list deadline 29 December 2026.
+- 2026004728-02 — Companies Control Department file warehouse maintenance in Zarqa; works; official list deadline 21 December 2026.
+- These are official-list leads only; no invitation PDFs/BOQs/corrigenda inspected in this research pass. Verify exact details and current status inside JONEPS before any bidding decision.
+
+### JONEPS access limitation and amendment verification
+- Official JONEPS manual states that searching tender invitations through the supplier bidding menu requires login, then users can search and open tender names to view invitation details.
+- Therefore public listing rows may expose basic metadata but not all documents, clarifications or amendments. TenderHub should preserve “official list record” as a separate evidence tier from “official invitation/document inspected”.
+- Manual: https://www.joneps.gov.jo/cm/manual/userManual.do?subMenuId=CM10210002
+- Official list snapshot: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?currentPageNo=1&recordCountPerPage=50
+
+### Central tenders 118, 120 and 121 — no primary document retrieved in this pass
+- Searches for official indexed invitation PDFs for 2026004858-00 (118/2026), 2026004859-00 (120/2026) and 2026004883-00 (121/2026) did not surface a verifiable original JONEPS/GTD invitation document in this pass.
+- Third-party indexes list these as central road tenders, generally with 21 December 2026 dates; that is not sufficient to confirm current status, amendments or full scope.
+- Keep all three as unresolved secondary leads; do not create an “open/confirmed” status from aggregator listings alone.
+
+### Data-quality note: aggregator headline versus embedded original notice
+- Some third-party tender pages show a revised headline date while their embedded Arabic “original notice” text still contains the initial deadline. Example: FreeTender's 127/2026 page headlines 30 December 2026 but its reproduced original notice text still states 21 December 2026. The page also says amendments occurred twice.
+- This is a direct reason for storing separate original_deadline, reported_revised_deadline, officially_verified_deadline, source URL, retrieval time and evidence tier. Never overwrite the original value with an unverified mirror update.
+- Source example: https://freetender.net/tender/tender-jo-2026004955-00
+
+- No source activated, integrated, merged or deployed. Research documentation only.
