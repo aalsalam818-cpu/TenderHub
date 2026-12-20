@@ -4930,3 +4930,38 @@ The following records were surfaced by independent tender aggregators on 20 Dec 
 - On 20 Dec 2026 evening Jordan time, any deadline shown as 20 Dec must be treated as deadline-day/possibly closed until the official notice specifies the exact hour.
 - Never use aggregator labels such as “Open” as proof of current availability. Reconcile original tender reference, buyer, amendment number, official portal and deadline.
 - No connector, scraper, scheduler or production source was activated by this research update.
+
+
+## Jordan official JONEPS re-check and amendment candidates (20 December 2026)
+
+### First-party JONEPS evidence now directly retrievable
+- Official JONEPS tender-list page: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=CM10000000
+- Search result rendered the official table and reported 776 results / 78 pages. Treat count as a volatile snapshot, never a configured constant.
+- First-party rows visible in the retrieved snapshot:
+  - 2026005120-00, University of Jordan, supply, installation, operation and maintenance of medical equipment for its Anaesthesia and Resuscitation Department; published 09 Dec 2026; submission deadline 04 Jan 2027.
+  - 2026005146-00, Government Tenders Department, cardiac electrophysiology/ablation, pacemaker and paediatric interventional catheterization consumables for Prince Hamzah Government Hospital; published 09 Dec 2026; deadline 03 Jan 2027.
+  - 2026005147-00, Hosha Municipality, computers; published 09 Dec 2026; deadline 15 Dec 2026 (expired by 20 Dec).
+  - 2026004658-01, Civil Aviation Regulatory Commission, maintenance and waterproofing of Queen Alia International Airport air-traffic-control tower roof; published 09 Dec 2026; deadline 13 Dec 2026 (expired).
+  - A Ministry of Health works row appears with deadline 22 Dec 2026, but the retrieved table excerpt did not expose its exact reference/title; do not create a record until detail is fetched.
+  - 2026004704-02, Government Tenders Department, disinfectants; published 09 Dec 2026; deadline 13 Dec 2026 (expired).
+  - 2026004623-00, Al-Husseiniya Municipality roads construction/maintenance; row marked cancelled and its displayed deadline 17 Nov 2026; preserve cancellation event, not open status.
+- Important correction: the official JONEPS page is reachable via search-indexed rendering even though a prior direct retrieval route returned an internal/access error. Record the retrieval-method limitation precisely; do not say JONEPS itself is down.
+- JONEPS home page: https://www.joneps.gov.jo/ surfaced latest notice titles dated 07 Dec 2026, including asphalt patching, asphalt mix for Al-Ma'arad Municipality, 10ml syringe disposable with needle, road opening/paving/drainage culverts, archaeological-site interpretation signs in Mafraq, and 2027–2030 Eaton backup power supply maintenance agreement. These homepage teasers are leads; fetch each full notice for exact ID, buyer, deadline and attachments.
+
+### High-priority amendment candidates from third-party detail pages — verify on JONEPS
+- Government Tenders Department central tender 116/2026, JONEPS 2026004886-00 (amended invitation): third-party page reports two amendments extending submission to 23 Dec 2026 12:00 Amman and bid opening to 23 Dec 13:00; previous date reportedly 21 Dec. Official amended notice and original document still required before using new date as authoritative.
+- Government Tenders Department central tender 127/2026, JONEPS 2026004955-00 (amended invitation): third-party page reports two amendments extending submission to 30 Dec 2026 12:00 Amman and opening to 30 Dec 13:00; previous date reportedly 21 Dec. Official amended notice and original document still required.
+- University of Jordan, 2026005096-00, processed meat supplies for Food and Nutrition Services Department: third-party page reports publication 06 Dec 2026, submission 28 Dec 2026 11:00 Amman, opening 12:00; exact original JONEPS record still to be checked.
+- Do not overwrite original dates. Store each amendment as a dated event with source, old value, new value, timezone and verification state. If the official JONEPS event history conflicts with the aggregator, official notice and signed addendum take precedence.
+
+### Further JONEPS discovery leads (aggregator only)
+- The following 20–21 Dec closing-date entries were found on aggregator snapshots: Sahab Municipality lighting maintenance (2026005103-00); NEPCO computer consumables (2026005041-00); Muath Bin Jabal Municipality computers/servers/printers (2026005100-00); Umm Al-Basateen Municipality cleaning request (2026005104-00); Al-Quweira Municipality cleaning services (2026005085-00); Ministry of Local Administration two 11–14 passenger buses (2026004695-00); Ministry of Transport meteorology studio preparation (2026004818-00); University of Jordan academy-building cleaning contract (2026004137-02).
+- Treat as leads only; do not set active/open status until the JONEPS notice and any amendments are fetched.
+- Aggregator pages also surfaced multiple central tenders, medical diagnostics supplies and a Princess Muna hospital UNOPS equipment opportunity. These require exact original issuer/notice verification and must not be merged across unrelated buyer entities.
+
+### Integration acceptance criteria reinforced
+- Ingest from official JONEPS notice and retain original notice/document URLs, exact ID, buyer, publication time, original deadline and every amendment/cancellation/opening/referral/award event.
+- Current lifecycle status is derived from latest authoritative event plus deadline; preserve raw portal status separately.
+- Duplicate matching must use buyer/issuer + exact procurement reference, with cross-posted portal URLs stored as aliases. Never merge solely by similar translated titles.
+- A record with missing exact title/reference or an unresolved amendment remains “needs verification”, not “open”.
+- This update is research documentation only. No scraper, connector, scheduler, production source activation, deployment or merge was performed.
