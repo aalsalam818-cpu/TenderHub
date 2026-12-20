@@ -7820,3 +7820,27 @@ The official available-tenders page displayed three records:
 - Store source authority, retrieval timestamp, attachment retrieval state, and unresolved conflict status.
 - Never infer exact time from a date-only official field or accept a secondary time as official without primary evidence.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — JRMS extension evidence cross-check and listing anomalies
+
+### P17-2027-B-10 — conical-lens agreement: original notice recovered, extension still needs its own notice
+- Official JRMS detail page confirms: base close 13 Dec 2026; extension field 4 Jan 2027; copy price JOD75; https://jrms.jaf.mil.jo/TendersView.aspx?Id=62565
+- A newspaper reproduction of the original invitation states submission by 13:00 on 13 Dec 2026 and an unconditional bank guarantee of JOD3,000: https://96dc09d9641a6c61b3e059656053b51a.r2.cloudflarestorage.com/omamjo-media/assets/8966db63-1af6-4090-828a-8aaeadc07905/8966db63-1af6-4090-828a-8aaeadc07905.pdf#page=6
+- This confirms the original cutoff and security but does not prove the extension itself was formally announced in a separate signed notice. Keep 4 Jan as the official detail-page extension field; set extension_notice_document_status to pending. Do not treat the newspaper reproduction of the original notice as the extension document.
+
+### P28-2026-D-66 — treatments: current official data reconfirmed, documents not retrieved
+- Official JRMS detail page reconfirmed: close and extension fields both 23 Dec 2026; copy fee JOD200; https://jrms.jaf.mil.jo/TendersView.aspx?Id=62552
+- Secondary TendersOnTime also reports 23 Dec 2026, not 22 Dec, so the earlier reported 22 Dec/15:00 discrepancy is not corroborated by this secondary source. Retain 23 Dec as official portal date; exact cutoff time and medicine/item schedule remain unverified until original invitation attachments are retrieved.
+- Detail page lists two attachment categories, but actual file contents were not available in the retrieved page text. Do not claim the technical list, quantities, eligibility, or security have been inspected.
+
+### JRMS listing data-quality anomalies and classification
+- Official list snapshot: https://jrms.jaf.mil.jo/Tendersar.aspx
+- `ل11-عطاءات2026-8` “شراء الاجهزة الكهربائية” detail page https://jrms.jaf.mil.jo/TendersView.aspx?Id=62560 shows start date 2026-12-09 but close and extension date 2026-01-13. Close precedes start by nearly eleven months; preserve raw fields and flag `invalid_date_order` rather than silently correcting year to 2027. The listing row also shows 2026-01-13.
+- `ل11-عطاءات2026-8` “بيع غير الصالح” is a sale/disposal of unserviceable items, not a supplier procurement opportunity; the list shows 20 Dec 2026. Keep in a separate disposal category and never display as a supplier tender.
+- The list still displays the conical-lens base close 13 Dec despite the detail page's 4 Jan extension. Store list and detail values independently and flag reconciliation needed.
+
+### Source and evidence status
+- The official JRMS detail pages were searchable and their metadata was reconfirmed; direct opening of those pages failed in this web retrieval, and actual attachments were not downloaded. Status remains `official_detail_metadata_verified; attachment_pending`.
+- No new current Logistics Supply Directorate notice was found in this search; the latest located official examples remain September 2026 and July 2026, both closed. Do not describe them as live.
+- No source activated, integrated, merged or deployed. Research documentation only.
