@@ -5142,3 +5142,29 @@ The 20 Dec snapshot from tender aggregators surfaced additional candidate record
 - NEPCO official listing confirms 83/2026, 82/2026, 88/2026 and 86/2026 records and displayed close dates; official detail page for 86/2026 confirms the JOD 1,500 security and 14:00 close.
 - JONEPS is the authoritative procurement system for its own notices, but a search-indexed homepage or aggregator copy does not prove a particular amendment. Capture the official notice ID, amendment sequence, timestamp, and attachment hashes/URLs when available.
 - This is research documentation only; no scraper, scheduler, production source activation, deployment or merge was performed.
+
+
+## Official Yarmouk Water live tender register correction; GTD 116/127 amendment conflicts (20 December 2026)
+
+### Yarmouk Water — O-T-S-2026-179, Hakama Well 9
+- Official Yarmouk Water tender register: https://yw.com.jo/Tenders.aspx
+- Current register row identifies O-T-S-2026-179, "صيانة ومعالجة بئر حكما 9", document-sale start 8 Dec 2026, document-sale end 20 Dec 2026, last deposit deadline 21 Dec 2026, document price JOD 25, and links for notice, appendices and preliminary award.
+- This resolves the apparent 30 Nov vs 21 Dec discrepancy: the earlier official PDF was the original/previous version, while the current official tender register lists the later re-issued/updated procurement window. Keep both versions in history; current listing is primary evidence for the 21 Dec deadline. Fetch the linked "ملاحق" item and notice PDF at ingestion time and record the version/date.
+- The same company register has separate "Under Assignment" listing; do not confuse a tender's active listing with later assignment/award lifecycle. A Yarmouk register snapshot should ingest current tender table and under-assignment table separately.
+- Third-party buyer page lists other YWC notices (e.g. YWC-SI-Binder-File-4-5, YWC-2026-27389, YWC-C-T-W-2026-092), but those should remain discovery leads until matched to YWC's official table and linked notice files.
+
+### GTD 127/2026 — 2026004955-00: unresolved conflicting amendment status
+- FreeTender currently reports two amendments and a 30 Dec 2026 12:00 Amman submission deadline / 13:00 opening, while its own reproduced original notice text shows 21 Dec 2026 12:00 / 13:00.
+- MunaqasatAI's tender page still displays 21 Dec 2026 and offers an "ملحق 1" PDF among its linked official-document copies, but the indexed summary does not expose the amendment's content or prove whether it changes the deadline.
+- Therefore do not mark 30 Dec as officially confirmed. Preserve both date candidates, the two reported amendments, and the source/version discrepancy. Resolve only by retrieving and reading the actual amendment PDF from the issuer/JONEPS, checking its tender number and issue date.
+- MunaqasatAI's displayed bid bond JOD 65,000 and booklet fee JOD 500 are third-party extracted values, not yet verified directly from issuer-hosted documents in this pass.
+
+### GTD 116/2026 — 2026004886-00: unresolved deadline
+- FreeTender reports two amendments and a 23 Dec 2026 12:00 Amman deadline / 13:00 opening; MunaqasatAI continues to display 21 Dec 2026.
+- No issuer-hosted addendum or JONEPS tender-detail record was retrieved in this pass. Keep deadline as conflict / manual verification; do not choose 21 or 23 Dec based solely on aggregators.
+
+### JONEPS amendment rule and data model
+- JONEPS bidder instructions state the buyer may issue an amended invitation and/or addendum to modify tender documents; each addendum becomes part of the tender documents and is binding on bidders, and the buyer must publish an announcement of the amendment through the same or another suitable announcement channel.
+- Source: https://www.joneps.gov.jo/pt/plm/moveSinglePageSBDInstructionsBidders.do?menuId=PT01000000&subMenuId=PT01071020&upperMenuId=PT01070000
+- Data model: store original notice version, amended invitation versions, each addendum as a separate immutable document/version with source URL, issuer, issue/publication date, affected fields, and extracted before/after values. The latest date is only authoritative when the linked issuer amendment actually changes that date. Never overwrite the original date; retain history and evidence.
+- Research only: no production connector, crawler, automatic deadline updater, source activation, deployment, or merge performed.
