@@ -8298,3 +8298,34 @@ The official available-tenders page displayed three records:
 - Keep JIFCO LSTK expansion as a secondary project lead until a first-party invitation and deadline are obtained.
 - Keep NJFC/IJC/industrial subsidiaries as buyer-discovery candidates, not assumed live tender sources.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## Jordan cement, steel and industrial-estate buyer channels — follow-up (20 Dec 2026)
+### Qatrana Cement Company (QCC)
+- First-party company website: https://qatranacement.com/
+- Official contact page explicitly identifies a Procurement Department and publishes `Procurement@qcc.jo` and +962 6 5802000. This is a confirmed procurement contact channel, not a tender-list endpoint.
+- Public homepage/news reviewed showed company/product information and corporate news, but no searchable public tender register or current tender notice. Classify `official_procurement_contact_public_tender_feed_not_found`, not no procurement. The contact page is useful for later supplier-channel verification; no email sent and no registration performed.
+### Northern Cement Company (NCC)
+- First-party website: https://www.njcco.net/
+- Official navigation contains a dedicated “Tender” page: https://www.njcco.net/tender . The page was opened; its text extraction showed only the page title/navigation and an image placeholder, with no readable tender title, reference, deadline or document. Therefore classify `official_tender_endpoint_content_not_extractable`; do not interpret it as an empty tender register.
+- Official company site confirms it is a Jordan cement producer and lists corporate contact `info@njcco.net` and +962 6 5650777. No tender was verified in this pass.
+### Jordan Cement Factories / Lafarge Jordan
+- Company first-party website now surfaced as https://www.jcf-co.com/ (Arabic company identity “مصانع الاسمنت الأردنية”); homepage gives `jcf.info@jcf-co.com` and +962 6 5600600. Its visible navigation contains company profile, cement products, sales/support and insurance services, but no tender/procurement section in the retrieved homepage.
+- Amman Stock Exchange / Securities Depository company records identify Jordan Cement Factories as an active public shareholding company and provide its registered company identity/contact; these are registry/company references, not procurement evidence: https://www.sdc.com.jo/en/companyInfo?member_info=141042
+- Historical 2023 annual report contains insolvency/restructuring disclosures; do not use that old report alone to infer present operational status. Current first-party homepage has 2026 company news. No public tender feed found in the inspected pages.
+### Jordan Steel PLC
+- Securities Depository official company profile identifies Jordan Steel as an active public shareholding industrial company, Amman address, and website `www.jordansteelplc.com`; updated 15 Dec 2026. Official profile: https://www.sdc.com.jo/en/companyInfo?member_info=141070&pres=1&repTrade=1
+- Official company website discovery: https://www.national-steel.com/en/ . It describes rebar manufacturing in Zarqa and lists general contact `Info@national-steel.com`. No public procurement/tender endpoint identified in this pass; classify `industrial_buyer_no_public_tender_endpoint_found_in_review`, not no procurement.
+- Jordan Association of Industry directory PDF lists additional cement manufacturers and contact channels, including Qatrana, Northern Cement and Cementra; treat it as a supplier/company directory, not a tender notice. https://aci.org.jo/UploadFiles/دليل%20المصدرين%20الاردنيين%20صنع%20في%20الاردن%20النسخة%20الانجليزية%20%202026.pdf
+### Jordan Industrial Estates Corporation (JIEC)
+- Official site: https://www.jiec.com/en/
+- First-party site says JIEC operates nine industrial estates and hosts 896 industrial companies; its public site is investment/estate-services oriented. FAQ describes investor services and land/building acquisition rather than a procurement notice feed: https://www.jiec.com/ar/frequently-asked-questions
+- No dedicated public tender register was identified in the reviewed pages. Classify `official_buyer_site_procurement_feed_not_found_in_review`; this does not mean JIEC has no procurement.
+### Jordan public procurement policy signal
+- Petra reported 8 June 2026 Cabinet decision increasing the local industrial product price preference in public tenders from 15% to 20%, subject to compliance with approved technical/engineering specifications. This is procurement-policy context, not an individual tender: https://petra.gov.jo/phpnuke/html/index.php/en/news/cabinet-raises-industrial-preference-in-tenders-to-20-approves-wide-ranging-economic-educational-regulatory-reforms
+### Source-quality summary
+- Strongest new actionable official endpoint: Northern Cement dedicated tender page exists, but the current page extraction is image-only/blank for tender details; revisit with browser/image inspection before claiming no open notices.
+- Qatrana publishes a procurement department email but no public tender register was found in the reviewed site.
+- Jordan Cement Factories and Jordan Steel have identifiable first-party/company registry pages but no verified public tender feeds in this pass.
+- JIEC is a directory/discovery route to industrial buyers, not a tender feed.
+- No tender was marked open solely from these pages. No source activated, integrated, merged or deployed; research documentation only.
