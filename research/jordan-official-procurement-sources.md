@@ -5004,3 +5004,37 @@ The following records were surfaced by independent tender aggregators on 20 Dec 
 - Record explicit cancelled state for JONEPS 2026004623-00.
 - Distinguish JONEPS official rows from third-party aggregator leads. Aggregator-only records in previous sections remain unverified until the corresponding first-party notice is matched.
 - This is a research refresh only; no source connector, scraper, scheduler, production activation, deployment or merge was performed.
+
+
+## Jordan procurement document-level deadline audit — NEPCO 84/2026 and GTD amendments (20 December 2026)
+
+### NEPCO tender 84/2026 — explicit unresolved document conflict
+- NEPCO official tender detail page states closing date 13 Jan 2027 at 14:00 Amman time, with document fee JOD 1,080 and bid security JOD 158,000:
+  https://www.nepco.com.jo/en/TenderPage.aspx?q=JWSZLdEZ%2Bl6VLKpBsDmTq1mvL3JDAiFtLFBM%2Buj52NcMser2cr1qHd2NpCCEJ8Xc2H%2B3PdnMI5TY5qGeg6ncGA%3D%3D&sig=T5hvVRsIosAg8axQGcH8AkZZTaug5yniwtG026xz%2FSE%3D
+- The same official tender's 277-page PDF, page 30, states a submission deadline of 23 Dec 2026 at 14:00 Amman local time:
+  https://www.nepco.com.jo/store/DOCS/finance/Tender%2084-2026%20.pdf#page=30
+- NEPCO's listing page currently displays 13 Jan 2027; the official detail page repeats 13 Jan 2027. However, the official PDF clause remains contradictory. The PDF says the employer may extend the deadline by addendum, but the retrieved excerpt does not expose an addendum explicitly replacing 23 Dec with 13 Jan.
+- Data-quality decision: do not silently choose either date. Preserve listing/detail value 13 Jan 2027 14:00 (official web page), PDF value 23 Dec 2026 14:00 (official tender document), conflict state unresolved, and action to locate a formal addendum or confirm directly with NEPCO before presenting as a safe live opportunity.
+- The official PDF also describes whole-scope EPC procurement and permits JV/consortium subject to local contractor requirements; retain as eligibility metadata only after checking full tender data and applicable addenda.
+
+### NEPCO 87/2026 — deadline-day exact time
+- Official detail page states 20 Dec 2026 at 14:00 for computer consumables/toners; the tender listing displays date only.
+- At the 20 Dec evening research snapshot, classify as deadline passed/closed unless an official extension exists. Do not show as currently open merely because listing still contains the record.
+- Official detail: https://www.nepco.com.jo/en/TenderPage.aspx?q=t6i5rzdnbF8i021QbOyvp0JEFSvYg2KbmdZE6dBmBx619jjZSK0D4mr55ZHgU26JUFdWQHqChpXpIVDOUJy2gA%3D&sig=4DPzktrBWeL%2FRyNQb6ac0c4L9Mhw7tDym4S%2BAK%2Fr2%2Bc%3D
+
+### JONEPS official listing revalidated
+- Official list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- Search-rendered current page continues to show 776 results / 78 pages (snapshot only).
+- First-page examples revalidated: 2026005156-00 New Rehab Municipality hall (30 Dec); 2026005084-00 Ministry of Health dental centre (22 Dec); 2026005120-00 University of Jordan medical equipment (4 Jan); 2026005146-00 Prince Hamzah medical consumables (3 Jan); 2026004623-00 Al-Husseiniya roads explicitly cancelled.
+- The portal row displays workflow stages (inquiry, deposit, open, preliminary award, final award). Do not mistake the generic stage labels for the current status of every listed record.
+
+### Government Tenders Department amendments — corroboration still incomplete
+- Central tender 116/2026, JONEPS 2026004886-00: FreeTender reports amended invitation and two amendments; submission deadline changed from 21 Dec to 23 Dec 2026 09:00 UTC (12:00 Amman), opening changed to 23 Dec 10:00 UTC (13:00 Amman). This is third-party amendment history, not yet matched to an official JONEPS addendum. Official JONEPS notice remains required.
+- Central tender 127/2026, JONEPS 2026004955-00: aggregator snapshots conflict: one lists 21 Dec, another buyer feed lists 30 Dec. Prior note reporting 30 Dec as amended remains unconfirmed by official addendum. Preserve both raw observations and mark deadline unresolved pending official record.
+- Third-party buyer feed also surfaces GTD central tenders 117/2026, 118/2026, 120/2026, 121/2026, and 128/2026. They remain discovery leads until exact official notice and documents are matched.
+
+### Implementation implications
+- Store each source assertion independently: source class (official listing, official detail, official PDF, aggregator), captured_at, raw date/time/timezone, normalized timestamp, and confidence.
+- If official listing and official PDF conflict, set deadline_status to conflict; do not display an unqualified countdown or open badge.
+- If a third-party source reports an amendment but no official addendum is retrievable, store as unverified amendment candidate; never overwrite the original official date.
+- This update is research documentation only. No code integration, scraper, scheduler, connector, production activation, deployment or merge was performed.
