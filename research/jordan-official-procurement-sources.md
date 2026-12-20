@@ -6197,3 +6197,25 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 - A separate JONEPS result snapshot shows 2026004728-02 (file-store maintenance at Companies Control Department/Zarqa) deadline 21 Dec 2026; and 2026004572-02 (Oracle database technical-support renewal) deadline 23 Dec 2026. Both require official detail/attachments before full validation.
 - Preserve all listing deadlines as raw source fields; inspect amendments and current portal status before promoting records to verified-open.
 - No source activated, merged or deployed.
+
+
+## 2026-12-20 — Primary-document verification: NEPCO 88/2026 and Arab Potash official tender board
+
+### NEPCO — 88/2026 General Safety Materials
+- Retrieved the original official NEPCO PDF invitation, not merely the tender index.
+- The invitation identifies National Electric Power Company, tender 88/2026, and instructs bidders to complete and sign the tender forms and schedules and submit electronically through JONEPS.
+- Original PDF states a final submission deadline of Monday 28 Dec 2026 at 14:00 (Jordan time).
+- NEPCO official index gives JONEPS reference 2026005116 and document fee JOD 50.
+- Primary PDF: https://www.nepco.com.jo/store/DOCS/finance/عطاء%2088-2026%20مواد%20سلامة.pdf
+- Official index: https://nepco.com.jo/tenders.aspx
+- Status: original invitation inspected; attachment schedules/BOQ not yet parsed; preserve the deadline and submission channel as confirmed, but do not infer item quantities or technical requirements.
+
+### Arab Potash Company — IFB 202603609/NA
+- Official Arab Potash tender detail page identifies a two-calendar-year blanket purchase agreement for ready-mixed concrete grades C30 and C40.
+- Official page fields: purchase date 9 Dec 2026; closing date 20 Dec 2026; document fee JOD 116; bid bond JOD 6,300; vendor qualifications shown as specialist companies.
+- As the current date is 20 Dec and the official page provides no closing time in the extracted content, classify as closing-date-today / exact cutoff time not established. Do not call it open without checking the portal's current status.
+- Official detail: https://www.arabpotash.com/En/TendersDetails?PID=2314
+- Official active tenders index also shows a forthcoming IFB 202604166/EB, Consultancy Services for Digital Twin Framework & Deployment Enablement Project, purchase date 21 Dec 2026, closing 10 Jan 2027, fee JOD 116 and bid bond JOD 5,500. Because the stated purchase date is tomorrow relative to this snapshot, treat as upcoming official listing and recheck after publication/documents become available.
+- Official index: https://arabpotash.com/EN/Modules/Tenders
+- Secondary MunaqasatAI record for 202603609/NA shows a conflicting 13 Dec deadline; do not use that date over the company's official detail page.
+- No source activated, merged or deployed.
