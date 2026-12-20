@@ -8255,3 +8255,24 @@ The official available-tenders page displayed three records:
 - Keep EDCO's known-but-unreachable official URL distinct from an empty result. Retain aggregator leads with source labels and pending-primary status.
 - Treat private IPP operators as independent corporate procurement sources; public ownership/sector role must not be inferred from their electricity supply contracts.
 - No supplier registration, account creation, document purchase, bid submission, or payment was attempted. No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 20 Dec 2026 recheck — JPMC and Arab Potash official live-list detail verification
+### JPMC date/status confirmation
+- Official current-offers register: https://www.jpmc.com.jo/en/tender
+- `T2026/51 SH` extension detail confirms start 13 Dec 2026 and end 28 Dec 2026 for the BOOT investment opportunity to use phosphogypsum to produce sulfuric acid at Eshidiya, Ma'an. Official detail page: https://www.jpmc.com.jo/en/tender/announcement-of-extension-of-tender-no-t202651-sh-investment-opportunity-for-the-project-of-utilizing-the-phosphogypsum-to-produce-sulfuric-acid-on-the-basis-of-build-own-operate-and-transfer-boot-in-eshidiya-maan-jordan
+- `T2026/55 SH` remains listed from 13 Dec 2026 to 31 Jan 2027: open-pit mining and BOOT financing/design/construction/operation/transfer of phosphate beneficiation plant areas 1–3 at Shidiya. The detail link currently resolves to an image asset rather than a text page in this retrieval pass; classify as official listing verified, detailed dossier not reviewed.
+- The same JPMC register includes expired operational procurements that should not be misclassified as live: `T2026/52 F` employee/student bus rental (listed 30 Nov–6 Dec); `T2026/46 SH` phosphate screening/loading (25 Nov–2 Dec); `T2026/53 SH` phosphate screening/handling at Shidiya (25 Nov–2 Dec); and `T2026/43 ALL` sea/air freight (9–12 Nov). The register also shows `T2026/54 A` used Mercedes vehicles auction (6–10 Dec), which is asset disposal, not procurement.
+### APC current-list correction and detail pages
+- Official APC active tender register: https://www.arabpotash.com/EN/Modules/Tenders
+- `IFB 202604166/EB` — Digital Twin Framework & Deployment Enablement consultancy: purchase date 21 Dec 2026, closing 10 Jan 2027, copy JOD116, bid bond JOD5,500; eligibility specialist consultancies with relevant digital-twin experience aligned to ISO 19650. Official detail: https://www.arabpotash.com/En/TendersDetails?PID=2318
+- `IFB 202604128/ZM` — supply of 600 radial tubeless tyres for semi-trailers: purchase date 21 Dec 2026, closing 10 Jan 2027, copy JOD116, bid bond JOD9,750; specialist companies. Official detail: https://www.arabpotash.com/En/TendersDetails?PID=2317
+- Since the displayed document-purchase date is 21 Dec, on the 20 Dec snapshot these are announced future-opening opportunities; do not tell users that documents are already available for purchase before that date.
+- `IFB 202603994/NA` — package substations for township: purchase 13 Dec 2026, close 27 Dec 2026, copy JOD232, bid bond JOD17,500. Official list detail is available; attached announcement/specifications still require inspection.
+- `IFB 202603609/NA` — two-calendar-year blanket purchase agreement for ready-mixed concrete C30+C40: closing 20 Dec 2026, copy JOD116, bid bond JOD6,300. As of the 20 Dec snapshot it reaches its listed closing date; verify time zone and amendments before calling it closed or still open.
+- APC detail pages expose separate announcement and tender-document links; link presence alone is not evidence that the attachments were downloaded or reviewed.
+### Data quality and alerting rules
+- Preserve `purchase_date`, `closing_date`, `starting_date` and `extension_notice_date` separately. A future document-sale start is not the same as a bid deadline.
+- Treat company register cards as official listing evidence; treat individual detailed pages as official detail evidence; record attachments as pending until actually retrieved and reviewed.
+- JPMC BOOT/investment opportunities, operational supply/service contracts, and asset auctions must remain separate categories.
+- No source activated, integrated, merged or deployed. Research documentation only.
