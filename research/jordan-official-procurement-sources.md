@@ -1008,3 +1008,53 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - JHR and MoT archives are valid official historical sources but dated entries must not be presented as current invitations.
 - JMC's empty official notice area is a valid zero-result check, not proof of a broken page.
 - No new transport-sector adapter, production import, merge or Pages deployment was performed.
+
+
+## Health-sector procurement — official channels and buyer boundaries (2026-12-20)
+
+### Government Procurement Department — centralized medicines and medical supplies
+- Official department portal: https://www.gpd.gov.jo/Default/EN/
+- The department describes its joint procurement role for medicines and medical supplies for the public health sector, including Ministry of Health, Royal Medical Services and Jordan's official university hospitals. The 2026 government budget chapter also identifies Prince Hamza Hospital and other Cabinet-approved entities in the covered group.
+- The GPD general "Tenders" page explicitly says its bid information is previous/archived and directs users to JONEPS for current invitations. Separate Medicines Tenders and Supplies Tenders areas expose notices, opening minutes, live broadcasts, referrals and archives.
+- Classification: central procurement publisher / contracting authority for covered joint-purchase categories. Do not create duplicate issuer records for each beneficiary hospital when GPD is the actual buying entity; preserve beneficiary/receiving institution as a separate field.
+- Status: official mandate and lifecycle sections confirmed; individual medicines/supplies listings and login/access requirements must be checked per notice. Do not scrape authenticated streams or infer live status from archive pages.
+
+### Ministry of Health — direct works and other procurement
+- Official tender page: https://moh.gov.jo/ar/modules/tenders
+- JONEPS current invitation list snapshot includes Ministry of Health tender 2026005084-00, works for establishing a specialized dental center at Al-Tawal Al-Janoubi health center, with displayed submission deadline 22 December 2026.
+- The deadline is two days after this research checkpoint and must be refreshed on JONEPS and the tender detail before showing as open. This is a JONEPS invitation with Ministry of Health as buyer; it is not a GPD central medicines purchase.
+- Classification: direct ministry buyer for its own works and non-centralized procurement; medicines/medical devices covered by joint procurement should retain GPD as issuer where shown.
+- Status: current-list example confirmed from JONEPS snapshot; ministry's own page automation and detail/attachment parsing not tested.
+
+### Royal Medical Services (RMS)
+- Official website: https://jrms.jaf.mil.jo/
+- Government procurement policy/budget documents identify RMS as a beneficiary in centralized medicine and medical-supply purchasing; current JONEPS search should be used to determine whether a specific invitation is issued by RMS directly or by GPD centrally.
+- Classification: public military healthcare institution / beneficiary and potential direct buyer for its own works/services. Do not assume every medical tender mentioning RMS is issued by RMS.
+- Status: institutional identity and central-procurement relationship confirmed; no standalone current public RMS tender listing or unauthenticated recurring feed verified in this pass.
+
+### Jordan University Hospital (JUH)
+- Official tender-document directory: https://hospital.ju.edu.jo/tender_sub/
+- Example official procurement request PDF: https://hospital.ju.edu.jo/tender_sub/226000040.pdf
+- The hospital's Tenders and Supply Department issues itemized requests for quotations and states submission routes in its own documents. This establishes a distinct hospital procurement publisher, separate from the University of Jordan's central university buyer profile.
+- JONEPS current invitation list snapshot also includes tender 2026005120-00 for supply, installation, operation and maintenance of medical equipment for the anesthesia and resuscitation department at Jordan University Hospital; the list displays 4 January 2027 as submission deadline.
+- Classification: public university hospital / direct buyer for its own procurement. Preserve the distinction between hospital-issued RFQs and JONEPS-issued university tenders, checking the exact issuer on each notice.
+- Status: official PDF and current JONEPS listing example confirmed; directory pagination, current open documents and automated PDF retrieval not tested.
+
+### Prince Hamza Hospital and official university hospitals
+- The 2026 government budget chapter assigns the Government Procurement Department a centralized procurement role for medicines, medical supplies and devices for Ministry of Health, RMS, Prince Hamza Hospital and official university hospitals.
+- A JONEPS invitation snapshot includes tender 2026005146-00 for cardiac electrophysiology/ablation consumables, pacemakers and pediatric interventional catheterization supplies for Prince Hamza Government Hospital, with GPD shown as the buying entity and 3 January 2027 as displayed deadline.
+- Data rule: issuer = GPD; beneficiary/end-user = Prince Hamza Hospital. Do not create a separate Prince Hamza buyer invitation for this same tender unless the official record identifies the hospital as issuer.
+- Status: role and example confirmed; deadline and attachments require live recheck.
+
+### Jordan Food and Drug Administration (JFDA)
+- Official tenders page: https://www.jfda.jo/AR/Modules/Tenders
+- JFDA is a regulator and can also procure for its own operations. Its tender listing was previously identified, but the current pass did not validate a new live notice or the complete pagination.
+- Classification: separate regulator/direct buyer for its own notices; do not confuse regulatory approvals or product registration requirements with tender announcements.
+- Status: official listing endpoint known; current listing refresh and automated retrieval remain untested.
+
+### Health-sector deduplication and event rules
+- Separate GPD central medicine/supply invitations from Ministry of Health construction/works and from each hospital's own direct procurement.
+- Store buyer/contracting authority, beneficiary/end-user, procurement category and funding/central-purchase programme as distinct fields.
+- Treat RFQs, tenders, framework agreements, opening minutes, referrals, awards, amendments and archived notices as distinct lifecycle event types.
+- JONEPS snapshot dates are discovery evidence only; recheck detail page, extensions and cancellations immediately before publishing any open/closing status.
+- No health-sector adapter, production import, merge or Pages deployment was performed in this pass.
