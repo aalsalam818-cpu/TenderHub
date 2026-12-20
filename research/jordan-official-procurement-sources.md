@@ -5426,3 +5426,32 @@ The same 19 Dec sector index lists:
 - Distinguish “issuer index displayed date” from “deadline confirmed by signed addendum”.
 - For deadline-day tenders with no displayed hour, status must be “deadline date today — exact cutoff/extension needs recheck”, not automatically open or closed.
 - For JONEPS indexed results, preserve the retrieval method (indexed snapshot) and avoid claiming full pagination or all 50 rows were parsed from this one snapshot.
+
+
+## Jordan new GPD Oracle notice evidence and NEPCO 84/2026 official detail recheck (20 December 2026)
+
+### Government Procurement Department — Oracle database support renewal
+- JONEPS reference: `2026004572-02`; buyer: Government Procurement Department; title: renewal of technical support agreement and licenses for Oracle databases and operating systems; procurement type: services / maintenance.
+- Search-indexed current notice detail from a secondary portal reports publication 9 Dec 2026, clarification deadline 9 Dec 2026, submission deadline **23 Dec 2026 at 10:59 Amman**, bid opening 23 Dec at 11:00, online submission through JONEPS, bid validity 120 days, and document fee JOD 25.
+- The same indexed record describes a one-year contract with possible extension up to six months by mutual agreement, payments split 50% after six months and 50% after final acceptance, and eligibility for specialized IT companies / locally authorized Oracle partners with current commercial registration, tax clearance, and national e-invoicing registration.
+- Reported bid security: 3% of bid amount, valid 120 days through 22 Apr 2027; performance security 10%; sales tax 16%; stamp duty 0.6%. These detailed commercial terms are secondary-index transcriptions and must be checked against the actual JONEPS attachments before being treated as binding.
+- The indexed secondary notice lists three PDFs: latest Oracle technical-support agreement, standard JONEPS general conditions, and terms of reference. Their content was not retrieved directly from the official portal in this pass.
+- Official JONEPS invitation list direct-open attempt returned a retrieval error. This is a tool access limitation, not evidence the tender is absent or JONEPS is down.
+- Status: strong discovery lead and exact reference; deadline and detail currently corroborated by two secondary tender indexes, but primary JONEPS record/attachments still need retrieval. Do not mark “first-party verified”.
+- Sources: `https://munaqasatai.com/ar/tender/2026004572-02`; `https://freetender.net/tender/tender-jo-2026004572-02`; official JONEPS list `https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?currentPageNo=1&recordCountPerPage=50`.
+
+### NEPCO 84/2026 — formal issuer detail page confirms current deadline
+- The exact current NEPCO tender detail page, rather than only the index, explicitly states: tender announced 25 Nov 2026; submission deadline Wednesday **13 Jan 2027 at 14:00 Amman**; tender-document fee JOD 1,080; bid security JOD 158,000; physical delivery to the secretary of the purchasing committee at NEPCO, Zahran Street, Sweifieh.
+- This current issuer detail page is first-party confirmation of the currently advertised 13 Jan deadline and submission channel.
+- The original 277-page tender document still states 23 Dec 2026 at 14:00 and says NEPCO may extend by amending the tender documents. No actual extension addendum was retrieved. Therefore record the current issuer detail date as authoritative current listing while retaining the original PDF date and the missing-addendum flag. Do not say the original PDF itself confirms 13 Jan.
+- Sources: official detail `https://nepco.com.jo/TenderPage.aspx?q=orwXgS%2FIPZJ8vPkbCWxfkFr7gk6czZ5yp7dWElehOUVRB75LA3VM9hO5ll19vpVljGioaAO71RzLWcbBSB35GQ%3D%3D&sig=x0ogZ0oR1Ik%2BegkB74dmHGW9HlttdRyPT08ayW0vskA%3D`; official index `https://nepco.com.jo/tenders.aspx`; original PDF `https://nepco.com.jo/store/DOCS/finance/Tender%2084-2026%20.pdf`.
+
+### Yarmouk Water O-T-S-2026-179 — attachment retrieval remains blocked
+- The original tender PDF for Hakama Well 9 remains indexed and includes the original tender conditions. The current issuer table previously displayed a 21 Dec 2026 submission deadline and a separate addenda link.
+- Direct opening of the current issuer tenders page returned an internal retrieval error in this pass. No addendum target URL or addendum content was obtained. Keep the issuer-table deadline as previously observed, with addendum retrieval pending; do not claim the addendum was inspected.
+- Sources: `https://www.yw.com.jo/Tenders.aspx`; original PDF `https://www.yw.com.jo/ImageUpload/O-T-S-2026-179%20%D9%85%D8%B9%D8%AF%D9%84%201%20%2810-11-2026%29.pdf`.
+
+### Operational rules reinforced
+- Keep issuer current-detail values separate from original tender-document values and from secondary transcriptions.
+- Capture attachments only when their actual URLs and contents are retrieved; a secondary portal's PDF label is not equivalent to an official JONEPS download.
+- Exact tender reference plus issuer and title form the discovery identity; preserve amendments and opening events as separate records, not duplicate opportunities.
