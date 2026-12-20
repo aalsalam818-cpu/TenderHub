@@ -6525,3 +6525,44 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 - MEMR 500-solar-system tender is documented from original official PDF and marked closed.
 - JVA-113/114/115 are separately identified and their deadlines captured, but the original official notice/TOR packages still require direct download and inspection.
 - No source activated, integrated, merged or deployed.
+
+
+## 2026-12-20 — Fresh JONEPS/NEPCO snapshot and official-document deadline corrections
+
+### JONEPS official list snapshot (crawled week of 20 Dec 2026)
+- 2026005156-00 — New Rehab Municipality, second invitation for construction of multipurpose hall in Ain village; list deadline 30 Dec 2026. Official list-level record only; inspect detail and attachments before confirming conditions/status.
+- 2026005084-00 — Ministry of Health, establishment of dental specialty centre at Al-Tawal Al-Janoubi health centre, Balqa; list deadline 22 Dec 2026. Urgent list-level lead; original detail/attachments still need inspection.
+- 2026005120-00 — University of Jordan Hospital, supply/install/operate/maintain anaesthesia and recovery medical equipment; list deadline 4 Jan 2027. List-level lead only.
+- 2026005146-00 — Government Procurement Department for Prince Hamza Government Hospital: cardiac electrophysiology/ablation consumables, pacemakers and pediatric interventional catheterization supplies; list deadline 3 Jan 2027. List-level lead only.
+- Official JONEPS list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- JONEPS snapshot also shows 2026005164-00 (Al-Basaliyah Municipality road works) deadline 17 Dec and 2026005147-00 (Hosha Municipality computers) deadline 15 Dec; these are past at the 20 Dec snapshot and must not be surfaced as open.
+- A cancelled record 2026004623-00 shows a deadline earlier than publication; preserve raw date and cancellation status rather than “repairing” the data.
+
+### Jordan Valley Authority — Wadi Shu'ayb Dam road tender original PDF (closed)
+- Official JONEPS attachment PDF confirms tender 2026/37 for construction and paving of the road over Wadi Shu'ayb Dam body, benefiting Jordan Valley Authority.
+- Eligibility: contractors classified by Government Tenders Department in roads construction/maintenance category 4 or 5.
+- Document fee JOD 75; last document purchase 29 Nov 2026 at 16:00; clarification deadline 1 Dec 2026 at 16:00; site visit 30 Nov 2026; electronic submission deadline 13 Dec 2026 at 14:30.
+- This is CLOSED as of 20 Dec 2026. It is an original-document verification, not a live opportunity.
+- Official attachment: https://www.joneps.gov.jo/um/attachment/1dc484d3-dff0-4af0-a8b0-2faf52c22c27/download
+
+### NEPCO official tender list — closing-day status correction
+- Official NEPCO current list shows 88/2026 general safety materials, JONEPS 2026005116, close 28 Dec 2026, copy price JOD 50.
+- 86/2026 transformer-oil testing equipment, close 31 Jan 2027, copy price JOD 50.
+- 84/2026 OHTL route modifications at phosphate railway crossings and Ma'an dry port, current NEPCO list close 13 Jan 2027, copy price JOD 1,080. The earlier original-PDF discrepancy remains unresolved until signed extension/addendum is retrieved; preserve both dates.
+- 83/2026 central HVAC/ventilation filters, JONEPS 2026005108, close 28 Dec 2026, copy price JOD 25.
+- 82/2026 power inverters, JONEPS 2026005180, close 31 Jan 2027, copy price JOD 125.
+- 60/2026 new Marka and Abu Nseir 132/33 kV substations, close 1 Feb 2027, copy price JOD 5,000.
+- 87/2026 computer consumables/toners and 72/2026 132 kV busbar disconnectors at Ishtafina show close date 20 Dec 2026; as of this 20 Dec evening snapshot, treat as closing-day / likely closed, not as safely open. Exact cutoff times not verified here.
+- Official NEPCO list: https://www.nepco.com.jo/en/Tenders.aspx
+
+### Other JONEPS/municipal lead — not primary-confirmed from tender dossier
+- 2026005149-00, Greater Jerash Municipality, rainwater drainage lines/culverts/grates and retaining wall; third-party index reports submission 23 Dec 2026 at 12:30 Amman and clarification cutoff 14 Dec. Official JONEPS detail and attachment still need retrieval. Discovery lead only; do not show as verified deadline until primary document inspected.
+- 2026005103-00, Sahab Municipality lighting-line maintenance and floodlight installation at Sahab municipal stadium; third-party index reports 20 Dec 2026 at 10:30 Amman. Closing date has passed by the current 20 Dec evening check; primary attachment not inspected.
+- A Jordan Ministry of Public Works/ Balqa directorate re-tender notice in a 15 Dec 2026 official gazette PDF announces tender 2/2027 for secondary/rural/agricultural roads, JONEPS ref 2026-5204-00, available from 16 Dec. The retrieved extract does not include its bid deadline; add as a discovery lead only until the complete official notice is inspected.
+- Gazette PDF page: https://96dc09d9641a6c61b3e059656053b51a.r2.cloudflarestorage.com/omamjo-media/assets/9ddb1d96-b584-4a3c-b729-43ed4daf3f09/9ddb1d96-b584-4a3c-b729-43ed4daf3f09.pdf#page=7
+
+### Status / data-quality rules reinforced
+- JONEPS list is an official index, but list-level rows are not equivalent to full tender-document verification.
+- Preserve original bid deadlines, document-sale cutoffs, clarification deadlines and opening times as separate fields.
+- Use explicit status labels: index-only, original notice inspected, attachment package inspected, deadline passed, cancelled, awarded, or conflict pending.
+- No source activated, integrated, merged or deployed.
