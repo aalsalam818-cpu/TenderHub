@@ -1855,3 +1855,51 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - For universities that publish through JONEPS, model the university as buyer and JONEPS as publication/transaction platform; attach first-party university PDF as the source document when available. Do not create a second opportunity for the same buyer + exact tender reference.
 - Do not treat annual procurement plans, third-party indexes, or portal “no tenders” banners as equivalent to a current invitation list.
 - No scraper, adapter, schedule, production import, merge or deployment was performed. Research/documentation only; automated access and reuse permissions remain unverified.
+
+
+## Health regulators and research/scientific institutions — official source audit, 2026-12-20
+
+### Jordan Food and Drug Administration (JFDA)
+- First-party tenders page: https://www.jfda.jo/AR/Modules/Tenders
+- First-party procurement unit description: https://www.jfda.jo/Ar/Pages/وحدة_العطاءات_والمشتريات
+- The JFDA page exposes a current-tenders section and a separate expired-tenders archive, with individual detail pages containing the original notice and deadline. This is a confirmed independent first-party publication channel.
+- Snapshot indexed in this audit includes tender 37-2026 for Dell Storage + VMware system maintenance, published 4 Nov 2026 and closed 16 Nov 2026; and direct-purchase requests with November 2026 deadlines. These are expired as of 20 Dec 2026 and must not be shown as open. Do not mistake the page heading “current tenders” for proof that every listed row remains live.
+- JFDA's own contact directory identifies a tenders/procurement unit, corroborating operational responsibility.
+- Classification: first-party source confirmed; archive/live lifecycle requires date-and-amendment validation. Keep direct purchase requests as a distinct procurement method, not the same as a formal open tender.
+
+### National Agricultural Research Center (NARC)
+- First-party tenders page: https://www.narc.gov.jo/AR/Modules/Tenders
+- The official page lists tender 14-2026 (laboratory supplies/equipment) and tender 13-2026 (laboratory equipment), both published 25 Oct 2026 and closed 15 Nov 2026 in the retrieved snapshot.
+- Official PDF documents are hosted on the NARC domain, confirming the center's own tender-document repository. The center describes itself as the national government agricultural research institution and scientific arm of the Ministry of Agriculture.
+- Classification: independent first-party listing + official document evidence confirmed; the observed 2026 notices are historical/closed as of 20 Dec 2026. Do not import as open. Preserve buyer as NARC, not Ministry of Agriculture, unless the actual notice names the ministry as buyer.
+
+### National Center for Research and Development (NCRD)
+- First-party tenders page: https://www.ncrd.gov.jo/tenders
+- Official tender 4/2026 for supply/installation of traditional and hydroponic greenhouses and beehives was published 10 Sep 2026 and closed 1 Oct 2026. The official page includes tender conditions, submission method, fees, bid security, funding/project context and downloadable PDF attachments.
+- The notice says bids were submitted physically to the center's procurement committee; this is a first-party publication channel, but it does not establish that all future notices use the same submission method.
+- Classification: independent official tender page + original documents confirmed; tender 4/2026 is closed. Monitor the official page for new notices; preserve attachments and procurement method. Do not confuse NCRD (National Center for Research and Development) with similarly named research bodies or the National Center for Human Resources Development.
+
+### Jordan Standards and Metrology Organization (JSMO)
+- First-party tenders page: https://www.jsmo.gov.jo/AR/Modules/tenders
+- Official organizational directory identifies a Bidding and Procurement Division responsible for the organization's purchases, tenders, financial guarantees and annual purchasing plan.
+- The tenders page currently renders an empty/loading state in the retrieved snapshot; no current live notice was independently confirmed in this pass.
+- Classification: official procurement responsibility and tender page confirmed, but no current notice feed content verified. Keep as a monitored candidate, not a proven live feed. Do not infer “no tenders” solely from an empty dynamic page.
+
+### Royal Scientific Society (RSS)
+- Official FAQ/contact page states RSS is an independent, non-governmental, not-for-profit multidisciplinary science institution established by Royal Charter, rather than a public entity.
+- RSS has laboratories, research and consulting services, but this audit did not verify a public tender/invitation listing for its own procurements.
+- Classification: not a government buyer by default; exclude from government tender source inventory unless a specific public procurement notice names RSS as the contracting buyer or RSS publishes a verifiable supplier opportunity. Do not confuse its national role with government legal status.
+
+### JONEPS examples and health-sector issuer rules
+- Official JONEPS search page: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=0000000000
+- Search snapshot includes Ministry of Health tender 2026005084-00 for works at Al-Tawal Al-Janoubi health center, closing 22 Dec 2026, and UJ tender 2026005120-00 for medical equipment at the University Hospital, closing 4 Jan 2027.
+- Official JONEPS attachment for Ministry of Health tender ص/8/2026 concerns maintenance of Ramtha Government Hospital; it confirms MoH-issued tender documents are hosted through JONEPS.
+- Classification: JONEPS remains a primary current channel for centralized government procurement. Keep issuer/buyer distinct from the facility or laboratory receiving the goods/services. Verify any displayed live state against deadline and amendments.
+
+### Cross-source classification rules
+- JFDA and NARC have their own first-party tender pages and document links; maintain them as independent source channels while deduplicating identical notices against JONEPS by buyer + exact tender reference.
+- NCRD has an independent page and downloadable documents, but the observed tender is closed; capture its stated physical submission method rather than assuming e-submission.
+- JSMO has an official procurement division and tender page, but an empty dynamic page is not evidence that no tenders exist.
+- RSS is independent/non-governmental; do not classify as a government procurement authority without a specific buyer/issuer notice.
+- Separate formal tenders, direct purchases/requests for quotations, archived notices, annual plans and awards. Do not show closed November/October 2026 notices as open on 20 Dec 2026.
+- No scraper, adapter, schedule, production import, merge or deployment was performed. Research/documentation only; automated access and reuse permissions remain unverified.
