@@ -3970,3 +3970,30 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Do not mark Jordan Post as a verified tender feed yet: annual plan entry is confirmed; tender invitation row and direct feed remain unresolved.
 - Exclude no university, hospital, or municipality merely because it is outside the 109-agency rollout reference; audit each through JONEPS and its own official procurement page.
 - No source in this section is technically integrated or production-active. No merge or deployment was performed.
+
+
+## Universities, hospitals and municipalities — current JONEPS evidence and direct-source boundaries (20 December 2026)
+
+### JONEPS confirms buyer coverage across the three excluded/independently audited groups
+- The official invitation list snapshot includes Jordan University as buyer for medical equipment tender 2026005120-00, published 9 December 2026 with bid deadline 4 January 2027. This is a direct current example of a public university buyer on JONEPS. Official row/list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do . (Web research: turn741219search1.)
+- The same official list includes Ministry of Health tender 2026005084-00 for a dental specialty centre at Al-Tawal Al-Janoubi Health Centre, deadline 22 December 2026, and tender 2026005146-00 for cardiac/electrophysiology and paediatric interventional catheterization supplies for Prince Hamzah Hospital, deadline 3 January 2027, with Government Procurement Department shown as purchasing entity. Preserve the distinction between the end-user hospital and the central purchasing entity. (Web research: turn741219search1.)
+- The official list also shows New Rehab Municipality tender 2026005156-00 for a multi-purpose hall, deadline 30 December 2026, and several other municipal buyer rows. This confirms that municipalities do appear in JONEPS; it does not establish that every municipality's full procurement is exclusively on JONEPS. (Web research: turn741219search1.)
+- JONEPS search page explicitly supports separate “purchasing entity” and “requesting entity” fields, plus category, status, financial year, method, stage, publication date and bid-deadline filters. Use both buyer and requesting-entity fields when building entity crosswalks; the purchaser can differ from the beneficiary/end-user. (Web research: turn741219search2.)
+
+### Jordan University Hospital (JUH) — direct local procurement channel
+- Jordan University Hospital's official-hosted purchase-request PDFs explicitly direct suppliers to the hospital website for local purchase announcements and identify its Tenders and Supply Department. Example request 226000002 shows a 25 January 2026 deadline and official supplier submission/contact rules; an earlier request 225000124 shows the same department and an official purchasing email. These are historical examples and prove the local purchasing channel exists, not that either notice remains open. Official documents: https://hospital.ju.edu.jo/tender_sub/226000002.pdf and https://hospital.ju.edu.jo/tender_sub/225000124.pdf . (Web research: turn741219search13 and turn741219search11.)
+- Current listing/index path on the hospital website remains unverified in this pass. For current opportunities, cross-check the hospital's local announcements and JONEPS using the exact buyer/requesting entity. Avoid importing third-party aggregator records as confirmed notices.
+- GPD's own description states its joint purchasing remit covers medicines and medical supplies for the public health sector, including Ministry of Health, Royal Medical Services and Jordan University Hospital. Therefore classify central joint-procurement notices under GPD as purchaser when the official notice says so, and preserve the beneficiary institution as a separate field. (Web research: turn741219search3 and turn741219search12.)
+
+### Royal Medical Services and UN procurement separation
+- A UNOPS/UNGM notice for Royal Medical Services hospitals (ITB/2025/57065) is an international-organization procurement route, published in April 2025 with a May 2025 deadline. It is expired historical context, not a current Jordan-government invitation. Keep UNGM as a separate international procurement source and record RMS as beneficiary/end-user only when the notice identifies it. (Web research: turn741219search5.)
+- This pass did not establish a current direct RMS tender index or a new live RMS invitation. Continue checking the official RMS website and JONEPS/GPD with the correct distinction between buyer, requesting entity and beneficiary.
+
+### Municipal coverage: what can and cannot be concluded
+- Current JONEPS evidence includes New Rehab Municipality with deadline 30 December 2026 and other municipalities, while the annual procurement-plan list includes Greater Mafraq Municipality plan A4202600030-00 and Mazar Municipality plan A4202600017-00. These prove presence in JONEPS records, but an annual plan is not an invitation and no single central portal result proves complete municipal coverage. (Web research: turn741219search1 and turn741219search6.)
+- Keep existing municipality-specific direct portals (Greater Amman, Irbid, Ma'an, Petra/PDTRA, Aqaba-area entities, Salt, etc.) as separate source routes where independently verified. For each municipality, compare JONEPS buyer alias, direct municipal tender page, archive, and opening/referral notices; preserve cross-post links only after reference matching.
+
+### Coverage and technical status
+- Verified current official JONEPS examples now exist for public university, health-sector and municipal procurement. Direct local hospital notices are evidenced by official PDFs, but the live hospital listing route remains unresolved.
+- Do not infer that all universities, hospitals, or municipalities are comprehensively covered from the examples. Maintain one row per legal buyer and separate requesting entity/beneficiary, plus direct portal and central-system routes.
+- No automated crawling, attachment ingestion, pagination test, lifecycle reconciliation, or production activation was executed in this research pass. No merge or deployment was performed.
