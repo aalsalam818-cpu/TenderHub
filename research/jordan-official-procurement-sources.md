@@ -5303,3 +5303,42 @@ Scope: re-check of the two previously unresolved Government Tenders Department (
 - Search indexing can expose table rows and column labels even when direct page opening fails. Mark evidence as “issuer page indexed/crawled” and separately record “direct retrieval failed”; do not pretend attachment links were opened.
 - For tables with announcement, addenda, and preliminary-referral links, preserve each as a distinct attachment relation with retrieval state (visible, URL resolved, downloaded, parsed).
 - Do not infer “amended” from the existence of an addenda column; inspect the specific attachment.
+
+
+## Jordan fresh official-source snapshot: NEPCO live index and JONEPS lifecycle leads (20 December 2026)
+
+### NEPCO official tender index — fresh snapshot
+The official NEPCO tender index was crawled on 20 Dec 2026 and currently displays:
+- 88/2026 general safety materials — close 28 Dec 2026; JONEPS ref 2026005116; document fee JOD 50.
+- 87/2026 computer consumables/toners — close 20 Dec 2026; JONEPS electronic submission and physical delivery of bid security are stated in the notice. Treat as deadline-day and re-check any extension before marking closed.
+- 86/2026 transformer-oil testing devices — close 31 Jan 2027; JONEPS ref/link and electronic offer submission, with original bid guarantee delivered at NEPCO.
+- 84/2026 OHTL route modifications at phosphate railway / Ma'an land-port crossings — current index close 13 Jan 2027; original 277-page tender document still records 23 Dec 2026. Keep conflict and pending-addendum flag.
+- 83/2026 central HVAC/ventilation filters — close 28 Dec 2026; JONEPS ref 2026005108; document fee JOD 25.
+- 82/2026 power conversion devices — close 31 Jan 2027; JONEPS ref 2026005180; document fee JOD 125. Submission channel must be read from the exact detail/document, not inferred from cross-listed JONEPS label.
+- 72/2026 132kV busbar disconnectors at Ishtafina — close 20 Dec 2026; deadline-day, re-check extension.
+- 60/2026 Marka Al-Jadida and Abu Nseir substations — close 1 Feb 2027; document fee JOD 5,000.
+Official index: `https://www.nepco.com.jo/Tenders.aspx`. Search snapshot ref: `turn521683search0`.
+
+### JONEPS lifecycle / award data — discovery lead
+- A secondary results index currently exposes JONEPS award/opening events for many buyers, including GTD, Ministry of Health, Ministry of Tourism, Ministry of Transport, Ministry of Digital Economy, MPWH, universities and municipalities.
+- Examples in the snapshot include preliminary award events dated 8 Dec 2026 and 7 Dec 2026, such as GTD central tender 78/2026 (JONEPS 2026003699-05), MoH boiler-room maintenance (2026004894-01), MoH medical supplies (2026005069-01), and Yarmouk University gypsum-board supplies (2026004967-01).
+- These are lifecycle/award records, not new open invitations. They demonstrate that the data model must support opening, preliminary award, final award, cancellation, and invitation as separate event types.
+- Treat this secondary results index as a discovery lead only; retrieve the corresponding official JONEPS award/opening notice before marking an award as first-party verified.
+Sources: `https://munaqasatai.com/ar/results`; search snapshot ref `turn521683search2`.
+
+### Additional near-deadline discovery leads (not yet first-party-confirmed)
+- Secondary open-tender listing shows GTD central 121/2026 (Kethraba/Al-Aghwar road completion) with 21 Dec deadline; 116/2026 with 23 Dec; 127/2026 with 30 Dec.
+- It also lists Aqaba Works Directorate pedestrian bridges tender `ش ع ق/2027/03` with 21 Dec deadline, and several Ministry of Health / Works Directorate notices due 22 Dec.
+- Keep these as discovery candidates until exact JONEPS notice pages and attachments are matched. Do not add aggregator-only dates to the verified-live feed.
+Source: `https://alion.io/open-tenders/jordan/construction`; snapshot ref `turn521683search4`.
+
+### Yarmouk Water access limitation
+- The official Yarmouk Water tender page URL was attempted directly but returned an internal retrieval error in this web session. This is a retrieval limitation, not proof that the issuer website is down or that the tender is absent.
+- The prior official table evidence for O-T-S-2026-179 showing 21 Dec remains in the research file; its addendum link target/content is still not inspected.
+- Do not claim the addendum was downloaded or read.
+
+### Data rules
+- Separate invitation, deadline amendment, opening, preliminary award, final award, cancellation, and archive as event types tied to one canonical tender record.
+- Retain official issuer index snapshots with observed timestamp; retain source-specific current dates and original document dates separately.
+- Treat deadline-day records as “needs immediate recheck” rather than automatically closed; local time zone and addendum status matter.
+- A secondary lifecycle listing can guide discovery but cannot certify an official award or deadline.
