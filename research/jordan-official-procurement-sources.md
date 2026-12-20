@@ -6115,3 +6115,33 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 ### Yarmouk page data-quality observation
 - The same official table snapshot contains other rows with dates that appear chronologically inconsistent with their listed start dates (for example C-T-G-2026-189 shows a December 2026 start but February 2026 sale/deposit dates). Preserve raw source fields and flag for manual review; do not silently normalize dates or infer a correction.
 - No source activated, merged or deployed.
+
+
+## 2026-12-20 — Jordan-wide source checks: JONEPS, UNDP and WAJ notices
+
+### JONEPS official discovery endpoints
+- Search results confirm the public JONEPS tender-invitation list exposes filters for tender number, tender title, buyer, requesting entity, funding source, status, tender stage, publication date and bid-submission deadline.
+- A separate official JONEPS endpoint lists prequalification invitations. These endpoints are useful as discovery/index sources; each tender still requires its own notice and attachment retrieval, and search-engine snapshots do not establish that a particular tender is currently open.
+- Official endpoints: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?searchTendStatusCd=Opened and https://www.joneps.gov.jo/ep/invt/selectListPQAL.do?menuId=EP03000000
+
+### UNDP Jordan — UNDP-JOR-00765
+- MENA Water Review currently indexes an UNDP EOI for construction of corrugated galvanized steel rainwater-harvesting tanks, reference UNDP-JOR-00765, with a 23 Dec 2026 deadline and UNGM as the stated source.
+- This pass did not retrieve the original UNGM notice or attachments. Keep as a secondary discovery lead only; do not mark confirmed/open until the UNGM original is retrieved and checked.
+- Secondary discovery page: https://menawaterreview.com/data/tenders/jordan
+- Category: EOI / prequalification-style opportunity; do not mix with an invitation for priced bids.
+
+### WAJ — 72/2026, KfW sludge mono-landfill clusters
+- A reproduced WAJ advertisement in Al-Ghad newspaper dated 9 Nov 2026 identifies Tender 72/2026 / KfW Procurement 514007, for prequalification to construct five semi-regional sludge mono-landfill clusters (Al Ekaider, East Amman/Gabawi, Lajoun, Ma'an and Aqaba).
+- The reproduced notice states a hard-copy prequalification submission deadline of 16 Dec 2026 at 12:00 Jordan time, and a clarification-question deadline of 3 Dec 2026. As of this research date, the submission deadline has passed.
+- Preserve as a prequalification notice, not a construction bid award or active tender. Original WAJ document should still be retrieved for a primary-source record.
+- Newspaper reproduction: https://legacy.alghad.com/static/newspaper/2026/2026-11/2026-11-09.pdf#page=13
+
+### WAJ — IFB 49/2026/SW-C1 deadline discrepancy remains unresolved
+- Official EEAS notice dated 5 Aug 2026 explicitly states 28 Sep 2026 at 12:00 Jordan time. AFD/dgMarket's later listing displays 29 Dec 2026 but reproduces original invitation text with the 28 Sep deadline.
+- No signed WAJ addendum or official re-invitation establishing 29 Dec was retrieved in this pass. Keep status as deadline conflict / possible amendment unresolved; do not surface as confirmed open.
+- Official EEAS notice: https://www.eeas.europa.eu/delegations/jordan/invitation-bids_en
+- Secondary AFD/dgMarket listing: https://afd.dgmarket.com/tender/112563388
+
+### Operational rule
+- JONEPS index, newspaper reproductions and aggregators are discovery aids. Store source provenance, publication timestamp, original document URL, amendments, document-sale cutoff, clarification cutoff, bid deadline and procurement stage as separate fields. Never promote a secondary-only record to verified-open without the official notice/addendum.
+- No source activated, merged or deployed.
