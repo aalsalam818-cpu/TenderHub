@@ -5682,3 +5682,43 @@ Selected notices whose displayed deadlines are still upcoming on the 20 Dec snap
 - Aqaba Water: official domain identified; live first-party tender list not directly retrieved in this pass.
 - For all utilities, store tender number, issuer, publication date, closing date/time, document-sale cutoff, amendment version, attachment URLs, submission channel, and lifecycle state separately. Third-party index deadlines must never overwrite primary issuer dates automatically.
 - No source in this update is integrated into TenderHub or marked production active. Research-only change; no deployment or public release.
+
+
+## Jordan water procurement: first-party Yarmouk, Aqaba Water and MWI/WAJ evidence (20 December 2026)
+
+### Yarmouk Water: official live table and material date conflict for Hakama Well 9
+- Current official Arabic tender table: https://yw.com.jo/Tenders.aspx
+- It currently displays O-T-S-2026-179, maintenance/treatment of Hakama Well 9, document sale through 20 December 2026 and final submission 21 December 2026. It also displays C-T-W-2026-092, replacement of three pumps and rehabilitation of Hofa pumping station, final submission 28 December 2026; document sale through 21 December; fee JOD 125.
+- The official table is a primary issuer source. However, the official linked/located PDF titled O-T-S-2026-179 amended 1 (10-11-2026) still prints original document-sale deadline 29 November and submission deadline 30 November 2026. The current table and PDF therefore conflict; the actual addendum that would explain the new 21 December date has not yet been retrieved/inspected. Do not label the revised date fully document-verified. Preserve both dates, their source URLs, and an unresolved-amendment flag.
+- Original/amended PDF source: https://www.yw.com.jo/ImageUpload/O-T-S-2026-179%20%D9%85%D8%B9%D8%AF%D9%84%201%20%2810-11-2026%29.pdf
+- Current official table source: https://yw.com.jo/Tenders.aspx
+- The same official table includes numerous December tenders, but several have past submission dates; use each row's closing date, not the page heading or current listing position, to calculate status.
+- English tender page has older rows and may be stale relative to the Arabic page. Do not combine its dates with the current Arabic table without version tracking.
+
+### Aqaba Water: first-party tender archive and downloadable addenda verified
+- Official tender index: https://aw.jo/العطاءات/ (resolved URL may be percent-encoded)
+- The official page lists dated notices, including a 2 November 2026 extension notice for tender 27/ع/2026, a 28 October 2026 legal-services tender 72/ع/2026, and several October construction/water/sewer tenders. The newest displayed notice in this indexed list is 2 November 2026; these entries alone do not establish a live opportunity on 20 December.
+- Official example detail page for tender 20/ع/2026 (sludge-to-energy / pyrolysis unit at North Aqaba wastewater treatment plant) contains downloadable “tender information” and Arabic and English addenda links. This confirms that the site can expose the original notice and amendment documents as structured links.
+- Detail page: https://aw.jo/اعلان-عطاء-20-ع-2026/
+- The indexed PDF for tender 64/ع/2026 shows detailed submission mechanics and historical deadline 9 November 2026. It is an example of source-document depth, not a current tender. Source: https://aw.jo/wp-content/uploads/2026/10/اعلان-العطاء-9.pdf
+- Recommended collector: crawl the official tender index and each detail page; collect attachment URLs and language/version labels; parse addenda as separate linked documents; preserve original notice and amendments. No source integration has been tested.
+
+### Ministry of Water and Irrigation / Water Authority / Jordan Valley Authority
+- Official MWI “Currently Offered Tenders” page: https://www.mwi.gov.jo/ar/modules/tenders
+- The official indexed page states that expired tenders are available through a separate link and shows 40 pages. Page one includes Water Authority fuel supply tender 37-Supplies-2026, date 25 October 2026; JVA dam-safety archiving consultancy JO-JVA-064-CS-QCBS; deep exploratory well at Mukhayba FARA-8-2026; and Jordan Valley water-systems master-plan consultancy FARA-10-2026. These are historical/index leads; check each detail page and current status before treating as open.
+- An official WAJ invitation PDF confirms procuring authority Water Authority for exploratory well Hakama 12, tender M/60/2026/Main Purchase, and describes eligibility/classification. This proves WAJ is a distinct buyer/source within the MWI ecosystem; do not attribute all ministry-page records to MWI itself.
+- WAJ PDF: https://mwi.gov.jo/EBV4.0/Root_Storage/AR/حكما.pdf
+- Treat MWI, WAJ, and JVA as separate issuer entities even when their tender pages are grouped under the ministry website. Capture the named employer/beneficiary and exact procurement reference from each notice.
+
+### Miyahuna: latest opportunities remain secondary leads, official documents still needed
+- MunaqasatAI indexes Miyahuna tenders O-P-26-133-A/2026 (chlorine test tablets), O-P-26-134-A/2026 (Zara-Ma'een air-conditioning maintenance), and O-P-26-132-A/2026 (ManageEngine system development), with reported 27 December 2026 closing dates and document-sale cutoff 23 December. These are third-party records and must not be promoted as confirmed live issuer notices until the original Miyahuna portal documents or JONEPS entries are retrieved.
+- Example secondary listing: https://munaqasatai.com/ar/tender/MIYAH-2026-16164
+- A secondary file listing identifies an “O-P-26-134-A تمديد 1.pdf” but the primary attachment itself was not verified in this pass. Do not rely on the secondary page's “open” label or its inferred conditions.
+- Official Miyahuna domain and supplier-registration/e-tender process were identified in prior research via company notices reproduced in local press; direct current tender page/attachments remain unverified. Continue to search official site and JONEPS buyer records.
+
+### Water-source status summary
+- Yarmouk Water: first-party table verified; Hakama Well 9 current table date conflicts with official PDF's original date; Hofa pumping station 092 row currently displays 28 December 2026.
+- Aqaba Water: first-party tender index and detail/attachment structure verified; latest displayed notices in the inspected index are October/November, so no current open notice confirmed from this snapshot.
+- MWI/WAJ/JVA: official ministry tender index and official WAJ invitation PDF identified; issuer roles must be separated.
+- Miyahuna: recurring tender channel evidenced, but latest detailed notices remain secondary until issuer originals are fetched.
+- Do not mark any water-sector source production active. This is research only; no scraper/API integration, deployment, or public activation was performed.
