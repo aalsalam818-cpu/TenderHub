@@ -1,0 +1,32 @@
+name: Probe Jordan GTD official tenders page
+
+on:
+  push:
+    branches:
+      - feature/jordan-joneps-source
+    paths:
+      - "scripts/probe_gtd.py"
+      - ".github/workflows/probe-gtd.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Python syntax
+        run: python -m py_compile scripts/probe_gtd.py
+      - name: Read official GTD page (read-only)
+        run: python scripts/probe_gtd.py | tee gtd-probe-report.json
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gtd-probe-report
+          path: gtd-probe-report.json
+          if-no-files-found: ignore
+          retention-days: 7
