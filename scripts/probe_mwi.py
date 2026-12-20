@@ -62,13 +62,13 @@ def main():
                 "url": urljoin(final_url, href)
             })
 
-    page_markers = re.findall(r"(?:صفحة|Page)\\s*([0-9]+)\\s*(?:من|of)\\s*([0-9]+)", all_text, re.I)
+    page_markers = re.findall(r"(?:صفحة|Page)\s*([0-9]+)\s*(?:من|of)\s*([0-9]+)", all_text, re.I)
     # Detect distinct tender-like titles in visible anchors, without assuming
     # every announcement is an open invitation (awards/addenda may be present).
     tender_like_titles = [
         item["text"] for item in parser.links
         if item["text"] and len(item["text"]) >= 8
-        and not re.fullmatch(r"[0-9\\s.…-]+", item["text"])
+        and not re.fullmatch(r"[0-9\s.…-]+", item["text"])
     ]
 
     report = {
