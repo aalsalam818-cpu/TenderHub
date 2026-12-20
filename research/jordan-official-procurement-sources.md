@@ -5954,3 +5954,33 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 - Official MWI northern governorates consultancy page (retrieval failed): https://mwi.gov.jo/Ar/TendersDetails/National_Conveyance_Project_NCP_Readiness__REQUEST_FOR_PROPOSALS_forProvision_of_Engineering_Consultancy_Services_for_the_Design_and_Supervision_of_the_Water_Transmission_Systems_for_the_Northern_Governorates
 - Aqaba consultancy secondary deadline records: https://tenderimpulse.com/government-tenders/jordan/request-for-proposals-for-provision-of-engineering-consultancy-services-for-the-14961397 ; https://jordan.tendertiger.com/Tenderdetailbrief.aspx?SrNo=103317114
 - EIB readiness programme: https://www.eib.org/en/projects/all/20240850
+
+
+## Jordan official-source cross-check: Yarmouk live page and WAJ notice date conflicts (20 December 2026)
+
+### Yarmouk Water — official live tender page cross-check
+- Official Yarmouk tenders page https://www.yw.com.jo/Tenders.aspx currently indexes C-T-W-2026-092, “Replacement of Three Pumps and Rehabilitation of Hofa Pump Station”: documents sale ends 21 Dec 2026; bid deposit deadline 28 Dec 2026; document fee JOD 125. The official page is the primary source for reference/title/date. The current browser search snapshot exposed the row, although opening the Arabic index returned an internal retrieval error. MENA's 19 Dec list independently repeats the 28 Dec deadline.
+- The same official page lists O-T-S-2026-179 “Maintenance and rehabilitation of Hakama Well 9” with last deposit 21 Dec 2026 and document sale ending 20 Dec 2026. This is an immediate deadline watch item as of 20 Dec; check any same-day official addendum before displaying as open.
+- Official Yarmouk page lists C-T-W-2026-083 replacement well Wadi Al Arab A10 with last deposit 9 Dec 2026 (past). A third-party refreshed list had incorrectly suggested 28 Dec for this reference. Do not use the later date unless a formal Yarmouk addendum/re-advertisement is located.
+- The official Yarmouk “Tenders Under Assignment” page is a separate awards/assignment listing and includes older records. Do not mistake it for current open tenders. Its page also shows that Yarmouk's procurement process moves through bid receipt, technical/financial review, award and notice to proceed; tender, award and contract commencement are separate lifecycle events.
+- Official sources: https://www.yw.com.jo/Tenders.aspx and https://www.yw.com.jo/en/Tenders.aspx/ContactUs.aspx
+
+### WAJ 44/2026 — Al-Naseem, Jerash
+- TenderTiger's detailed record confirms the exact WAJ tender reference 44/2026, KOICA grant contribution up to USD 7,558,653 and WAJ contribution USD 1,452,000, overall ceiling USD 9,010,653; scope is rehabilitation/upgrading/restructuring of Al-Naseem Municipality water distribution network.
+- The same record states document purchase deadline 30 Nov 2026, mandatory site visit 1 Dec 2026, but bid closing 23 Dec 2026. This is a secondary transcription of the tender notice, not the original signed WAJ document. The earlier MENA watch item is consistent on 23 Dec. Preserve as “secondary notice transcription — close date 23 Dec; original WAJ PDF/addenda still required.” Do not infer extension from document purchase/site visit dates.
+- Source: https://jordan.tendertiger.com/Tenderdetailbrief.aspx?SrNo=105484143&tenders=Pipeline+Project+tenders
+- Official MWI detail page previously identified: https://www.mwi.gov.jo/Ar/TendersDetails/Invitation_for_Bids_Rehabilitation_of_Water_Supply_Networks_in_AlNaseem_Municipality_of_Jerash_Governorate ; browser retrieval failed, so attachments and any amendments are not yet inspected.
+
+### WAJ 49/2026/SW-C1 — Irbid networks: material date conflict
+- EU Delegation's official notice dated 5 Aug 2026 gives the deadline as 28 Sep 2026 at 12:00 Jordan time, with physical submission and bid opening at 13:00. Buyer WAJ; Lot C1; funding AFD, KfW and EU. Source: https://www.eeas.europa.eu/delegations/jordan/invitation-bids_en
+- A DGMarket notice record created 26 Nov 2026 lists the same IFB reference and buyer but a 29 Dec 2026 deadline at 12:00, status Published, and describes eligibility for first-grade water/wastewater contractors. Source: https://www.hr.dgmarketbd.com/Notice/112563388
+- These are incompatible dates for the same IFB reference. Possible re-advertisement, changed stage, or aggregator record reuse; no evidence yet that 29 Dec is a formal extension. Do not label open. Obtain official WAJ re-invitation/addendum and check if Lot C1 contract is still under procurement or was already opened/awarded.
+- Do not conflate this WAJ IFB with the separate EBRD Shallala WWTP PQQ or other Irbid water projects.
+
+### Current application data quality actions
+- C-T-W-2026-092: “official buyer page; deadline 28 Dec 2026”; candidate open, subject to latest attachments.
+- O-T-S-2026-179: “official buyer page; deadline 21 Dec 2026”; urgent check, not guaranteed open.
+- C-T-W-2026-083: “official buyer page; deadline 9 Dec 2026”; deadline passed.
+- WAJ 44/2026: “secondary notice transcription; deadline 23 Dec 2026; official original pending.”
+- WAJ 49/2026/SW-C1: “conflicting official/secondary timeline; do not show as open until reconciled.”
+- No production source activated, no code integration/deployment/merge performed.
