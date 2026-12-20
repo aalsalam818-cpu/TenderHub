@@ -915,3 +915,54 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - The Ministry of Water and Irrigation's official report records Aqaba Water's 85% WAJ / 15% ADC shareholding. Do not infer that ADC is the issuer of Aqaba Water's notices.
 - JONEPS is the central cross-check for government procurement, while each utility's official page may carry its own notices, amendments and attachments. Deduplicate only on exact tender reference plus buyer identity or a reviewed cross-reference.
 - No water-company adapter, production import, merge or Pages deployment was performed in this pass.
+
+
+## Electricity and energy-sector procurement publishers — follow-up (2026-12-20)
+
+### NEPCO — live listing checkpoint refresh
+- Official tender list: https://www.nepco.com.jo/en/tenders.aspx
+- Current page snapshot on 20 December 2026 displayed:
+  - 83/2026, JONEPS 2026005108, close date 2026-12-28.
+  - 82/2026, JONEPS 2026005180, close date 2027-01-31.
+  - 72/2026, close date 2026-12-20.
+  - 60/2026, close date 2027-02-01.
+- Treat the date 2026-12-20 as closing today, not safely open after the day ends; immediately recheck the official detail and any extension/cancellation before displaying. The other dates are page-snapshot values and also require live detail verification.
+- NEPCO's official sector structure identifies it as the sole transmission company and says it is wholly government-owned; the three distribution companies (JEPCO, IDECO and EDCO) are currently privately owned. Keep public ownership labels distinct from regulated-utility status.
+- Status: live listing snapshot verified; earlier GitHub Actions probe passed for NEPCO HTML extraction, but the current snapshot values have not yet been processed by the runner and are not imported into production.
+
+### Energy and Minerals Regulatory Commission (EMRC)
+- Official current tenders page: https://emrc.gov.jo/Ar/Modules/Tenders
+- Captured page lists a 2026/07/06 re-invitation No. 1/2026 for offers to sell damaged materials, supplies and various batteries.
+- Classification: regulator and public buyer for its own procurement; this specific item is a sale/disposal opportunity, not a procurement invitation. Model it as asset disposal / sale and do not mix it into tender-buying opportunities.
+- Status: official listing confirmed, but the captured item is dated July 2026 and its current validity/closing date must be checked in the detail page. Automated retrieval and attachment parsing untested.
+
+### Central Electricity Generating Company (CEGCO)
+- Official advertised tenders page: https://www.cegco.com.jo/View_Article.aspx?ID=287&Ic=0&name=Advertised+Tenders&ttype=0&type=1
+- Official Arabic tenders page: https://www.cegco.com.jo/view_articlear.aspx?ic=0&id=287&name=tenders&ttype=0&type=1
+- The public listing is paginated and exposes tender ID, subject, closing date and download/detail link. The indexed advertised list currently shows older entries (latest visible example dated 22 May 2023); Arabic page snapshot likewise surfaced historical 2023/2024 entries. Do not treat it as a current open feed without a fresh page and notice-level verification.
+- Ownership note: CEGCO is not wholly government-owned. Its official history and shareholder page report 51% controlling stake through Enara/ACWA Power, 40% Government of Jordan and 9% Social Security Investment Fund. It is a mixed-ownership power generator; classify separately from fully state-owned NEPCO and avoid labeling it wholly government-owned.
+- Classification: mixed-ownership generation company / official tender publisher with an apparently stale public listing.
+- Status: listing and ownership structure confirmed; no current live invitation, runner test or production import confirmed.
+
+### Jordan Electric Power Company (JEPCO)
+- Official tender invitation page: https://www.jepco.com.jo/ar/Home/Tender-Invitation
+- The page snapshot exposes a historical tender invitation (JEP 70/2021, due 19 January 2022) and associated clarifications/addendum. No recent invitation was visible in the captured result.
+- Classification: privately owned electricity distribution company, not a government-owned buyer. It may still be relevant as a private-sector opportunity publisher, but keep it outside the public-sector-only source group.
+- Status: official page confirmed, but current feed activity not established; do not create an active source adapter until current notices are found and tested.
+
+### Distribution utilities — ownership correction
+- NEPCO's official sector structure says JEPCO, Irbid District Electricity Company (IDECO) and Electricity Distribution Company (EDCO) are currently privately owned.
+- KEC's official company profiles state that KEC acquired 100% of EDCO in 2008 and EDCO acquired 55.4% of IDECO in 2009. Model EDCO and IDECO as separate private-sector utility buyers, with ownership relationship, not as government-owned companies.
+- Status: official sector and corporate ownership statements confirmed; no new current public tender feeds for IDECO or EDCO were verified in this pass.
+
+### Ministry of Energy and Mineral Resources (MEMR)
+- Official tenders page: https://www.memr.gov.jo/en/modules/tenders
+- Captured page states there are no current tenders and links to ended tenders.
+- Classification: ministry buyer page; a zero-current-items snapshot is not evidence of a broken feed. Keep it in the monitored source registry with last-checked time and zero-result state rather than inventing opportunities.
+- Status: official page confirmed; automated retrieval not tested.
+
+### Energy-sector data and lifecycle safeguards
+- Separate generation, transmission, distribution and regulatory bodies. Do not infer government ownership from operating in a regulated national electricity sector.
+- Separate procurement invitations from sales of scrap/land, asset disposals, award notices, clarifications and addenda.
+- For a page with old dated rows, retain it as an official historical/archive source but do not show old rows as live opportunities.
+- No new energy-sector adapter, production import, merge or Pages deployment was performed in this pass.
