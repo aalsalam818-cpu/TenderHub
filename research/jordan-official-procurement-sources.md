@@ -7661,3 +7661,41 @@ The official available-tenders page displayed three records:
 - Preserve multiple tender-reference variants and document-internal schedule conflicts with a review flag; never silently repair a date or identifier.
 - Mark 1267 closed on the stated extension schedule; 1266 secondary-only and historical; 1269/1270 disposal/sale; 1265 procurement but time-sensitive and requires live recheck.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — JAFDOP Tender 1266: official extension notice inspected; aggregator title corrected
+
+### Official primary document
+- Official PDF: https://jafdop.jaf.mil.jo/Home/DownloadPdf/1266?isReoffer=False
+- The first page identifies an extension for purchase of handheld radio communication devices operating on the **PRR** system (not PRC as stated by a secondary aggregator).
+- Extension notice reference as printed: `ش ع ٥ع/٥٦/٣٩/٢٠٢٦`.
+- Underlying invitation reference printed in the table: `م ش ع/٥٦/٩/٣/٢٠٢٦`. Preserve both reference strings as separate document fields; the PDF itself presents them differently.
+- Non-refundable document fee: JOD75.
+- Document-purchase cutoff in the extension notice: 23:59 Monday 2026-12-14.
+- Submission cutoff: 13:00 Tuesday 2026-12-15.
+- Bid security: at least 3% of the total offered value (calculated on the highest offered price, per notice wording).
+- Offer/security validity: 150 days.
+- National e-invoicing registration is required for a company to purchase the invitation.
+- The PDF includes an amended annex (1); the official text says an amendment was issued. Do not reproduce technical radio specifications in the public opportunity summary.
+
+### Status and discrepancy resolution
+- Both official cutoffs passed before the 2026-12-20 research date. Classify as closed/historical unless a later official reissue is found.
+- Secondary MunaqasatAI described the equipment as PRC; the official PDF says PRR. Use the official PDF's PRR title and flag the aggregator classification as inaccurate.
+- The JAFDOP current available-tenders snapshot on 2026-12-20 shows only 1270, 1269 and 1265; 1266 is not listed as currently available. Direct opening of the list endpoint failed in this web retrieval, so preserve the search-result snapshot as dated evidence, not a live continuous feed.
+- Official PDF page 1 states JOD75 and the two December 2026 cutoffs. No purchase, payment, supplier registration, or contact with the authority was attempted.
+
+### Broader channel coverage — evidence boundary
+- JAFDOP homepage describes its remit as purchasing Armed Forces requirements for supplies, systems, services and equipment, and separately carrying out sales of surplus/unserviceable assets. It is therefore essential to classify purchase notices separately from disposal notices.
+- Official Armed Forces announcement dated 23 June 2026 confirms JAF-MEPS first-phase launch and says rollout will expand gradually across procurement entities. This is evidence of a phased rollout, not proof that every Armed Forces entity publishes all opportunities on the JAFDOP public page.
+- No additional primary-source public supplier opportunity outside the JAFDOP listing was verified in this pass. Do not infer there are no other opportunities; record coverage as partial pending entity-by-entity official source discovery.
+- Official portal: https://jafdop.jaf.mil.jo/
+- Official available-tenders page: https://jafdop.jaf.mil.jo/Home/Bidding
+- Official JAF-MEPS rollout announcement: https://www.jaf.mil.jo/NewsViewEn.aspx?NewsId=62156
+- Secondary record with conflicting PRC wording (discovery lead only): https://munaqasatai.com/en/tender/JAFDOP-1266
+
+### TenderHub ingestion decisions
+- Use the primary notice's exact title, PRR system label, fee, cutoffs, bid-security basis, validity period, and e-invoicing eligibility.
+- Store extension notice reference and underlying invitation reference independently; flag reference variance.
+- Mark closed as of 2026-12-20; retain as historical evidence, not a currently actionable bid.
+- Add a source-coverage state such as `partial_rollout` / `coverage_not_exhaustive`; never equate “not shown on current list” with “no tender exists”.
+- No source activated, integrated, merged or deployed. Research documentation only.
