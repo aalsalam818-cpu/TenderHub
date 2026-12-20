@@ -8845,3 +8845,74 @@ Research date: 20 December 2026 (Jordan time). Notices below are Jordan-benefici
 - UN Women market assessment RFP: active primary record, Quantum channel, scope not yet inspected, conflicting indexed deadline must remain flagged until live negotiation/revisions are checked.
 - FAO UNGM registration is not a guarantee of tender invitations. Supplier onboarding must never be represented as an awarded contract or an invitation.
 - No registrations, bids, emails, clarifications, payments, supplier applications, source activation, code integration, merge or deployment were performed.
+
+
+## 20 Dec 2026 continuation — World Bank and EBRD procurement in Jordan
+
+Research date: 20 December 2026 (Jordan time). The notices below are separated by procurement type and evidence quality. The official World Bank procurement detail is indexed and readable in search results, although its dynamic page body did not fully render in the browser reader. EBRD's official notice text is available from ECEPP search results.
+
+### World Bank-financed Jordan opportunities
+
+1. **OP00486196 / JO-SRSSP-GO-RFQ-005 — custom office furniture for a meeting room**
+   - Official World Bank procurement detail: https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486196?lang=en
+   - Project P512635, Support to Resilient and Sustainable Social Protection in Jordan.
+   - Notice type Invitation for Bids; procurement method RFQ; published 8 Dec 2026; status Published.
+   - Deadline: 21 Dec 2026 at 11:00 AM, Amman, as stated in the detailed invitation.
+   - Buyer: Ministry of Planning and International Cooperation; beneficiary: Ministry of Social Development / SRSSP.
+   - Supply, installation and furnishing of custom office furniture for a meeting room. Bid must be signed/stamped and submitted in a sealed envelope to MoPIC, Amman, 3rd Circle. Bid security is 3% of total bid value, by local bank guarantee or certified cheque. Tender documents are stated to be free via MoPIC link: https://goto.jo/9a8f4fb9-8
+   - Attachments listed: general conditions, technical specifications and BOQ, special conditions, drawings/layouts, pricing schedule, bidder information, World Bank anti-corruption annex, environmental/social requirements and forms.
+   - Critical time note: deadline is the next day after this research snapshot; preserve as urgent and recheck before displaying as open.
+
+2. **JO-SRSSP-GO-RFQ-006 — supply and installation of IT equipment for a meeting room**
+   - World Bank-funded project P512635; buyer MoPIC, beneficiary Ministry of Social Development.
+   - Public detail surfaced through secondary notice text reproducing the invitation: https://go.laise.app/tenders/jo/supplies/supply-and-installation-of-the-it-equipment-for-the-meeting-room-at-mosd-6868ab4/
+   - Deadline shown as 21 Dec 2026 11:00 AM, Amman. Submission is sealed hard copy at the same MoPIC address; bid security 3%; documents free via official MoPIC link: https://goto.jo/220d9198-c
+   - Scope title confirms supply and installation/commissioning of IT equipment for a meeting room; itemized BOQ is in the official annex and was not independently inspected in this pass.
+   - Evidence class: secondary page reproduces invitation details and official document URL; exact World Bank notice OP reference not retrieved. Keep primary_notice_reference_unverified and do not label fully primary-verified until the World Bank/MoPIC page is fetched.
+
+3. **JO-JVA-113-CS-INDV — Individual technical support for JVA, Dam Safety expert**
+   - Project: Jordan Water Sector Efficiency Program (P176619), co-financed by IBRD, GCFF and AFD.
+   - Official World Bank procurement plan PDF: https://documents1.worldbank.org/curated/en/099101326024536852/pdf/P176619-2a42290e-44a6-41a3-994f-69d79ef4e4da.pdf#page=4
+   - Notice details reproduced at: https://www.joshswaterjobs.com/opportunities/469356
+   - Deadline: 11 Jan 2027, 12:00 Jordan time.
+   - Individual consultant EOI; assignment is independent Dam Expert / Chair of Panel of Experts for Nukheila and Tlal Al-Dahab dams. Required profile includes Master's degree or higher in civil/hydraulic or related engineering, 20+ years relevant large-dam/hydraulic infrastructure experience, participation in at least two dam expert panels, five large-dam technical studies and oversight of at least three similar projects, plus World Bank dam-safety/IFI familiarity. Not a general supplier tender.
+   - Submission by hard copy and/or email to the Jordan Valley Authority contacts stated in the notice. Treat Josh's Water Jobs as a secondary reproduction and the WB plan as official corroboration of planned procurement, not a substitute for the full signed REOI/TOR.
+
+4. **JO-JVA-114-CS-INDV — Individual technical support for JVA, Hydrology and Hydraulic Expert**
+   - Project P176619, Jordan Water Sector Efficiency Program; official World Bank procurement plan PDF above lists this activity as open international individual consultant selection.
+   - Notice details reproduced at: https://www.joshswaterjobs.com/opportunities/469349
+   - Deadline: 18 Jan 2027, 12:00 Jordan time.
+   - Individual consultant for hydrology/hydraulics expert panel support on Nukheila and Tlal Al-Dahab dams. The notice states a Master's degree or higher in hydrology, hydraulic engineering, water resources engineering, civil engineering or closely related discipline, and at least 20 years relevant experience in dams, flood control, reservoirs or large water infrastructure.
+   - EOI by hard copy and/or email to Jordan Valley Authority. Detailed TOR is directed to the Ministry of Water and Irrigation tender page. Secondary notice text is not a substitute for the official TOR.
+
+5. **JO-JVA-115-CS-INDV — Individual technical support for JVA, Geotechnical Expert**
+   - The official World Bank procurement plan lists an open international individual-consultant activity, estimated USD150,000, with planned invitation/selection date 7 Jan 2027. No matching live REOI was verified in this pass.
+   - Status: planned_procurement_not_yet_verified_as_open_notice; do not show as an active tender.
+
+### EBRD — Shallala wastewater treatment plant
+
+1. **EBRD Project 56399 / ECEPP ID 45743808 — Shallala Wastewater Treatment Plant Rehabilitation and Expansion Works including Operation and Maintenance**
+   - Official ECEPP notice: https://ecepp.ebrd.com/delta/viewNotice.html?accessCode=NDE97GG5HH&locale=en
+   - Official ECEPP response/access link: https://ecepp.ebrd.com/respond/NDE97GG5HH
+   - Client: Water Authority of Jordan (WAJ).
+   - Notice: Invitation for Prequalification; procurement type Works; method Open Tender Two Stage with PQQ.
+   - Published 28 Sep 2026; closing date 12 Jan 2027 10:00 UK time (January UK time is GMT; equivalent 13:00 Amman).
+   - Design-and-build contract for rehabilitation and expansion of Shallala WWTP, including a new treatment train, with operation and maintenance.
+   - Funding: EBRD sovereign loan, EU grant to Jordan for WAJ, and Jordan's own financing for O&M components.
+   - ECEPP states contracts are open to firms from any country unless procurement documents specify otherwise. Detailed technical/financial requirements, lots, expected outcomes, eligibility and qualification are in free ECEPP documents. All communications through ECEPP message centre. Brief registration is required for unregistered users to access the opportunity.
+   - Status: primary ECEPP notice verified open at research snapshot. This is a prequalification stage, not a direct final bid award.
+
+2. Historical EBRD Jordan notices:
+   - **NEPCO Restructuring Loan / Power Line Communication Carrier Network Equipment** — ECEPP single-stage goods tender; deadline 5 Oct 2026 11:00 UK time; closed. Official ECEPP search listing: https://ecepp.ebrd.com/delta/noticeSearchResults.html?locale=en
+   - **NEPCO Grid Upgrades / Construction Supervision and PIU Support Consultancy** — ECEPP consultancy; deadline 12 Oct 2026 11:00 UK time; closed. Same official ECEPP listing.
+   - **NEPCO Grid Upgrades General Procurement Notice** published 26 Jul 2026; pipeline notice only, not an open tender.
+   - The accessible ECEPP Jordan results snapshot surfaced Shallala as the currently open Jordan procurement notice; this is a snapshot, not a guarantee that no other notice exists in a different search/filter state.
+
+### Official platform and monitoring rules
+
+- EBRD's own procurement page says procurement, prequalification, shortlisting and award notices for EBRD loan/grant-financed client contracts are now published only on ECEPP. Suppliers, contractors, service providers and consultants are encouraged to register there. Official guidance: https://www.ebrd.com/home/work-with-us/project-procurement/procurement-notices.html
+- TenderHub should monitor ECEPP directly for EBRD-funded Jordan projects; do not rely on the older EBRD website list as the sole source.
+- World Bank procurement notices should be stored by project ID, borrower reference, notice number, procurement method, borrower/procuring entity, beneficiary, deadline, and source-document URL. Project procurement plans are pipeline forecasts; they are not live REOIs or invitations.
+- Separate individual-consultant EOI from goods RFQ and works prequalification. Never show expert CV requirements as general supplier requirements.
+- Store deadlines exactly as stated, timezone, and normalized Amman time. For the furniture and IT RFQs the stated 21 Dec 11:00 deadline is imminent as of this 20 Dec snapshot; flag for immediate refresh/expiry transition.
+- No registration, EOI, bid, payment, correspondence, source activation, code integration, merge or deployment was performed.
