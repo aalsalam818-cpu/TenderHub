@@ -7874,3 +7874,22 @@ The official available-tenders page displayed three records:
 - A secondary re-introduction record does not supersede the original official listing until a matching primary notice is found.
 - Attachment labels are not attachment contents; keep technical specifications, quantities, and conditions unverified until files are actually retrieved.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — JRMS live-list refresh and new Armed Forces opportunity lead
+
+### Official JRMS current list refreshed
+- Official live list: https://jrms.jaf.mil.jo/Tendersar.aspx
+- Search-engine live crawl on 20 Dec 2026 again shows: P11-2027-4 BONE ALLOGRAFT closing 17 Jan 2027; Al-Hussein Hospital suction system closing 17 Jan 2027; P36-2026-1 BLOOD BAGS closing 14 Jan 2027; P61-2027 surgical soap closing 10 Jan 2027; P11-2027-6 neurophysiological monitor closing 10 Jan 2027; P1-2026-5 cardiac surgical drapes closing 10 Jan 2027; P700-2026-6 bone-tumour prostheses agreement closing 10 Jan 2027; oxygen outlets at Prince Zaid Hospital closing 7 Jan 2027; P49-2026-A examination gloves closing 31 Dec 2026; P37-2027-B Hematology & Special Coagulation closing 30 Dec 2026; P28-2026-D-66 treatments closing 23 Dec 2026.
+- The list also contains old/closed records and disposal/sale records; e.g. “بيع غير الصالح” closes 20 Dec 2026 and is disposal, not a supplier tender. Do not infer all rows are open merely because they appear on the page.
+- The suction system detail page still reports base close 17 Jan 2027 and extension date 17 Jul 2027, while the list shows 17 Jan. This six-month mismatch remains unresolved; do not use 17 Jul as a confirmed deadline absent a signed extension notice.
+- The conical-lens agreement remains listed with 13 Dec 2026 close; third-party TendersOnTime reports a separate re-introduction with 1 Apr 2027 deadline, but no matching official JRMS notice was found. Keep as a secondary lead only, not an official live opportunity.
+
+### New secondary Armed Forces procurement lead — portable power stations
+- TendersOnTime's General Command of the Jordanian Armed Forces page reports a tender for portable power stations (power banks) with capacity 2000W or more, deadline 10 Jan 2027: https://www.tendersontime.com/jordan/authority/general-command-of-the-jordanian-armed-forces-tenders-11a7/
+- No matching official JAFDOP/JAF-MEPS/JAF announcement or original invitation was located in this pass. Classify as `secondary_discovery_lead_only`, not official-verified, not active for publication. Because the stated capacity and use may relate to military equipment, do not infer or publish technical use/recipient details beyond the generic public lead until an official public notice is verified.
+
+### Official-source coverage caveat
+- JAF-MEPS launch announcement confirms first phase with broader gradual rollout across Armed Forces procurement entities: https://www.jaf.mil.jo/NewsViewEn.aspx?NewsId=62156
+- The official JRMS list remains a distinct channel. JAFDOP list absence and lack of a matching public JAF-MEPS result do not prove no procurement exists.
+- No source activated, integrated, merged or deployed. Research documentation only.
