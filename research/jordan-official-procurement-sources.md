@@ -3759,3 +3759,32 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - JONEPS EOI: separate official notice family confirmed.
 - SMEHub: supplier support/classification platform, not a tender feed.
 - None of these items has been technically integrated or activated in production.
+
+
+## Jordan Customs procurement records and JONEPS notice-family verification — 20 December 2026
+
+### Jordan Customs Department — buyer evidence through JONEPS
+- Official JONEPS prequalification list: https://www.joneps.gov.jo/ep/invt/selectListPQAL.do?menuId=EP03000000
+- The list includes Customs Department prequalification invitation 2026001336-01 for electronic systems/equipment for a command-and-control centre, published 28 Apr 2026; and Customs-related prequalification / EOI records routed through the Ministry of Digital Economy as purchasing entity.
+- JONEPS EOI list: https://www.joneps.gov.jo/ep/invt/selectListEOIAL.do
+- A third-party discovery result identified Customs tender 2026004882-01 for maintenance and technical support of patrol surveillance, published 2 Dec 2026 and closed 15 Dec 2026. Treat this only as a discovery lead until the exact record is opened and matched in the official JONEPS invitation detail; do not use the aggregator as the source of truth or copy its translated summary.
+- Current conclusion: Customs is a confirmed buying/requesting entity in JONEPS notice families, but this does not establish a separate independent live tender feed. Its own tender-announcement page previously identified in research remains a first-party route to verify item-by-item and cross-link to JONEPS.
+
+### JONEPS notice families — directly verified list pages
+- Ordinary tender invitations: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- Prequalification invitations: https://www.joneps.gov.jo/ep/invt/selectListPQAL.do?menuId=EP03000000
+- Expressions of interest (EOI): https://www.joneps.gov.jo/ep/invt/selectListEOIAL.do
+- The three pages expose separate search fields and distinct records. Snapshot examples: prequalification 2026001574-04 (SANAD AI, Ministry of Digital Economy, published 9 Jun 2026; no deadline shown) and 2026001336-01 (Customs systems/equipment, published 28 Apr 2026; no deadline shown); EOI 2026004663-01 (AI quality-monitoring agent for government digital services, published 22 Nov 2026; no deadline shown).
+- Missing deadlines must remain null/unknown, not inferred. The ordinary invitation list displays both the bid deadline and lifecycle-stage labels (inquiry, submission/opening, preliminary referral, final referral); these are different states/events, not separate procurements.
+- A current ordinary invitation snapshot included CARC 2026004658-01 with deadline 13 Dec 2026 and Balasliye Municipality 2026005164-00 with deadline 17 Dec 2026; both deadlines had elapsed by 20 Dec 2026. This is a concrete reason to compute expiry and check extensions rather than trust that a record is visible in the list.
+
+### GTD official notice document and attachment handling
+- A GTD-issued JONEPS attachment for re-tender 2026/74 (third re-tender) describes an exploratory well project in Wadi Araba / Aqaba and instructs bidders to monitor JONEPS for addenda: https://www.joneps.gov.jo/um/attachment/f211a389-43f7-4f7d-b445-121b22c0cfe8/download
+- Another GTD attachment dated 18 Nov 2026 specifies online submission through JONEPS and original bid-security delivery requirements; its submission/opening deadline was 16 Dec 2026 and has passed: https://www.joneps.gov.jo/um/attachment/e4b60867-a4c1-405d-a8e7-bd6c440c683f/download
+- Adapter requirements: retain the original attachment URL and file metadata; extract dates and amendments from PDFs; distinguish purchaser from beneficiary/contract signatory; never mark a tender open based solely on a downloadable document or search-engine snapshot.
+
+### Source-state boundary
+- Customs buyer presence in JONEPS: confirmed.
+- Separate Customs independent live tender feed: not established by this research pass.
+- JONEPS ordinary / prequalification / EOI list pages: confirmed as distinct official notice families.
+- All records in this section are research evidence only; no technical adapter has been implemented or production source activated.
