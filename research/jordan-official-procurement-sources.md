@@ -7419,3 +7419,34 @@ The public JONEPS list snapshot (crawled during this research pass) confirms the
 - Maintain separate records for `2026005137-00` and `2026005137-01`; never deduplicate on a truncated numeric prefix.
 - Flag `2026005132-00` and `2026005134-00` for immediate live-status verification because their list-level deadline is 21 December 2026.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — Jordan medicines, disinfectants and laboratory consumables: JONEPS list cross-check
+
+### Primary JONEPS public-list records
+The JONEPS public tender list snapshot confirms these record IDs, buyers, categories and listed deadlines. Since the research date is 20 December 2026, entries with 13–14 December deadlines are historical/closed by date unless a later official extension or reissue is found.
+
+- `2026004704-02` — Government Procurement Department, supplies: disinfectants (المعقمات). Listed deadline 13 December 2026. Historical/closed by listed date; no current extension confirmed.
+- `2026005157-00` — Ministry of Health, medicines: RIVAROXABAN TAB 20 MG. Listed deadline 14 December 2026; historical/closed by listed date.
+- `2026005155-00` — Ministry of Health, medicines: FLUOXETINE TABS/CAPS 20 MG. Listed deadline 14 December 2026; historical/closed by listed date.
+- `2026005056-02` — Ministry of Health, medicines: DIAZEPAM TABS 5 MG. Listed deadline 14 December 2026; historical/closed by listed date.
+- `2026005059-02` — Ministry of Health, medicines: AZATHIOPRINE SODIUM TABS 50 MG. Listed deadline 14 December 2026; historical/closed by listed date.
+- `2026005070-02` — Ministry of Health, medicines: CINACALCET TAB 30 MG. Listed deadline 14 December 2026; historical/closed by listed date.
+- `2026005145-00` — Ministry of Health, medicines: AMIODARONE INJ 150 MG. Listed deadline 14 December 2026; historical/closed by listed date.
+- `2026005093-01` — Ministry of Health, supplies: defibrinated sheep blood. Listed deadline 14 December 2026; historical/closed by listed date.
+- `2026003555-10` — Ministry of Health, supplies: plain male latex condom. Listed deadline 14 December 2026; historical/closed by listed date.
+- `2026004209-01` — Ministry of Health, supplies: disposable syringe with needle, 10 ml. Listed deadline 14 December 2026; historical/closed by listed date.
+
+### Further leads requiring primary-list confirmation
+- `2026005033-00` — Secondary MunaqasatAI listing describes an RFQ for diagnostic reagents and laboratory consumables associated with original tender `2026002374`, with a reported deadline of 23 December 2026. A search of indexed JONEPS results in this pass did not independently surface the exact record. Keep as secondary-only until found on JONEPS and its official RFQ documents are inspected. Secondary page: https://munaqasatai.com/en/tender/2026005033-00
+- `2026005179-00` — Secondary listing describes an item related to spinal curvature operations (Ultrasonic knife), reported deadline 21 December 2026. Exact record and deadline were not independently matched to the JONEPS public list in this pass. Secondary page: https://munaqasatai.com/tender/2026005179-00?lang=en
+- `2026004266-00` — JONEPS awarded-results snapshot lists blood analysis materials and reagents, Ministry of Health, original listed deadline 26 October 2026. This is historical procurement intelligence, not an open opportunity.
+- `2026004061-01` — JONEPS awarded-results snapshot lists glassware and laboratory consumables, Ministry of Health, original listed deadline 26 October 2026. Historical, not open.
+
+### Primary references and classification
+- JONEPS public invitation list (primary): https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?currentPageNo=1&recordCountPerPage=50
+- JONEPS results/awarded list (primary): https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?searchTendStatusCd=Final_Awarded
+- Government Procurement Department overview: https://www.gpd.gov.jo/Default/EN/
+- JONEPS list results show the medicines above as category “أدوية” and laboratory/clinical supplies as “اللوازم”; retain these separate classifications. Do not infer the detailed dosage pack size, manufacturer, shelf life, registration, quantities or delivery terms from item title alone.
+- Treat all 13–14 December records as closed by date unless an official JONEPS extension, cancellation/reissue, or revised record is verified. Do not present them as currently open.
+- No source activated, integrated, merged or deployed. Research documentation only.
