@@ -4659,3 +4659,47 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Al-Mujib is the only directly confirmed live RFQ in this subset, with future deadline and paid/requested document access; recheck for addenda before showing it as open.
 - EBRD/AIIB pages provide pipeline and award context; they are not tender notices. Lender procurement must be separately captured only where a specific procurement notice exists.
 - No parser, polling schedule, integration tests, production activation, merge, or deployment was performed in this update.
+
+
+## International-financier procurement cross-check and correction of Jordan energy pipeline statuses (20 December 2026)
+
+### EBRD / Water Authority of Jordan — Shallala wastewater treatment plant
+- First-party EBRD Client E-Procurement Portal notice: https://ecepp.ebrd.com/delta/viewNotice.html?accessCode=NDE97GG5HH&locale=ru
+- Project: Jordan: Shallala Wastewater Treatment Plant Rehabilitation and Expansion; EBRD Project ID 56399; client/procuring entity: Water Authority of Jordan (WAJ); ECEPP exercise ID 45743808.
+- Notice type: Invitation for Prequalification; procurement: works; method: Open Tender Two Stage with PQQ; publication 28 September 2026; issue 28 September 2026; closing 12 January 2027 at 10:00 UK time (retain source timezone, do not silently convert).
+- Scope: design-and-build rehabilitation/expansion of Shallala WWTP, new treatment train, and operation/maintenance. Financing: EBRD sovereign loan, EU grant in favour of Jordan for WAJ, and Jordanian financing for O&M.
+- ECEPP response link: https://ecepp.ebrd.com/respond/NDE97GG5HH . Documentation is free in ECEPP; registration is required to access/participate.
+- Separate consultancy procurement under same project: PIU support and construction supervision, ECEPP ID 45744314, published 19 August 2026, closed 12 October 2026. Keep as a separate procurement exercise under the same project, and classify closed, not current.
+- General Procurement Notice (GPN) for project 56399, published 31 July 2026, is informational only and cannot be responded to. It describes a USD 55m EBRD loan, USD 13m EU investment grant and USD 2m technical-cooperation grant; estimated total project value USD 69m. Do not ingest GPN as an open tender.
+- Data model: project parent = Shallala WWTP; separate child exercises = works prequalification 45743808 (open at snapshot) and consultancy 45744314 (closed). Client = WAJ; financier = EBRD/EU/Jordan; portal = ECEPP.
+- Evidence: ECEPP live notice https://ecepp.ebrd.com/delta/viewNotice.html?accessCode=NDE97GG5HH&locale=ru ; ECEPP GPN https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=45743554 ; consultancy notice https://ecepp.ebrd.com/delta/viewNotice.html?accessCode=36RE2839AN .
+
+### World Bank — Jordan SRSSP procurement notice
+- World Bank procurement detail: https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486196?lang=en
+- Project ID P512635, Support to Resilient and Sustainable Social Protection in Jordan; notice OP00486196; published 8 December 2026; status Published at the captured snapshot.
+- Borrower reference JO-SRSSP-GO-RFQ-005; Invitation for Bids / Request for Quotations; procuring entity = Ministry of Planning and International Cooperation (MoPIC); beneficiary = Ministry of Social Development / SRSSP; financier = World Bank.
+- Scope: supply, installation and furnishing of custom office furniture for a meeting room. This is a real procurement notice, but not an energy/water procurement.
+- Deadline: 21 December 2026 at 11:00 (notice timezone/context should be retained as shown by World Bank; notice text specifies 11:00 AM Jordan local time).
+- Bid security: 3% of total bid value; tender documents described as free through the MoPIC official site link embedded in the notice. Submission is a sealed envelope to MoPIC, not an online ECEPP response.
+- Keep reference exactly as JO-SRSSP-GO-RFQ-005 and preserve World Bank notice number OP00486196. Do not treat aggregator-reported RFQ-006 as verified until its first-party World Bank notice is located.
+- Evidence: https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486196?lang=en .
+
+### Jordan energy pipeline — important deadline correction and lifecycle separation
+- Official Jordan News Agency (Petra) report dated 19 November 2026: https://petra.gov.jo/service/index.php/ar/news/وزارة-الطاقة-تطرح-حزمة-من-الفرص-الاستثمارية-في-قطاع-الطاقة-خلال-مؤتمر-الاستثمار-الأردني-الأوروبي
+- The Petra report clarifies the 100 MW / 400 MWh battery energy storage system is a planned BOO investment opportunity, with prequalification expected in March 2027. It is NOT the project whose RFQ deadline is 18 January 2027. Do not create an active battery RFQ from this report.
+- The 18 January 2027, 12:00 PM Jordan-time RFQ deadline belongs to the Al-Mujib 450 MW / 7-hour pumped-hydro storage PPP project, announced by PPPU/MoIN on 15 October 2026. RFQ documents require company registration evidence and a non-refundable JOD 1,000 (or USD 1,410) fee; this is a live RFQ but document access is conditional/paid. Official notice: https://www.pppu.gov.jo/En/NewsDetails/Request_for_Qualification_RFQ_Announcement .
+- The planned 200 MW solar BOO project: Petra says investor prequalification is expected February 2027; no open RFQ confirmed in this research snapshot.
+- The planned 100 MW wind BOO project: Petra says investor prequalification is expected March 2028; no open RFQ confirmed in this research snapshot.
+- The 100 MW / 400 MWh battery BOO project: Petra says investor prequalification is expected March 2027; no open RFQ confirmed in this research snapshot.
+- Green hydrogen/ammonia shared infrastructure: Petra reports the DBO tender process is already underway and RFPs were issued to prequalified competitors on 25 October 2026, with award targeted for Q1 2027. This is a restricted second-stage competition, not an open public invitation to all suppliers. Issuer/responsible project entity is National Gas Transmission Company, fully owned by National Petroleum Company, per Petra report. Preserve as a procurement exercise with restricted eligibility only if an official first-party tender notice/document is located; until then mark source evidence as Petra government news report, not direct tender feed.
+- Petra's report also describes investment opportunities in gas distribution networks and Risha gas processing/transmission. Treat as project/opportunity pipeline unless a formal procurement notice with reference, deadline, issuer and submission channel is found.
+- The separate PPPU 100 MW wind and 200 MW PV + BESS registry entries are project pipeline records, not proof of a published RFQ/RFP.
+- Do not merge the battery BESS with Al-Mujib pumped hydro. They are distinct assets, procurement paths, dates and project owners/offtakers.
+- Evidence: Petra 19 Nov 2026 report above; PPPU Al-Mujib RFQ above; EBRD technical-assistance document describing the planned three separate 200 MW solar, 100 MW wind and 100 MW/4-hour BESS BOO tenders: https://ewsdata.rightsindevelopment.org/temp/tmpzItVdX/EBRD-22084.pdf#page=3 .
+
+### Classification and ingestion rules reinforced by this cross-check
+- Distinguish project parent, financier, borrower, procuring entity/client, beneficiary, off-taker, project company, procurement portal and contractor.
+- Treat GPNs, financing approvals, technical-assistance assignments, investment announcements and PPP pipeline entries as project/procurement-planning events, not bid invitations.
+- Preserve every separate ECEPP exercise ID under a project parent; a works prequalification and a consultancy procurement are not duplicates.
+- Preserve original portal timezone and original source URL. For any display-time conversion, retain source timestamp and timezone as canonical fields.
+- Third-party tender aggregators may provide discovery clues, but do not create a record from an aggregator-only notice (e.g., alleged World Bank RFQ-006) until a first-party source confirms the notice number, buyer, scope and deadline.
