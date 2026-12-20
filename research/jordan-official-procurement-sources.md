@@ -4185,3 +4185,32 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Current central-system examples confirm municipal, university, Ministry of Health and GPD procurement records, but the individual municipality buyer names are not proof of separate direct municipal portals.
 - Not verified by this update: full nationwide municipal source coverage, every hospital's independent live feed, complete pagination/history, automated parsers, attachment rights, amendment polling, integration tests, scheduled refresh, or production activation.
 - Do not promote aggregator-derived listings into the platform as official records unless each notice resolves to a first-party source or JONEPS canonical notice.
+
+
+## Research update — 20 December 2026: Ministry of Digital Economy direct tender index and fresh JONEPS central-feed evidence
+
+### Ministry of Digital Economy and Entrepreneurship (MoDEE) — first-party tender pages
+- Official advanced tender index: https://modee.gov.jo/AR/Modules/AdvancedTenders
+- Official standard current-tenders page: https://www.modee.gov.jo/AR/Modules/Tenders
+- The advanced index exposes a paginated table with tender number, title, status, last date to buy documents, bid submission deadline, opening date, detail link and subscription indicator. The standard page can show “no current tenders” while the advanced index still contains records; monitor both and do not treat either page's heading/status label as sufficient by itself.
+- Example detail page: https://modee.gov.jo/Ar/TendersAdvancedDetails/وكيل_مراقبة_جودة_مدعوم_بالذكاء_الاصطناعي_للخدمات_الرقمية_الحكومية
+  - Tender 58/ح ك/2026, AI-powered quality-monitoring agent for government digital services.
+  - Dates shown: document purchase and bid submission 25 November 2026; opening 25 November 2026 at 12:30. The detail page labels it “open” despite the displayed deadlines having passed by 20 December 2026. Treat this as a stale/inconsistent status example: deadline has passed, so do not publish as open unless a later extension/re-tender is found.
+  - Detail page links to the corresponding JONEPS notice and provides PDF attachments. Preserve both ministry and JONEPS canonical URLs as source references on one record when buyer/reference align.
+- Another detail page, tender 52/ح ك/2026 for Nutanix licences/support, displays a 2 November 2026 deadline but status “open”; this is another confirmed stale-label test case, not a live opportunity.
+- The ministry index includes the 2026 annual procurement plan. Classify it as a procurement plan, not a tender invitation.
+- Ministry contact page lists a dedicated Tenders Unit email. Contact details are metadata only; do not send messages or request access without user approval.
+
+### JONEPS — refreshed official home and invitation-list snapshots
+- Official home: https://www.joneps.gov.jo/
+- Official invitation list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- The home snapshot retrieved 20 December 2026 displays newly published 7 December notices across works, supplies and services, including municipal roadworks, a municipality asphalt mix, medical supplies, a main-purchase road/culvert notice, heritage-site interpretive signage in Mafraq, and maintenance of backup power supply equipment for 2027–2030.
+- Invitation-list snapshot includes Civil Aviation Regulatory Commission (CARC) tender 2026004658-01 for maintenance/insulation of the Queen Alia Airport air-traffic-control tower roof, published 9 December 2026 with a 13 December 2026 deadline. This is an expired notice at the snapshot date unless amended; keep its lifecycle status historical/closed rather than open.
+- The same snapshot includes Al-Basiliya Municipality roadworks tender 2026005164-00, published 9 December with a 17 December deadline; expired by the 20 December snapshot absent an extension.
+- JONEPS shows distinct stages such as inquiry, deposit/submission, open, preliminary award and final award. Store the stage exactly as observed, but independently check deadline and lifecycle notices before presenting a tender as open.
+- A JONEPS-hosted GTD tender document says bidders must be registered on JONEPS and should monitor JONEPS for addenda. This supports monitoring both the issuer's document and the canonical electronic tender record for amendments; it does not grant permission to republish restricted attachments.
+
+### Data-quality and integration implications
+- MoDEE demonstrates why “status = open” cannot be trusted alone: the page can retain open status after the displayed purchase/submission/opening deadlines. Implement computed lifecycle checks using deadline, extension, cancellation, award and latest official notice, while retaining the raw source status.
+- Cross-posted ministry/JONEPS notices should be deduplicated by buyer + exact tender reference, with multiple canonical source URLs preserved. A procurement plan, EOI, framework agreement, amendment and tender invitation must remain distinct record types.
+- New source state: MoDEE direct first-party index/detail pages are research-verified; JONEPS remains a central first-party invitation channel. Parser reliability, complete pagination, automated amendment detection, attachment access rights, integration tests and production activation are not established by this research update.
