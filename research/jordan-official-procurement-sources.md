@@ -9426,3 +9426,31 @@ Research date: 20 December 2026 (Jordan time). This pass found a historical IsDB
 - Aqaba CIP lounge opportunity is secondary-only until official AAC/ADC notice is retrieved. AAC page snapshot reports no new tenders.
 - Historical UNGM ground-handling EOI and CARC regulated-agent list are eligibility/regulatory context, not active tender notices.
 - No vendor registration, document download/purchase, enquiry, email, bid, payment, source activation, integration, merge or deployment was performed.
+
+
+## 20 Dec 2026 continuation — Jordan courier, customs clearance, freight forwarding and warehousing buyer/source audit
+
+### 1. Jordan Customs / Jordan Trade Portal — procedures, not procurement
+- Official Jordan Trade Portal index maps import/export/transit workflows and explicitly separates contracting with shipping companies, clearance companies and transport companies from regulatory and clearance steps: https://tradeportal.customs.gov.jo/?l=en
+- Contracting a licensed transport company page, last modified 27 Sep 2026, explains use of licensed road transport companies and Nafith truck-ordering process for goods entering Aqaba. This is a business/regulatory workflow, not a tender: https://tradeportal.customs.gov.jo/procedure/1748/step/10749?l=en
+- Contracting a shipping company page, last modified 27 Sep 2026: https://tradeportal.customs.gov.jo/procedure/1748/step/9083?l=en
+- Customs clearance company authorization page, last modified 27 Sep 2026, describes authorization, documents and licensed clearance companies; not a procurement notice: https://tradeportal.customs.gov.jo/procedure/1612/step/412?l=en
+- Jordan Customs clearance agent register is referenced by portal as the list of clearance companies; no open buyer tender identified from this register.
+
+### 2. Market structure / licensed clearance firms
+- Petra report (published approx. early Dec 2026) quotes Association of Owners of Clearance and Transport Companies: 467 licensed customs clearance companies and about 2,000 branches across customs/border crossings, employing approximately 10,000 people. This is market context, not evidence of public procurement opportunities: https://petra.gov.jo/en/index.php/en/news/jordans-clearance-firms-process-1m-customs-declarations-in-11-months-aoctc
+- Eastern International Clearance & Transport official contact page lists its service footprint at QAIA cargo, Amman customs/bonded terminal, Jordan Post courier mail, Aqaba port/ASEZA, Aqaba Logistics Village, Zarqa Free Zone, industrial estates and land crossings; services include clearance, transport, warehousing/distribution and domestic/international delivery: https://www.eastern.com.jo/contact-us/
+- JCI 2026 exporter directory independently describes Eastern's service categories and branch footprint: https://aci.org.jo/UploadFiles/دليل%20المصدرين%20الاردنيين%20صنع%20في%20الاردن%20النسخة%20الانجليزية%20%202026.pdf#page=50
+- These are private service-provider profiles / possible supplier-market participants, not buyer tender portals. No email or outreach was made.
+
+### 3. Procurement findings — no newly verified open courier/clearance tender
+- The official Jordan Trade Portal pages inspected are contracting/regulatory guidance for merchants, not procurement invitations issued by Jordan Customs or logistics companies.
+- No current official public procurement notice for courier, express parcel, customs clearance, freight forwarding or warehousing services in Jordan was verified in this pass.
+- Keep potential buyer channels separate: Jordan Post, Jordan Customs, Ministry of Finance, Aqaba Development Corporation, JIPC, Royal Jordanian, UN agencies and international project implementation units. Only create active tender records when a formal notice with reference, buyer, scope and deadline is found.
+- For private courier/clearance providers, supplier registration/contact pages do not imply a tender or guaranteed contract.
+
+### 4. TenderHub ingestion rules
+- Distinguish procurement issued by a buyer from the ordinary commercial act of hiring a shipping/clearance/transport provider.
+- Store licensed transport/clearance directories as supplier-market reference data, not as tender sources.
+- Record official procurement notices separately from market-size news, trade procedures and company contact pages.
+- No supplier registration, account creation, email, enquiry, bid, payment, source activation, integration, merge or deployment was performed.
