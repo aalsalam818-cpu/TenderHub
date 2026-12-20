@@ -6219,3 +6219,38 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 - Official index: https://arabpotash.com/EN/Modules/Tenders
 - Secondary MunaqasatAI record for 202603609/NA shows a conflicting 13 Dec deadline; do not use that date over the company's official detail page.
 - No source activated, merged or deployed.
+
+
+## 2026-12-20 — NEPCO original-document review: tenders 83, 84, 86 and 82/2026
+
+### Tender 83/2026 — central HVAC and ventilation filters
+- Retrieved original official NEPCO PDF: https://www.nepco.com.jo/store/DOCS/finance/عطاء%2083-2026فلاتر%20التكييف.pdf
+- Original document identifies Tender 2026/83, supply of filters for central air-conditioning and ventilation units, supervised by Civil and Electromechanical Maintenance.
+- Original PDF states offers are submitted electronically through JONEPS; bid security is delivered in a sealed envelope to NEPCO's tender secretary at Zahran Street / Sweifieh; clarification requests must be submitted at least five days before closing.
+- Official index lists closing 28 Dec 2026 and document price JOD 25; JONEPS reference 2026005108.
+- The official PDF was inspected for process instructions, but full BOQ/specification and all addenda were not audited in this pass. Secondary index gives a JOD 370 bid bond and 900 total units; do not elevate these values to primary-confirmed until checked directly against the relevant PDF pages.
+- Status: primary invitation inspected; official index deadline confirmed; detailed technical schedule and security amount still need primary page-level verification.
+
+### Tender 84/2026 — OHTL route modifications at phosphate railway crossings and Ma'an dry port
+- Retrieved original official NEPCO tender PDF: https://www.nepco.com.jo/store/DOCS/finance/Tender%2084-2026%20.pdf
+- Official tender-detail page states document availability announced 25 Nov 2026, non-refundable document fee JOD 1,080, tender security JOD 158,000 as bank guarantee, and submission deadline 13 Jan 2027 at 14:00 Jordan time.
+- Original PDF identifies works including modifications to existing 132 kV overhead lines: Sheydia–Disi and Disi–Qweira single circuits; Aqaba Thermal–Qweira and Aqaba Thermal–Aqaba A2 double circuits. Full 277-page specification remains to be audited.
+- Official detail: https://www.nepco.com.jo/en/TenderPage.aspx?q=9fvGIowQKT4MVm1SvmlI7LptOwMg8oinmea2hCy6OIVK3qXXk4JYJTyH3hkou1rVOMHQ0jSSSCodRXHsbstqgg%3D%3D&sig=Jy5biomo7AvFtBa7%2FyaWvZMFsJY7c7i3fGzFj6c86Go%3D
+- Status: original tender document and official detail inspected; deadline and bond confirmed from official detail; technical requirements need deeper review.
+
+### Tender 86/2026 — transformer-oil testing equipment
+- Official NEPCO detail page states document availability announced 30 Nov 2026; document fee JOD 50; tender security JOD 1,500 as bank guarantee; submission deadline 31 Jan 2027 at 14:00 Jordan time.
+- Official detail: https://www.nepco.com.jo/en/TenderPage.aspx?q=dPgMqnXTqw%2B7Wo1Y%2FaRVfaVxpO3h15Sjwpi1og6gH5McitUtE7KqigKGtC5fRFlxyCaDIgB%2F00R%2FhD5%2FMm%2FAjg%3D%3D&sig=a3Sg0ySQQgg0KBUwg3EtrelK0UjIf1VdzwNcKq8hGQ%3D
+- Official index lists the tender title and closing date; the technical specification/attachment content has not yet been inspected.
+- Status: official detail confirmed; attachment review pending.
+
+### Tender 82/2026 — power inverters
+- Official NEPCO detail page states document availability announced 13 Dec 2026; document fee JOD 125; tender security JOD 3,300 as bank guarantee; submission deadline 31 Jan 2027 at 14:00 Jordan time.
+- Official detail: https://www.nepco.com.jo/en/TenderPage.aspx?q=pHgqYiXeufsib0v4FNekRdwbVjTjj8d2x%2F1Mq4lowSSPkd8fB1IjkFImVh5F1Vtqwaip6jB0gQSowmIKaiW6hA%3D%3D&sig=c9O6%2FLNCspB%2B1F0kQrPifV5WnIwowV5mEejmrcMLkf0
+- Technical specification/attachment content has not yet been inspected.
+- Status: official detail confirmed; attachment review pending.
+
+### Data-quality and implementation notes
+- NEPCO's current index and detail pages are stronger evidence than aggregator summaries. Store exact source URL, date/time/timezone, document price, bond amount/type, submission channel and attachment inspection state independently.
+- Do not infer technical scope from a title, or copy security values from aggregators when the official source has not been checked.
+- No source activated, merged or deployed.
