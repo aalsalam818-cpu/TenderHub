@@ -3462,3 +3462,35 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 ### Integration status
 - MWI current/ended listing, GTD opening-results event page, PPPU archive/detail, and GAM portal route are research-verified official surfaces. Direct live pagination/detail extraction and connector tests remain outstanding.
 - No source was activated in production and no deployment was performed.
+
+
+## Jordan Customs, SMEHub and central procurement cross-check (20 Dec 2026)
+
+### Jordan Customs Department (JCD)
+- First-party tender announcement verified: https://www.customs.gov.jo/Ar/NewsDetails/إعلان_طرح_عطاءات
+- The official announcement describes a tender to rehabilitate part of the escort section wall at Ma'an and a re-tender for maintenance of the department's electrical generators. The announcement is evidence of a direct JCD tender notice, but the visible search extract does not provide a reliable current closing date or full attachment details; fetch the original page and linked tender documents before treating either as an open opportunity.
+- Official department structure page identifies a Supplies Section and states that purchasing a copy of an invitation (tender) is conducted under the electronic procurement system: https://www.customs.gov.jo/AR/ListDetails/مديريات_دائرة_الجمارك/1286/7
+- JCD has an official domain and procurement function, but a complete independent, paginated tender feed was not established. Treat JCD announcements as a first-party discovery route and cross-check JONEPS for the canonical invitation/reference.
+- Do not confuse the Jordan Trade Facilitation Portal hosted on a customs subdomain with a procurement tender portal; its procedure pages describe customs clearance workflows, not tender notices.
+
+### Jordan Enterprise Development Corporation (JEDCO) / SMEHub
+- Petra news dated 15 Dec 2026 reports JEDCO launched SMEHub with the Ministry of Industry, Trade and Supply, GIZ, GPD and GTD to connect SMEs with government contracts and procurement support: https://petra.gov.jo/SOPlanning/www/index.php/en/news/jedco-launches-smehub-to-expand-business-access-to-government-contracts
+- JEDCO's own service guide directs companies to register on the National SME Portal at http://smehub.jo/Company/Login: https://www.jedco.gov.jo/EN/ListDetails/Services_Guide/39/3
+- JEDCO's 2025 achievements presentation describes SMEHub integration with JONEPS and national data sources to improve SME classification and participation in government tenders.
+- SMEHub is a supplier/SME registration and procurement-access support platform, not itself an issuer tender feed. Do not ingest SME profiles or support-program applications as tender opportunities. It may be useful later for supplier onboarding and eligibility guidance, subject to permission and data terms.
+
+### JONEPS and Government Procurement Department (GPD) authority cross-check
+- JONEPS official invitation list provides buyer/requesting entity, procurement type, publication date, bid deadline, status and stage filters; observed page snapshot listed 776 results across 78 pages. This is a dated interface snapshot, not a stable API count: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- JONEPS page examples include notices for Civil Aviation Regulatory Commission, municipalities, Ministry of Health, Government Procurement Department and University of Jordan. Preserve expired and cancelled status explicitly; an item remaining visible in the list is not proof it is open.
+- GPD official homepage states its displayed bids are previous/archived and current bids should be followed on JONEPS. It also describes unified procurement for medicines and medical supplies for the public health sector including MoH, Royal Medical Services and Jordan University Hospital: https://www.gpd.gov.jo/Default/EN/
+- GPD legacy medicines/supplies pages, opening minutes, referrals, broadcasts and archives are historical/event/document sources; do not duplicate current JONEPS invitations as separate tenders without an independently distinct reference.
+
+### Third-party portal directory — limited use only
+- A third-party portal directory lists possible monitoring targets including customs, utilities, universities, municipalities, and public entities. It is used only as a discovery checklist; its indexed notice counts and claims of "official" coverage are not independently validated and must not be imported as authoritative tender data.
+- Verify every candidate source against the issuer's own website or JONEPS before registering it as a first-party source.
+
+### Integration status
+- JCD tender announcement route: first-party notice route verified; full feed and current deadlines pending.
+- SMEHub: official supplier support/registration platform verified; not a tender source.
+- JONEPS/GPD role and archive/current distinction reconfirmed.
+- No production source activated; no deployment performed.
