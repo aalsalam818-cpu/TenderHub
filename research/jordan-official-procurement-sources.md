@@ -4144,3 +4144,44 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Research-verified direct sources in this update: GJU official PDF notice; GAM international tender page; JONEPS official invitation list; Ministry of Higher Education tender page; Jordan University Hospital official purchase-request PDF.
 - Not established by this update: automated extraction reliability, pagination completeness, amendment detection, attachment download permissions, technical integration, scheduled refresh, or production activation.
 - Source states must remain separate: discovered, first-party source verified, parser tested, integration tested, production active. This research update only advances source discovery/first-party verification for the items above.
+
+
+## Research update — 20 December 2026: JONEPS buyer cross-check, Yarmouk live portal, GJU tender index and hospital source cautions
+
+### JONEPS — fresh buyer-level cross-check (snapshot 20 December 2026)
+- Canonical official invitation list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- The live search form exposes separate fields for tender reference, buyer, requesting entity, procurement category, funding source, status, publication date, submission deadline and tender stage. Preserve buyer and requesting entity as separate structured fields.
+- Snapshot examples from the official results:
+  - University of Jordan: 2026005120-00, supply/install/commission/maintain medical equipment for the Anesthesia and Resuscitation Department at Jordan University Hospital; deadline displayed 4 January 2027.
+  - Ministry of Health: 2026005084-00, works to establish a specialized dental centre at South Tawal Health Centre, Balqa; deadline displayed 22 December 2026.
+  - Government Procurement Department: 2026005146-00, cardiac electrophysiology/ablation consumables and pediatric interventional catheterization supplies for Prince Hamzah Hospital; deadline displayed 3 January 2027.
+  - New Rehab Municipality: 2026005156-00, tender 13/2026 for a multipurpose hall in Ain locality, second call; deadline displayed 30 December 2026.
+  - Housha Municipality: 2026005147-00, purchase of computers; deadline displayed 15 December 2026 (expired at this snapshot unless amended).
+  - Al-Basiliya Municipality: 2026005164-00, road paving and asphalt works; deadline displayed 17 December 2026 (expired at this snapshot unless amended).
+  - Al-Husseiniya Municipality: 2026004623-00, road construction/maintenance, displayed as cancelled; do not label open.
+- JONEPS result pages show 774–776 results in different crawls, so counts are volatile and must never be hardcoded. The result list is a central discovery surface; fetch each canonical notice and related lifecycle records before deciding current status.
+- Official page text indicates tender stages include inquiry, deposit/submission, open, preliminary award and final award. Capture the stage as observed, but independently reconcile deadlines, amendments and cancellation notices.
+
+### Yarmouk University — direct portal status
+- Official tendering portal: https://tendering.yu.edu.jo/Tendering/
+- Snapshot retrieved 20 December 2026 shows “لا يوجد عطاءات حاليا” (no current tenders) and provides separate tabs for purchases, purchase decisions, tenders and requests for quotations.
+- The portal explicitly warns that specifications/conditions displayed online are for viewing and may be amended; the version purchased from the University's Procurement and Supplies Department is authoritative for bid submission.
+- This confirms a direct first-party procurement portal and its current visible empty state only. It does not prove there are no university purchases through JONEPS or that the page has a complete archive/API. Monitor this portal and cross-check the university as buyer/requesting entity in JONEPS.
+
+### German Jordanian University — official index refresh
+- Official 2026 tender index: https://www.gju.edu.jo/ar/tenders-0?field_tender_date_value_1%5Bvalue%5D%5Byear%5D=2026
+- The index snapshot includes tender invitation records such as 107/2026 for simulation devices and training supplies for the pediatric nursing laboratory (dated 6 December 2026), 558/2026 for cleaning services (initial notice dated 4 November and a later dated entry 15 November), 210/2026 for PC/notebook supply and installation (15 October), and 156/2026 for insurance services (13 October).
+- Duplicate-looking reference 558/2026 appears with two dates; treat as possible amendment/republication, not two separate procurement opportunities, until individual documents are compared. Preserve each document URL/version and link them under one tender identity if the reference and buyer match.
+- The university index is stronger evidence for ongoing monitoring than a standalone PDF stored under a generic file folder. Extract the detail document link and inspect amendments before assigning status.
+
+### Hospital procurement — avoid aggregator-only claims
+- Jordan University Hospital official sample procurement document: https://hospital.ju.edu.jo/tender_sub/224001107.pdf
+- This official 2024 purchase request states that local purchase announcements are available via the hospital website and gives the Tenders and Supply Department email route. The example deadline is 13 November 2024, so it is historical evidence of the channel, not a current open opportunity.
+- Search surfaced third-party aggregator pages claiming large live feeds for Jordan University Hospital, JUST, and Ministry of Health. These are not primary-source proof and must not be used to declare official feed coverage or live tender status. Resolve each listed reference to JONEPS or the buyer's own official page before ingestion.
+- Government Procurement Department's official site states its displayed general bids are previous/archived and directs users to JONEPS for current bids; its remit includes unified medicines and medical supplies for public health institutions. Keep GPD archive and JONEPS current notices as distinct source channels.
+
+### Current source-state conclusions
+- Direct first-party portals/indexes confirmed in this update: JONEPS central invitations; Yarmouk University tendering portal; German Jordanian University tender index; Jordan University Hospital historical purchase-request document.
+- Current central-system examples confirm municipal, university, Ministry of Health and GPD procurement records, but the individual municipality buyer names are not proof of separate direct municipal portals.
+- Not verified by this update: full nationwide municipal source coverage, every hospital's independent live feed, complete pagination/history, automated parsers, attachment rights, amendment polling, integration tests, scheduled refresh, or production activation.
+- Do not promote aggregator-derived listings into the platform as official records unless each notice resolves to a first-party source or JONEPS canonical notice.
