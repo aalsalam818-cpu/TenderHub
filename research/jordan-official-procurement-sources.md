@@ -7624,3 +7624,40 @@ The official available-tenders page displayed three records:
 - Keep the original PDF and official listing URL as source evidence; flag identifier conflicts and avoid silently harmonizing.
 - Do not infer budget, scope quantities, or technical specifications from aggregator snippets.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — JAFDOP central purchasing committee: Tender 1267 paper materials extension verified; live-list reconciliation
+
+### Tender 1267 — purchase of paper materials (official PDF inspected)
+- Official PDF: https://jafdop.jaf.mil.jo/Home/DownloadPdf/1267?isReoffer=False
+- The first page explicitly announces an extension and identifies the subject as purchase of paper materials by the Central Purchasing Committee.
+- Extension notice reference as printed: `ش ق ع/٤٩/١/٤/٢٠٢٦`; invitation body reference as printed: `م ش ع/٤٩/١/٢٠٢٦`. Preserve both; do not silently merge them.
+- Copy price: JOD125, non-refundable.
+- Extension notice states document sale through 23:59 on Monday 2026-12-04 and submission by 13:00 on Tuesday 2026-12-15; bid security at least 3% of total offered value.
+- The body of the underlying invitation contains an inconsistent date: it prints submission at 13:00 on Tuesday 2026-01-15 and clarification cutoff 2026-01-13, while the extension notice clearly prints 2026-12-15 and 2026-12-04. Do not use the body dates as the operative schedule; preserve as an internal document conflict and rely on the explicit extension notice for the amended schedule.
+- Sample deadline is printed as 2027-01-10 for bidders who submitted before closing. This is a post-submission sample step, not an extension of the bid deadline.
+- As of 2026-12-20, the extension's stated submission deadline has passed. Classify as closed/historical unless a later official amendment or reissue is found.
+- The official portal's current available-tenders snapshot does not show 1267; this is consistent with its closed status, but does not establish the full historical lifecycle.
+- No payment, document purchase, or supplier registration was attempted.
+
+### JAFDOP official live list and announcement page — current snapshot
+- Official available-tenders page: https://jafdop.jaf.mil.jo/Home/Bidding
+- Snapshot retrieved 2026-12-20 shows only three available items: 1270 (sale of iron/copper), 1269 (sale of e-waste/electrical appliances), and 1265 (re-tender purchase of network materials).
+- Official announcements page: https://jafdop.jaf.mil.jo/Home/Announcements — page currently states there are no announcements.
+- The two sale notices (1269 and 1270) are disposal/surplus sales, not opportunities for suppliers to sell goods/services to the Armed Forces.
+- Tender 1265 is a procurement notice but its printed purchase/submission cutoffs are 20–21 Dec 2026; check current portal state and local time before treating it as actionable. Its internal reference conflict remains recorded in the preceding section.
+- This snapshot does not establish that no other procurement channels or committee-level notices exist across all Armed Forces entities; the JAF-MEPS rollout was officially described as gradual.
+
+### Other historical leads and handling
+- Secondary index pages surface JAFDOP 1266 as an extension notice for procurement of PRC-system handheld communications equipment with a reported deadline of 2026-12-14. The original notice was not independently inspected in this pass. Keep it as a secondary historical lead only; do not ingest its technical description or aggregator value as verified procurement data.
+- Official source: https://jafdop.jaf.mil.jo/Home/Bidding
+- Official JAFDOP announcement page: https://jafdop.jaf.mil.jo/Home/Announcements
+- Official PDF for 1267: https://jafdop.jaf.mil.jo/Home/DownloadPdf/1267?isReoffer=False
+- Official 1267 PDF text lines inspected show the extension schedule and the conflicting underlying invitation dates. No third-party deadline was substituted for the official extension notice.
+
+### TenderHub ingestion decisions
+- Treat the portal's current available list as a dated snapshot; separately archive notices and amendments so removed/closed items remain traceable.
+- Model document-purchase cutoff, bid-submission cutoff, sample-delivery cutoff, and clarification cutoff as distinct date fields.
+- Preserve multiple tender-reference variants and document-internal schedule conflicts with a review flag; never silently repair a date or identifier.
+- Mark 1267 closed on the stated extension schedule; 1266 secondary-only and historical; 1269/1270 disposal/sale; 1265 procurement but time-sensitive and requires live recheck.
+- No source activated, integrated, merged or deployed. Research documentation only.
