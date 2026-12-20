@@ -538,3 +538,41 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Track publisher, buying entity, implementing agency and end beneficiary as separate fields where the source distinguishes them.
 - Keep historic awards, opening minutes, cancellations, extensions and archived bids out of the open-opportunity feed unless linked as status updates to an exact matching tender.
 - No source in this section has been enabled in production. This is documentation-only on feature/jordan-joneps-source; no tender records imported, no merge, and no Pages deployment.
+
+
+## Electricity and water utility companies — source audit (2026-12-20)
+
+### National Electric Power Company (NEPCO)
+- Official Arabic tender list: https://www.nepco.com.jo/tenders.aspx
+- Official English tender list: https://www.nepco.com.jo/en/Tenders.aspx
+- Listing and detail pages expose bidding number, title, first-time/re-tender indicator, closing date, document price, detailed instructions and attachments. Some notices explicitly state they are published through JONEPS and include the exact JONEPS reference.
+- A fresh official listing snapshot on 2026-12-20 includes bidding 72/2026 closing 2026-12-20, 83/2026 closing 2026-12-28 (JONEPS 2026005108), 82/2026 closing 2027-01-31 (JONEPS 2026005180), and 60/2026 closing 2027-02-01. These are a dated research snapshot, not a guarantee they remain open at display time; recheck deadline/status on every refresh.
+- Status: official list and detail pages confirmed; separate GitHub Actions retrieval was previously successful (see NEPCO probe record above). Preserve JONEPS cross-reference and do not duplicate matching notices.
+
+### Jordan Electric Power Company (JEPCO)
+- Official Arabic tender invitation page: https://www.jepco.com.jo/ar/Home/Tender-Invitation
+- Official company homepage links to “عرض المناقصات الحالية” and says it provides current tenders and electronic copies of terms/specifications: https://www.jepco.com.jo/ar
+- Search-indexed detail on the invitation page is historical (example JEP 70/2021, deadline 2022-01-19), so the page's existence is confirmed but current live content and pagination are not. Do not present the old example as an open opportunity.
+- Status: official tender channel identified; fresh tender records, automated retrieval, pagination, attachments and reuse permission remain untested.
+
+### Electricity Distribution Company (EDCO)
+- Official tender portal referenced in a published tender notice: https://edco.jo/BidsPages/BidsAndTender
+- A published notice also points applicants to the company's registration portal to obtain tender specifications and pay document fees. This indicates that some procurement steps may require registration/login; do not bypass access controls.
+- Important ownership correction: EDCO is not currently a government-owned SOE. The available corporate ownership history says KEC acquired 100% of EDCO in 2008. Keep EDCO in a broader utility procurement-source category, not in the government-owned companies category.
+- Status: portal URL identified from a tender notice; current public listing content and unauthenticated automated retrieval are not verified. A third-party tender mirror is not a substitute for the official EDCO source.
+
+### Water utility buyer identities and source coverage
+- The Ministry of Water and Irrigation's National Water Strategy identifies three regional service companies: Aqaba Water Company (south), Jordan Water Company / Miyahuna (central), and Yarmouk Water Company (north); WAJ retains ownership of national water/wastewater infrastructure. Keep MWI, WAJ, JVA and each operating company as distinct issuer/buyer IDs where the notice identifies them.
+- Official company domains identified in a sector directory:
+  - Miyahuna: https://www.miyahuna.com.jo/
+  - Aqaba Water: https://aw.jo/web/
+  - Yarmouk Water: http://www.yw.com.jo/EN/
+- A World Bank procurement notice identifies Miyahuna as the buyer for a water-network works procurement, and official MWI-hosted notices document WAJ RFIs/EOIs and direct users to the MWI tender page. These confirm procurement activity and issuer roles, but do not establish a stable public tender-list endpoint on each water company's own website.
+- Status: company identities and official domains identified; separate live tender feeds on Miyahuna, Aqaba Water and Yarmouk Water are not yet verified. Do not scrape login-only pages or treat donor portals as the original issuer. For donor-funded projects, retain both the borrower/buyer and donor publication channel, with original notice URL.
+
+### Classification / implementation decisions
+- Keep NEPCO and JEPCO separate: national transmission/wholesale buyer vs regional electricity distributor.
+- Keep EDCO out of the state-owned-enterprise subset; it can still be indexed as a utility publisher if its official public notices are accessible.
+- Do not assume all water utility procurements appear on the MWI listing. Add a company-specific feed only after a public official listing is verified.
+- Treat login/registration/document-purchase steps as application requirements, not as permission for TenderHub to access private portal data.
+- No new source in this section has been enabled in production. This update is research documentation only on feature/jordan-joneps-source; no merge, tender import or Pages deployment.
