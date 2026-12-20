@@ -8916,3 +8916,60 @@ Research date: 20 December 2026 (Jordan time). The notices below are separated b
 - Separate individual-consultant EOI from goods RFQ and works prequalification. Never show expert CV requirements as general supplier requirements.
 - Store deadlines exactly as stated, timezone, and normalized Amman time. For the furniture and IT RFQs the stated 21 Dec 11:00 deadline is imminent as of this 20 Dec snapshot; flag for immediate refresh/expiry transition.
 - No registration, EOI, bid, payment, correspondence, source activation, code integration, merge or deployment was performed.
+
+
+## 20 Dec 2026 continuation — Islamic Development Bank and Arab Fund for Economic and Social Development in Jordan
+
+Research date: 20 December 2026 (Jordan time). This pass found a historical IsDB-funded Jordan procurement and an Arab Fund financing pipeline, but no verified currently open IsDB or AFESD tender directly advertised by either financier for Jordan in the official sources checked. Procurement opportunities are generally issued by the Jordanian implementing agency under the financing agreement.
+
+### Islamic Development Bank (IsDB)
+
+1. **JOR1038 — Emergency Food Security Project Phase II: central laboratories detailed design consultancy**
+   - Official IsDB project procurement record: https://www.isdb.org/project-procurement/node/4239
+   - Country: Jordan; implementing entity: Ministry of Agriculture; project: Emergency Food Security Project Phase II.
+   - Notice: Expression of Interest, consultancy firms; tender reference z/30/2026.
+   - Published 20 Aug 2026; submission deadline 6 Sep 2026 15:00 Amman; status on IsDB page: Closed.
+   - Scope: architectural and engineering detailed design and preparation of tender documents, drawings and BOQ for a four-storey central laboratories building (about 4,400 m²) at Yajuz / Ein Al-Bayda, north Amman.
+   - Eligibility: Jordanian firms required first-category Grade A classification; firms from IsDB member countries required home-country classification and a joint arrangement with a qualified Jordanian consulting firm at the later RFP stage. Shortlisting required 70% pass score; final shortlist 5–6 firms.
+   - Evidence: official IsDB notice. Historical only; do not display as open.
+
+2. **Current IsDB Jordan opportunity scan**
+   - Official IsDB tender portal: https://www.isdb.org/project-procurement/tenders
+   - Portal describes procurement of goods, works and consultancy under IsDB-financed projects, and links General Procurement Notices, EOIs, RFPs and other notices.
+   - The page snapshot opened in this pass displayed older records and no current Jordan open notice. The official Jordan-specific IsDB record surfaced by exact country/project search was JOR1038 above, which is closed. Therefore record the outcome as no_open_jordan_notice_verified_in_checked_isdb_sources, not as proof that no Jordan procurement exists anywhere.
+   - IsDB rules state that goods and works financed by the Bank are sourced from eligible member countries; the portal says all member countries are eligible to participate. The procurement mode (ICB/MC, ICB, LIB, NCB, shopping, etc.) and the specific notice determine actual eligibility. Joint ventures are recognized and local suppliers may participate under the notice conditions.
+   - IsDB has a tender subscription feature on the official portal; do not subscribe or submit user details without explicit authorization.
+
+3. **TenderHub monitoring implication**
+   - Monitor IsDB official Project Procurement notices and the implementing ministry/agency portal together.
+   - Preserve project code, implementing agency, financing mode, procurement notice type, firm vs individual-consultant eligibility, Jordanian classification/JV requirements, and original deadline.
+   - A project announcement or financing approval is not itself a tender; an EOI is not a contract award.
+
+### Arab Fund for Economic and Social Development (AFESD)
+
+1. **Jordan National Water Carrier — electrical supply component financing**
+   - Official Ministry of Planning announcement: https://www.mop.gov.jo/EN/NewsDetails/Jordan_Signs_Financing_Agreement_with_the_Arab_Fund_to_Support_the_National_Water_Carrier_Project
+   - Announced 15 Feb 2026. AFESD financing agreement contribution: KWD 58 million (about USD 189 million) to support the electrical supply component of Jordan's National Water Carrier project.
+   - Signatories on Jordan's side included the Ministry of Finance and NEPCO. The announcement says financing supports secure electricity supply to National Water Carrier facilities and grid capacity.
+   - This is a financing agreement/project pipeline signal, not a tender announcement. No specific current AFESD procurement notice, bid reference, deadline, BOQ or bidder instructions were identified in the announcement.
+   - TenderHub should monitor NEPCO, Ministry of Water and Irrigation, Water Authority of Jordan, and National Water Carrier implementing channels for downstream procurement notices, while recording AFESD only as the financier.
+
+2. **AFESD Jordan Country Partnership Strategy 2025–2029**
+   - Official strategy PDF: https://www.arabfund.org/wp-content/uploads/2025/04/CPS-Jordan-2025-2029.pdf
+   - The strategy covers social infrastructure (education and health) and economic infrastructure (energy, transport/logistics and water), with digital transformation, resilience and regional integration as cross-cutting drivers.
+   - Treat this as a multi-year planning/watchlist document, not a procurement plan or current tender list.
+
+3. **AFESD grant mechanism — important classification**
+   - Official grants guidance: https://www.arabfund.org/overview/grants
+   - Grants to member-state governments are requested through the state's AFESD Governor; local NGO eligibility is restricted to qualified legally registered non-profit organizations with institutional capacity, audited financials and relevant development experience. The Fund requires detailed project justification, budget, financing plan, workplan and audited accounts.
+   - Grants become effective through a signed Letter of Understanding with the beneficiary. This is a financing/grant mechanism, not an open supplier tender for ordinary companies.
+   - AFESD-funded goods and services are procured according to the approved project/executing agency arrangements. TenderHub must discover the downstream tender from the actual beneficiary/implementing agency and retain the financing source as metadata; do not create a fake AFESD tender from a grant or loan announcement.
+
+### TenderHub classification and source-monitoring rules
+
+- Add IsDB as a financier/source family with its official project procurement portal and linked tender subscription; add AFESD as financier/project-pipeline source, not a general public tender publisher for Jordan.
+- Track the implementing agency (e.g. Ministry of Agriculture, NEPCO, WAJ, MWI) as the procuring entity whenever it issues the actual invitation.
+- Keep financing_announcement, country_strategy, procurement_plan, GPN, EOI, RFQ/RFP/ITB, and contract_award as distinct record types.
+- Do not label the IsDB JOR1038 consultancy open; the official IsDB page marks it Closed with a 6 Sep 2026 deadline.
+- No open AFESD tender was verified in the checked official pages. The National Water Carrier financing agreement is a pipeline signal only.
+- No supplier registration, portal subscription, grant request, email, EOI, bid, payment, source activation, code integration, merge or deployment was performed.
