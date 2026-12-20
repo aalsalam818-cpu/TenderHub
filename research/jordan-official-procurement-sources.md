@@ -9856,3 +9856,55 @@ Research date: 20 December 2026 (Jordan time). This pass found a historical IsDB
 - For WAJ 44/2026, record the future bid deadline alongside earlier document-purchase/site-visit cutoffs; future bid date does not mean new bidders can enter.
 - Secondary Yarmouk/Miyahuna listings are not primary-verified without official PDFs/addenda.
 - No registration, UNDP draft response, document purchase, bid, inquiry, email, payment, source activation, code integration, merge or deployment was performed.
+
+
+## 21 Dec 2026 continuation — Jordan water supply, wastewater networks, pumping stations and treatment procurement audit
+
+### 1. Officially published EBRD prequalification — Shallala WWTP
+- EBRD Project 56399 / ECEPP exercise 45743808 — Shallala Wastewater Treatment Plant Rehabilitation and Expansion Works including Operation and Maintenance.
+- Official ECEPP invitation: https://ecepp.ebrd.com/delta/viewNotice.html?accessCode=NDE97GG5HH
+- WAJ client; published 28 Sep 2026; closing 12 Jan 2027 at 10:00 UK time / 13:00 Amman. Design-and-build works contract including a new treatment train and O&M; two-stage open tender with prequalification. EBRD sovereign loan, EU grant and Jordan O&M financing. Participation open to firms from any country unless procurement documents specify otherwise.
+- This is a major, primary-verified works opportunity. Full qualification, JV, experience, financial-capacity and technical criteria are in the ECEPP dossier; they were not independently extracted in this pass. ECEPP registration is required to access full documentation; no account registration or expression of interest was made.
+- EBRD project overview confirms USD55m financing to WAJ and ultimate plant capacity around 30,500 m³/day: https://www.ebrd.com/home/work-with-us/projects/psd/56399.html
+
+### 2. KfW — Mafraq water and wastewater networks (secondary-only)
+- Secondary tender tracker reports Reference 76/2026, construction/rehabilitation of water-supply and wastewater infrastructure in Mafraq Governorate, financed by KfW, publication 7 Dec 2026 and deadline 18 Jan 2027.
+- TendersOnTime summary categorizes it as ICB, CPV 45232100 (ancillary works for water pipelines), but hides the buyer's exact name, purchaser reference, detailed scope, bid security and documents behind registration. It calls procurement type "services", which conflicts with the apparent construction description; do not rely on that classification.
+- Status: secondary discovery lead only; original KfW/WAJ signed invitation and tender dossier not retrieved. Do not label as confirmed open or infer the lots/municipalities.
+- Source: https://www.tendersontime.com/tenders-details/construction-rehabilitation-water-supply-and-wastewater-infrastructure-water-and-wastewater-926d178/
+
+### 3. AFD — Irbid water distribution and sewerage programme (secondary-only)
+- IFB 49/2026/SW-C1 — Improved Access to Water, Water Distribution Performance and Related Sewerage Disposal in Irbid Governorate for Host Communities and Syrian Refugees; WAJ buyer, AFD financing.
+- MENA Water Review snapshot reports deadline 29 Dec 2026. This conflicts with older records showing an earlier September/October date; the original signed extension/addendum and complete WAJ dossier were not retrieved in this pass.
+- Preserve 29 Dec as secondary-reported revised deadline only, not official confirmation. Earlier official invitation for a separate WAJ/KOICA Al-Naseem Tender 44/2026 is not this tender and must not be merged with it.
+- Sources: https://menawaterreview.com/data/tenders/jordan ; separate Al-Naseem invitation: https://legacy.alghad.com/static/newspaper/2026/2026-11/2026-11-23.pdf#page=11
+
+### 4. Yarmouk Water — utility's own tender channel (official channel, individual records secondary-indexed)
+- Yarmouk Water maintains its own tender register and states that company tenders/correspondence are published on its website and notice board: https://yw.com.jo/Tenders.aspx ; official announcement: https://www.yw.com.jo/News.aspx?ID_Contant=6303
+- MENA Water Review's 21 Dec 2026 snapshot attributes the following entries to Yarmouk Water notices:
+  - O-T-S-2026-179 — maintenance and treatment of Hakama Well 9; reported deadline 21 Dec 2026. Treat as deadline-day/imminent and verify exact hour directly in the official register; do not assert it is still open without that check.
+  - YWC-FARA-IV-2.3.1/2026 — supply of polyethylene pipes in various sizes; reported deadline 21 Dec 2026. Exact hour and technical sizes not exposed.
+  - C-T-W-2026-095 — connect water to New Deir Al-Sa'neh School and Jajjin Mixed Basic School, Irbid; reported deadline 23 Dec 2026.
+  - O-T-S-2026-192 — operation of wells; reported deadline 23 Dec 2026; detailed sites/scope not exposed.
+  - C-T-W-2026-083 — replacement of Wadi Al-Arab A10; reported deadline 28 Dec 2026; source describes this as a third re-tender.
+  - C-T-W-2026-092 — replacement of three pumps and rehabilitation of Hofa Pump Station; reported deadline 28 Dec 2026.
+- The Yarmouk official register page was inaccessible to automated retrieval during this pass; therefore, although the buyer's own channel is known, individual dates/details above remain secondary-indexed leads attributed to Yarmouk notices, pending primary confirmation. No fees, bonds, grades or technical specifications are inferred.
+- Secondary source: https://menawaterreview.com/data/tenders/jordan
+
+### 5. Miyahuna — household connections and wastewater pipeline notices (purchase window already closed)
+- C-T-26-0094-A/2026 — supply and extension of wastewater pipelines for land parcel 1381, Basin 4, Al-Mustanadat and Umm Za'roura. Secondary detail reports bid deadline 22 Dec 2026, document sales 6–17 Dec, clarification deadline 13 Dec, fee JOD75. Since document sales ended, classify as deadline upcoming but new document purchase window closed; not a fresh actionable lead for a supplier who did not buy documents.
+- C-T-26-0098-A/2026 — extension of water pipelines and new subscriber household connections across Amman. Secondary detail reports bid deadline 22 Dec 2026, document sales 6–17 Dec, clarification deadline 13 Dec, fee JOD200. Same status: purchase window and inquiry period passed; verify any official extension before considering it open to new participants.
+- Both are Miyahuna notices indexed by a secondary platform; full official BOQ/addenda and security details were not inspected. Official company website: https://www.miyahuna.com.jo/
+- Sources: https://munaqasat.ai/en/tender/MIYAH-2026-48675 ; https://munaqasat.ai/en/tender/MIYAH-2026-85489
+
+### 6. WAJ / KfW sludge mono-landfill clusters — cross-category reference
+- ICB 72/2026, BMZ202267235 / KfW514007; reported amendment 18 Dec extends deadline to 13 Jan 2027, with questions until 30 Dec. Five sludge-treatment/disposal clusters across Al-Ekaider, East Amman, Lajoun, Ma'an and Aqaba, three lots.
+- This is a sludge-treatment works package, not a water-network or WWTP process-equipment tender. The extension is secondary-reported; official signed addendum still required.
+- Source: https://www.gtai.de/en/trade/jordan/tenders/construction-environmental-and-climate-friendly-sludge-mono-landfill-clusters-sewage-disposal--2039746
+
+### 7. Water-sector discovery and status rules
+- Separate drinking-water distribution, wastewater collection networks, pumping stations, well drilling/operation, PE pipe supply, WWTP design-build-O&M, sludge treatment/mono-landfills, household connections, school connections and consultancy.
+- Keep Yarmouk Water's direct tender register distinct from JONEPS; preserve native reference formats and the utility's own published deadline.
+- Store deadline timezone exactly; where source only states a date, leave hour/timezone unknown. Preserve document-sale cutoff separately from bid deadline.
+- Primary verified in this pass: Shallala EBRD PQQ only. KfW Mafraq, AFD Irbid, Yarmouk individual records and Miyahuna details remain secondary-indexed or secondary-reported until official dossier/addenda are checked.
+- No registration, document purchase, bid, email, inquiry, payment, source activation, code integration, merge or deployment was performed.
