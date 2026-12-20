@@ -6499,3 +6499,29 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 - Official FARA-10 bid-opening-results PDF demonstrates that the official index label can be stale/misleading.
 - The 28 Dec 2026 dates repeated by the aggregator are explicitly flagged as unverified and must not be ingested as confirmed deadlines.
 - New JVA-113 and JVA-115 records are discovery leads only pending direct primary notice verification. No source activated, integrated, merged or deployed.
+
+
+## 2026-12-20 — Primary-document verification: MEMR solar tender and JVA individual-consultant references
+
+### MEMR Tender 1/م/أشغال/2026 — 500 solar systems for families of martyrs (closed)
+- Issuer: Jordan Ministry of Energy and Mineral Resources (MEMR).
+- Official re-tender notice dated 22 Oct 2026 for design, supply, installation, commissioning, operation and maintenance of grid-connected solar systems and associated inverters for 500 homes of families of martyrs across Jordan.
+- Document fee: JOD 250. Eligibility: Government Tenders Department electromechanical/renewable-energy classification category 1 or 2; or EMRC renewable-energy systems licence category A or B; or specified eligible consortium.
+- Document-sale window: 25–29 Oct 2026 at 14:00. Clarification cutoff 1 Nov 2026. Bid deadline 5 Nov 2026 at 12:00. Bank guarantee required, valid 120 days; no bank cheques accepted. This is CLOSED and must not be shown as a current opportunity.
+- Original official PDF: https://www.memr.gov.jo/EBV4.0/Root_Storage/AR/EB_Tenders/TN1-M-Works-2026-EA.pdf
+
+### JVA individual consultant notice references reconciled
+- JO-JVA-113-CS-INDV / World Bank OP00486260: Dam Safety Expert / Chair of Panel of Experts for Nukheila and Tlal Al-Dahab dams. Official-notice text reproduced by independent notice index states hard-copy and/or email EOI deadline 11 Jan 2027 at 12:00 Jordan time; minimum Master's in Civil/Hydraulic Engineering or related and 20 years relevant experience. Primary notice/TOR is said to be on MWI portal, but a standalone primary notice PDF was not downloaded in this pass. Secondary evidence: https://www.humanitariantenders.org/en/notice/individual-technical-support-for-jva-dam-safety-expert-326f3e8/
+- JO-JVA-114-CS-INDV / World Bank OP00486262: Hydrology and Hydraulic Expert for Panel of Experts, deadline 18 Jan 2027; minimum Master's in Hydrology/Hydraulic/Water Resources/Civil Engineering or related; 20 years relevant experience. Secondary notice record: https://www.tenderhive.com/tenders/WB-OP00486262
+- JO-JVA-115-CS-INDV / World Bank OP00486266: Geologist / Geotechnical Expert for Panel of Experts, deadline 25 Jan 2027 at 12:00 Jordan time; individual consultant selection. Secondary notice record: https://www.guncelihale.com/en/notice/op00486266-individual-technical-support-for-jva-geotechnical-expert
+- Classification: all three are individual consultant expressions of interest, not company tenders. Preserve exact references and do not collapse them into one combined opportunity.
+
+### MWI official tender index freshness warning
+- MWI page is labelled “Currently Offered Tenders”, but the accessible English-rendered page shows entries dated Jan/Feb 2026 and a last-modified stamp of 12 Feb 2026; Arabic search indexing separately surfaced Sep/Oct 2026 entries. This demonstrates inconsistent page rendering/index freshness. Do not use the page title or a cached search snippet alone to infer current status; inspect the individual official notice and its date/attachments.
+- English-rendered page: https://mwi.gov.jo/AR/Modules/tenders
+- Arabic index surfaced in search: https://www.mwi.gov.jo/Ar/Modules/tenders
+
+### Status
+- MEMR 500-solar-system tender is documented from original official PDF and marked closed.
+- JVA-113/114/115 are separately identified and their deadlines captured, but the original official notice/TOR packages still require direct download and inspection.
+- No source activated, integrated, merged or deployed.
