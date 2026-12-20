@@ -2513,3 +2513,52 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Distinguish tender invitation, investment opportunity, auction, request for quotation, result/award and archive record.
 - Stale “Open for Bidding” labels must not override explicit expired deadlines or later lifecycle evidence.
 - No crawler, polling schedule, production source activation, merge, or deployment was performed.
+
+
+## 2026-12-20 research update — Jordan central ministries and government procurement bodies
+
+### JONEPS — central ministry and public-entity invitation feed
+- Official tender invitations/search: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- Official homepage: https://www.joneps.gov.jo/
+- The public search interface exposes tender reference, title, purchasing entity, tender type, publication date and final bid deadline, plus filters for buyer, requesting entity, tender status, procurement method, fiscal year, funding source and stage.
+- The indexed public snapshot observed 776 results / 78 pages. This is a changing search snapshot, not a stable API or a guarantee of full historical coverage.
+- Example buyer entities appearing in the public feed include Ministry of Health, Government Procurement Department, Civil Aviation Regulatory Commission, public universities and municipalities. Treat buyer identity as the issuing/purchasing entity exactly as displayed.
+- Snapshot examples on 09 Dec 2026 included Ministry of Health works/supplies notices, a Government Procurement Department medical supplies notice, and a Jordan University Hospital medical equipment notice. Their deadlines vary; always recheck the current official record and amendments.
+- JONEPS is the first-choice central source for participating ministries and public entities. Do not create redundant ministry collectors where JONEPS is the canonical publication route unless a separate official channel is proven to publish additional notices.
+- Public search metadata does not prove that tender documents or bid attachments are anonymously accessible. Record document access as a separate capability.
+
+### Government Tenders Department (GTD) — official works and technical-services source
+- Official English tender-opening/results route: https://www.gtd.gov.jo/EN/modules/tendersopening
+- Official new tenders route: https://gtd.gov.jo/ar/tenders/new
+- Official bid-opening results: https://gtd.gov.jo/ar/tenders/results
+- Official preliminary referral notices: https://gtd.gov.jo/ar/tenders/assgined
+- Official service guide states users can download materials from these three tender sections on the GTD website. Keep invitation, opening results and preliminary referrals as separate lifecycle event types.
+- GTD tender-opening page includes historic and international prequalification/works records, including Wadi Arab II water supply system and Ramtha/Sahel Horan wastewater works. Beneficiary/requesting entity can differ from GTD as the central purchasing/issuing body; preserve both.
+- GTD is a distinct official source for government works and technical services; it is not interchangeable with municipal pages or JONEPS. Check cross-posted matching references and link them without duplicating the procurement record.
+
+### Government Procurement Department (GPD) — unified supplies and health procurement
+- Official site: https://www.gpd.gov.jo/Default/EN/
+- GPD explicitly states that its website's bid information is previous/archived, and directs users to JONEPS for current bid information.
+- GPD site provides medicines tender ads, supplies tender ads, bid-opening minutes, live broadcasts, referrals, archived tenders, annual purchase plans and complaint-review decisions.
+- GPD describes its remit as unified procurement of medicines and medical supplies for the public health sector, including Ministry of Health, Royal Medical Services and Jordan University Hospital.
+- Integration rule: use JONEPS for current invitations where listed; use GPD pages for supporting lifecycle evidence, archive, opening minutes/referrals and unified health procurement context. Do not treat the GPD archive as a current tender feed.
+
+### Ministry of Local Administration (MOLA) — ministry's own and municipal-support procurements
+- Official tenders page: https://mola.gov.jo/AR/Modules/Tenders
+- The page is a ministry/project tender list, not a complete feed for every municipality. Do not infer that a municipal tender is covered merely because MOLA is the supervising ministry.
+- Keep MOLA-issued procurement distinct from municipal buyer notices on JONEPS and direct municipal websites.
+
+### Ministry and public-entity buyer coverage — initial central-source map
+- Ministry of Health: use JONEPS as the primary current invitation source; GPD may provide unified medicines/supplies archive and lifecycle records. Example buyer displayed in JONEPS public list.
+- Ministry of Public Works and Housing / beneficiary agencies: use JONEPS and GTD according to the exact issuing body and procurement category; do not conflate ministry directorates with GTD central notices.
+- Ministry of Education, Ministry of Water and Irrigation, Ministry of Energy and Mineral Resources, Ministry of Agriculture, Ministry of Finance, Ministry of Interior and other participating public bodies: search JONEPS by exact buyer/requesting-entity name first. Separate official ministry tender pages should be added only after verifying that they publish unique procurement notices beyond JONEPS.
+- Public universities and teaching hospitals: query JONEPS by exact institution name, then separately verify their own official tender portal if one exists. Example University of Jordan Hospital record appeared in JONEPS public feed.
+- This is an initial source-routing map, not a claim that every ministry's procurement is fully captured or every notice is currently live.
+
+### Source governance and ingestion safeguards
+- Use the purchasing/issuing entity as the primary buyer field; store requesting/beneficiary entity separately.
+- Separate invitation, prequalification, clarification/addendum, deadline extension, bid opening, preliminary referral, final award, cancellation, annual plan, complaint decision and archive.
+- Never treat an “open” label as authoritative if the deadline has passed or a cancellation/extension/award event supersedes it.
+- Preserve official tender reference, exact title, original language, source URL, publication date, bid deadline, procurement category and attachment URLs.
+- Check for cross-posting between JONEPS and GTD/GPD/direct issuer pages; deduplicate by buyer + exact tender reference, retain every verified official source URL.
+- No ministry emails sent; no accounts created; no crawler or scheduled polling enabled; no production source activated; no merge or deployment performed.
