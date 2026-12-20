@@ -3727,3 +3727,35 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - The Jordan ingestion model must preserve: (1) issuer/procuring entity, (2) publication/e-procurement platform, (3) notice family (invitation, prequalification, EOI, annual plan), and (4) lifecycle event (extension, opening, referral, cancellation, award).
 - A platform row is not automatically a new tender when it is a referral/opening/cancellation event; match on buyer + exact original reference and link the event to the canonical procurement record.
 - No new source in this section has been technically integrated or activated in production.
+
+
+## Jordan Ministry of Energy and Mineral Resources and independent-regulator procurement verification — 20 December 2026
+
+### Ministry of Energy and Mineral Resources (MEMR)
+- First-party tender PDF verified: https://www.memr.gov.jo/EBV4.0/Root_Storage/AR/EB_Tenders/TN1-M-Works-2026-EA.pdf
+- The document is a re-tender notice dated 22 Oct 2026 for tender 1/م/أشغال/2026: design, supply, installation, operation and maintenance of grid-connected solar systems and auxiliaries for 500 homes of families of martyrs across the Kingdom. The notice specifies document purchase window 25–29 Oct 2026; that window has passed in the 20 Dec snapshot.
+- This confirms MEMR publishes first-party tender documents on its own domain. The exact current tender index and pagination were not established in this pass. Classify as official_document_only pending verification of a current listing page; do not infer that this specific tender remains open.
+- Preserve tender number exactly in Arabic and normalized form, issuing ministry, PDF URL, re-tender event, eligibility requirements, document sale dates and any subsequent JONEPS cross-reference if found.
+
+### Energy and Minerals Regulatory Commission (EMRC)
+- Official portal: https://www.emrc.gov.jo/Default
+- Government trade portal identifies EMRC as a regulatory authority and provides official contact and service information, but this is not procurement evidence: https://tradeportal.customs.gov.jo/Contacts/75?l=ar
+- No independent EMRC tender listing or procurement notice was verified in this pass. Keep as unverified_lead; check JONEPS buyer records and EMRC first-party site before treating it as a separate source.
+
+### Jordan public procurement system — current snapshot and record families
+- Official invitation list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- Snapshot crawled in this research pass showed records such as 2026004658-01 (CARC, deadline 13 Dec 2026) and 2026005164-00 (Balasliye Municipality, deadline 17 Dec 2026). Both deadlines had passed by 20 Dec 2026; do not show them as open.
+- A separate JONEPS EOI list is publicly accessible: https://www.joneps.gov.jo/ep/invt/selectListEOIAL.do. It includes EOI 2026004663-01 for an AI-powered quality-monitoring agent for government digital services, published 22 Nov 2026, with no deadline shown in the snapshot. Missing deadline must remain unknown.
+- JONEPS page snapshot counts fluctuate (774 vs 776 in different crawls); never hardcode a result count. Paginate and store retrieval timestamp, source status, notice family, buyer and exact identifier.
+- Procurement governance note: WTO's Jordan trade policy review explains the 2022 government procurement regulation, GTD responsibility for works/technical services, GPD responsibility for goods/consultancy, and JONEPS publication role. Use this as institutional context only, not as tender-source data: https://www.wto.org/english/tratop_e/tpr_e/s446_e.pdf
+
+### JEDCO SMEHub boundary
+- Petra's 15 Dec 2026 report describes SMEHub as an enterprise classification, support, financing and networking platform developed by JEDCO, in cooperation with GPD/GTD; it is not itself a tender-notice feed: https://petra.gov.jo/torrenttrader/index.php/en/news/jedco-launches-smehub-to-expand-business-access-to-government-contracts
+- Do not ingest SMEHub company registrations or support programs as tender opportunities. It may be a future supplier onboarding/discovery integration, separate from official procurement notices.
+
+### Status summary
+- MEMR: first-party tender PDF confirmed; live index unverified.
+- EMRC: regulator identity/contact confirmed; tender feed unverified.
+- JONEPS EOI: separate official notice family confirmed.
+- SMEHub: supplier support/classification platform, not a tender feed.
+- None of these items has been technically integrated or activated in production.
