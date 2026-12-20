@@ -501,3 +501,40 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - University portals may split central tenders, sub-tenders, RFQs, auctions/sales, leases, archives and awards. Preserve the portal's original category.
 - MCA-Jordan award records are completed contract outcomes, not current tender opportunities.
 - No scraper/importer was enabled and no tender records were added to the live application. This update is documentation-only on feature/jordan-joneps-source.
+
+
+## Additional Jordan authorities and PPP procurement channels (2026-12-20)
+
+### Public-Private Partnership Unit (PPPU), Ministry of Investment
+- Official tender section is linked from the unit's navigation as “Tenders”: https://www.pppu.gov.jo/En/ArchivedTendersDetails/Ministry_of_Investment_Announces_the_Tender_for_the_NonRevenue_Water_NRW_Reduction_Project_%E2%80%93_PerformanceBased_Contract_PBC
+- Official detail example: the Ministry of Investment / PPPU invited qualifications for the Non-Revenue Water Reduction Project in cooperation with the Water Authority of Jordan and Miyahuna Company. The page identifies the RFQ process, the intended contracting authority, the two-stage qualification/proposal process, document-request email and a historical deadline of 2026-04-23.
+- Another PPPU announcement for Al-Mujib pumped-hydroelectric storage describes RFQ/RFP stages, paid qualification documents and a submission deadline of 2027-01-18. This is a live-looking opportunity in the captured search result; refresh the official page and deadline before display.
+- Classification: RFQ/PPP concession/project procurement, not a conventional goods/works tender. Preserve the project company/contracting authority, qualification stage, paid-document requirements and deadlines. Do not duplicate the same project under Ministry of Investment, WAJ and Miyahuna without exact identifiers.
+- Status: official tender-detail pages and PPP procurement process confirmed; a stable complete listing endpoint, automated retrieval, pagination and reuse permission remain untested. Research-only.
+- Evidence URLs: https://www.pppu.gov.jo/En/NewsDetails/Request_for_Qualification_RFQ_Announcement and https://www.pppu.gov.jo/En/ArchivedTendersDetails/Ministry_of_Investment_Announces_the_Tender_for_the_NonRevenue_Water_NRW_Reduction_Project_%E2%80%93_PerformanceBased_Contract_PBC
+
+### JONEPS — additional structured procurement pathways
+- Main public invitation list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- Public prequalification invitations list: https://www.joneps.gov.jo/ep/invt/selectListPQAL.do?menuId=EP03000000
+- The JONEPS interface exposes separate navigation for annual procurement plans, prequalification invitations, tender invitations and expressions of interest. Do not restrict TenderHub's JONEPS coverage to ordinary tender invitations only.
+- A current indexed snapshot includes buyers such as the Civil Aviation Regulatory Commission, municipalities, University of Jordan and Government Procurement Department, with reference numbers, buyer, category, publication and closing dates. Another snapshot shows the Jordan Electric Power Company and Jordan Valley Authority as buyers.
+- Status: public list and prequalification page confirmed from official JONEPS pages; expression-of-interest route and annual plans require separate inspection of their list pages and data fields. Machine access from the GitHub runner remains constrained/unverified as recorded above.
+- Deduplication: JONEPS reference is canonical when explicitly present. Treat a publisher's separate notice as a linked representation only after exact reference matching.
+
+### Water Authority of Jordan (WAJ) and Jordan Valley Authority (JVA) — issuer identity
+- Ministry of Water and Irrigation's official tender listing includes notices attributed to the Ministry, WAJ and JVA, but those are distinct buying/implementing entities and should retain separate buyer IDs.
+- Official tender documents identify WAJ Tender Department and JVA as procurement actors; a notice can name WAJ as procuring entity while a utility/company (e.g. Yarmouk Water Company) is the end beneficiary.
+- Example official MWI-hosted PDF for a Yarmouk Water Company spare-parts procurement identifies WAJ as procuring entity, has a KfW-funded procurement reference, and states that documents were paid for in the historical 2026 process. Do not infer that the utility itself issued the tender.
+- Status: official document evidence confirms distinct issuer/beneficiary roles; a separate stable WAJ/JVA listing feed beyond the MWI page has not been verified. Research-only.
+
+### Government Procurement Department (GPD) — strict archive distinction
+- Official English page: https://www.gpd.gov.jo/Default/EN/
+- The page explicitly says its displayed bid information represents previous/archived bids and directs users to JONEPS for current bid information.
+- It also has medicine/supplies tender-administration pages, opening minutes, referrals and annual purchase plans. These may be useful for historical outcomes and procurement planning, but must not be treated as a current open-tender feed without a separately verified live invitation.
+- Status: archive/administrative pages confirmed; JONEPS remains the primary current invitation route. Do not ingest archived GPD records as open opportunities.
+
+### New source-handling rules
+- Add RFQs, expressions of interest, prequalification, PPP concessions and annual procurement plans as separate opportunity/notice types, not as ordinary tender invitations.
+- Track publisher, buying entity, implementing agency and end beneficiary as separate fields where the source distinguishes them.
+- Keep historic awards, opening minutes, cancellations, extensions and archived bids out of the open-opportunity feed unless linked as status updates to an exact matching tender.
+- No source in this section has been enabled in production. This is documentation-only on feature/jordan-joneps-source; no tender records imported, no merge, and no Pages deployment.
