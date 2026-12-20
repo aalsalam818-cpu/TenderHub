@@ -4589,3 +4589,42 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - No direct current public procurement feed was confirmed for APCO or Zarqa/ACWA in this pass. The official sector statistics establish operators but do not prove that those companies publish tenders publicly.
 - Continue next with official tender portals of solar/wind project companies and EPC buyers, and distinguish: government solar programmes; private IPP maintenance/supply; land/investment announcements; lender procurement; and completed EPC contracts. Never classify a signed project or generation statistic as a tender.
 - No parser, scheduler, automated refresh, integration tests, production activation, merge, or deployment was performed in this research update.
+
+
+## Jordan renewables — wind/solar operators, EPC firms and sector opportunity discovery (20 December 2026)
+
+### Jordan Wind Project Company (JWPC) — Tafila Wind Farm
+- First-party company site: https://jordanwind.com/who-we-are/ . JWPC describes itself as developer/owner of the 117 MW Tafila wind farm, operational since September 2015. Masdar's current project page states JWPC ownership as Masdar 50%, Tamasuk 30%, APICORP 20%; retain this dated ownership snapshot separately from older IFC project disclosures that show earlier shareholder structure. [Sources: JWPC official site; https://masdar.ae/en/renewables/our-projects/tafila-wind-farm ; IFC historical disclosure https://disclosures.ifc.org/project-detail/SII/31627/tafila-wind]
+- The official site exposes corporate/project/news/contact information but no public tender or supplier-procurement listing was found in this pass. Classification: first-party operator identity confirmed; public procurement feed not found. [Source: JWPC official site]
+
+### Mass Jordan Renewable Energy Company — Tafila 100 MW wind project
+- Mass Group Holding official project page: https://massgroupholding.com/English/Newsdetail-unit_2.aspx?cor=7&jimare=14&title=Wind+Power+Project+%2F+100+MW+%2F+Jordan . It states the 100 MW Tafila wind project reached commercial operation in second half of 2020, with PPA signed in 2016 and EPC turnkey contracts signed in 2018. This is completed project/contract history, not an open tender.
+- Official contact page lists Mass Jordan Renewable Energy Company and a project contact in Amman. No public current tender/procurement index was located. Keep as a private operator/buyer candidate, not a live feed. [Source: https://massgroupholding.com/English/Contactus.aspx]
+
+### Abour Energy Company PSC (Xenel) and Daehan/KOSPO wind projects
+- MEMR's 2025 renewable-project inventory lists Abour Energy Company PSC (Xenel), 51.75 MW, operational since July 2021, and Daehan/KOSPO, 51.75 MW, operational since July 2021. The inventory is an official operator/project crosswalk only; it does not expose tender announcements. [Source: https://www.memr.gov.jo/EBV4.0/Root_Storage/EN/Project/Renewable_projectsEN2025.pdf]
+- Xenel corporate page identifies its Qatrana generation investment but no Abour/Daehan procurement feed was confirmed in this pass. Do not assume the project sponsor's general corporate site is a tender portal.
+
+### Philadelphia Solar — manufacturer and EPC contractor, not a public tender authority
+- Official company contact page: https://philadelphia-solar.com/contact/ . It provides direct commercial/technical enquiry routes and describes solar manufacturing, utility-scale/commercial solar, storage and steel structures. It is a supplier/EPC commercial contact page, not a public procurement notice feed.
+- Official project news reports Philadelphia Solar as EPC contractor for a 3.513 MWp UNRWA project in Amman financed by KfW. The project record demonstrates the correct entity roles: UNRWA = owner/buyer; KfW = financier; Philadelphia Solar = EPC contractor; consultant separate. Do not attribute the UNRWA procurement to Philadelphia Solar as issuer. [Source: https://philadelphia-solar.com/news/news-unrwa-3-513-mwp-solar-project-jordan/]
+
+### Green Sources Investment (GSI) — EPC/project portfolio
+- Official portfolio: https://www.gsi.jo/our-projects/ . It lists operating Jordan PV projects including Al Haq 60 MWp (Ma'an), Noor Aqaba 5.4 MWp, Shams Al Safi 3.5 MWp, KASOTIC 3.3 MWp and numerous smaller commercial/industrial installations. This is an EPC/project portfolio, not a tender feed. Use for project/contractor entity resolution only; no public tender listing was verified.
+
+### Kingdom for Energy Investments (KEC) — investor/project-company crosswalk
+- Official generation portfolio: https://www.kec.jo/investment-portfolio/power-generation . It describes investments in four PV projects totalling 50 MW, Hosha for Energy Generation, Al Zanbaq (10 MW), Al Ward Al Joury (10 MW), Zahrat Al Salam (20-year direct-proposal contract with MEMR), and Zarqa conventional generation. This is an investor portfolio, not an active procurement feed. Keep investor, project company, operator and contracting authority as distinct entities.
+
+### EDAMA — sector RFP/RFQ discovery page (not an official government portal)
+- EDAMA Association tender/opportunity page: https://edama.jo/tenders/ . The page explicitly describes a list of RFP/RFQ opportunities provided by EDAMA or related to Jordan's energy/environment sector. Snapshot includes “IS Implementation Expert” dated 15 December 2026, “Stakeholders Zoning Expert” 27 October 2026, “Employment Impact Assessment and Labour Market Research for Renewable Energy in Jordan” 15 September 2026, and waste/electrical equipment calls earlier in 2026.
+- Classification: industry-association opportunity discovery source, not a government tender platform and not necessarily a renewable-energy buyer. Individual RFP detail, issuer, submission deadline and attachments must be checked before ingestion. Keep EDAMA-hosted opportunities separate from official government notices and private buyer procurements. [Source: EDAMA tenders page]
+
+### EMRC — regulatory context, not a tender feed
+- EMRC's official renewable-energy overview explains the licensing/regulatory framework and that MEMR may issue competitive bids for approved sites. This supports source discovery and issuer classification; it does not itself establish a live tender listing. [Source: https://www.emrc.gov.jo/EN/Pages/Renewable_Energy]
+
+### Renewables-source coverage assessment
+- First-party operator/company/project pages identified: JWPC, Mass Jordan Renewable Energy, Philadelphia Solar, Green Sources Investment, and KEC; official MEMR inventory confirms Abour/Xenel and Daehan/KOSPO projects.
+- Public procurement feed status: none of the above private operator/EPC pages was confirmed as a current public tender index in this pass. EDAMA provides sector RFP/RFQ discovery but is an association listing and needs per-notice verification.
+- Important entity-role rule: project owner/buyer, developer, investor, operator, EPC contractor, financier, consultant, and regulator must be separate roles. Example: UNRWA / KfW / Philadelphia Solar are owner / financier / EPC respectively.
+- Next: inspect official MEMR and PPPU active renewable/energy-storage procurement routes and document detail pages; then cross-check UNGM/World Bank/EBRD/AIIB project procurement notices for Jordan solar/wind projects without mixing lender opportunities with government or private-company tenders.
+- No parser, automated polling, integration tests, production activation, merge, or deployment was performed in this update.
