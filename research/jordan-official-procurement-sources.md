@@ -7731,3 +7731,33 @@ The official available-tenders page displayed three records:
 - Add JRMS as a separate official source candidate with coverage_not_exhaustive until its public tender directory and approved-supplier route are fully mapped.
 - For JAFDOP tender 1267, preserve the portal ID, underlying invitation number, original date strings, and conflicting date fields; do not silently overwrite the inconsistent 15 Jan / 15 Dec dates.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — Royal Medical Services detail pages and Logistics Supply Directorate coverage
+
+### JRMS official tender detail pages — metadata confirmed
+- Official list: https://jrms.jaf.mil.jo/Tendersar.aspx
+- `P11-2027-4` BONE ALLOGRAFT: official detail page https://jrms.jaf.mil.jo/TendersView.aspx?Id=62568; start 16 Dec 2026; close/extension 17 Jan 2027; document price JOD75; authorized person code 64336; detail page exposes two attachment categories: “الوصف و القوانين الخاصة” and “الشروط العامة”. Official listing/detail agree on 17 Jan; a secondary aggregator's 16 Jan cutoff is contradicted by the official record and must not be used.
+- `P11-2027-6` Intraoperative Integrity Neurophysiological monitor: official detail https://jrms.jaf.mil.jo/TendersView.aspx?Id=62562; start 13 Dec 2026; close/extension 10 Jan 2027; fee JOD75; authorized person code 64224; two attachment categories shown. Official record is 10 Jan; secondary 9 Jan is not controlling.
+- `P36-2026-1` BLOOD BAGS: official detail https://jrms.jaf.mil.jo/TendersView.aspx?Id=62566; start 15 Dec 2026; close/extension 14 Jan 2027; fee JOD250; authorized person code 64336; two attachment categories shown.
+- `P37-2027-B` Hematology & Special Coagulation: official detail https://jrms.jaf.mil.jo/TendersView.aspx?Id=62555; start 1 Dec 2026; close/extension 30 Dec 2026; fee JOD75; authorized person code 63407; two attachment categories shown.
+- `P49-2026-A` EXAMINATION GLOVES: official detail https://jrms.jaf.mil.jo/TendersView.aspx?Id=62556; start 6 Dec 2026; close/extension 31 Dec 2026; fee JOD500; authorized person code 64224; two attachment categories shown.
+- Important evidence boundary: these official detail pages confirm metadata and the presence/names of document categories, but the actual downloadable technical specification and general-conditions files were not retrieved/inspected in this pass. Keep them as official-detail-inspected, attachments-pending rather than full-document-inspected.
+- JRMS also lists oxygen outlets installation at Prince Zaid Hospital with 7 Jan 2027 close, and replacement suction system at Al-Hussein Hospital with 17 Jan 2027 close; detail attachments not inspected in this pass.
+
+### Logistics Supply Directorate — official channel confirmed, current notice found but closed
+- Official announcement dated 3 Sep 2026: https://www.jaf.mil.jo/ContentstemplateC/NewsView.aspx?NewsId=62414
+- Tender `م ت 4/أحبار/7/2026`: assorted ink materials, quantities described as “various”; document fee JOD50; document sale cutoff 23 Sep 2026; bid closing 24 Sep 2026; bid security 3% of tender value.
+- Suppliers were instructed to visit Logistics Sustainment Division during working hours with a valid profession licence and commercial registration to buy the invitation; sealed bids were delivered physically. This is an official notice but not a live opportunity as of 20 Dec 2026.
+- The notice confirms Logistics Supply Directorate is a separate direct-announcement route that should be monitored alongside JAFDOP/JAF-MEPS; do not assume all its notices are on JONEPS or JAFDOP.
+
+### Additional central purchasing committee example — land transport service (closed)
+- Official PDF: https://jafdop.jaf.mil.jo/home/DownloadPdf/1262#page=2
+- Tender reference `م ش ع/٧/٤٠/٢٠٢٦`: land transport service for Armed Forces missions/equipment; document fee JOD125; sale cutoff 7 Dec 2026 23:59; submission cutoff 8 Dec 2026 13:00; required bid security JOD5,000; offer validity 120 days; national e-invoicing registration required to purchase the invitation.
+- The notice concerns a general logistics service. Do not expose or infer sensitive operational route, cargo, or mission details beyond the public generic title.
+
+### Coverage and ingestion decisions
+- Model JRMS detail metadata separately from attachment retrieval status. A detail page showing attachment labels is not proof that attachment bytes/specifications were inspected.
+- Preserve official close/extension dates as controlling over conflicting secondary aggregators, while keeping secondary variance in audit metadata.
+- Add Logistics Supply Directorate as a distinct official announcement source candidate with manual/physical purchase workflow; monitor official JAF news announcements. Current sample is expired and does not establish a live feed/API.
+- No source activated, integrated, merged or deployed. Research documentation only.
