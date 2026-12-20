@@ -7324,3 +7324,39 @@ A third-party water-sector tracker refreshed 19 December 2026 lists the followin
 - Source example: https://freetender.net/tender/tender-jo-2026004955-00
 
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — Document-level review: Irbid addendum identity conflict; Jerash and Ma'an works
+
+### Irbid maintenance station buildings — JONEPS 2026005148-00
+- Official JONEPS public list independently confirms the second/reissued notice identity, buyer Directorate of Irbid Public Works, works category, publication 8 December 2026 and listed deadline 22 December 2026.
+- Official list snapshot: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?currentPageNo=1&recordCountPerPage=50
+- Secondary notice gives submission time 13:00 Amman, document fee JOD50, bid security JOD1,300, validity 120 days, and contractor classification Buildings Construction or Buildings Maintenance Grade 4 or 5, with JCCA registration and Social Security clearance. These commercial/eligibility terms are not independently confirmed from the current notice's JONEPS original invitation.
+- Secondary detail page: https://munaqasatai.com/ar/tender/2026005148-00
+- Crucial attachment identity mismatch: the secondary page associates a PDF labelled “Addendum No. 1” with this current record, but the scanned addendum's own page 2 explicitly identifies JONEPS invitation number 2026004630 (not 2026005148-00). The earlier 2026004630-01 listing is a prior/first issue of the same titled works. The scanned addendum contains technical clarifications about fence-post embedment, mesh height/thickness, gate details and cable dimensions; it is signed/stamped by Irbid Public Works.
+- PDF inspected (3 pages): https://pdfs.munaqasatai.com/boq/2026005148-00/4.pdf
+- Official JONEPS links displayed for the current invitation, BOQ and re-tender invitation could not be opened by the web retrieval tool; the addendum PDF inspected is hosted by a secondary platform. Therefore do NOT attach this addendum as a verified amendment to current JONEPS reference 2026005148-00 until the reference discrepancy is resolved against the supplier portal or buyer.
+- The current tender page separately lists the BOQ and second-invitation PDF links, but those documents were not independently inspected in this pass.
+
+### Jerash Municipality — “Hot spots” 24/2026, JONEPS 2026005149-00
+- Official JONEPS public list confirms buyer Greater Jerash Municipality, works, publication 9 December 2026 and listed deadline 23 December 2026.
+- Secondary page gives exact submission 23 December 12:30 Amman, opening 12:31; clarification cutoff 14 December 14:00; bid validity 90 days; copy fee JOD125; bid security 3% of offer valid 120 days. Treat detailed terms as secondary until matched against the official dossier.
+- Scope in secondary Arabic: rainwater drainage lines, culverts/grates and retaining wall. Another secondary record describes works in Wadi al-Souf and nearby municipal areas, including road/culvert/retaining-wall construction and rainwater/sewer network rehabilitation. This expanded scope requires BOQ/drawing verification.
+- Secondary page lists official-hosted attachment links for 1994 rural/secondary road specifications, BOQ/additional special conditions, retaining-wall drawings A/B and Wadi al-Souf culvert drawing. JONEPS attachment links were surfaced but inaccessible to this retrieval tool; no PDF contents inspected.
+- Official JONEPS list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?currentPageNo=1&recordCountPerPage=50
+- Secondary detail: https://munaqasatai.com/ar/tender/2026005149-00
+- Secondary date/time cross-check: https://freetender.net/tender/24-2026-jo-2026005149-00
+
+### Ma'an Greater Municipality — street opening and paving, JONEPS 2026005106-00
+- Official JONEPS list confirms buyer Greater Ma'an Municipality, works category, publication 9 December 2026 and listed deadline 23 December 2026.
+- Secondary record describes earthworks/opening, grading, base layers, hot asphalt and pipe culverts under plan 9/2026; reported submission 23 December 13:00 Amman, clarification cutoff 17 December 15:00.
+- Secondary record reports document fee JOD200, purchase cutoff 14 December, road-contractor classification Grade 3 or 4, bid security 3% valid 120 days, performance security 10% and maintenance security 5%. These terms have not been checked against the original JONEPS invitation.
+- Secondary pages: https://munaqasatai.com/ar/tender/2026005106-00 ; https://freetender.net/tender/opening-and-paving-streets-jo-2026005106-00
+- No original invitation/BOQ or official corrigendum inspected in this pass.
+
+### Evidence and data handling decisions
+- JONEPS public list is primary evidence for basic record identity and listed deadline; it does not establish the full technical or commercial terms.
+- Secondary-hosted copies of signed documents may be useful leads, but retain hosting provenance and compare the internal JONEPS invitation number, tender title, re-tender sequence and signature/date before linking them to a specific notice.
+- For Irbid, record the addendum as “document found — reference mismatch (2026004630 vs 2026005148-00)”, not as a confirmed amendment to the second issue.
+- For Jerash and Ma'an, record “official list verified; technical/commercial dossier not yet inspected”.
+- No source activated, integrated, merged or deployed. Research documentation only.
