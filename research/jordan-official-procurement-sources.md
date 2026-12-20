@@ -2318,3 +2318,31 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Keep university and hospital standalone tender PDFs as supplementary official evidence; do not duplicate a JONEPS record when references or documents show they describe the same procurement.
 - RMS and individual university portals remain “candidate / needs endpoint verification” until a current list, pagination, document access and reuse conditions are checked.
 - No automated feed, production ingestion, status update, or deployment was implemented.
+
+
+## 2026-12-20 research update — Greater Amman Municipality procurement portal
+
+### Verified official source
+- Greater Amman Municipality (GAM) operates a dedicated official procurement/tender portal:
+  https://gamtenders.gov.jo/
+- The portal separates local tenders, international tenders, bid-opening results, and archives. Its public listing exposes tender number and title; result/detail pages can expose bid bond, document fee, bid-opening decision, and detail links.
+- Official portal notice: documents displayed online are for viewing only. A bidder must obtain the official tender copy from GAM's Tenders and Procurement Department to participate, even when the online document is free. Do not represent portal PDFs as the complete official bidding package.
+- The portal instructs interested companies to register on the site to receive updates. Treat registration-dependent notifications as unavailable to anonymous ingestion unless an authorized access method is documented.
+- Portal archive is a distinct lifecycle section; archive entries must not be imported as open opportunities without current official evidence.
+- GAM's own announcement guidance instructs bidders to monitor the portal for addenda and updates. TenderHub should therefore preserve amendment history and re-check the source before showing a deadline as current.
+- Official tender contact appearing in portal documents: gam.tenders@ammancity.gov.jo. Contact details are for user-facing source reference only; no contact was made by TenderHub.
+
+### Implementation notes (research only)
+- Register GAM as a distinct issuer/source, separate from JONEPS and GPD.
+- Keep the GAM tender number exactly as published; do not merge records solely because title text resembles a JONEPS notice. Link records only after matching issuer/buyer, exact reference, dates and original documents.
+- Model separate sections/statuses for local notices, international notices, bid-opening results and archive.
+- Preserve original page URL and each document URL; mark displayed documents as “viewing copy / official participation copy obtained separately”.
+- Verify page pagination, detail-page fields, attachment behavior, update cadence, and explicit reuse permission before any automated collection or republication. Public visibility alone is not permission.
+- Do not infer that the latest indexed listing is still open. Confirm deadlines and later addenda/cancellations from the live official notice.
+- No crawler, polling job, production source activation, deployment, or merge was performed.
+
+### Official source URLs
+- Portal home: https://gamtenders.gov.jo/
+- Local bid-opening/results page: https://gamtenders.gov.jo/adopenloctenders.aspx
+- Archive: https://gamtenders.gov.jo/adlocalenarchive.aspx
+- Official GAM public announcements: https://media.ammancity.gov.jo/AR/ListDetails/الاعلانات/1095/10150
