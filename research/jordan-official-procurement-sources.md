@@ -4060,3 +4060,49 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 
 ### Technical status
 - These are research-verified first-party pages and current snapshot evidence, not proof of a working automated connector. No pagination crawler, scheduled refresh, attachment archive, or amendment/cancellation watcher was executed in this pass. No production source was activated; no merge or deployment was performed.
+
+
+## Research update — additional public universities and Royal Medical Services (20 December 2026)
+
+### Royal Medical Services (JRMS) — direct first-party tender feed verified
+- Official tender list: https://jrms.jaf.mil.jo/Tendersar.aspx
+- The first-party page exposes tender reference, title, closing date and a detail link; detail pages expose start date, closing date, extension date, document price and tender files/conditions.
+- Snapshot observed 20 December 2026 included future closing dates in January 2027, including P11-2027-4 (BONE ALLOGRAFT), hospital suction-system replacement at Al-Hussein Hospital, P36-2026-1 (BLOOD BAGS), P61-2027 (surgical soap), P11-2027-6 (intraoperative neurophysiological monitor), and P49-2026-A (EXAMINATION GLOVES).
+- Detail page for P700-2026-2 shows original closing date 25 Nov 2026 and extension date 25 Nov 2026; do not assume extension beyond that date. Example P500-2026-87 also shows closing 18 Nov and extension 26 Nov 2026. Reconcile detail records and latest notice before lifecycle status.
+- Important parser rule: list mixes procurement with disposal/sale notices (e.g. "بيع غير الصالح") and transport rentals; classify separately rather than treating every row as ordinary goods procurement.
+- This is a direct JRMS source; keep separate from GPD central procurement and JONEPS listings. Do not infer that all JRMS procurement is present in JONEPS.
+- Evidence: official listing and tender detail: https://jrms.jaf.mil.jo/Tendersar.aspx ; https://jrms.jaf.mil.jo/TendersView.aspx?Id=62526 ; https://jrms.jaf.mil.jo/TendersView.aspx?Id=62539
+
+### Jordan University of Science and Technology (JUST) — direct source verified, freshness caveat
+- Official Central Tenders Department list: https://www.just.edu.jo/Units_and_offices/Units/IndependentUnits/CentralTendersDepartment/Pages/Tenders.aspx
+- Page separates "New Tenders" and "Awarding Tenders", useful for lifecycle tracking. Search snapshot exposes multiple subject titles, including laboratory PVC flooring, event/logistics services, university innovation platform, computer lab rehabilitation, dental chairs, medical/pharmaceutical lab equipment, software licences and cleaning supplies.
+- An individual official notice for tender 26/2026 identifies it as a re-tender and links the tender PDF; the notice gives a 2026 submission date. Search index crawl is several months old, so this proves the direct publication route and page structure, not a complete live inventory as of 20 Dec 2026.
+- Do not mark an entry open solely because it appears in a stale search index; revisit the live page and detail notice.
+- Evidence: https://www.just.edu.jo/Units_and_offices/Units/IndependentUnits/CentralTendersDepartment/Pages/Tenders.aspx ; https://www.just.edu.jo/News/Lists/New%20Tenders/display.aspx?ContentTypeId=0x010400CAA0184EDC00D749A0C4197BDCA6A47A00DE6F66DDAFDF50408B4BE2C367C4D1D5&ID=1537&List=cdfc7bf7-a587-4994-9758-1dd157eaab70
+
+### Al al-Bayt University — direct source verified
+- Official Central Tenders Department: https://aabu.edu.jo/AR/Departments/tenders/pages/default.aspx
+- The official page exposes announcement entries and a separate archive of awarded tenders. An official detail page for tender 53/2026 (maintenance materials: plumbing, electrical and paint supplies) records a submission deadline of 6 Dec 2026 and explicitly marks the announcement expired on 7 Dec 2026. This is a useful test case for lifecycle/status parsing.
+- The notice describes electronic purchase of tender documents through eFAWATEERcom and email delivery; preserve document access instructions but do not automate payment or claim downloadable attachments are accessible until tested.
+- Another official tender detail (50/2026, electric/hybrid vehicles) is also expired. Treat it as a procurement notice history, not current open opportunity.
+- Evidence: https://aabu.edu.jo/AR/Departments/tenders/pages/default.aspx ; https://www.aabu.edu.jo/AR/Departments/tenders/Pages/AnnouncementsDetails.aspx?ItemId=417 ; https://www.aabu.edu.jo/ar/departments/tenders/pages/announcementsdetails.aspx?itemid=412
+
+### Yarmouk University — direct portal verified; current snapshot says no tenders
+- Official procurement portal: https://tendering.yu.edu.jo/tendering/
+- The portal separates tenders, procurement decisions and requests/solicitations. Snapshot observed 20 Dec 2026 states "لا يوجد عطاءات حاليا" (no tenders currently).
+- Portal warns that published specifications are for information only and may be amended; the purchased copy from the university procurement department is authoritative. Capture this warning and do not treat the public copy as binding tender documentation.
+- This is a functioning first-party publication route, but the observed snapshot has no current tender rows. Recheck periodically rather than dropping the source.
+- Evidence: https://tendering.yu.edu.jo/tendering/
+
+### University of Jordan / Jordan University Hospital — JONEPS cross-listing and separate hospital channel
+- JONEPS official invitation list snapshot contains tender 2026005120-00 for medical equipment for the Anesthesia and Resuscitation Department at Jordan University Hospital, issued 9 Dec 2026 with submission deadline 4 Jan 2027; buyer shown as University of Jordan. This confirms a current JONEPS publication for the university/hospital procurement relationship.
+- Jordan University Hospital also publishes local purchase requests through its own hospital website; an official 2026 request document directs users to the hospital website for local purchase announcements. The surfaced PDF itself is an expired February 2026 RFQ, so it establishes the separate channel, not a current open opportunity.
+- Keep the buyer and beneficiary distinction: JONEPS buyer may be University of Jordan while the requesting department/beneficiary is the hospital. Preserve both fields and deduplicate only when the exact buyer/reference/subject match.
+- Official sources: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y ; https://hospital.ju.edu.jo/tender_sub/226000040.pdf
+
+### Coverage implications and implementation notes
+- Newly confirmed first-party university channels: JUST, Al al-Bayt, Yarmouk. These supplement previously inventoried BAU, Mutah, AHU and Hashemite University sources.
+- Newly confirmed direct public hospital procurement channel: JRMS tender listing/detail pages. Jordan University Hospital has a separate local-purchase announcement route in addition to JONEPS.
+- JONEPS remains an essential central discovery source; do not infer that it replaces direct university/hospital feeds. Conversely, do not count duplicate cross-posts as separate tenders.
+- Next unresolved coverage work: verify a complete live direct tender list for University of Jordan; inspect the remaining public universities and military/teaching hospitals; identify whether each municipality has a first-party portal or relies on JONEPS; then produce a Jordan coverage/gap matrix.
+- No source in this research note has been activated in production. No scraper integration, scheduled update test, deployment, or national coverage-complete claim is made.
