@@ -5646,3 +5646,39 @@ Selected notices whose displayed deadlines are still upcoming on the 20 Dec snap
 - A page titled “current tenders” may contain expired records. Status must be derived from tender detail, amendments, closing time, cancellation, award, and archive evidence—not the page title.
 - Third-party listings are discovery leads only; their deadlines, document fees, bidder eligibility, and technical scope require confirmation against the original issuer notice/BOQ.
 - No distribution-company source has been integrated into TenderHub or marked production active. This update is research only; no deployment or source activation occurred.
+
+
+## Jordan EDCO official tender portal confirmation and water utility procurement-source map (20 December 2026)
+
+### EDCO: official tender portal and supplier registration identified
+- An EDCO tender advertisement reproduced in Al-Ghad on 2 June 2026 explicitly directs bidders to the company's own tender page: https://edco.jo/BidsPages/BidsAndTender and registration portal: https://edco.jo/Identity/Account/Register?returnUrl=%2F.
+- The same company advertisement states that tender documents/specifications are obtained after registering on EDCO's website, payment is electronic, and bids are submitted in sealed envelopes to the company's head office by 3:00 p.m. on the stated deadline. This establishes the official portal URL and procurement workflow, although the EDCO page itself was inaccessible to the web reader in this research pass.
+- The June advertisement listed tenders 2026/42 (single-phase plastic meter boards), 2026/48 (network detection and response system), and 2026/50 (4x4 pickup trucks), all with June/July 2026 dates. These are historical examples only, not live opportunities. Source: https://legacy.alghad.com/static/newspaper/2026/2026-06/2026-06-02.pdf#page=12
+- DGMarket's 8 December 2026 index lists EDCO 124/2026 for supply and installation of automation at main distribution stations, deadline 30 December 2026, document fee JOD 100. This remains a third-party lead until the EDCO portal page/document is retrieved and matched. Source: https://www.dgmarket.co.za/Notice/118938503
+- DGMarket also lists EDCO 123/2026 (annular cutters), deadline 13 January 2027, fee JOD 250, and EDCO 94/2026 (voltage regulators), deadline 16 December 2026. Treat the details as secondary; 94/2026 is past its listed date and must not be presented as open. Sources: https://www2.dgmarket.com/Notice/118938504 and https://www2.dgmarket.com/Notice/118643687
+- Status: EDCO's official tender page and registration endpoint are identified by an issuer-published/reproduced advertisement; direct retrieval and current notice validation remain pending. Do not mark the source technically integrated or production active.
+
+### Water sector institutional separation
+- Jordan's National Water Strategy 2023–2040 identifies MWI as the policy/sector oversight body, WAJ as the authority responsible for water and wastewater infrastructure and utility services, and three regional service companies: Aqaba Water (south), Miyahuna (central), and Yarmouk Water (north). The strategy notes WAJ ownership of infrastructure and delegated service functions to the companies. Source: https://www.mwi.gov.jo/EBV4.0/Root_Storage/AR/EB_List_Page/national_water_strategy_2023-2040.pdf#page=97
+- Model MWI, WAJ, JVA, Miyahuna, Yarmouk Water, Aqaba Water, and As-Samra wastewater treatment plant/BOT separately. A financier, project operator, and procuring authority are not interchangeable. Do not merge the three regional utility buyers.
+
+### Miyahuna: company tender notices evidenced; primary portal still needs direct inspection
+- An August 2026 tender advertisement reproduced by Al-Rai identifies Miyahuna as issuer and lists a range of tender IDs (C-P-26-047-A, O-P-26-091-A through O-P-26-094-A, C-P-26-049-A, C-P-26-050-A, O-P-26-050-D), plus an extension and re-tender. It instructs bidders to use the company's electronic tender/procurement registration system and references the official website https://www.miyahuna.com.jo.
+- This confirms a recurring issuer notice channel and e-registration workflow, but the newspaper reproduction is not a live official feed. The official domain could not be directly opened by the web reader in this pass. Source: https://alrai.com/alraijordan/uploads/images/2026/08/12/762017.pdf#page=1
+- MunaqasatAI currently indexes Miyahuna notices including a claimed 21 December 2026 deadline for field survey and water leak detection services (Tender C-T-26-0093-FARA/2026), and later December items. These are discovery leads only; retrieve the original Miyahuna notice/extension before assigning live status. Source: https://munaqasatai.com/entity/miyahuna-water-amman
+- Do not assume every MunaqasatAI item is accurate or that a listed deadline is the final deadline. Preserve source date, version, and conflict flag.
+
+### Yarmouk Water and Aqaba Water: official sources and unresolved current feed coverage
+- Yarmouk Water's official tender table previously surfaced a first-party entry for O-T-S-2026-179 (Hakama Well 9) and an addendum link, with the currently displayed closing date 21 December 2026. The original PDF contained an earlier date; the addendum file itself remained uninspected in the earlier research. Treat this as a pending primary-document retrieval, not a fully reconciled live tender.
+- Official Yarmouk site: https://www.yw.com.jo/ (English site historically referenced at http://www.yw.com.jo/EN/); direct access failed in this pass.
+- Aqaba Water official site: https://aw.jo/web/; direct access failed in this pass. A 2023 sector report lists procurement@aw.com.jo as a contact, but this is dated contact information and not a tender feed. Source: https://export.flandersinvestmentandtrade.com/sites/fit_domains/files/media/report/2023-Wastewater%2520and%2520Water%2520management%2520in%2520Jordan_2.pdf#page=11
+- MunaqasatAI currently indexes multiple Aqaba Water notices with late-December 2026 dates, including management/operation contracts for Ma'an and Tafilah and network/infrastructure tenders. These remain discovery leads pending direct Aqaba Water notices and original attachments. Source: https://munaqasatai.com/tenders/water-wastewater-dams-jordan
+- The official Aqaba Water site and Yarmouk site could not be opened by the web reader in this pass. Do not claim either portal is absent; direct inspection is still required.
+
+### Source classification and next checks
+- EDCO: official tender portal URL identified via company notice; direct page retrieval and live row verification pending.
+- Miyahuna: issuer tender notices and electronic registration workflow evidenced by company advertisement reproduced in newspaper; official portal direct retrieval pending.
+- Yarmouk Water: first-party table previously verified; one amendment attachment remains uninspected.
+- Aqaba Water: official domain identified; live first-party tender list not directly retrieved in this pass.
+- For all utilities, store tender number, issuer, publication date, closing date/time, document-sale cutoff, amendment version, attachment URLs, submission channel, and lifecycle state separately. Third-party index deadlines must never overwrite primary issuer dates automatically.
+- No source in this update is integrated into TenderHub or marked production active. Research-only change; no deployment or public release.
