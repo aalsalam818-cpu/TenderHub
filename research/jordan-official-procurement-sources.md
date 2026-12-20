@@ -8067,3 +8067,30 @@ The official available-tenders page displayed three records:
 - Do not infer deadline from list presence. For Mutah the official visible list had no dates; for JUST three 23 Dec leads are secondary; for Yarmouk the official portal explicitly says no current tenders.
 - No attachments were downloaded in this pass for the listed Mutah notices or University of Jordan Hospital 2026005120-00. Do not mark specifications inspected.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — Mutah University first-party tenders and University of Jordan JONEPS refresh
+
+### Mutah University — independent official tender register
+- Official tender list: https://www.mutah.edu.jo/Lists/Tenders/Tenders.aspx
+- `75/ت/2026` — re-tender for operation and management of internal transport using golf carts. Official detail record: https://www.mutah.edu.jo/Lists/Tenders/DispForm.aspx?ContentTypeId=0x010032EB48CA61D22F4EA59D11CAA3E245FB&ID=459. Published 15 Dec 2026; closing 30 Dec 2026; tender price shown JOD0.00; PDF “عربات القولف.pdf” listed but not downloaded/inspected. This is a current official university tender in the 20 Dec snapshot.
+- `80/ل ف/2026` — arranging an Umrah trip for Jordanian and international students. Official AllItems page lists publication 15 Dec and closing 20 Dec 2026 and a “دعوة معدلة.pdf” attachment. Deadline is the snapshot date; exact time and amended terms not inspected. Categorize as student travel/service procurement, not goods.
+- `77/ل ف/2026` — supply, install and operate UPS equipment for Faculty of Science. Original record says close 23 Nov; subsequent official initial-award record exists with award notice dated 29 Nov and close/record date 3 Dec. Treat as closed/initially awarded, not open: https://www.mutah.edu.jo/Lists/Initial_assignment/DispForm.aspx?ContentTypeId=0x01001D85D5FF26892149ADD5715FB5C95CCD&ID=162.
+- `74/ش/2026` — design and prepare plans, BOQ and specifications for clinical dental college building. Official record shows close 26 Nov and includes a separate extension PDF; actual extension contents not inspected. Do not assume original close remained valid or infer revised deadline from attachment label alone.
+- `78/ل ف/2026` — supply/install curtain wall and secret curtain; official AllItems list shows close 9 Dec, closed by snapshot.
+- `76/ل ف/2026` — supply granite to Faculty of Educational Sciences; official list close 16 Nov, closed.
+- The Mutah portal also lists sales/disposal records (palm offshoots, household goods, audio/electrical/computer equipment). Keep auctions/disposals separate from procurement opportunities.
+
+### University of Jordan — JONEPS current-list refresh
+- Official JONEPS list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- `2026005120-00` — supply, installation, operation and maintenance of medical equipment required by the Anaesthesia and Recovery Department at University of Jordan Hospital; published 9 Dec 2026; listed closing 4 Jan 2027. Official list-level record; detailed dossier/BOQ not inspected.
+- `2026004729-01` — food services requirements: sweets and flour for the university's Food and Nutrition Services Department; published 9 Dec; listed closing 28 Dec 2026. Official list-level record. Preserve suffix `-01` exactly.
+- FreeTender's buyer profile also lists manufactured meat supply closing 28 Dec, GC/GC System closing 21 Dec, packaging materials for 2027 closing 21 Dec, and cleaning services for the University Academy building closing 21 Dec. Those individual items were not confirmed in the currently retrieved official JONEPS snippet; keep secondary unless official row is retrieved.
+- Official JONEPS list snapshot currently shows 774 or 776 records depending on page/crawl snapshot. Record count is dynamic and should never be treated as a stable completeness guarantee.
+
+### Evidence boundaries and source handling
+- Mutah `75/ت/2026` and `80/ل ف/2026`: official university portal metadata verified; attachment contents not inspected.
+- Mutah `77/ل ف/2026`: official initial-award page confirms it progressed beyond an open tender; exclude from open feed.
+- University of Jordan `2026005120-00` and `2026004729-01`: official JONEPS list-level metadata verified; detailed invitation and attachments pending.
+- Treat each university as an independent first-party publisher plus JONEPS as a procurement-platform feed where applicable. Deduplicate by official tender number/platform reference, not by title alone.
+- No source activated, integrated, merged or deployed. Research documentation only.
