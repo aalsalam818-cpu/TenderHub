@@ -9908,3 +9908,39 @@ Research date: 20 December 2026 (Jordan time). This pass found a historical IsDB
 - Store deadline timezone exactly; where source only states a date, leave hour/timezone unknown. Preserve document-sale cutoff separately from bid deadline.
 - Primary verified in this pass: Shallala EBRD PQQ only. KfW Mafraq, AFD Irbid, Yarmouk individual records and Miyahuna details remain secondary-indexed or secondary-reported until official dossier/addenda are checked.
 - No registration, document purchase, bid, email, inquiry, payment, source activation, code integration, merge or deployment was performed.
+
+
+## 21 Dec 2026 continuation — Jordan agriculture, livestock feed, produce, irrigation and farm machinery procurement audit
+
+### 1. Potentially open food/agriculture supply notices (secondary indexes only)
+- A current GlobalTenders Jordan agriculture-sector snapshot lists six notices, including:
+  - Supply of vegetables and fruits — re-introduction; published 16 Dec 2026; deadline **29 Dec 2026**.
+  - Purchase of rye (540 tonnes) and straw (30 tonnes); published 15 Dec; deadline **29 Dec 2026**.
+  - Purchase of rye (540 tonnes) and straw (30 tonnes), another listing/version; published 14 Dec; deadline **5 Jan 2027**. Do not assume these are the same notice or combine them without the buyer reference and addendum history.
+  - Supply of yellow corn; published 9 Dec; deadline **29 Dec 2026**.
+  - Supply of machinery, mechanical parts and spare parts for refrigeration units for poultry and livestock slaughterhouses; published 9 Dec; deadline **30 Dec 2026**.
+- The public summary does not expose the exact buyer, tender references, quantities (except rye/straw), bid time, document-sale period, security, eligibility, or original primary notice for these entries. Treat all as **secondary discovery leads**, not confirmed open tenders. Retrieve each exact record from JONEPS or the relevant buyer's official procurement page before displaying as actionable.
+- Source snapshot: https://www.globaltenders.com/jordan/jo-agriculture-tenders
+
+### 2. Ministry of Agriculture official tender channel and machinery notices
+- Official Ministry of Agriculture tender page: https://www.moa.gov.jo/ar/modules/tenders
+- Search-index snapshot of the official page shows an older National Agricultural Research Center tissue-culture laboratory equipment tender dated 11 Oct–9 Nov 2026 (closed), and a separate Ministry announcement dated 10 Mar–16 Dec 2026. The latter's scope is not visible in the search snippet; do not classify it as an agricultural procurement without opening its detail.
+- Secondary index identifies **1261/2/2026**, supply of agricultural equipment for the Department of Agriculture (re-tender), published 1 Dec 2026, deadline **8 Dec 2026**; another archived record **2026/2/1261** was published 18 Nov with the same deadline. Both are closed/historical. The reference format differs across records; preserve the source's literal reference and do not create a JONEPS ID from it.
+- Sources: https://www.moa.gov.jo/ar/modules/tenders ; https://www2.dgmarket.com/Notice/118644219 ; https://www2.dgmarket.com/Notice/118033444
+
+### 3. Irrigation and farm-water tenders — closed examples and project pipeline
+- Greater Amman Municipality supply/transport of water for irrigation purposes, notice **MEDIA-AMMANCITY-GOV-JO-1242/2/2026**, published 25 Aug 2026, deadline 9 Sep 2026; expired. Secondary listing describes irrigation-water supply/transport for GAM Agriculture Department: https://tenderimpulse.com/government-tenders/jordan/supply-and-transport-of-water-for-irrigation-purposes-as-needed-by-the-departmen-14532280
+- GAM supply of irrigation materials, re-tender, published 5 Oct 2026, deadline 27 Oct 2026; expired: https://www.globaltenders.com/tender-detail/supply-of-irrigation-materials-for-the-agric-eFv6VQ20B3bg4zy0
+- Petra's 26 Nov 2026 sector update reports expansion of on-farm sustainable rainwater harvesting, 40 identified water-harvesting sites, technical studies completed for 20 Badia rangeland sites, and updated manuals for water-saving agricultural technologies. These are programme/project indicators, not published tenders: https://petra.gov.jo/PBBoend/index.php/en/news/jordan-cuts-water-energy-costs-expands-rainwater-harvesting-national-carrier-prep-over-two-years
+- The WAJ National Water Carrier infrastructure portfolio comprises 11 transmission-line, reservoir and pumping-station projects, with tender documents at varying stages of readiness and expected tendering through 2026–2027. This is water-sector pipeline and not a current agriculture tender; monitor WAJ/NEPCO for formal packages: https://petra.gov.jo/PBBoend/index.php/en/news/jordan-cuts-water-energy-costs-expands-rainwater-harvesting-national-carrier-prep-over-two-years
+
+### 4. IsDB / Ministry of Agriculture central laboratories — historical consultancy EOI
+- Tender **Z/30/2026**, Emergency Food Security Project Phase II JOR1038, for architectural/engineering design and tender-document preparation for the Ministry of Agriculture's central laboratories at Yajuz/Ein Al-Bayda, North Amman.
+- Official newspaper notice published 23 Aug 2026, EOI deadline 6 Sep 2026 at 15:00 Amman. This was a consultancy-firm EOI, not a laboratory-equipment purchase, and is closed: https://alrai.com/alraijordan/uploads/images/2026/08/23/764605.pdf#page=1
+
+### 5. TenderHub classification and quality rules
+- Separate produce, livestock feed, animal fodder, grains, agricultural machinery, irrigation equipment/materials, irrigation-water delivery, veterinary/livestock supplies, slaughterhouse refrigeration spare parts, laboratory equipment, and consultancy.
+- Treat duplicate-looking listings with differing publication dates/deadlines as separate candidates until purchaser reference, amendment chain and original notice prove they are one tender.
+- For every lead, store exact buyer, reference, source URL, publication date, deadline with raw timezone, bid-opening time, document-sale window, clarification cutoff, quantities/specification, security, submission channel and whether primary notice/attachments were inspected.
+- Primary official source retrieved in this pass: Ministry of Agriculture tender landing page only; its details were not fully accessible. No current agriculture-sector opportunity above was primary-verified as open. The remaining current opportunities are secondary-only leads.
+- No registration, document purchase, bid, inquiry, email, payment, portal response, source activation, code integration, merge or deployment was performed.
