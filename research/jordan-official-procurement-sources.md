@@ -6050,3 +6050,26 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 - Searches for exact references on Miyahuna's public domain and JONEPS did not retrieve matching primary documents in this pass. This is a retrieval gap, not proof that no official notice exists.
 - Recommended ingestion status for these records: “secondary-source lead — official notice pending”; 0093 and 0094 receive urgent date watch only, not verified-open status.
 - No source activated in TenderHub; no production integration, deployment, merge or release performed.
+
+
+## 2026-12-20 — Jordan follow-up: Miyahuna evidence gap and Yarmouk Hofa notice
+
+### Yarmouk Water — C-T-W-2026-092
+- Official Yarmouk tender index currently lists “Replacement of Three Pumps and Rehabilitation of Hofa Pump Station”, document-sale cutoff 21 Dec 2026, final deposit/bid deadline 28 Dec 2026, document fee JOD 125.
+- Official English tender page reproduces the same entry and describes the company's procurement lifecycle.
+- Status: **official index listing found; original notice/BOQ and addenda still require direct inspection**. Do not mark fully verified until those attachments are fetched and checked.
+- Sources: https://www.yw.com.jo/Tenders.aspx ; https://www.yw.com.jo/en/Tenders.aspx/ContactUs.aspx
+- Third-party scope detail says three pumps are to be replaced and Hofa station rehabilitated; keep this as secondary description until confirmed against the official BOQ: https://munaqasatai.com/tender/YWC-C-T-W-2026-092?lang=en
+
+### Miyahuna — C-T-26-0093-FARA/2026, C-T-26-0094-A/2026, C-T-26-0098-A/2026
+- Latest search still did not retrieve the primary Miyahuna/JONEPS notice PDFs or signed addenda for these three references.
+- Secondary listing reports 0093 (field survey/leak detection in Amman), deadline 21 Dec 2026; document sale ended 16 Dec.
+- Secondary listing reports 0094 (sewer pipeline extension around Al-Mustanadat/Umm Za'roura), deadline 22 Dec 2026; document sale ended 17 Dec.
+- Secondary listing reports 0098 (water pipeline extensions and new household connections across Amman), deadline 22 Dec 2026; document sale reportedly ended 17 Dec.
+- These are **secondary-source leads only; not verified official open tenders**. Preserve document-sale cutoff separately from bid-submission deadline. Do not mark open/active in product or feed without primary notice/addendum.
+- Sources: https://munaqasatai.com/ar/tender/MIYAH-2026-75939 ; https://munaqasatai.com/ar/tender/MIYAH-2026-48675 ; https://munaqasatai.com/en/tender/MIYAH-2026-85489
+- JONEPS public invitation search page was located, but this pass did not establish a matching primary record for the three Miyahuna references: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+
+### Integration decision
+- No source activated, no production status changed, and no deployment performed.
+- Next verification target: inspect official Yarmouk 092 declaration/annex links and obtain primary Miyahuna/JONEPS records or document the portal-access limitation precisely.
