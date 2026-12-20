@@ -8493,3 +8493,28 @@ The official available-tenders page displayed three records:
 - Keep transport licensing and customs procedures as `regulatory_reference`, separate from `procurement_notice`.
 - Keep UNICEF LRPS-2026-9207656 as an individual opportunity with issuer UNICEF, category passenger/local transportation, eligibility note "authorized ride service providers in Jordan", official source UNGM, and a deadline discrepancy field preserving both portal metadata and notice-body deadline.
 - No company tender feed or supplier portal was verified in this pass. Research only; no account creation, registration, contact, bid, source activation, integration, merge or deployment.
+
+
+## 20 Dec 2026 continuation — Jordan logistics tender recheck, UNGM deadline reconciliation and expired IOM notice
+
+### UNICEF Jordan local transport — primary notice rechecked
+- Official UNGM notice LRPS-2026-9207656, reference 324524: https://www.ungm.org/Public/Notice/324524
+- UNGM header deadline: 23 Dec 2026 00:00 GMT+3. The notice body separately instructs receipt no later than 11:59 AM Amman time on 23 Dec 2026. Preserve both fields as a material inconsistency; do not silently choose one. The secondary FreeTender mirror displays 22 Dec 21:00 UTC, equivalent to 23 Dec 00:00 GMT+3, while its reproduced body retains the 11:59 AM instruction. Sources: https://freetender.net/tender/request-for-proposal-for-services-lrps-2026-9207656-establishment-of-long-term-arrangement-324524 and https://craxy.ai/find-rfps/gov_9dc2a2f712ef737c5ba50caf03a32124
+- Scope: local transportation services under a long-term arrangement for authorized ride service providers in Jordan. Separate technical and financial proposals; technical proposal must not include pricing. Official submission address: JORDANBIDS@UNICEF.ORG. The inquiry cutoff shown in the notice body was 9 Dec 2026, already passed by this review date.
+- As of 20 Dec 2026, the notice is upcoming by either deadline field, but the discrepancy is material. Bidders should verify directly on UNGM and any revision before relying on a cutoff. No bid, email or registration made.
+
+### IOM Jordan warehousing and transportation — closed historical lead
+- Secondary humanitarian tender tracker records IOM notice 30000035839, long-term agreement for warehousing and transportation services in Jordan, published 30 Nov 2026 and deadline 10 Dec 2026. Scope excerpt mentions a dedicated warehouse with 10,000 CBM capacity and associated workforce/equipment/warehouse systems/security/fire protection. Source: https://www.humanitariantenders.org/en/notice/long-term-agreement-for-the-provision-of-warehousing-and-transportatio-36f1b73/
+- A second secondary tracker also records it as closed on 10 Dec 2026: https://www.opentenderhub.com/tenders/6b03740ec7dff7c6f5ad352d
+- Original UNGM notice was not independently retrieved in this pass. Classify as secondary_closed_notice, not a current opportunity. Do not present it as open.
+
+### Official logistics and transport regulation references rechecked
+- Jordan Trade Portal says transport providers used for relevant import movements must be licensed by the Land Transport Regulatory Commission; it describes transport-company contracting and required original documents. Regulatory/eligibility metadata, not a procurement notice: https://tradeportal.customs.gov.jo/procedure/1748/step/10749?l=en
+- Jordan Trade Portal's Aqaba industrial port procedure identifies Jordan Industrial Ports Company as the entity in charge and publishes its financial department contacts; operational-service contact, not a tender channel: https://tradeportal.customs.gov.jo/procedure/1192/step/12753?includeSearch=true&l=en
+- The port authority procedure for Aqaba's main port identifies Aqaba Ports Corporation and its contact details; operational/regulatory information rather than an open tender feed: https://tradeportal.customs.gov.jo/procedure/921/step/11919?l=en
+
+### TenderHub quality and status rules
+- Keep UNICEF LRPS-2026-9207656 at official_notice_verified with a deadline_conflict flag and both raw timestamps/body cutoff retained.
+- Keep IOM 30000035839 as secondary_closed_notice until the original UNGM record is found; never include it in open-opportunity counts.
+- Keep port/transport procedure pages under regulatory_reference or buyer_contact, not procurement_notice.
+- This pass found no additional currently open Jordan-specific transport/logistics procurement notice beyond UNICEF LRPS-2026-9207656. Research only: no bids, emails, registrations, source activation, integration, merge or deployment.
