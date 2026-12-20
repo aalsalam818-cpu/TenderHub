@@ -706,3 +706,48 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - A tender can concern medicine or medical equipment without being issued by JFDA; JFDA is a regulator and also a buyer for its own institutional needs. Use the issuer printed on each notice.
 - Do not crawl username/password portals or infer private bidder access. Public notices may link to paid or restricted bidding documents; preserve those application requirements without attempting to access them.
 - No source in this section has been enabled in production. Documentation only on feature/jordan-joneps-source; no tender import, merge or Pages deployment.
+
+
+## Financial, tax, customs and social-security institutions — source audit (2026-12-20)
+
+### Central Bank of Jordan (CBJ)
+- Official tender listing: https://www.cbj.gov.jo/EN/List/Tenders
+- The public listing exposes downloadable tender documents and distinguishes “bids under consideration”, “joint assigned bids” and “joint tenders”. These are different lifecycle states; do not show assigned bids as open opportunities.
+- Current indexed listing includes downloadable files but the captured page does not expose a clear structured table of tender numbers/deadlines in text.
+- Status: official tender page and document categories confirmed; document parsing, current open/closed status, pagination and GitHub-runner access remain untested. Research-only.
+
+### Income and Sales Tax Department (ISTD)
+- Official tenders page: https://www.istd.gov.jo/EN/List/Tenders
+- The page lists procurement notices such as buffet/food services, photocopying services and Oracle software license renewal, with downloadable files.
+- The indexed snapshot does not provide reliable current closing dates in extracted text. Parse dates from the original official attachments only after validating the document and page; never infer an open status from the listing title.
+- Status: official page and downloadable notices confirmed; dynamic pagination, date extraction and automated retrieval remain untested. Research-only.
+
+### Social Security Investment Fund (SSIF)
+- Official website: https://www.ssif.gov.jo/Default/en
+- The fund launched a portal for submitting applications to lease certain properties/land owned by Social Security. This is a property-leasing opportunity/application channel, not automatically a procurement tender.
+- Open Government Data portal has an SSIF annual procurement plan dataset for 2024 under the Open Jordanian License: https://opendata.gov.jo/en/dataset/metadata/ssif-annual-procurement-plan-2024-2928-2024
+- The 2024 plan is historical planning data, not current tender invitations. Retain it under “procurement plans” with its year and license metadata.
+- Status: official fund site, property application portal announcement and open-data procurement-plan record confirmed; no recurring live tender feed verified.
+
+### Social Security Corporation (SSC)
+- SSC and SSIF must be separate organizational identities: the Corporation administers social security, while the Fund manages investments. Procurement-plan records for SSIF must not be attributed to SSC automatically.
+- An older official ICT-service annex lists SSC among entities using procurement-related SMS notifications, but this is not proof of a current tender feed or current alert subscription.
+- Status: distinct entities confirmed; current public SSC tender listing not verified in this pass.
+
+### Jordan Customs Department
+- Official website: https://www.customs.gov.jo/
+- Customs appears as a public buyer/entity in historical official e-procurement integration documentation, but this pass did not verify a current official tender-list page on its own domain.
+- Status: entity discovery lead only; do not create a source adapter until a current official procurement page or JONEPS buyer record is verified.
+
+### Companies Control Department (CCD)
+- Official website: https://ccd.gov.jo/
+- CCD appears in an older official government e-services/procurement integration list, but this is not a current tender notice or evidence of an active procurement feed.
+- Status: discovery lead only; JONEPS buyer search and official current tender page still need confirmation.
+
+### Institutional distinctions and data rules
+- CBJ and ISTD are direct public-sector buyer sources with official tender pages; validate each attached document for number, deadline, scope and status.
+- SSIF property leasing, procurement plans and actual procurement invitations are three separate opportunity types.
+- SSC and SSIF are distinct legal/operational entities; do not merge their publisher IDs.
+- Customs and CCD remain candidate buyers until a current official listing or JONEPS record is verified.
+- Historical ICT annexes, old plans and archived bid files are source-discovery evidence, not live opportunities.
+- No source in this section has been enabled in production. Documentation only on feature/jordan-joneps-source; no tender import, merge or Pages deployment.
