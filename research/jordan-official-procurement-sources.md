@@ -6145,3 +6145,27 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 ### Operational rule
 - JONEPS index, newspaper reproductions and aggregators are discovery aids. Store source provenance, publication timestamp, original document URL, amendments, document-sale cutoff, clarification cutoff, bid deadline and procurement stage as separate fields. Never promote a secondary-only record to verified-open without the official notice/addendum.
 - No source activated, merged or deployed.
+
+
+## 2026-12-20 — JONEPS official live-list snapshot and new Jordan opportunities
+
+### Official JONEPS list snapshot
+- Official JONEPS tender-invitation search page was directly retrieved. Its result table provides tender number, title, purchasing entity, procurement type, publication date, bid deadline and lifecycle/status columns. The page snapshot showed 776 results across 78 pages; this is a point-in-time listing, not a complete export.
+- Official JONEPS page: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- The public page exposes filters for tender number/title, local/international type, funding source, status, fiscal year, purchasing/requesting entity, publication date, bid deadline and tender stage.
+- Search-index snapshot of the official JONEPS list surfaced the following candidate records (each requires opening its official detail page and original attachments before a full record is accepted):
+  - 2026005156-00 — “13/2026 تنفيذ قاعة متعددة الاغراض بلدة عين / بلدية رحاب / للمرة الثانية”; buyer New Rehab Municipality; published 9 Dec 2026; bid deadline 30 Dec 2026.
+  - 2026005084-00 — dental specialist centre at Al-Tawal Al-Janoubi health centre, Balqa; buyer Ministry of Health; published 9 Dec 2026; deadline 22 Dec 2026.
+  - 2026005120-00 — supply, installation, operation and maintenance of medical equipment for the Anesthesia and Intensive Care Department at University of Jordan Hospital; buyer University of Jordan; published 9 Dec 2026; deadline 4 Jan 2027.
+  - 2026005146-00 — cardiac electrophysiology/ablation, pacemaker and pediatric interventional catheterization consumables for Prince Hamza Government Hospital; buyer Government Procurement Department; published 9 Dec 2026; deadline 3 Jan 2027.
+- The first three deadline fields are transcribed from the official JONEPS search result snapshot. The exact detail pages, notice PDFs and attachments were not inspected in this pass. Treat as official-index leads, not fully validated opportunity dossiers.
+- Official JONEPS result snapshot: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+
+### Cross-source date warning
+- A JONEPS search result snapshot also showed record 2026004623-00 with a displayed deadline of 17/11/2026 despite a 9 Dec 2026 publication date, and status “ملغي” (cancelled). This reinforces the need to preserve raw date fields and lifecycle status separately and flag impossible chronology rather than correcting it automatically.
+
+### Other sources and records
+- A current third-party index surfaced Yarmouk Water chemical-supply lead “Supply of Chlorine Dioxide Injectors for Wadi Al-Arab 2 Project and Chemical Materials for Laboratories Directorate”, with a 21 Dec 2026 deadline. It is not yet corroborated by a Yarmouk original notice; keep secondary-only and deadline-imminent.
+- The same aggregator surfaced Miyahuna O-T-26-0085-A/2026, maintenance contract for wastewater-treatment-plant equipment, with a 28 Dec 2026 deadline and inquiry cutoff 20 Dec. Original Miyahuna notice and attachments not retrieved; secondary-only.
+- Secondary source: https://munaqasatai.com/en/
+- No source activated, merged or deployed.
