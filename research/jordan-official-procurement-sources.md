@@ -3494,3 +3494,48 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - SMEHub: official supplier support/registration platform verified; not a tender source.
 - JONEPS/GPD role and archive/current distinction reconfirmed.
 - No production source activated; no deployment performed.
+
+
+## Jordan transport, aviation and maritime entities — first-party source verification (20 Dec 2026)
+
+### Jordan Maritime Commission (JMC)
+- Official tenders route verified: https://www.jma.gov.jo/en/tenders/
+- Official commission identity and remit confirmed by its own About page: https://www.jma.gov.jo/en/about-jmc/ (regulates, monitors and develops maritime transport in Jordan; Aqaba address).
+- Search result exposed the official Tenders page but did not return the tender rows or details. Mark as first-party tender page confirmed / live list contents and completeness not yet verified. Reopen the page and test list/detail attachments before connector design.
+- Do not confuse the regulator's procurement with port operator tenders or ADC project procurement; keep JMC, ACPOM, ADC and ASEZA as distinct issuing entities.
+
+### Aqaba Company for Ports Operation and Management (ACPOM)
+- Official Arabic tender listing verified: https://www.acpom.com.jo/AR/Modules/Tenders
+- The listing separates currently tendered items from ended tenders and shows tender number, subject and date range. Observed entries include limited tender 35/2026 (stainless-steel oven), invitation 53/2026 (tablets for customs center / yard 4), and 50/2026 (environmental audit consultancy second invitation). Their displayed closing dates were 15 Dec 2026, all passed by the 20 Dec snapshot.
+- The same page contains preliminary referral notices, which must be represented as lifecycle events/status updates linked to the invitation, not new invitations.
+- One-page snapshot was observed; test archive and attachments and verify whether pagination is needed before claiming completeness.
+
+### Civil Aviation Regulatory Commission (CARC)
+- Official tender portal verified: https://carc.gov.jo/index.php/en/tenders
+- The page exposes separate Current Tenders and Tenders archived sections.
+- JONEPS notice 2026004658-01 for maintenance and waterproofing of the roof of Queen Alia International Airport air traffic control tower names CARC as purchasing entity, published 9 Dec 2026, deadline 13 Dec 2026; expired by the 20 Dec snapshot. JONEPS record: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- Keep CARC's own tender page and JONEPS as cross-references for the same notice where the exact reference/buyer match; do not duplicate.
+
+### Aqaba Development Corporation (ADC) — lifecycle and stale status control
+- Official procurement portal: https://www.adc.jo/procurement-tenders?lang=en
+- The portal reports 53 results and exposes search/status/category/date filters. It includes invitations and separate announcement records for technical evaluation, financial bid opening, pre-audit results and preliminary awards. Store announcement/event types separately from invitations and link by tender reference.
+- Tender 90/A/2026 for marine works at the New Oil Terminal lists a deadline of 16 Dec 2026, but its card still displayed "Open for Bidding" in the observed snapshot after that deadline. Official detail page confirms the actual submission deadline as 16 Dec 2026 before 12:00 PM Jordan time: https://adc.jo/procurement-tenders/tender-no-90a2026
+- This is a concrete stale-label case: deadline and any later extension/cancellation/award evidence must override a stale "Open" badge. Mark closed after the deadline unless an official amendment proves otherwise.
+- ADC procurement portal may include both ADC and Aqaba-area projects; preserve the actual issuer/buyer stated in each notice, rather than assuming all notices are ADC-issued.
+
+### Government Tenders Department — transport procurement example
+- Official GTD PDF for central tender 2026/93 (new Zarqa departure/arrival center) identifies GTD as purchasing entity and Land Transport Regulatory Commission (LTRC) as beneficiary. It instructs bidders to obtain documents via GTD/JONEPS and register in JONEPS.
+- Official notice PDF: https://www.gtd.gov.jo/ebv4.0/root_storage/ar/eb_tenders/e19bcd17-a400-4de3-951a-5dada3e87f97.pdf
+- Model issuer, buyer, beneficiary and procurement platform as separate fields. Do not misattribute this tender to LTRC simply because it is the beneficiary.
+
+### Royal Jordanian and other transport operators — gap
+- No sufficiently verified, stable first-party public tender-list endpoint for Royal Jordanian Airlines or a full Queen Alia Airport operator tender feed was established in this pass. Continue checking their official supplier/procurement pages; do not ingest job vacancies, route announcements or general news as tenders.
+- JMA, ACPOM, CARC, ADC and GTD transport examples provide distinct verified sources, but they do not establish complete coverage of all aviation, port and transport operators.
+
+### Integration status
+- JMA: official tender route verified; list contents not yet tested.
+- ACPOM: official listing verified; observed notices in the snapshot were already past deadline; event/invitation separation required.
+- CARC: official current/archive portal verified; sample notice expired and cross-listed on JONEPS.
+- ADC: official portal and detail verified; stale status badge documented; deadline must be authoritative unless amendment exists.
+- GTD transport example: official PDF verified; buyer/beneficiary distinction recorded.
+- No transport/aviation/maritime source activated in production; no deployment performed.
