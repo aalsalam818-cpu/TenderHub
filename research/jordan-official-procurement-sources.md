@@ -236,3 +236,20 @@ The public JONEPS list includes Ministry of Health, Civil Aviation Regulatory Co
 - Commit containing workflow: `325fb395a39a11f285692253a03b83ea7a0984a97978db2e75121fe62a1239bb`.
 - A workflow-run lookup for that commit/event returned no run at the time of this check. Therefore GitHub Actions execution and runner connectivity remain unverified; do not report the probe as passed.
 - Public-page inspection confirms the official listing currently exposes bidding numbers, close dates, copy prices and Details links. At least some records include JONEPS cross-reference numbers in their notice text. Keep source status "official listing verified; automated runner probe pending".
+
+
+### NEPCO live-page spot check (2026-12-20)
+
+The official English listing was opened directly and exposes eight visible tender cards in this snapshot (the current page content includes these bidding numbers):
+- 88/2026 — close 2026-12-28; JONEPS reference 2026005116; copy price 50 JOD.
+- 87/2026 — close 2026-12-20; JONEPS channel mentioned; detail notice says offers due 14:00 on 2026-12-20; copy price 25 JOD.
+- 86/2026 — close 2027-01-31; JONEPS channel mentioned; copy price 50 JOD.
+- 84/2026 — close 2027-01-13; copy price 1,080 JOD.
+- 83/2026 — close 2026-12-28; JONEPS reference 2026005108; copy price 25 JOD.
+- 82/2026 — close 2027-01-31; JONEPS reference 2026005180; copy price 125 JOD.
+- 72/2026 — close 2026-12-20; detail notice says offers due 14:00 on 2026-12-20; copy price 125 JOD.
+- 60/2026 — close 2027-02-01; copy price 5,000 JOD.
+
+Important: the count in this live snapshot is eight visible cards, not seven. Dates at the listing level are explicit. Treat 87/2026 and 72/2026 as closing on the snapshot date and verify the current state before showing them as open. NEPCO detail notices also include bid security and procurement-document fees; preserve these fields only when actually extracted from the original notice. JONEPS cross-reference mapping must be stored as an alternate source identifier, not as a second opportunity.
+
+Technical probe status: the source's current public path is `https://www.nepco.com.jo/en/tenders.aspx`. The committed probe uses this path. The Actions lookup for commit `325fb395a39a11f285692253a03b83ea7a0984a97978db2e75121fe62a1239bb` returned no workflow run; therefore no automated-runner test has yet been verified. Public browser inspection is not equivalent to a successful GitHub Actions fetch.
