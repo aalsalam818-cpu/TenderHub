@@ -3788,3 +3788,27 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Separate Customs independent live tender feed: not established by this research pass.
 - JONEPS ordinary / prequalification / EOI list pages: confirmed as distinct official notice families.
 - All records in this section are research evidence only; no technical adapter has been implemented or production source activated.
+
+
+## Jordan Unified Government Advertising Platform and Ministry of Public Works tender route — 20 December 2026
+
+### Unified Government Advertising Platform (ADVS)
+- Official platform: https://www.advs.gov.jo/
+- Official tenders section: https://www.advs.gov.jo/Announcement/Home/Tenders
+- The platform is operated under the Ministry of Digital Economy and Entrepreneurship and describes itself as a unified advertising service for government institutions to publish news, tenders, jobs and other government updates. It supports browsing by announcement type, institution and sector; the platform's guest guide describes keyword/institution/sector search and optional email/SMS alerts for user-selected interests.
+- The platform homepage lists sector filters relevant to procurement (IT, construction, education, tourism, environment/agriculture, administrative/financial services, industry, water/sewerage, roads, health/laboratory supplies, security, furniture, transport/logistics, energy and others).
+- Search indexing exposes a distinct tenders page but did not return tender rows in this snapshot; therefore classify ADVS as a verified official government discovery/announcement platform, but its current tender-list completeness, pagination, item details, attachments and stable machine-readable interface remain unverified. Do not count it as a replacement for JONEPS or assume every government tender appears there.
+- Architecture: ingest ADVS tender announcements as a complementary discovery feed; match each item to JONEPS or the issuer's first-party notice by exact reference and buyer; preserve ADVS URL as an additional provenance URL. If no canonical issuer/JONEPS match exists, label source confidence accordingly and do not infer a tender deadline from the platform listing.
+- Official platform guide: https://www.advs.gov.jo/uploads/Guests.pdf
+
+### Ministry of Public Works and Housing (MPWH)
+- Official tender listing: https://www.mpwh.gov.jo/ar/modules/tenders
+- The official listing separates current/local tenders, ended tenders, bid-opening results, preliminary referrals, live broadcasts and directorate tenders. In the 20 Dec 2026 indexed snapshot, visible items included local tender (ش/2026/63) for supervision of server-room expansion at the Ministry of Foreign Affairs (03–16 Nov 2026), tender (ش/2026/61) for a central traffic-signal control system (03–18 Nov 2026), tender (ش/2026/60) for server-room works (29 Oct–16 Nov 2026), and tender (ش/2026/62) for road-intersection works in Mafraq (21 Oct–11 Nov 2026). These deadlines had passed by the snapshot date.
+- The listing is one page in the indexed snapshot and exposes separate lifecycle sections. The MPWH route is a verified first-party source for its own tender notices and directorate-level opportunities; do not merge these into GTD notices unless buyer/reference evidence proves the same procurement. Cross-link with JONEPS where exact identifiers match.
+- The Government Tenders Department is institutionally associated with MPWH, but its central tender notices and MPWH's own ministry/directorate notices remain distinct issuing/buyer records.
+
+### Current verification boundaries
+- ADVS: official government announcement platform confirmed; tender data feed completeness and extraction remain unverified.
+- MPWH: first-party tender listing confirmed; snapshot records found were expired by 20 Dec 2026; current live availability requires detail/amendment checks.
+- JONEPS remains the central procurement invitation platform; ADVS and ministry pages are complementary discovery/provenance sources, not assumed substitutes.
+- No source in this section has been technically integrated or activated in production.
