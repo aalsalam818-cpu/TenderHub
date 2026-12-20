@@ -5984,3 +5984,29 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 - WAJ 44/2026: “secondary notice transcription; deadline 23 Dec 2026; official original pending.”
 - WAJ 49/2026/SW-C1: “conflicting official/secondary timeline; do not show as open until reconciled.”
 - No production source activated, no code integration/deployment/merge performed.
+
+
+## Jordan Yarmouk and Aqaba official notice audit — 20 December 2026
+
+### Yarmouk Water — newly visible late-December records
+- Search-indexed official Yarmouk page (English “Tenders Under Assignment” page) exposes a current table snapshot with rows O-T-S-2026-179 (Hakama Well 9; last deposit 21 Dec 2026) and C-T-W-2026-092 (three pumps / Hofa Pump Station; last deposit 28 Dec 2026). It also lists many August records on the page, so the opened page content is stale/chronologically mixed and must not be treated as a complete live feed without checking Arabic page pagination and attached addenda. Source: https://www.yw.com.jo/en/Tenders.aspx
+- Yarmouk procedure text on that page explicitly separates bid receipt, technical/financial review, award decision and notice to commence. Preserve lifecycle states; “under assignment” is not synonymous with “newly open.”
+- Secondary nightly index (19 Dec 2026) lists C-T-G-2026-176 / C-T-G-2026-50 as chlorine dioxide injectors and lab chemicals, and YWC-FARA-IV-2.3.1/2026 as polyethylene pipes, each with 21 Dec 2026 deadline. These reference pairs / scope aggregation need original YWC notices; do not merge two IDs as aliases unless original notices show they are one combined procurement. Source: https://menawaterreview.com/data/tenders/jordan
+- C-T-W-2026-092 is separately described by MunaqasatAI as replacement of three pumps and rehabilitation of Hofa Pump Station, closing 28 Dec 2026; it remains secondary detail pending original YWC PDF/addenda. Source: https://munaqasatai.com/en/tender/YWC-C-T-W-2026-092
+- YWC-FARA-IV-2.3.1/2026 and C-T-G-2026-176/50: “secondary watch — official document/closing verification pending.” Do not mark as verified open.
+- O-T-S-2026-179: official page row shows last deposit 21 Dec; because sale documents end 20 Dec, label “official-page urgent deadline watch; check addendum/status” rather than guaranteed open.
+- C-T-W-2026-092: official page row shows 28 Dec; status “official-page listed deadline; original attachment and addenda check pending.”
+
+### Aqaba Water — primary notice attachments inspected
+- Official Aqaba Water tender index: https://aw.jo/category/العطاءات/ . It lists 2026 tender notices including 50/A/2026 re-tender (22 Sep), 53/A/2026 re-tender (22 Sep), 64/A/2026 re-tender (28 Oct), 66/4/2026 (18 Oct), 64/4/2026 (18 Oct), and earlier 63/4/2026, 61/4/2026, 60/4/2026. An index entry alone does not prove an opportunity remains open.
+- Tender 50/A/2026: official one-page PDF says re-tender for supply of SCADA Firewall and Wireless Controller. Last purchase 28 Sep 2026; inquiries 29 Sep; replies 30 Sep; bid submission 11 Oct 2026 at noon. Bid bond JOD 1,500 valid 120 days; document fee JOD 50. Deadline passed. Official PDF: https://aw.jo/wp-content/uploads/2026/09/مياه-العقبة-عطاء-50-ع-2026-10-3.pdf
+- Tender 64/A/2026: official one-page PDF says re-tender for civil works and miscellaneous maintenance of wastewater networks in Aqaba city, restricted to Grade 4 or 5 contractors in water/sewerage. Last purchase 5 Nov 2026; inquiry deadline 8 Nov; reply 9 Nov; bid submission 16 Nov 2026 at noon. Bid bond JOD 6,000 valid 120 days; document fee JOD 125. Deadline passed. Official PDF: https://aw.jo/wp-content/uploads/2026/10/اعلان-العطاء-11.pdf
+- Tender 53/A/2026: official PDF inspected in earlier search shows maintenance of Mujib Dam water pumping stations / installation of ANDRITZ pumps; last purchase 27 Sep; site visit 28 Sep; inquiry 29 Sep; submission 11 Oct 2026 at noon. Bid bond JOD 4,000. Deadline passed. Official PDF: https://aw.jo/wp-content/uploads/2026/09/مياه-العقبة-عطاء-53-ع-2026-10-3.pdf
+- Aqaba's index snapshot retrieved most recently still shows newest tender posts dated 2 Nov 2026 (extension of booklet sale for 27/A/2026) and 28 Oct 2026. The 27/A/2026 post is an extension of document-sale period, not automatically an extension of bid-submission deadline. Its attachment must be checked before changing status.
+- Third-party aggregator currently presents some Aqaba references (50/2026, 53/2026, 66/4/2026, 64/A/2026 and management/operation contracts for Ma'an and Tafileh) as open with late-December deadlines. Official Aqaba index/PDFs retrieved here do not corroborate those dates; treat these as unverified secondary leads, not active tenders. Source: https://munaqasatai.com/en/tenders/water-wastewater-dams-jordan
+- Official Aqaba pages: https://aw.jo/العطاءات/ ; 50/A/2026 page https://aw.jo/تعلن-شركة-مياه-العقبة-للشركات-أصحاب-الاختصاص-عن-إعادة-طرح-العطاء-رقم-٥٠-ع-٢٠٢٦/ ; 64/A/2026 page https://aw.jo/تعلن-شركة-مياه-العقبة-للشركات-المصنفة-4/
+
+### Data-quality conclusion
+- The water-sector aggregator's “open” label is not reliable enough on its own: some Aqaba items it marks open have official bid dates in October/November already passed.
+- Keep separate fields: notice publication date, document-sale end, inquiry deadline, bid submission deadline, opening date, addendum date, and lifecycle status. Never substitute document-sale extension for bid-deadline extension.
+- No Aqaba or Yarmouk source activated in TenderHub. No production integration, deployment, merge or release performed.
