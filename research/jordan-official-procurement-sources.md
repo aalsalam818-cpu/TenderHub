@@ -2384,3 +2384,40 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - ASEZA: independent official authority portal plus tender automation platform; attachments/registration and reuse conditions need verification.
 - Never rely on a third-party aggregator for official status, deadlines, or source permission. Use it only to discover a reference, then resolve against JONEPS or the issuer's own portal.
 - No crawler, scheduled polling, production source activation, merge, or deployment was performed.
+
+
+## 2026-12-20 research update — Salt, Madaba and Karak municipal coverage
+
+### Greater Salt Municipality — official tender announcements page
+- Official bids page: https://www.salt.gov.jo/index.php/en/bids
+- The official page is a mixed announcements/bids listing, not a clean tender-only API. It includes tender notices, municipal organization notices, auctions/investment notices, and historical records.
+- The indexed official page contains tender entries including rainwater drainage tender 48/2026, as well as 2026-numbered municipal tenders and older archived notices. Treat each record according to its own type; do not ingest all entries under “bids” as procurement opportunities.
+- The municipality's separate home domain is https://www.salt-gov.com/ar ; verify canonical domain and cross-domain redirects before configuring a collector.
+- Classification: official independent municipal notice page; mixed content and historical/current status need per-record validation. No public API or reuse permission verified.
+
+### Greater Madaba Municipality — official website announcements, tender department
+- Official municipality website: https://madaba.gov.jo/
+- The homepage exposes an official announcements feed and contains procurement-related announcements, including a request for offers for supply of lighting poles and accessories (10 Aug 2025) and other works/maintenance announcements. It is not a dedicated current tender list in the evidence retrieved.
+- The municipality's official Engineering Works and Services Directorate page identifies a dedicated Tenders Section and responsibilities for preparing tender documents for municipal construction projects:
+  https://madaba.gov.jo/مديريّات-البلديّة/مديريّة-الأشغال-والخدمات-الهندسيّة/
+- Petra reported that Greater Madaba Municipality floated a JOD 1 million rainwater drainage tender in Aug 2026. Petra is a government news agency and a useful discovery/confirmation lead, but the canonical notice and tender documents should be resolved on the municipality's own website or JONEPS before ingestion:
+  https://petra.gov.jo/adm_program/index.php/ar/news/مليون-دينار-لمعالجة-13-موقعا-لتجمع-مياه-الأمطار-في-مادبا
+- Classification: official municipality website is a supplementary source; tender-specific direct endpoint, complete current list, attachments and reuse permission remain unverified. Do not mark Petra stories as the issuer's canonical tender notice.
+
+### Karak — distinguish municipality from Ministry of Public Works directorate
+- No dedicated Greater Karak Municipality tender page was confirmed in this search pass.
+- The Ministry of Public Works and Housing has an official Karak Works Directorate tender list:
+  https://mpwh.gov.jo/AR/List/عطاءات_مديرية_اشغال_الكرك
+- The MPWH page has 11 pages of records and distinguishes notices, bid-opening outcomes and preliminary/final awards. Examples in the indexed list include works tenders and equipment rentals in 2026. This is an official ministry directorate source, NOT a Greater Karak Municipality source.
+- GTD also publishes central tenders for projects in Karak. Example official GTD notice: tender 98/2026 for supervision of rehabilitation/development works at Karak Castle square and surrounding buildings; the procuring entity is the Ministry of Tourism and Antiquities, not Karak Municipality:
+  https://gtd.gov.jo/Ar/tendersopeningdetails/الإشراف_على_أعمال_تأهيل_وتطوير_ساحة_قلعة_الكرك_والمباني_المحيطة_بها___محافظة_الكرك_800
+- JONEPS may list municipality-issued procurement notices; query the exact buying entity and preserve JONEPS reference. Do not substitute the MPWH Karak Works Directorate page for municipal coverage.
+- Classification: MPWH Karak Works Directorate is a confirmed separate official source; Greater Karak Municipality independent tender endpoint remains unverified.
+
+### Cross-source decisions
+- Salt: official independent mixed tender/announcement page; requires classification and per-record status validation.
+- Madaba: official municipal announcements and tender department identified; no dedicated tender feed verified yet.
+- Karak: official MPWH directorate source confirmed; independent Greater Karak Municipality feed not verified.
+- JONEPS remains the central public discovery/listing route for participating municipal buyers. Use exact buyer name and tender reference for cross-linking; never merge on title similarity alone.
+- News coverage (Petra) and third-party aggregators are discovery/verification leads, not canonical source records.
+- No crawler, polling schedule, production source activation, merge, or deployment was performed.
