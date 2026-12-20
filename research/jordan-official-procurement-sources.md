@@ -9686,3 +9686,49 @@ Research date: 20 December 2026 (Jordan time). This pass found a historical IsDB
 - Preserve exact JONEPS identifiers and suffixes. Specifically, 2026004695-00 is reported as two minibuses, while the three tipper trucks appear as 2026004721-00 in one current secondary index; flag the truck identifier until primary JONEPS record is retrieved.
 - For each future notice, verify the official JONEPS/municipality notice and addenda, deadline/timezone, clarification cutoff, purchase window, required contractor classification, bid/performance securities, and whether the opportunity is goods, services, works, or a long-term DBO/concession.
 - No supplier registration, document purchase, bid, inquiry, email, payment, source activation, code integration, merge or deployment was performed.
+
+
+## 20 Dec 2026 continuation — Jordan recycling, circular economy, sludge treatment and landfill-gas opportunities
+
+### 1. UNDP / ASEZA — Aqaba circular-economy digital monitoring system
+- **UNDP-JOR-00744,1 — Design, Supply, Installation, Commissioning, and Integration of a Real-Time Carbon Monitoring System (RT-CMS).**
+- Official UNGM notice: https://www.ungm.org/Public/Notice/320820
+- Published 2 Nov 2026; deadline **30 Dec 2026, 04:00 GMT-5 (12:00 noon Amman)**. Beneficiary country Jordan; RFP; UNDP Basic Registration level. EU-funded project with ASEZA partnership, “Catalyzing a Transformative Model for Circularity through 9Rs in Aqaba.”
+- Scope: integrated real-time digital traceability of material flows through weighing, material identification, transaction tracking, data management and carbon accounting at the planned Creative Circular Economy Center. It is a digital systems procurement supporting reuse, repair, refurbishment, remanufacturing, repurposing, upcycling and recycling.
+- Notice invites suppliers to create a draft response indicating intent to bid so they can receive amendments; **no draft response, registration, portal action, bid or email was made**. Full technical specifications, BOQ, eligibility and exact implementation site details remain subject to UNGM attachments/system review. Official notice only: https://www.ungm.org/Public/Notice/320820
+
+### 2. WAJ / KfW — five sewage-sludge mono-landfill clusters (deadline amendment)
+- **ICB Tender 72/2026; reference BMZ202267235 / KfW 514007 — Construction of Environmental and Climate-Friendly Sludge Mono-Landfill Clusters.**
+- Secondary trade notice updated **18 Dec 2026** reports deadline extension to **13 Jan 2027** and clarification deadline **30 Dec 2026**. This supersedes older secondary snapshots that showed 16 Dec 2026; retain the older date only as historical and mark the revised date as **secondary-reported amendment, official signed addendum not independently inspected**.
+- Five semi-regional sludge treatment/disposal clusters: Al-Ekaider, East Amman/Al-Ghabawi, Lajoun, Ma'an and Aqaba. Three contract lots: Lot 1 Al-Ekaider; Lot 2 East Amman; Lot 3 Lajoun, Ma'an and Aqaba. Each cluster includes solar dryers and mono-landfills; Al-Ekaider also includes greenhouse dryers and associated facilities. FIDIC Pink Book is reported.
+- KfW financing; Water Authority of Jordan (WAJ) executing agency. This is a works/prequalification/construction procurement, distinct from municipal solid-waste recycling and ordinary landfill operation.
+- Secondary sources: https://www.gtai.de/en/trade/jordan/tenders/construction-environmental-and-climate-friendly-sludge-mono-landfill-clusters-sewage-disposal--2039746 ; https://jordan.tendertiger.com/Tenderdetailbrief.aspx?SrNo=105014159&tenders=Waste+Disposal+tenders+Sewerage+Line+tenders
+- Earlier deadline 16 Dec is shown by an older aggregator snapshot: https://jordan.tendertiger.com/Tenderdetailbrief.aspx?SrNo=105014159&tenders=Waste+Disposal+tenders+Sewerage+Line+tenders. Do not treat that older date as current after the reported 18 Dec amendment.
+- **Verification gap:** the official WAJ signed addendum and full tender dossier were not retrieved in this pass. Do not mark the amendment as primary-verified or claim the full procurement pack was inspected.
+
+### 3. Al-Ghabawi landfill gas / methane capture — EBRD project pipeline
+- EBRD project **GAM Cell 5 Capping Project**: https://www.ebrd.com/home/work-with-us/projects/psd/56986.html
+- Project description identifies up to USD6m sub-sovereign loan to Greater Amman Municipality for capping Cell 5 at Al-Ghabawi, connecting it to the existing landfill-gas utilisation system for power generation, and implementing leachate management.
+- This is a project-financing / implementation description, **not an open supplier tender**. Monitor EBRD ECEPP and GAM procurement notices for any later civil works, gas capture, flare/engine, power generation, leachate, monitoring or supervision packages. Do not create speculative package IDs or deadlines.
+
+### 4. Al-Ekaider landfill rehabilitation — active programme / works already underway
+- AJi 2025 ESG report states its joint venture with Liban Consult supervises design and construction upgrading Al-Ekaider into a sanitary landfill; works are carried out by contractor JV Mesogeos and Masar United, commissioned by the Ministry of Local Administration and EU-funded through AFD. Groundbreaking was 16 Nov 2025.
+- Scope described includes rehabilitation of sludge ponds, three lined sanitary cells, reshaping/capping existing landfill areas and a leachate treatment plant. This is evidence of a project already under implementation, **not an open tender for the same works**.
+- Source: https://ajigroup.com/PDF/AJi_ESG_Report_2025.pdf#page=23
+- A Ministry-hosted procurement document describes a DBO structure including wastewater-pond remediation, Phase B sanitary landfill, closure/rehabilitation of old dumpsite and emergency cells, Al-Ekaider site operation, and capacity-building; it is a project dossier/reference and does not establish a new currently open invitation. Source: https://www.mola.gov.jo/EBV4.0/Root_Storage/AR/EB_Tenders/عطاء_2.pdf#page=86
+
+### 5. Shobak materials recovery facility — operational model, not supplier tender
+- Petra reported 24 Nov 2026 that Shobak Joint Services Council generated JOD15,124 through three auctions of recovered materials, mainly cardboard and plastic, from the recycling facility. The Canadian-funded project ended Feb 2025; the facility continues operating and supports participating municipalities.
+- This demonstrates an existing material-recovery / recovered-materials auction channel, but the report is not an invitation to supply equipment or operate the facility. Any future recovered-material auction should be classified separately from procurement.
+- Source: https://petra.gov.jo/download_manager/index.php/en/news/shobak-recycling-facility-raises-jd15124-from-auctions
+
+### 6. Official municipal programme and older GAM opportunities
+- Jordan Economic Modernisation Vision Executive Programme 2026–2029 lists Al-Ekaider landfill rehabilitation, new Al-Dhulail transfer station, waste recycling, source separation, Al-Ghabawi mechanical-biological treatment (MBT), East Amman transfer-station expansion, commercial waste recycling and solid-waste management/source segregation. These are programme milestones, not individual open notices: https://www.mop.gov.jo/EBV4.0/Root_Storage/AR/EB_HomePage/EMV_Executive_Program_2026-2029_-_English_version_updated_26_10_2026.pdf#page=102
+- Petra's 7 Jun 2026 report says government was preparing tender documents for construction/operation of Al-Dhulail transfer station and operation of Al-Azraq landfill, and a new sanitary landfill was being prepared for tender. This is preparation-stage context only, not proof of a published tender: https://petra.gov.jo/en/news/ministries-discuss-privatizing-jordans-solid-waste-sector
+- GAM's official international-tenders page still displays older landfill gas engine facility (5 Feb 2025) and Al-Ghabawi DBO MBT plant (13 Jan 2025) alongside a current smart-traffic notice dated 7 Dec 2026. The two waste entries are historical listings, not current tenders. GAM says online documents are for viewing and official copies must be obtained from its tender department: https://www.gamtenders.gov.jo/internationaltenders.aspx
+
+### 7. Data quality and action boundary
+- Separate: municipal mixed-solid-waste collection; recycling and materials recovery; waste sorting auctions; sludge drying/mono-landfill works; sanitary landfill DBO/operation; methane capture/landfill-gas power; leachate treatment; circular-economy digital monitoring; project financing and government pipeline.
+- Preserve raw deadline timezone and normalized Amman time. Flag the KfW 72/2026 extension as secondary-reported until the official signed addendum is obtained.
+- Do not treat a project pipeline, EBRD financing disclosure, completed/ongoing construction project, material auction, or old GAM tender listing as an open supplier opportunity.
+- No portal registration, draft response, tender-document purchase, bid, inquiry, email, payment, source activation, code integration, merge or deployment was performed.
