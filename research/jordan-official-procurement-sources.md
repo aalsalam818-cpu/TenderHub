@@ -1711,3 +1711,33 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Add DDC, North Development Corporation and Mafraq Development Corporation to the source-discovery register only; no tender adapter until a first-party solicitation channel is found.
 - Preserve issuer legal name, procurement channel, notice URL, original document, issue date, deadline, amendment history, and procurement lifecycle stage. Distinguish central-government tenders, state-owned-company tenders, private shareholding company procurement, and development-zone/concession opportunities.
 - No scraper, adapter, schedule, production import, merge or deployment was performed. Research and documentation only; permissions, rate limits, and reuse rights remain to be checked before automation.
+
+
+## Independent government-company and authority channels — cross-check (2026-12-20)
+
+### NEPCO — National Electric Power Company: direct site plus JONEPS mirror
+- Official English listing: https://nepco.com.jo/en/Tenders.aspx ; Arabic: https://nepco.com.jo/tenders.aspx .
+- The company publishes tender cards on its own site, but several notices explicitly state they are issued through JONEPS and provide the matching JONEPS reference. Examples in the current snapshot: NEPCO 83/2026 corresponds to JONEPS 2026005108; NEPCO 82/2026 corresponds to JONEPS 2026005180; Arabic listing shows NEPCO 88/2026 with JONEPS 2026005116. NEPCO 84/2026 also appears on both languages of the company site, with close date 13 Jan 2027 in the latest English snapshot.
+- Integration: treat NEPCO as the contracting buyer and NEPCO's own page as a useful mirror/detail source, but deduplicate the JONEPS and NEPCO records using buyer + NEPCO tender number + JONEPS number where available. Preserve both URLs and record source-of-truth/last-modified provenance. Do not create two opportunities from the same tender.
+- A previous NEPCO deadline discrepancy (Arabic/English/attached notice) remains a reason to capture deadline from the signed notice and flag conflicts rather than blindly trust the listing.
+- Classification: direct company tender page confirmed; many notices are centrally published through JONEPS too. Automated retrieval and legal reuse permission remain untested.
+
+### ASEZA — Aqaba Special Economic Zone Authority: distinct live procurement portal
+- Official active list: https://www.aseza.jo/Ar/Modules/Tenders ; archive: https://aseza.jo/AR/Modules/ArchivedTenders ; automation guide: https://aseza.jo/AR/Pages/منصة_أتمتة_عطاءات_السلطة?View=8469 .
+- The live list is not merely a one-off PDF: it shows multiple pages and mixed procurement lifecycle entries, including invitations, amendments, preliminary evaluation results and preliminary awards. The separate archive has extensive historical records. Engineering tenders are also published through a dedicated engineering tenders route/category and PDF documents.
+- Snapshot examples: supplies tender 144/2026 for ornaments/decorations had deadline 22 Dec 2026; supplies tender 140/2026 for an electronic collection/debtor-management system had deadline 29 Dec 2026; tender 139/2026 for a data hall had an amended deadline 28 Dec 2026. The same list also shows result/award notices and tenders whose deadlines had passed, so list membership alone does not mean open.
+- Tender 136/2026 vehicle supply: original official PDF confirms deadline 22 Dec 2026 at noon, document sale until 21 Dec. Preserve the original PDF and monitor addenda.
+- Integration: high-priority first-party source candidate with at least two distinct routes/categories (supplies and engineering), plus archive and tender automation portal. Parse notice type and amended deadline; do not classify preliminary opening/evaluation/award as a new invitation. Need inspect the platform's terms, authentication boundaries and technical access before automation.
+- Classification: official current/archived portal and official PDFs verified; not yet integrated or tested.
+
+### Jordan Airports Company (JAC)
+- Government Budget Department's 2026 budget-law chapter identifies Jordan Airports Company as a private shareholding company wholly owned by the government. Official budget PDF: https://gbd.gov.jo/uploads/files/gbd/law-min/2026/en/8169.pdf .
+- Ministry of Transport reporting in 2026 says requirements were being completed in preparation for tender documents related to development and operation of Amman Civil Airport. This is preparation, not proof that the tender has been formally issued: https://www.mot.gov.jo/Ar/NewsDetails/وزيرة_النقل_تتابع_مستجدات_ترخيص_وتشغيل_مطار_عمان_المدني .
+- No public JAC tender-list/feed or current JAC-issued solicitation was verified in this pass. Historical airport runway works were issued by GTD with JAC as beneficiary, so the issuing buyer and beneficiary must not be conflated.
+- Classification: government ownership and future procurement pipeline context verified; no active first-party JAC feed/current invitation. Monitor JAC and Ministry of Transport, but create a tender only when the formal invitation is published by the named issuer.
+
+### Central procurement boundary — GPD and JONEPS
+- GPD's own site states that its tender information pages represent previous/archived tenders and that current tenders should be consulted through JONEPS. Its medication/supplies pages include notices, bid-opening records, livestreams, referrals and archives: https://www.gpd.gov.jo/Default/Ar .
+- JONEPS is the central live invitation index and exposes buyer, requesting entity, tender type, publish date, deadline and lifecycle stage. Use it as the canonical common discovery/index layer for public entities that issue through the platform; preserve issuer pages as corroborating/detail sources.
+- Integration rule: do not add every public company as an independent feed solely because it appears as a buyer on JONEPS. Register buyer identity separately from the source endpoint. A company may have its own public page that mirrors JONEPS, a genuinely separate portal, or no public feed at all.
+- No adapter, scraper, schedule, production import, merge or deployment was performed. Research-only; automation, attachment checks, terms, rate limits and reuse permissions remain pending.
