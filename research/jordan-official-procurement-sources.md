@@ -5538,3 +5538,38 @@ Selected notices whose displayed deadlines are still upcoming on the 20 Dec snap
 - Keep every observation with its source URL and retrieval timestamp; do not overwrite earlier values when a notice changes.
 - Treat aggregator attachment descriptions and commercial summaries as discovery hints only. Official issuer PDFs or JONEPS documents are required before promoting detailed terms into verified tender fields.
 - Research only; no scraper integration, production activation, merge, or deployment was performed.
+
+
+## Jordan electricity generation companies: official tender portals and supplier channels (20 December 2026)
+
+### Sector entity map and duplicate control
+- NEPCO's official sector-structure page identifies the generation companies as Central Electricity Generating Company (CEGCO), Samra Electricity Power Company, East Amman Generating Company, Qatranah Generating Company, Amman Asia Power Company (IPP3), and AES Levant Holding B.V. Jordan (IPP4). This is a useful authoritative entity inventory, but it is a sector map, not proof that each entity publishes all procurement notices there. Source: https://nepco.com.jo/en/SectorStructure.aspx
+- Nebras Power Jordan's current official website states that it was formerly AES Jordan and that it operates the IPP1/Amman East plant and IPP4 (formerly AES Levant), plus AM Solar B.V. Jordan. Treat former AES Jordan / AES Levant names as aliases and link the relevant IPP/project entities to Nebras Power Jordan without creating duplicate companies. Source: https://nebras-power.com.jo/en/about-us
+- Do not assume that the company label “East Amman Generating Company” in NEPCO's sector map is identical in legal identity to every Amman East IPP project record without checking the legal entity and contract context.
+
+### CEGCO: first-party procurement pages located
+- Official company website exposes separate pages for Advertised Tenders, Tenders under Evaluation, and Awarded Tenders. This is strong evidence of a lifecycle-oriented first-party source worth monitoring, rather than a single undifferentiated tender list.
+- Advertised tenders page: https://cegco.com.jo/View_Article.aspx?type=1&ID=287&ttype=0&Ic=0&name=Advertised%20Tenders
+- Under evaluation page: https://cegco.com.jo/View_Article.aspx?type=1&ID=287&ttype=1&Ic=0&name=Tenders%20Under%20Evaluation
+- Awarded tenders page: https://cegco.com.jo/View_Article.aspx?type=1&ID=287&ttype=2&Ic=0&name=Awarded%20Tenders
+- The currently rendered advertised page shows old examples (including 2023 and 2021 records), while evaluation/award pages also render historical records. Do not treat the first page's presence or the site-wide tender navigation as evidence of a currently open CEGCO opportunity. Pagination and detail/download links must be crawled and each row's date/status retained.
+- Capture tender ID, Arabic/English subject, launch date, closing date, lifecycle category (advertised/evaluation/awarded), attachment links, and detail-page content. A record moving between lifecycle pages should be linked as the same tender, not duplicated.
+- CEGCO homepage says it operates plants in Aqaba and Risha; do not infer that procurement is geographically limited to those sites.
+
+### Nebras Power Jordan (former AES Jordan / AES Levant): supplier channel
+- Official supply-chain page describes procurement of equipment, spare parts, and services; it outlines vendor evaluation and supplier/contractor requirements. It identifies documents used in supplier management, including contractor selection/appointment/management procedure, bid questionnaire, environmental risk assessment, hazard assessment, bid evaluation form, contractor safety rules, and contract monitoring procedure.
+- Official page: https://nebras-power.com.jo/en/sustainability/supply-chain-management
+- This page describes supplier governance but is not itself a public tender notice feed. No publicly accessible, dated current tender list was verified in this pass. Treat it as a supplier-registration/procurement-process information source, not as an active opportunity source.
+- Preserve company aliases: Nebras Power Jordan; AES Jordan PSC / IPP1; AES Levant / IPP4; AM Solar B.V. Jordan. Keep project-level buyer/issuer separate from the parent operating company where a notice identifies a different legal contracting party.
+
+### East Amman, Qatranah, Amman Asia and Samra: unresolved public tender feeds
+- NEPCO's official generation-sector list confirms these entities belong in the Jordan generation-sector source inventory. In this pass, a current, first-party public tender listing with dated opportunities was not verified for East Amman Generating Company, Qatranah Generating Company, Amman Asia Power Company, or Samra Electricity Power Company.
+- Do not substitute NEPCO's own tenders for these generators' procurement notices. NEPCO is the national transmission company and a separate procuring entity.
+- Continue research using each company's current legal name, project/IPP aliases, supplier-registration pages, and financing-institution procurement notices. For EBRD/World Bank/DFC/JBIC-funded projects, record the financier as a discovery channel only; identify the actual contracting entity and retain the official procurement portal/notice URL.
+- No company in this section is marked “production active” for TenderHub. The evidence supports source discovery and monitoring design only; public accessibility is not permission to scrape or republish.
+
+### Implementation notes
+- Model company aliases and project entities separately from issuer/buyer.
+- Store lifecycle state and state source URL separately from calculated deadline status.
+- For CEGCO, implement three lifecycle views and link records by tender ID; do not infer “open” solely from presence in Advertised Tenders without checking closing date and amendments.
+- For Nebras, create a supplier-channel record distinct from public notice feed until a public notice listing is found.
