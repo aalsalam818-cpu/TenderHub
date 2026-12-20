@@ -5455,3 +5455,56 @@ The same 19 Dec sector index lists:
 - Keep issuer current-detail values separate from original tender-document values and from secondary transcriptions.
 - Capture attachments only when their actual URLs and contents are retrieved; a secondary portal's PDF label is not equivalent to an official JONEPS download.
 - Exact tender reference plus issuer and title form the discovery identity; preserve amendments and opening events as separate records, not duplicate opportunities.
+
+
+## Jordan JONEPS official indexed invitation snapshot: additional late-December notices and Oracle re-tender identity (20 December 2026)
+
+### First-party JONEPS list snapshot — 20 Dec 2026
+The official JONEPS invitation list is indexed with a rendered Arabic table. This is first-party portal content in an indexed snapshot; direct interactive page retrieval remains unavailable in this tool session. Snapshot URL:
+`https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?currentPageNo=1&recordCountPerPage=50`
+Search ref: `turn559106search0`.
+
+Selected notices whose displayed deadlines are still upcoming on the 20 Dec snapshot:
+- `2026004572-02` — Government Procurement Department, renewal of Oracle database support agreement; services; published 9 Dec; deadline 23 Dec 2026. Official JONEPS row confirms exact reference, buyer, title, type, publication date, and deadline. The official row resolves the identity of the -02 re-tender, but the technical/financial terms and attachments remain sourced from secondary transcriptions until the official PDFs are fetched.
+- `2026005084-00` — Ministry of Health, specialist dental centre at Al-Tuwal Al-Janoubi health centre, Balqa; works; deadline 22 Dec.
+- `2026004728-02` — Government Tenders Department, maintenance of Companies Control Department records warehouse in Zarqa; works; deadline 21 Dec.
+- `2026005144-00` — Al-Basiliya Municipality, second request for quotations for stray-dog capture equipment; supplies; deadline 23 Dec.
+- `2026005149-00` — Greater Jerash Municipality, “hot spots” 24-2026; works; deadline 23 Dec.
+- `2026005106-00` — Greater Ma'an Municipality, street opening/paving; works; deadline 23 Dec.
+- `2026005121-00` — Wadi Araba Municipality, reconstruction/paving/asphalt works for streets, tender Sh/2026/8; works; deadline 29 Dec.
+- `2026005148-00` — Irbid Governorate Works Directorate, maintenance of maintenance-station buildings, Sh A/2027/4; works; deadline 22 Dec.
+- `2026005132-00` — Ministry of Health, intermittent pneumatic compression device; supplies; deadline 21 Dec.
+- `2026001989-07` — German Jordanian University, Lab-Scale Compositing Unit under project plat-we/1/2024; supplies; deadline 21 Dec.
+- `2026005134-00` — Ministry of Health, anesthesia tools/equipment; supplies; deadline 21 Dec.
+- `2026005094-00` — Government Procurement Department, glucose-test strips in exchange for free devices; supplies; deadline 27 Dec.
+- `2026005136-00` — Greater Irbid Municipality, hot asphalt mix supply; supplies; deadline 23 Dec.
+- `2026004729-01` — University of Jordan, food-service and nutrition department sweets/flour supplies; supplies; deadline 28 Dec.
+- `2026005156-00` — New Rehab Municipality, second call for multipurpose hall in Ain locality; works; deadline 30 Dec.
+- `2026005120-00` — University of Jordan, supply/install/operate/maintain anesthesia and resuscitation medical equipment; supplies; deadline 4 Jan 2027.
+- `2026005146-00` — Government Procurement Department, cardiac electrophysiology/ablation and pediatric interventional catheterization supplies for Prince Hamzah Hospital; supplies; deadline 3 Jan 2027.
+- `2026005139-00` and `2026005137-00` — Ministry of Health / Al-Bashir Hospital, general monitoring devices and dialysis devices; supplies; each deadline 7 Jan 2027.
+- `2026005131-00` — Ministry of Health / Prince Hamzah Hospital, Ultrasonic Aspirator device; supplies; deadline 7 Jan 2027.
+- `2026005121-00` (Wadi Araba) and `2026005106-00` (Greater Ma'an) are separate buyers/notices despite both being municipal road works. Do not merge based on similar subject.
+- `2026005147-00` Hosha Municipality computers, `2026005164-00` Basiliya paving, and several MoH medicine notices show deadlines already passed; do not treat the “open” workflow label in the generic table header as proof they remain open. Use each row's deadline and lifecycle events.
+
+### Oracle notice identity and re-tender distinction
+- The official JONEPS row confirms `2026004572-02` is the 9 Dec 2026 published re-tender with 23 Dec 2026 deadline. This should be stored as its own JONEPS revision/reference, not merged into the prior `2026004572-01` record.
+- A secondary askTender page for the prior `2026004572-01` shows it closed 9 Dec 2026. This is consistent with a re-tender cycle, but the prior -01 detail is secondary and should not be treated as a JONEPS award/cancellation record.
+- Secondary MunaqasatAI and FreeTender pages for `2026004572-02` list three attachments (latest Oracle support agreement, JONEPS general conditions, terms of reference), online JONEPS submission, bid validity 120 days, clarification deadline 9 Dec 12:00, closing 23 Dec 10:59 and opening 11:00 Amman, document fee JOD 25, bid security 3%, performance security 10%, stamp duty 0.6%, and local Oracle partner/IT vendor eligibility. Treat these as transcribed terms until the actual JONEPS attachments are retrieved.
+- Sources: official JONEPS row ref `turn559106search0`; MunaqasatAI `https://munaqasatai.com/ar/tender/2026004572-02`; FreeTender `https://freetender.net/tender/tender-jo-2026004572-02`; prior -01 secondary page `https://asktender.org/jo/tenders/2380793/tender`.
+
+### Yarmouk Water — official table vs original PDF
+- The current official Yarmouk Water Arabic and English tables list O-T-S-2026-179 with last deposit date 21 Dec 2026, document-sale end date 20 Dec 2026, and a visible “Addenda” link.
+- The original PDF itself states sale end 29 Nov and submission 30 Nov 2026. It is the earlier document version and does not establish the later date.
+- The official table's current date is first-party evidence of what the issuer currently displays; the linked addendum file was not extracted/read. Preserve both values and addendum retrieval status = pending.
+- Sources: official Arabic table `https://www.yw.com.jo/Tenders.aspx` ref `turn534054search4`; official English table `https://www.yw.com.jo/en/Tenders.aspx/water.aspx` ref `turn559106search6`; original PDF ref `turn534054search10`.
+
+### NEPCO 84/2026 addendum — document inspection note
+- Search-indexed portions of the original PDF show a section of contract amendments (e.g., page 98), but these are contract-conditions amendments and do not by themselves prove the bid-submission deadline was extended.
+- Current NEPCO official index still lists 13 Jan 2027; original tender instructions state 23 Dec 2026. Do not mislabel contract-condition amendments as the deadline-extension addendum.
+- Sources: official index ref `turn534054search2`; PDF excerpt ref `turn534054search9`; original instructions ref `turn534054search11`.
+
+### Quality and ingestion notes
+- This JONEPS search result is a rendered indexed snapshot, not a complete extraction of all 78 pages or a live API feed. Store observation time and pagination metadata; do not assume the first page represents the entire national market.
+- The table's generic workflow header lists stages (clarification, submission, open, preliminary award, final award); per-row statuses and dates must be parsed individually.
+- Preserve revision suffixes such as `-00`, `-01`, `-02` as part of the notice identifier. Re-tenders and revisions are not duplicate copies unless the official portal explicitly links them as the same procurement event.
