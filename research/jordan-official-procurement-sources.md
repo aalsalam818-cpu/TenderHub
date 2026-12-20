@@ -4359,3 +4359,52 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - A third-party tender ID is a discovery key only until matched to an issuer/JONEPS reference.
 - JONEPS prequalification, EOI, tender invitation, amendment, opening, preliminary award and final award are distinct event/record types.
 - No parser, source polling, attachment permissions, integration tests or production activation were established by this research update.
+
+
+## Research update — 20 December 2026: primary PDTRA solar notice and IDECO live tender pages
+
+### Petra Development and Tourism Region Authority (PDTRA) — primary notice located
+- First-party archived tender detail page located:
+  https://pdtra.gov.jo/Ar/ArchivedTendersDetails/إعداد_الدراسات_والتصاميم_وتنفيذ_مشروع_محطة_طاقة_متجددة_كهروضوئية_ثابتة_بقدرة_1_ميجا_واط_–_على_اساس_نقل_الطاقة_بالعبور__لصالح_سلطة_إقليم_البترا_التنموي_السياحي
+- Official page labels the item as an invitation and exposes distinct links for the tender announcement, tender document, technical specifications, addenda 1–7, including extensions and responses to inquiries.
+- This upgrades the evidence from news-only to a first-party tender record with a document/addendum family. Preserve every attachment as a separate versioned source object and link all addenda to the same tender. Do not infer final closing date solely from the page title; resolve the original invitation and latest extension documents before setting the effective deadline.
+- Page was indexed by search but direct page opening failed in this research pass. Therefore the URL and visible attachment labels are confirmed, but PDF contents, exact tender reference, fees, final deadline and download permissions remain to be extracted/verified.
+- Related official projects page separately identifies the 1 MW solar project: https://pdtra.gov.jo/Ar/List/مشاريــع_السلطة
+
+### Irbid District Electricity Distribution Company (IDECO) — live first-party listing inspected
+- Official listing: https://www.ideco.com.jo/ideconewsite/Tenders
+- Listing explicitly reports 10 available tenders and pagination across two pages. Page 1 and page 2 were both opened and inspected.
+- Page 1 examples:
+  - Tender 104-2026, automatic sectionlizer supply, closing 13 January 2027.
+  - Tender 105-2026, outdoor voltage transformers, closing 13 January 2027.
+  - Call-off contract 94-2026, low-voltage copper cables, closing 30 December 2026.
+  - Call-off contract 90-2026, low-voltage aluminium cables, closing 30 December 2026.
+  - Tender 103-2026, overhead-line air-break switch, closing 6 January 2027.
+  - Call-off contract 97-2026, automatic circuit reclosers, closing 6 January 2027.
+- Page 2 examples:
+  - RFI 107-2026, sovereign enterprise AI platform, closing 7 January 2027. Keep record type RFI, not invitation for bids.
+  - Two-year call-off contract 88-2026, low-voltage aluminium cables, closing 23 December 2026.
+  - Tender 96-2026, galvanized steel bolts/anchors, closing 23 December 2026.
+  - Tender 110-2026, integrated governance (GRC) platform, closing 23 December 2026.
+- Detail page for call-off 88-2026 confirms the displayed closing date but has no publication date and requires supplier registration plus CAPTCHA before the tender file can be viewed. Treat attachment access as gated; do not attempt to bypass CAPTCHA or claim public document-download support.
+- The listing reports “10 results” on each page and has two pages. Search result detail pages and listing page may update independently; crawl all pages and compare exact tender numbers, not just visible count.
+- Official page says vendors must buy the tender copy and submit sealed offers with bid security as stated in the tender document. This is an important participation constraint; do not imply free online submission.
+- Evidence: listing https://www.ideco.com.jo/ideconewsite/Tenders ; page 2 https://www.ideco.com.jo/ideconewsite/Tenders?page=2&sort=latest&status=all&type=1 ; detail example https://ideco.com.jo/ideconewsite/Tenders/Details/3756?type=1
+
+### Ministry of Water and Irrigation — pagination and event classification
+- First-party listing remains https://www.mwi.gov.jo/AR/Modules/Tenders and currently reports 40 pages, with a separate ended-tenders route.
+- First-page sample includes invitation notices alongside preliminary referral notices. Example FARA-10-2026 appears in an official bid-opening document under the Jordan Valley Authority / Ministry of Water and Irrigation, demonstrating that a tender may progress to a later opening-results event while the listing page still surfaces it among “current tenders”.
+- Official opening-result PDF: https://mwi.gov.jo/EBV4.0/Root_Storage/AR/FARA-10-2026.pdf
+- Therefore the MWI crawler must classify event type and lifecycle from detail documents: invitation, amendment, bid opening, preliminary referral, final award, cancellation. Do not treat every row on the “current” list as currently open.
+- The full 40-page crawl, ended-list crawl, attachment extraction, and issuing-body split between Ministry, Water Authority and Jordan Valley Authority remain outstanding. The web page itself was not directly openable in this pass; indexed first-page text and the official PDF are the evidence available.
+
+### EDCO — keep status as unresolved
+- A third-party listing surfaced EDCO tender 124/2026 for automation of main distribution stations, with a reported 30 December 2026 deadline. The official EDCO Bids route was identified earlier, but this notice was not matched to a first-party EDCO page or document in this pass.
+- Do not ingest the third-party ID, deadline or fee as verified canonical fields. Keep as a discovery lead pending first-party confirmation.
+
+### Implementation readiness
+- IDECO: official paginated list confirmed (two pages), examples and detail route inspected; attachment retrieval is gated by supplier registration/CAPTCHA. This is suitable for a metadata-first connector prototype, not a fully open-document crawler.
+- PDTRA: official tender detail route and attachment family identified; exact deadline and PDF content need extraction.
+- MWI: official list route and separate opening-results evidence identified; full pagination and lifecycle reconciliation remain untested.
+- EDCO: current first-party feed still unverified.
+- No parser implementation, automated polling, integration tests, production activation or deployment were performed by this research update.
