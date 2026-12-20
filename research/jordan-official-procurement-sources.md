@@ -9018,3 +9018,63 @@ Research date: 20 December 2026 (Jordan time). This pass found a historical IsDB
 - Store both the original deadline string and normalized local time only when the timezone is explicit. For 827204-2026, 31 Dec 2026 17:30 CET = 19:30 Amman. For 877189-2026, timezone was not exposed in the retrieved index; retain 12:00 as raw time pending primary verification.
 - For EUSEEDS, preserve the cancelled old reference 0172 separately from the re-launched 0173; do not merge them as one tender or carry over the old deadline.
 - No EU Login/PIC, French portal, UNGM, JONEPS or supplier registration was performed. No EOI, bid, email, payment, source activation, code integration, merge or deployment was performed.
+
+
+## 20 Dec 2026 continuation — EU-funded water, energy and transport procurement in Jordan
+
+### 1. EBRD / EU — Shallala Wastewater Treatment Plant rehabilitation and expansion (OPEN)
+- Official ECEPP notice: https://ecepp.ebrd.com/delta/viewNotice.html?accessCode=NDE97GG5HH&locale=en
+- ECEPP response / document access: https://ecepp.ebrd.com/respond/NDE97GG5HH
+- EBRD Project ID 56399; ECEPP ID 45743808; client: Water Authority of Jordan (WAJ).
+- Notice type: Invitation for Prequalification; works; open two-stage tender with PQQ.
+- Published 28 Sep 2026; closing date 12 Jan 2027 10:00 as displayed by ECEPP (UK/GMT in the current December period; 13:00 Amman).
+- Scope: design-and-build rehabilitation and expansion of Shallala Wastewater Treatment Plant, including a new treatment train, plus operation and maintenance.
+- Funding: EBRD sovereign loan, EU grant to the Hashemite Kingdom of Jordan for WAJ, and Jordanian financing for O&M.
+- ECEPP states participation is open to firms from any country unless the procurement documents specify otherwise. Full technical/financial, qualification and eligibility conditions are in the ECEPP dossier. Registration is required to access the full documentation; no registration was made.
+- Status: verified open at the research snapshot. Do not confuse prequalification with final tender submission.
+
+### 2. WAJ / EU / AFD / KfW — Greater Irbid water networks and pumping stations (CLOSED)
+- Official EU Delegation notice: https://www.eeas.europa.eu/delegations/jordan/invitation-bids_en
+- Contract 49/2026/SW-C1; Lot C1: Strengthening and Restructuring of Greater Irbid City Water Distribution Networks and Irbid Pump Stations.
+- Beneficiary/procuring entity: Water Authority of Jordan (WAJ).
+- Funding institutions: AFD, KfW and EU.
+- Scope: rehabilitation/construction of distribution networks, ductile iron pipes up to DN600, HDPE pipes up to OD160, pumping stations with SCADA, household connections, hydro-mechanical equipment and road reinstatement.
+- International Procurement Competition, one-stage single-envelope, post-qualification; bid language English; physical submission; contract duration 730 days.
+- Bid deadline: 28 Sep 2026 12:00 Jordan time; mandatory pre-bid meeting 18 Aug; document fee JOD2,000. Closed.
+- This is a strong historical pattern for EU-funded water works but not an open opportunity now.
+
+### 3. EU technical assistance — Aqaba–Amman Water Desalination and Conveyance Project (CLOSED)
+- Official EEAS notice: https://www.eeas.europa.eu/delegations/jordan/technical-assistance-support-project-management-unit-aqaba%E2%80%93amman-water-desalination-and-conveyance_en
+- Reference EC-MENA/AMM/2026/EA-RP/0019.
+- Contracting authority: European Union, represented by the European Commission on behalf of and for the account of Jordan.
+- Service contract for technical assistance to support the project management unit of the Aqaba–Amman Water Desalination and Conveyance Project.
+- Deadline for applications: 16 Jul 2026 12:00; closed.
+- Official EEAS notice says contract notice and documents were published on TED and Funding & Tenders Portal. Treat as direct EU external-action service procurement, distinct from WAJ construction tenders.
+
+### 4. EU / EIB financing announcements — National Conveyance Readiness Infrastructure (PIPELINE, NOT A TENDER)
+- Official EIB announcement, 19 Nov 2026: https://www.eib.org/en/press/all/2026-422-jordan-eu-and-eib-back-flagship-water-system-providing-water-for-11-million-people-from-one-of-the-worlds-largest-desalination-plants
+- EIB announced a non-binding letter of intent for up to EUR200m financing and a proposed EUR50m EU investment grant for complementary readiness infrastructure. Financing is subject to EIB approval and contractual processes.
+- Expected scope: strategic transmission pipelines, reservoirs, pumping stations and primary distribution works across northern, central and southern Jordan; expected implementation 2027–2030.
+- This is a financing/pipeline signal, not a procurement notice, tender, award or confirmed funding commitment. Monitor MWI, WAJ, MoPIC, EIB and the eventual executing entity for actual procurement notices.
+- EU Global Gateway page for Aqaba–Amman project: https://international-partnerships.ec.europa.eu/policies/global-gateway/aqaba-amman-water-desalination-and-conveyance-project-jordan_en
+
+### 5. EU Delegation Jordan — vehicle procurement (EOI CLOSED; tender launch not confirmed)
+- Official EEAS notice: https://www.eeas.europa.eu/delegations/jordan/call-expression-interest-provision-service-vehicle-duty-free-vehicle_en
+- Reference EEAS/DELJORA/2026/005, published 19 Oct 2026.
+- EOI for qualified economic operators to supply a duty-free service vehicle to the EU Delegation in Jordan. EOI deadline 2 Nov 2026; the notice expected a procurement procedure in November 2026.
+- No subsequent open call was verified in this pass. Do not treat the EOI as a live tender or assume the November procedure was launched.
+
+### 6. Sector opportunity context — not tender notices
+- Official EU–Jordan partnership page describes cooperation in water security, energy, digital infrastructure and transport: https://www.eeas.europa.eu/jordan/european-union-and-jordan_en
+- EU reports EUR415m in water-sector grants since 2016 and EUR185m in energy-sector grants since 2007; these are aggregate historical support figures, not current contract budgets.
+- Transport cooperation since 2025 includes more than EUR26m in grants, including public transport links and railway/aviation/port safety initiatives. This is sector context, not an open tender.
+- Jordan Global Gateway country page reports 23 projects across several fields and committed support; use as project discovery context only: https://north-africa-middle-east-gulf.ec.europa.eu/countries/jordan_en
+- Official Global Gateway business guidance directs suppliers to TED, EU Funding & Tenders Portal, EU Member State procurement sites and Jordanian executing-agency tender pages: https://international-partnerships.ec.europa.eu/policies/global-gateway/global-gateway-business-opportunities_en
+
+### 7. TenderHub classification and monitoring rules
+- Keep EBRD/ECEPP prequalification as its own procurement stage; record the final submission deadline separately if a later ITT is issued.
+- Separate direct EU external-action service contracts (EEAS/TED/F&T Portal) from EU-cofinanced Jordanian executing-agency works (WAJ/JONEPS/other national portals).
+- Separate financing announcements and investment pipelines from actual procurement notices. The EIB readiness infrastructure announcement must not create a fictitious tender record.
+- Preserve the source's displayed timezone. Convert to Amman only when the source timezone is explicit; for Shallala, ECEPP shows 10:00 and the current UK winter offset makes 13:00 Amman.
+- For every international procurement, preserve participation-country eligibility and any local licensing/classification requirements from the dossier; “open to any country” is specific to the Shallala ECEPP notice, not a blanket rule.
+- No portal registration, document purchase, EOI, bid, email, payment, source activation, code integration, merge or deployment was performed.
