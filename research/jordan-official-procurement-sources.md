@@ -7390,3 +7390,32 @@ The public JONEPS list snapshot (crawled during this research pass) confirms the
 - Distinguish medical equipment, hospital supplies, medicines and building works; `2026005084-00` is a works tender for establishing a dental centre, not a medical-device supply tender.
 - Flag `2026005132-00` and `2026005134-00` as near-deadline records based on the public list snapshot; recheck live JONEPS status before presenting them as still open.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — Jordan health tenders: secondary dossier leads and reference-conflict flags
+
+### Newly surfaced detailed leads (not yet primary-document verified)
+- `2026005137-00` — Ministry of Health, Al-Bashir Hospital haemodialysis machines and patient chairs. Secondary procurement pages describe 40 haemodialysis units, 40 specialist patient chairs and 2 chair scales; booklet fee JOD250; bid security 3% valid 180 days; listed deadline 7 January 2027. These detailed terms are secondary summaries; original JONEPS invitation, technical specification and BOQ were not opened and checked in this pass.
+- `2026005139-00` — Ministry of Health, Al-Bashir general monitoring equipment. Secondary pages describe 2 emergency defibrillator cases, 1 ultrasound/Doppler probe and 10 multi-parameter patient monitors with accessories; booklet fee JOD75; bid security 3% valid 180 days; listed deadline 7 January 2027. Treat all scope and commercial details as secondary pending primary dossier inspection.
+- `2026005131-00` — Ministry of Health, Ultrasonic Aspirator for Prince Hamzah Public Hospital. Secondary index confirms the title and 7 January 2027 deadline; detailed specifications and commercial terms not verified.
+- `2026005132-00` — Ministry of Health, intermittent pneumatic compression device. Public list snapshot previously showed 21 December 2026; recheck current JONEPS status immediately because deadline is imminent. No original dossier verified.
+- `2026005134-00` — Ministry of Health, procurement of anaesthesia tools and medical masks. Secondary page reports deadline 21 December 2026 and exact timing/fee details, but primary invitation/corrigendum was not inspected. Treat as urgent recheck, not confirmed live availability.
+- Reference collision warning: a secondary aggregator also displays `2026005137-01` as a separate pharmaceuticals/lab-consumables notice. Do not merge this suffix record with `2026005137-00`; preserve distinct IDs and verify each on JONEPS.
+
+### Primary-source and policy notes
+- An official JONEPS-hosted procurement document explains that the buyer may issue a revised invitation or addendum, that addenda form part of the tender documents, and that deadline extensions should be announced through the portal/advertising channels. This supports a strict TenderHub rule: a secondary deadline change is not authoritative without the buyer's published amendment or updated official record.
+- Official JONEPS-hosted reference document: https://www.joneps.gov.jo/um/attachment/3e2d0e05-6bb4-4ff7-a25f-076baac670fd/download#page=38
+- Secondary detail pages:
+  - https://munaqasatai.com/en/tender/2026005137-00
+  - https://munaqasatai.com/en/tender/2026005139-00
+  - https://www.tenderdaleel.com/tender/18604
+  - https://www.tenderdaleel.com/tender/18603
+  - https://freetender.net/tender/tender-jo-2026005137-00
+  - https://munaqasatai.com/?lang=en&q=Jordan+Atomic+Energy+Commission+%28JAEC%29
+
+### TenderHub handling
+- Keep the official JONEPS reference and deadline as list-level fields only until the original invitation is inspected.
+- Label equipment counts, technical scope, document fees, bid security and eligibility from aggregators as secondary/unverified.
+- Maintain separate records for `2026005137-00` and `2026005137-01`; never deduplicate on a truncated numeric prefix.
+- Flag `2026005132-00` and `2026005134-00` for immediate live-status verification because their list-level deadline is 21 December 2026.
+- No source activated, integrated, merged or deployed. Research documentation only.
