@@ -6705,3 +6705,15 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 - For IDECO, preserve the portal's own tender number, title, official page URL, published closing date, download/detail URL, and the bidder instructions as separately sourced fields.
 - State “official portal listing verified” only for IDECO records above; original PDF terms, fees, guarantees, and full attachment contents remain unverified until downloads are inspected.
 - No source activated, integrated, merged or deployed.
+
+
+### IDECO official portal — page 2 inspected (supplement)
+- Official page 2: https://ideco.com.jo/ideconewsite/Tenders?page=2&sort=latest&status=all&type=1
+- Additional visible entries:
+  - RFI 107/2026 — supply, implementation and enablement of a sovereign enterprise AI platform; portal closing 07/01/2027. This is an RFI, not necessarily a purchase tender; classify separately.
+  - Two-year call-off 88/2026 — low-voltage aluminum cables; portal closing 23/12/2026.
+  - Tender 96/2026 — galvanized steel bolts with nuts and washers, plus shield anchor studs; portal closing 23/12/2026.
+  - Tender 110/2026 — supply, implementation and operation of an integrated Governance, Risk and Compliance (GRC) platform; portal closing 23/12/2026.
+- The page reports “10 results” while only four records are rendered in the accessible page-2 text. Do not claim the ten records were all individually inspected.
+- Detail page inspected for Call-off 94/2026: https://ideco.com.jo/ideconewsite/Tenders/Details/3762?type=1 . It confirms reference/title, status “open”, and closing date 30/12/2026, but requires supplier registration and a verification code to retrieve the tender file. Therefore PDF specifications, fees and guarantees remain uninspected.
+- Official portal general bidder notice states deadline submission before 14:00, physical sealed technical and financial envelopes, purchase of non-refundable tender copy, valid commercial registration, and bank guarantee/certified cheque as specified in the tender copy.
