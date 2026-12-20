@@ -6635,3 +6635,41 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 ### Data-quality rule
 - Store original deadline, revised deadline, source, observation time, timezone and amendment evidence as separate immutable events. A portal aggregator's “amended” label is not enough to overwrite the primary record. Promote revised deadline only after a primary signed corrigendum or current official JONEPS dossier confirms it.
 - No source activated, integrated, merged or deployed.
+
+
+## 2026-12-20 — Official JONEPS index refresh and closing-date reconciliation
+
+### Official JONEPS live-list snapshot
+- JONEPS official invitation list currently reports 776 records / 78 pages in the captured snapshot. Page 1 shows: 2026005156-00 New Rehab Municipality multipurpose hall, deadline 30/12/2026; 2026005084-00 Ministry of Health dental-specialty-centre works, deadline 22/12/2026; 2026005120-00 University of Jordan Hospital anaesthesia/recovery medical equipment, deadline 04/01/2027; 2026005146-00 GPD supplies for Prince Hamza Hospital cardiac electrophysiology/ablation, pacemakers and pediatric interventional catheterization, deadline 03/01/2027. It also shows closed records 2026005164-00 (17/12/2026), 2026005147-00 (15/12/2026), 2026004658-01 (13/12/2026), and cancelled 2026004623-00.
+- Official JONEPS page: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- Important: this page-1 snapshot does not include 2026004955-00; the list's visible 776-result count and pagination are not evidence that every third-party record or amendment is present on page 1. Search by exact reference inside JONEPS before treating a record as currently open.
+
+### Central tender 127/2026 — amended deadline still unresolved at primary-source level
+- Reference 2026004955-00. FreeTender shows a “دعوة معدلة” and states submission moved from 21/12/2026 12:00 to 30/12/2026 12:00 Amman, bid opening moved from 21/12/2026 13:00 to 30/12/2026 13:00, and clarification cutoff 16/12/2026 15:30. This supports an amendment report but remains a third-party transcription; the original signed JONEPS corrigendum was not retrieved.
+- TenderDaleel and MunaqasatAI still show 21/12/2026, illustrating stale/conflicting feeds. Keep both versions and source timestamps; set amendment_reported_primary_confirmation_pending. Do not silently overwrite the original deadline or assert final status.
+- FreeTender: https://freetender.net/tender/tender-jo-2026004955-00
+- Conflicting older feeds: https://www.tenderdaleel.com/tender/18223?lang=en and https://munaqasatai.com/en/reports/jordan-tenders-november-2026
+
+### Additional near-term GTD/road procurement leads — secondary only
+- 2026005025-00 Central tender 128/2026, part of Rally-Army/Directory Road, displayed deadline 23/12/2026.
+- 2026004886-00 Central tender 116/2026, asphalt/road maintenance in Central Region, displayed deadline 23/12/2026.
+- 2026004858-00 Central tender 118/2026, asphalt/concrete maintenance and traffic safety on Azraq-Jafr-Ain road, displayed deadline 23/12/2026.
+- 2026004859-01 Central tender 120/2026, desert road maintenance/rehabilitation, displayed deadline 27/12/2026.
+- 2026004853-00 Central tender 117/2026, asphalt maintenance on main roads in North Region, displayed deadline 28/12/2026.
+- These dates and titles come from TenderDaleel's buyer-filtered feed, not yet checked against individual JONEPS original notices. Treat as discovery leads only.
+- Feed: https://www.tenderdaleel.com/app?buyer=%D8%AF%D8%A7%D8%A6%D8%B1%D8%A9+%D8%A7%D9%84%D8%B9%D8%B7%D8%A7%D8%A1%D8%A7%D8%AA+%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D9%8A%D8%A9&country=JO&lang=en
+
+### Other indexed pipeline leads
+- 2026005096-00 University of Jordan food-service / manufactured meat needs, displayed 28/12/2026.
+- 2026005107-00 German Jordanian University simulation devices and nursing-school nursery lab training requirements, displayed 29/12/2026.
+- 2026005121-00 Wadi Araba Municipality street reconstruction/asphalt, displayed 29/12/2026.
+- 2026005061-00 Sharah Municipality street opening/paving/asphalt works, displayed 31/12/2026.
+- 2026005131-00 Ministry of Health ultrasonic aspirator for Prince Hamza Hospital, displayed 07/01/2027.
+- 2026005125-00 and 2026005137-00 dialysis equipment (Yarmouk Hospital and Bashir Hospital respectively), displayed 07/01/2027.
+- 2026005139-00 Ministry of Health general observation equipment/Bashir Hospital, displayed 07/01/2027.
+- These were discovered through TenderDaleel's secondary active-tender feed; original JONEPS records and attachments still need inspection. Feed snapshot: https://www.tenderdaleel.com/app?active=1&country=JO&lang=en&page=9&sort=deadline_asc&source=joneps
+
+### Platform ingestion rules reaffirmed
+- Maintain separate fields for official_index_deadline, aggregator_deadline, amendment_claim, primary_addendum_url, and verification_state. Do not merge aggregator dates into official deadline without the official notice/addendum.
+- Preserve status stages (open for inquiry, submission open, preliminary award, final award, cancelled) separately from a generic “active” label; JONEPS exposes these as distinct states.
+- No source activated, integrated, merged or deployed.
