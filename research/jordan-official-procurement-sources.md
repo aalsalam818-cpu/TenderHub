@@ -8207,3 +8207,31 @@ The official available-tenders page displayed three records:
 - Distinguish `not_accessible`, `stale_first_page`, `explicitly_empty`, and `active_list_found`. A crawler failure or inaccessible route must never be converted into “no tenders”.
 - Do not scrape supplier registration forms or submit vendor data as part of tender discovery.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## Electricity distribution companies — official portals and current notice leads (20 Dec 2026)
+### Irbid District Electricity Company (IDECO)
+- Official first-party tender register: https://www.ideco.com.jo/ideconewsite/Tenders
+- Page identifies “available tenders”, supplier instructions and closing times; offers downloadable tender documents. It states bids are submitted in sealed envelopes at the company's tenders department before 14:00 on the specified closing date; bidders need a valid commercial registration, tender purchase proof, technical and financial offers, and the required bank guarantee/certified cheque. Treat these as published procedure notes; individual tender documents control.
+- Official register snapshot lists 10 available records. Examples shown as open:
+  - `104/2026` — supply 36 kV, 630 A, three-phase pole-mounted automatic sectionlizer (remote operation); closing 13 Jan 2027.
+  - `105/2026` — supply outdoor 33 kV voltage transformers; closing 13 Jan 2027.
+  - `94/2026` — call-off contract for low-voltage copper cables; closing 30 Dec 2026.
+  - `90/2026` — call-off contract for low-voltage aluminium cables; closing 30 Dec 2026.
+  - `103/2026` — 36 kV overhead-line air-break switch; closing 6 Jan 2027.
+  - `97/2026` — 36 kV automatic circuit reclosers; closing 6 Jan 2027.
+- Older page snapshot/page 4 shows `107/2026` RFI for sovereign enterprise AI platform (closing 7 Jan 2027), `88/2026` low-voltage aluminium cable call-off (23 Dec 2026), `96/2026` galvanized bolts/anchors (23 Dec 2026), and `110/2026` integrated GRC platform (23 Dec 2026). As the page has pagination/sorting and snapshots may differ, do not merge duplicate/overlapping tender numbers or assume the two pages are simultaneous; capture retrieval timestamp and paginate the official register.
+- Official tender document `2026/16` second call for financial/accounting administration services for the health-insurance fund appears in the company's document store, but it is not in the current 10-item snapshot above; do not label it open without confirming its own closing date. Official PDF: https://www.ideco.com.jo/portal/TendersUploades/%D8%B9%D8%B7%D8%A7%D8%A1%20%D8%B1%D9%82%D9%85%2016%20-%202026%20%D9%86%20%D9%84%D9%84%D9%85%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9.pdf
+### Jordan Electricity Company (JEPCO)
+- Official current-tenders page: https://www.jepco.com.jo/ar/Home/عرض-المناقصات-الحالية
+- The search-indexed snapshot showed notices `42/2026`, `72/2026`, `73/2026` and `74/2026` with delivery dates 12–17 Nov 2026; these dates are past as of 20 Dec 2026. Treat the official page as an independent source endpoint, but no currently open JEPCO opportunity was verified in this pass. Check for later pages/current page content before any “no tenders” assertion.
+### Electricity Distribution Company (EDCO)
+- Official corporate site is linked through KEC: https://www.kec.jo/electricity-distribution-company-edco ; it confirms EDCO as a separate distribution company covering southern/eastern Jordan. No directly readable official EDCO tender list was retrieved in this pass.
+- Secondary lead `124/2026` — automation of main distribution stations (supply and installation), reported deadline 30 Dec 2026, document fee JOD100. Source: https://www.dgmarket.co.za/Notice/118938503 . This remains aggregator-only; official invitation and any addendum were not retrieved. Do not put in verified-open tier until matched to an EDCO primary notice.
+- Secondary radar page reports no currently open EDCO items, but this is not authoritative evidence of an empty official portal. Discovery: https://munaqasatai.com/entity/edco-electricity-distribution
+### Sector / data model notes
+- NEPCO's official power-company directory lists IDECO, JEPCO and EDCO as separate companies alongside transmission and generation operators: https://www.nepco.com.jo/en/PowerCompanies.aspx
+- Add separate first-party source adapters for IDECO and JEPCO. EDCO remains an official source candidate with primary portal discovery pending.
+- Preserve each utility's own tender reference separately from JONEPS IDs; tender listings can be dynamically paginated/sorted. Keep the source snapshot timestamp and status; don't assume one page is exhaustive.
+- Do not treat supplier registration or document purchase as tender discovery. Do not submit offers, register suppliers or pay document fees.
+- No source activated, integrated, merged or deployed. Research documentation only.
