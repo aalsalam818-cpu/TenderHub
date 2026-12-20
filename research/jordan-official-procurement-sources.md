@@ -5168,3 +5168,37 @@ The 20 Dec snapshot from tender aggregators surfaced additional candidate record
 - Source: https://www.joneps.gov.jo/pt/plm/moveSinglePageSBDInstructionsBidders.do?menuId=PT01000000&subMenuId=PT01071020&upperMenuId=PT01070000
 - Data model: store original notice version, amended invitation versions, each addendum as a separate immutable document/version with source URL, issuer, issue/publication date, affected fields, and extracted before/after values. The latest date is only authoritative when the linked issuer amendment actually changes that date. Never overwrite the original date; retain history and evidence.
 - Research only: no production connector, crawler, automatic deadline updater, source activation, deployment, or merge performed.
+
+
+## Jordan GTD amended-notice cross-check: tenders 116/2026 and 127/2026 (20 December 2026)
+
+Scope: re-check of the two previously unresolved Government Tenders Department (GTD) road-works notices, using JONEPS discovery plus multiple secondary indexes. This is a research/status record, not production ingestion.
+
+### Tender 116/2026 — Central Region
+- JONEPS notice reference: `2026004886-00`; title concerns asphalt-mix maintenance, traffic-safety works, and protection of water installations in the Central Region.
+- Original deadline is reported as 21 Dec 2026.
+- FreeTender's notice page explicitly labels the record `دعوة معدلة`, reports two amendments, and records the submission deadline moving from 21 Dec 2026 09:00 UTC to 23 Dec 2026 09:00 UTC (12:00 Amman), with bid opening moving from 21 Dec 10:00 UTC to 23 Dec 10:00 UTC. This is strong corroboration of the 23 Dec date, but remains secondary evidence until the JONEPS amendment PDF/record is retrieved.
+- TenderDaleel and askTender also list 23 Dec 2026; MunaqasatAI's current detail page still displays 21 Dec 2026, showing that aggregator pages can be stale/internally inconsistent.
+- JONEPS invitation-list page was reachable in search, but its rendered result set contained only the search form and no tender rows. This is not evidence that the tender is absent or closed; exact notice retrieval was not achieved in this pass.
+- Status: **probable amended deadline 23 Dec 2026, not yet first-party-confirmed**. Do not present as officially verified/active without obtaining the JONEPS notice or amendment itself.
+
+### Tender 127/2026 — South Region
+- JONEPS notice reference: `2026004955-00`; title concerns rehabilitation/maintenance of asphalt mixes, traffic-safety works, and water-installation protections in the South Region.
+- Original deadline is reported as 21 Dec 2026.
+- FreeTender's page labels the notice `دعوة معدلة`, reports two amendments, and records the submission deadline moving from 21 Dec 2026 09:00 UTC to 30 Dec 2026 09:00 UTC (12:00 Amman), with bid opening moving from 21 Dec 10:00 UTC to 30 Dec 10:00 UTC.
+- TenderDaleel also lists 30 Dec 2026. MunaqasatAI's detail page still displays 21 Dec 2026. The attached item titled `ملحق 1.PDF` is linked by the secondary page, but its content has not been inspected as a first-party JONEPS addendum in this pass.
+- Status: **probable amended deadline 30 Dec 2026, corroborated by two secondary indexes but not yet first-party-confirmed**. Preserve the 21 Dec original and the 30 Dec reported amended date separately; do not silently overwrite.
+
+### Data-quality / implementation rules reinforced
+- Preserve notice identity using the JONEPS reference, issuer, and title; keep source URLs and each amendment as separate evidence events.
+- Record original deadline, amended deadline, bid-opening time, source observation time, timezone, and verification grade independently.
+- A secondary aggregator's `amended` label is a discovery lead, not a first-party proof. A conflicting/stale aggregator must not override the newest official addendum.
+- The JONEPS invitation-list search rendering with zero displayed rows is a retrieval limitation in this pass, not proof of no record.
+- Neither notice is marked production-active or officially verified from its amendment in this update. Next research step: retrieve the exact JONEPS notice pages and original amendment attachments for both references, then compare the dated PDF text against the platform's current structured deadline.
+
+### Evidence checked (20 Dec 2026)
+- JONEPS invitation-list search page: `https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=0000000000` (search form rendered; no result rows in search snapshot).
+- FreeTender 116/2026: `https://freetender.net/tender/1162026-jo-2026004886-00` (reports two amendments and 23 Dec deadline).
+- FreeTender 127/2026: `https://freetender.net/tender/tender-jo-2026004955-00` (reports two amendments and 30 Dec deadline).
+- TenderDaleel GTD buyer list: `https://tenderdaleel.com/app?buyer=%D8%AF%D8%A7%D8%A6%D8%B1%D8%A9+%D8%A7%D9%84%D8%B9%D8%B7%D8%A7%D8%A1%D8%A7%D8%AA+%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D9%8A%D8%A9` (lists 116 on 23 Dec and 127 on 30 Dec).
+- MunaqasatAI details for 116 and 127 continue to show 21 Dec, retained as conflicting secondary observations rather than accepted deadline data.
