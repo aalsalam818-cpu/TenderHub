@@ -7926,3 +7926,43 @@ The official available-tenders page displayed three records:
 - NEPCO 84 and 86: official detail metadata inspected; attachments listed but not inspected. NEPCO 82/83/87/88/72/60: official list-level metadata only in this pass.
 - Keep `publisher_source`, `procurement_platform`, and `original_document_status` as separate fields; NEPCO notices explicitly identify JONEPS for some tender numbers.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — University, municipal and non-government procurement cross-check
+
+### University of Jordan — separate tender page plus JONEPS records
+- University tender portal: https://tenders.ju.edu.jo/Home.aspx (the page is reachable by search indexing but direct automated open returned an access-rejected response in this pass; do not treat that as portal outage).
+- JONEPS/secondary-index leads visible on 20 Dec 2026:
+  - `2026004963-00` — original ink/toner supplies for computerized laboratory printers at the Information Technology Centre; displayed deadline 20 Dec 2026. Secondary listing only in this pass.
+  - `2026005022-00` — CBC analyser for a scientific research project; displayed deadline 20 Dec 2026. FreeTender's mirrored notice gives publication 26 Nov, clarification cutoff 30 Nov 08:00, submission cutoff 20 Dec 15:00 Amman, bid opening 21 Dec 12:00, validity 120 days; the original JONEPS notice/dossier was not directly inspected. The English translation in the mirror is machine-generated and unreliable; retain the Arabic original title and treat deadline/metadata as secondary until JONEPS confirmation.
+  - `2026004993-00` — Gas Chromatograph / GC system for a Science College research need; displayed deadline 21 Dec 2026 in secondary listings. Primary dossier not inspected.
+  - `2026004137-02` — cleaning service contract for a University Academy building; displayed deadline 21 Dec 2026 in secondary listings. Primary dossier not inspected.
+  - `2026004825-00` — packaging materials for 2027 at University Hospital; displayed deadline 21 Dec 2026 in secondary listings. Primary dossier not inspected.
+  - `2026005096-00` — manufactured meat supplies for the University food/nutrition services department; FreeTender mirror says deadline 28 Dec 2026 11:00 Amman. Primary JONEPS notice not inspected.
+- Discovery pages: https://tenderdaleel.com/app?country=JO&lang=en&saved=1 and https://freetender.net/tender/cbc-jo-2026005022-00 and https://freetender.net/tender/tender-jo-2026005096-00
+- Important: University portal may expose notices independently while JONEPS is the electronic submission route for some procurements. Do not treat the university page and JONEPS record as two separate opportunities if reference/title match.
+
+### Jordan Youth Innovation Forum — EUSEEDS equipment procurement (official buyer notice)
+- Official notice: https://jyif.org/re-launched-call-for-procurement-tender-equipment-euseeds-project
+- New reference `EUSEEDS_A_3.3.1_0173`; replaces cancelled previous reference `EUSEEDS_A_3.3.1_0172` (previous call cancelled 20 Oct 2026; old bidders must submit again under the new reference).
+- Scope: supply and delivery of IT equipment, audiovisual equipment, printing equipment, furniture and innovation-lab equipment for university employment centres in Jordan, Lebanon and Cyprus under EU co-funded EUSEEDS / Interreg NEXT MED.
+- Official notice says submission deadline extended to 24 Dec 2026 at 23:59 Amman (previously 10 Dec). It advertises a full tender PDF, Annex 1 BOQ/specifications XLSX, financial offer form, declaration of honour, and corrigendum PDF. Actual attachment contents were not downloaded/inspected in this pass.
+- Classify as `NGO_project_procurement` / `EU-funded project`, not a Jordan government tender. It is a genuine first-party buyer notice with a stated extension, distinct from secondary aggregators.
+
+### Greater Amman Municipality — correction from the original newspaper notice
+- Official GAM portal remains https://www.gamtenders.gov.jo/localtenders.aspx and the portal warns that online documents are for viewing; participants must obtain the official copy from GAM Tenders Department.
+- Original GAM announcement reproduced in Al-Ghad issue 13 Dec 2026: https://legacy.alghad.com/static/newspaper/2026/2026-12/2026-12-13.pdf#page=21
+- The newspaper notice provides actual bid-submission deadlines, unlike the portal's “last date for sale” field:
+  - `2026/1/89` — 3D visualization/modeling software licences; sale cutoff 20 Dec, inquiry cutoff 23 Dec, offer submission 28 Dec 2026. Security 3%; document fee JOD200.
+  - `2026/1/1335` — infrastructure for lighting central medians/new streets/parks; sale cutoff 20 Dec, inquiries 23 Dec, submission 30 Dec 2026. The newspaper notice states bid security JOD300 (not JOD3,000 as previously recorded from the portal listing); document fee JOD75; qualification classes are specified in the notice.
+  - `2025/2/1348` — road-marking paint, re-tender; sale cutoff 20 Dec, inquiries 23 Dec, submission 30 Dec 2026; security 3%; fee JOD75.
+  - `2026/2/1291` — lighting coils for Traffic Operations, re-tender; sale cutoff 20 Dec, inquiries 23 Dec, submission 30 Dec 2026; security 3%; fee JOD75. This corrects the earlier portal transcription `1296/2/2026`; use the original notice number `1291/2/2026` and retain the portal mismatch as a data-quality issue.
+- This is a key ingestion rule: separate document-sale deadline, clarification deadline, and bid-submission deadline; use original notice number and preserve portal transcription conflicts for review.
+
+### Ministry of Higher Education portal status
+- Official page: https://www.mohe.gov.jo/EN/Modules/Tenders
+- Search-index snapshot states “There are no current tenders” and last update 29 Jul 2026. Because the page is stale and last-updated months earlier, this is not evidence that the ministry has no current procurement in December 2026; record as stale portal snapshot requiring periodic revisit.
+
+### Evidence boundary
+- Official buyer notice verified for JYIF; GAM source is a newspaper reproduction of the original municipal announcement; university items remain secondary/list-level until the primary JONEPS dossiers are retrieved. MOHE portal page is stale.
+- No source activated, integrated, merged or deployed. Research documentation only.
