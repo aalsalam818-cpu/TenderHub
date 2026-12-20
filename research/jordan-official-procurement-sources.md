@@ -7246,3 +7246,39 @@ A third-party water-sector tracker refreshed 19 December 2026 lists the followin
 - Official invitation PDF inspected for Tender 115/2026 and Tender 123/2026; the latter was documented in the previous section.
 - For Tenders 116/2026 and 127/2026, the reported extensions remain secondary-only until official corrigenda are obtained.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — Recheck of amended central road tender dates (secondary confirmation only)
+
+### Central Tender 116/2026 — JONEPS 2026004886-00
+- FreeTender's current mirrored notice labels the record “دعوة معدلة” and reports two amendments.
+- Reported revised bid-submission deadline: 23 December 2026 at 12:00 noon Amman time; bid opening 13:00.
+- The mirror records the previous deadline as 21 December 2026 at 12:00 noon and revised clarification deadline as 15 December 2026 at 15:30.
+- Evidence level: secondary mirror inspected on 20 December; no signed JONEPS corrigendum or original amended invitation independently retrieved. Keep 23 December as secondary-reported revised deadline, not primary-confirmed.
+
+### Central Tender 117/2026 — JONEPS 2026004853-00
+- FreeTender's current mirrored notice labels the record “دعوة معدلة” and reports two amendments.
+- Reported revised bid-submission deadline: 28 December 2026 at 12:00 noon Amman time; bid opening 13:00.
+- Previous deadline reported as 21 December 2026 at 12:00 noon; clarification deadline shown as 15 December 2026 at 15:30.
+- Scope summary: asphalt maintenance on main roads in the North Region, road widening on part of Mafraq/Manشية بني حسن route, water-structure protection, rainwater drainage, road safety and lighting.
+- Evidence level: secondary mirror inspected; no signed JONEPS corrigendum or original amended invitation independently retrieved. Keep revised date as secondary-reported only.
+
+### Central Tender 127/2026 — JONEPS 2026004955-00
+- FreeTender's current mirrored notice labels the record “دعوة معدلة” and reports two amendments.
+- Reported revised bid-submission deadline: 30 December 2026 at 12:00 noon Amman time; bid opening 13:00.
+- Previous deadline reported as 21 December 2026 at 12:00 noon; clarification deadline shown as 16 December 2026 at 15:30.
+- Scope: asphalt rehabilitation/maintenance in the South Region, water-structure protection, rainwater drainage and road safety.
+- Evidence level: secondary mirror inspected; no signed JONEPS corrigendum or original amended invitation independently retrieved. Keep revised date as secondary-reported only.
+
+### JONEPS amendment-monitoring rule
+- The official JONEPS user manual explains that tender clarification is performed after supplier login and through the tender invitation's clarification area. A public search listing may not expose every amendment or clarification.
+- The official tender invitation PDF for a separate GTD notice instructs bidders to monitor JONEPS for appendices. Therefore the platform's authenticated tender record and its attachments/corrigenda remain the controlling source.
+- Official JONEPS manual: https://www.joneps.gov.jo/cm/manual/userManual.do?subMenuId=CM10210003&upperMenuId=CM10200001
+- Official JONEPS tender-list/search page: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=0000000000
+- Secondary mirrors: https://freetender.net/tender/1162026-jo-2026004886-00 ; https://freetender.net/tender/tender-jo-2026004853-00 ; https://freetender.net/tender/tender-jo-2026004955-00
+
+### Decision for TenderHub data quality
+- Store both original and revised deadline values, with separate provenance and confidence.
+- Never promote an amended date to “officially confirmed” unless the actual JONEPS amendment/official addendum is captured and linked.
+- UI should show a clear “موعد معدل — يحتاج مطابقة مع وثيقة JONEPS” state when only secondary mirrors support the change.
+- No source activated, integrated, merged or deployed. Research documentation only.
