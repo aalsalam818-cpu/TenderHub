@@ -226,3 +226,13 @@ The public JONEPS list includes Ministry of Health, Civil Aviation Regulatory Co
 - GTD's homepage mixes invitations and financial results; the parser must identify record type and must not present results/awards as open opportunities.
 - MOLA includes date ranges. Preserve source dates verbatim and determine whether the end date is a closing date or a general publication period from the detail page; do not infer.
 - These are research confirmations only. No scraper/importer was enabled, no production records were created, and no main branch or Pages deployment was changed.
+
+
+## NEPCO technical probe (2026-12-20)
+
+- Added `scripts/probe_nepco.py` and `.github/workflows/probe-nepco.yml` on `feature/jordan-joneps-source`.
+- The probe is read-only and bounded: requests the official English public listing, caps response size at 3 MiB, extracts tender numbers, close dates, detail-link count and JONEPS numeric references, and saves a short-lived Actions artifact.
+- It fails closed if HTTP is not 200 or minimum structural signals (tender numbers, dates, detail links) are absent. It does not download bid documents, log in, import records, or publish anything.
+- Commit containing workflow: `325fb395a39a11f285692253a03b83ea7a0984a97978db2e75121fe62a1239bb`.
+- A workflow-run lookup for that commit/event returned no run at the time of this check. Therefore GitHub Actions execution and runner connectivity remain unverified; do not report the probe as passed.
+- Public-page inspection confirms the official listing currently exposes bidding numbers, close dates, copy prices and Details links. At least some records include JONEPS cross-reference numbers in their notice text. Keep source status "official listing verified; automated runner probe pending".
