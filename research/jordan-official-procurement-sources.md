@@ -1996,3 +1996,36 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - JONEPS describes experimental OCDS JSON data, but a stable current public API/export, refresh schedule and reuse license were not verified in this pass.
 - Do not mark JONEPS as “automatic integration ready” yet. Current status: **official source confirmed; public low-rate prototype feasibility pending; production automation and republication permission unapproved**.
 - No scraper, API client, polling job, scheduler, production import, merge, deployment or paid service was started. Research/documentation only.
+
+
+## JONEPS OCDS dataset endpoint verification — 2026-12-20
+
+### What the official download page actually offers
+- Official OCDS download page: https://www.joneps.gov.jo/pt/plm/moveSinglePageDownloadOcds.do?menuId=PT05000000&subMenuId=PT05010200&upperMenuId=PT05010000
+- The page labels the downloadable files as “archived experimental OCDS data” and explicitly says the pilot implements OCDS 1.1 on archived financial data.
+- The visible dataset choices are fiscal-year JSON packages labelled 2019–2020, 2020–2021, 2021–2022, and a final entry displayed as 2022–2022 (the last label appears anomalous and must be checked against the actual file metadata before relying on it).
+- The official “About OCDS” page says the pilot was created under Jordan's 2021–2025 Open Government Partnership action plan, includes selected procurement-cycle stages, and covers procurement-system data primarily since 2018. This is historical/pilot context, not evidence of a live 2026 API.
+- The page was discoverable in search, but the web page opener could not retrieve the page's internal download links in this audit. Therefore no exact JSON file URL, file size, checksum, schema validation result, last-modified date, or actual package contents were independently obtained.
+- Official references: download page https://www.joneps.gov.jo/pt/plm/moveSinglePageDownloadOcds.do?menuId=PT05000000&subMenuId=PT05010200&upperMenuId=PT05010000 ; explanatory page https://www.joneps.gov.jo/pt/plm/moveSinglePageAboutOcds.do?menuId=PT05000000&subMenuId=PT05010100&upperMenuId=PT05010000 .
+
+### Feasibility decision updated
+- The existence of an official OCDS JSON download is confirmed, but it is explicitly an **archived experimental dataset**, with the latest visible fiscal-year label ending 2022. It is not a verified current feed for 2026 tenders.
+- Do not connect this archive as TenderHub's live tender source, do not infer current notices from it, and do not schedule recurring downloads as a substitute for a live feed.
+- The archive may be useful for historical research, buyer-name normalization, reference-pattern discovery, and testing an OCDS parser after the actual JSON package is manually downloaded and validated.
+- A current 2026 public OCDS endpoint/API, refresh cadence, and reuse license remain unverified. JONEPS public homepage notices remain a separate possible read-only discovery path, subject to current terms and stability; detailed supplier bidding functions require login per the portal's own manual as documented above.
+- The official OCDS standard distinguishes releases (immutable change events) and records (compiled/versioned process histories). If a future live feed is authorized and conforms, TenderHub should retain each release and link them by OCID rather than overwrite the previous state.
+
+### Manual validation checklist before any historical import
+1. Download the archive only through the official JONEPS download page and record the exact file URL, download timestamp, file size and SHA-256.
+2. Inspect the package metadata and confirm the fiscal-year label, OCDS version, publisher, publication timestamp, coverage and number of records.
+3. Validate JSON against the stated OCDS 1.1 schema; do not assume conformance from the page label alone.
+4. Inspect a sample of buyer, tender, award and contract records; record coverage gaps and whether the package contains full documents or only references.
+5. Confirm licensing/reuse terms for redistribution and derived datasets before importing content into TenderHub.
+6. Keep any accepted archive in a clearly labelled historical dataset, separate from current open opportunities.
+- No JSON package was downloaded, parsed or schema-validated in this pass. No API call, scraper, recurring job, production import, merge or deployment was started. Documentation only.
+
+### Final JONEPS OCDS status
+- Official archival JSON pilot: **confirmed**.
+- Live/current 2026 OCDS API or dataset: **not verified**.
+- Automated current tender updates via OCDS: **not ready**.
+- Historical archive use for internal parser/normalization tests: **candidate only, pending download, validation and reuse review**.
