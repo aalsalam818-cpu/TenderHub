@@ -6474,3 +6474,28 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 - New verified official information in this pass is programme/pipeline context, not a new original water-sector solicitation.
 - Third-party WAJ listing entries remain unverified leads pending original documents.
 - No new source activated, integrated, merged or deployed. Continue prioritizing official WAJ/JVA/Ministry pages and original tender PDFs/addenda.
+
+
+## 2026-12-20 — WAJ/JVA official portal cross-check and new dam-safety consultant leads
+
+### Critical correction: WAJ portal “currently offered” page is not proof that every listed notice remains open
+- Official Ministry of Water and Irrigation tender index currently labels its page “Currently Offered Tenders” and lists legacy records including FARA-10-2026, FARA-8-2026, M-60-2026, 26/27/30 Supplies 2026 and JO-JVA-064-CS-QCBS, with original listing/publication dates in Sep 2026. Source: https://www.mwi.gov.jo/ar/modules/tenders
+- The official index's label conflicts with evidence that at least some listed items have already progressed beyond submission: official MWI-hosted PDF for FARA-10-2026 is an announcement of technical bid-opening results and lists three bidders. Source: https://mwi.gov.jo/EBV4.0/Root_Storage/AR/FARA-10-2026.pdf#page=1
+- A MWI-hosted FARA-8 document search extract includes an offer-opening date of 16 Sep 2026 and text referring to FARA/6/2026 in its bid-security clause, so the PDF/code metadata needs manual reconciliation; do not rely on the aggregator's 28 Dec 2026 date as a verified extension. Source: https://mwi.gov.jo/EBV4.0/Root_Storage/AR/%D8%AF%D8%B9%D9%88%D8%A9_%D8%B9%D8%B7%D8%A7%D8%A1_%D8%B1%D9%82%D9%85_%28fara-8-2026%29_%D8%AD%D9%81%D8%B1_%D8%A8%D8%A6%D8%B1_%D9%81%D9%8A_%D8%A7%D9%84%D9%85%D8%AE%D9%8A%D8%A8%D8%A9.pdf#page=2
+- Secondary MunaqasatAI currently shows 28 Dec 2026 as a closing date for multiple Sep 2026 WAJ/JVA records (M-60-2026, FARA-10-2026, FARA-8-2026, 26/27/30 Supplies, JO-JVA-064-CS-QCBS). These dates conflict with original/official evidence for at least FARA-10 and likely reflect erroneous metadata or stale portal indexing. Treat all such 28 Dec dates as UNVERIFIED, not live deadlines. Secondary source: https://munaqasatai.com/ar/entity/ministry-of-water-irrigation-mwi
+- JO-JVA-064-CS-QCBS has secondary evidence of a 19 Oct 2026 EOI deadline; it should be classified closed unless a formal extension is found. Source: https://freetender.net/tender/consultancy-services-for-dam-safety-archiving-information-management-and-decision-support--op00468620
+
+### New JVA dam-safety individual consultant notices — secondary lead records
+- JO-JVA-113-CS-INDV / World Bank notice OP00486260: individual Dam Safety Expert / Chair of Panel of Experts for Nukheila and Tlal Al-Dahab dams; published 8 Dec 2026; deadline reported as 11 Jan 2027 at 12:00 Jordan time by secondary notice indexes. Individual consultant selection; not a company tender. Primary MWI-hosted notice/official World Bank record still needs direct retrieval. Secondary sources: https://guncelihale.com/en/notice/op00486260-individual-technical-support-for-jva-dam-safety-expert and https://freetender.net/tender/individual-technical-support-for-jva-dam-safety-expert-op00486260
+- JO-JVA-115-CS-INDV / World Bank notice OP00486266: individual Geologist/Geotechnical Expert for Panel of Experts, Nukheila and Tlal Al-Dahab dams; published 8 Dec 2026; deadline reported 25 Jan 2027 at 12:00 Jordan time. Individual consultant selection; not a company tender. The notice text reproduced by Tenqual points to the MWI tenders page and gives the submission address/email; original primary notice remains to be retrieved. Secondary sources: https://tenqual.com/tenders/8b1be52c-60f5-468e-bfa2-de5ce1f8675c/individual-technical-support-for-jva-geotechnical-expert and https://guncelihale.com/en/notice/op00486266-individual-technical-support-for-jva-geotechnical-expert
+- A third listing indicates a JVA Hydrologist individual-consultant assignment with 18 Jan 2027 deadline, but no reference number or primary notice has yet been verified. Do not create a tender record until the original notice is located. Source lead: https://guncelihale.com/en/notice/op00486260-individual-technical-support-for-jva-dam-safety-expert
+
+### JVA recent JONEPS leads — detail verification pending
+- Secondary JVA index lists recent JONEPS records: 2026004874-01 sediment removal at Al-Wala Dam; 2026004941-01 road paving inside Wadi Al-Arab Dam; 2026004815-01 bridge over King Abdullah Canal at Al-Mashare; 2026004994-00 production water well in Wadi Araba; 2026004763-01 supply/install gabions; 2026004952-00 asphalt inside Al-Kafrayn Dam; 2026004957-00 road over Wadi Shuaib Dam. The dates shown beside these entries appear to be publication/listing dates, not verified closing dates. Source: https://munaqasatai.com/en/entity/jordan-valley-authority-jva
+- The same secondary JVA page reports zero currently open notices in its snapshot. Obtain JONEPS official detail pages and original documents before asserting any of these are open.
+
+### Source status
+- Official MWI portal page located; individual detail links and attachment packages still need systematic inspection.
+- Official FARA-10 bid-opening-results PDF demonstrates that the official index label can be stale/misleading.
+- The 28 Dec 2026 dates repeated by the aggregator are explicitly flagged as unverified and must not be ingested as confirmed deadlines.
+- New JVA-113 and JVA-115 records are discovery leads only pending direct primary notice verification. No source activated, integrated, merged or deployed.
