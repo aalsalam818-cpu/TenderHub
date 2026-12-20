@@ -5869,3 +5869,31 @@ Selected notices whose displayed deadlines are still upcoming on the 20 Dec snap
 - P176619 individual consultant EOIs are opportunities only when the official EOI is obtained and lifecycle/closing date confirmed; third-party listings remain unverified leads.
 - The National Water Carrier's BOT concession procurement and the WAJ distribution-network readiness packages are distinct procurements and must never be merged.
 - No records in this section are integrated into TenderHub's live feed or production-active. This is a research-only append; no deployment, merge or source activation.
+
+
+## National Water Carrier readiness infrastructure — procurement leads and verification status (20 December 2026)
+
+### Confirmed programme context
+- Petra's official 15 December 2026 report says the readiness programme covers 26 infrastructure projects in three investment packages: drinking-water infrastructure; wastewater collection/treatment; and treated-water reuse. The drinking-water package is estimated at about USD 850 million and includes transmission pipelines, reservoirs and pumping stations. This is programme-level context, not a list of three procurement contracts.
+- Petra's 26 November 2026 report separately describes an 11-project WAJ portfolio for transmission lines, reservoirs and pumping stations, estimated at about USD 850 million. It says designs/tender documents were 90% complete for packages 1 and 2, 50% for packages 3 and 4, and 30% for packages 10 and 11; remaining packages were still in consultancy contracting. Do not conflate the 11-project portfolio with the 26-project, three-investment-package programme.
+- EIB project 20240850, “National Conveyance Readiness Infrastructure,” identifies MWI and WAJ as promoters and an approved EIB finance reference of EUR 200 million (approved 18 November 2026); retain as financing/project context, not a tender notice.
+
+### Tender notices discovered — secondary-index leads, official originals not yet retrieved
+1. Notice described as “Construction of the National Conveyor Project Readiness Infrastructure” covering Bulk 1 Abu Alanda–Tareq Water Transmission System, Bulk 2 Muntazah–Dabouq Water Transmission System and Bulk 6 Aqaba Water Transmission System. Secondary index reports publication 15 September 2026 and deadline 30 September 2026. Its displayed tender number is malformed/ambiguous (“MWI-GOV-JO-TCotNCPRIfB1A-TWTSB2(-DWTSaB6(WTS”). Do not normalize or present this as an official tender ID until the source notice is recovered.
+2. A second secondary index record describes the same three bulk scopes under “Tender No. 2/SW/2026”, reports publication 27 October 2026 and deadline 10 November 2026. This may be a re-advertisement, revised notice, or separate procurement; relationship to the September notice is unresolved. Treat as a separate lead pending official documents, not a confirmed amendment.
+3. Both reported deadlines had passed as of 20 December 2026. No current open opportunity is established by these records.
+
+### Cross-checks and cautions
+- The official MWI tender index is available at https://www.mwi.gov.jo/ar/modules/tenders, but the retrieved first-page snapshot does not expose either readiness-infrastructure notice. This absence from page 1 is not proof the notices were never published; the index has multiple pages and archived-tender navigation.
+- JICA's published readiness-program implementation schedule identifies Bulk 1 as Abu Alanda–Tareq, Bulk 2 as Muntazah–Dabouq, and Bulk 6 as Transmission & Delivery Point–Aqaba. This supports the geographic/package naming only; it does not verify the two tender notices or their dates.
+- Petra's 15 December report confirms 26 projects and three investment packages, while the November report confirms an 11-project water portfolio. Preserve these as different programme taxonomies until WAJ's package-to-contract mapping is obtained.
+- Next evidence required: official MWI/WAJ notice PDFs and addenda for both September and October records; JONEPS listing or official procurement reference; buyer/implementing entity; bid opening/award/cancellation status; exact scope and package boundaries. Until then label as “secondary-source lead — official notice pending.”
+- No source activated in TenderHub; no production integration, deployment, or merge performed.
+
+### Sources
+- Petra, 15 December 2026: https://petra.gov.jo/dlg/cent/index.php/en/news/jordan-launches-15-billion-plus-investment-program-for-national-water-carrier
+- Petra, 26 November 2026: https://petra.gov.jo/en/index.php/en/news/jordan-cuts-water-energy-costs-expands-rainwater-harvesting-national-carrier-prep-over-two-years
+- EIB project 20240850: https://www.eib.org/en/projects/all/20240850
+- Secondary tender lead, September notice: https://tenderimpulse.com/government-tenders/jordan/the-construction-of-the-national-conveyor-project-readiness-infrastructure-for-b-14823085
+- Secondary tender lead, October notice: https://tenderimpulse.com/government-tenders/jordan/the-construction-of-the-national-conveyor-project-readiness-infrastructure-for-b-15904700
+- JICA readiness implementation schedule: https://openjicareport.jica.go.jp/pdf/1000056446.pdf
