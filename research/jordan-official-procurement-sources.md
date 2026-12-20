@@ -3421,3 +3421,44 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Municipalities: central JONEPS notices confirmed for Balasliye and Rahab; maintain expiry checks and separate municipal source coverage.
 - Third-party portal directories and indexed tender counts are not accepted as proof of national completeness.
 - No new source activated in production; this update is research only.
+
+
+## Jordan central procurement, water ministry, GTD results and PPP archive — follow-up verification (20 Dec 2026)
+
+### Ministry of Water and Irrigation (MWI)
+- Official current tenders route verified: https://mwi.gov.jo/AR/Modules/tenders
+- The page explicitly separates currently tendered items from ended tenders and exposes pagination (40 pages in the observed snapshot). It also contains preliminary referral notices among the results; classification must distinguish invitation, preliminary referral and completed/ended records.
+- Observed entries include WAJ fuel supply tender 37-L/2026 with listed date 25 Oct 2026, and water-well / FARA-funded consultancy notices. These examples are historical by the 20 Dec 2026 snapshot unless a later extension/amendment is found. Do not label them open based only on the page section.
+- MWI's listing is a first-party discovery source for ministry/WAJ procurement notices. Preserve individual notice detail URLs and verify the actual closing deadline and amendments.
+
+### Government Tenders Department (GTD) — opening results
+- Official tender opening results page verified: https://www.gtd.gov.jo/EN/modules/tendersopening
+- It lists tender number, name, type, local/international status and links to technical/financial opening-result documents. Observed entries include historical 2024 items (e.g. 101/2024, 74/2024, 57/2024, 41/2024, 1/2024); these are lifecycle/result records, not current invitations.
+- Model this as a separate lifecycle/event feed linked to the canonical tender, not as new tender invitations. Preserve result document links and event type (technical opening, financial opening, prequalification).
+
+### Ministry of Investment / Public-Private Partnership Unit (PPPU)
+- Official ended tenders archive verified: https://moin.gov.jo/En/Modules/ArchivedTenders
+- Official PPPU detail confirms the Non-Revenue Water Reduction Project RFQ issued 12 Mar 2026, with qualification submission deadline 23 Apr 2026, in cooperation with WAJ and Miyahuna: https://www.pppu.gov.jo/En/ArchivedTendersDetails/Ministry_of_Investment_Announces_the_Tender_for_the_NonRevenue_Water_NRW_Reduction_Project_%E2%80%93_PerformanceBased_Contract_PBC
+- The archive also lists the Jaber Border Crossing DBFOM/PPP RFQ, 18 Jun–3 Aug 2026, and other PPP procurement events. All these examples are ended by the current snapshot; do not present as open.
+- PPPU RFQs, prequalification rounds, RFPs and investment opportunities must have distinct procurement types and lifecycle stages. A single project may generate multiple sequential procurement notices; link them by project identity without merging distinct rounds.
+
+### Greater Amman Municipality (GAM) — independent procurement portal
+- Official portal route confirmed through a GAM-issued tender announcement: https://www.gamtenders.gov.jo/
+- GAM announcement references tender 1/1/2027 for an Intelligent Traffic Monitoring System and directs bidders to the dedicated portal for RFP and qualification details. The same announcement states document fee and bidder registration requirements. The social-media announcement is issuer-authored discovery evidence; the portal itself must be tested directly for live list/detail completeness before technical integration.
+- GAM's separate portal is additional to JONEPS. Do not assume all GAM procurement is exclusively on either one platform; deduplicate only when exact references, buyer and notice details match.
+
+### JONEPS current interface — source metadata and municipal example
+- Official homepage: https://www.joneps.gov.jo/
+- Official invitation list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y
+- Search interface exposes tender number/name, procurement and sub-type, local/international, funding source, department, status, fiscal year, procurement method, purchasing entity, requesting entity, deadline range, publication date range, category and stage.
+- Homepage observed dated examples on 7 Dec 2026, including road patching, asphalt mix for Ma'arad Municipality, medical syringes, drainage works, heritage signage in Mafraq, and maintenance of backup power supply systems.
+- Invitation list observed Rahab New Municipality notice 2026005156-00, tender 13/2026, second invitation, with deadline 30 Dec 2026. Preserve second-invitation wording and find prior notice relation where available.
+- JONEPS is a central source, but does not prove all municipal/company procurement is captured there. Maintain separate first-party source registry.
+
+### Discovery-only third-party portal claims
+- Third-party tender directory claims counts and consolidated coverage for SSC, municipalities, water companies, power distributors and multiple other buyers. These counts are not accepted as official completeness evidence; use only to generate a checklist of entities, then verify each entity's own site or JONEPS record.
+- Do not ingest third-party aggregated tender rows as source-of-record records.
+
+### Integration status
+- MWI current/ended listing, GTD opening-results event page, PPPU archive/detail, and GAM portal route are research-verified official surfaces. Direct live pagination/detail extraction and connector tests remain outstanding.
+- No source was activated in production and no deployment was performed.
