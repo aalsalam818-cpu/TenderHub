@@ -6673,3 +6673,35 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 - Maintain separate fields for official_index_deadline, aggregator_deadline, amendment_claim, primary_addendum_url, and verification_state. Do not merge aggregator dates into official deadline without the official notice/addendum.
 - Preserve status stages (open for inquiry, submission open, preliminary award, final award, cancelled) separately from a generic “active” label; JONEPS exposes these as distinct states.
 - No source activated, integrated, merged or deployed.
+
+
+## 2026-12-20 — Jordan electricity distribution companies: official portal verification
+
+### IDECO — official source verified
+- Official tenders page: https://ideco.com.jo/ideconewsite/Tenders?type=1
+- The official page labels itself “العطاءات والمناقصات”, says it lists currently available IDECO tenders, and shows 10 results across two pages in the captured snapshot. It instructs bidders to buy the non-refundable tender copy at the company's tender department in Irbid, submit sealed technical and financial offers, include the required bank guarantee/certified cheque, and deliver before 14:00 on the stated closing date.
+- Page 1 records:
+  - 104/2026 — supply of 36kV, 630A, 3-phase pole-mounted automatic sectionlizer (remote operation); portal closing 13/01/2027.
+  - 105/2026 — supply of 33kV:220–230V outdoor voltage transformers; portal closing 13/01/2027.
+  - Call-off 94/2026 — low-voltage copper cables; portal closing 30/12/2026.
+  - Call-off 90/2026 — low-voltage aluminum cables; portal closing 30/12/2026.
+  - 103/2026 — 36kV, 630A overhead-line air-break switch; portal closing 06/01/2027.
+  - Call-off 97/2026 — 36kV, 630A, 3-phase pole-mounted automatic circuit reclosers; portal closing 06/01/2027.
+- Official detail/download links exposed on the page: https://ideco.com.jo/ideconewsite/Tenders/Details/3764?type=1 ; /3763?type=1 ; /3762?type=1 ; /3761?type=1 ; /3759?type=1 ; /3758?type=1 (full base URL is https://ideco.com.jo/ideconewsite/Tenders/Details/).
+- Page 2 should be separately inspected before claiming a complete snapshot. Do not infer attachment contents from “تحميل نسخة عطاء” links until downloaded and parsed.
+
+### EDCO — secondary tender leads only; official primary verification pending
+- Secondary listing reports 124/2026 — automation of main distribution stations (supply and installation), publication 08/12/2026, closing 30/12/2026, document cost JOD100. No official EDCO tender notice or original document has yet been inspected; do not promote to verified/open in the platform.
+- Secondary listing also reports 123/2026 — supply of annular cutters, closing 13/01/2027, document cost JOD250. Primary confirmation pending.
+- Secondary listing reports 119/2026 overhead networks/trench excavations/underground MV/LV cables in Al-Thaniyah and Al-Qasr, Karak, closing 16/12/2026 (past as of 20/12/2026); retain as historical lead only.
+- EDCO coverage/ownership background: KEC page states EDCO serves southern/eastern areas and Jordan Valley; it also says EDCO took over 55.4% of IDECO shares in 2009. This is organizational context, not tender evidence.
+
+### JEPCO — official portal discovery, current notice evidence not yet confirmed
+- A secondary buyer page points to JEPCO's corporate tenders portal and reports two notices with 30/12/2026 dates, but it does not expose a reliable original tender reference/document in the accessible excerpt. Do not treat these as verified opportunities until the JEPCO official portal is inspected directly.
+- Official contact lead shown by the secondary page: tenders@jepco.com.jo; verify on JEPCO's own site before operational use.
+
+### Data-quality and product rule
+- Keep each distributor distinct (JEPCO central; EDCO south/east; IDECO north) and do not conflate distribution procurement with NEPCO transmission/system procurement or generation-company tenders.
+- For IDECO, preserve the portal's own tender number, title, official page URL, published closing date, download/detail URL, and the bidder instructions as separately sourced fields.
+- State “official portal listing verified” only for IDECO records above; original PDF terms, fees, guarantees, and full attachment contents remain unverified until downloads are inspected.
+- No source activated, integrated, merged or deployed.
