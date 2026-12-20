@@ -1402,3 +1402,59 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - For donor-financed procurement, distinguish the financier/project, borrower/implementing agency, issuer, beneficiary country and submission platform. They are not interchangeable buyer fields.
 - Classify notice types explicitly: ITB, RFP, RFQ, EOI/REOI, individual consultant, prequalification, contract award and cancellation. Do not flatten all into “tender”.
 - No production adapter, scheduled fetch, merge or deployment was performed. Research only; status refresh, API/feed availability, attachment parsing, automation and terms/reuse checks remain pending.
+
+
+## Additional UN agencies in Jordan — UNGM notice verification (2026-12-20)
+
+### UN Women Jordan
+- Verified current UNGM RFP: UNW-JOR-2026-00092, “RFP for Market Assessment, Product Selection”.
+- Published 14 December 2026; deadline shown as 26 December 2026 03:47 (GMT-5); beneficiary country Jordan. The notice directs suppliers to the Quantum supplier portal and links to solicitation documents.
+- At the 20 December 2026 snapshot, this is a candidate active opportunity. Preserve the displayed timezone exactly; confirm deadline and any revisions in the solicitation/Quantum system before showing it as open.
+- Source: https://www.ungm.org/Public/Notice/325639
+- Classification: UN agency opportunity, not Jordan government tender.
+
+### UNRWA Jordan
+- Verified UNGM EOI: EOIW-26-001, “Expression of Interest (EOI) for Prequalification of Construction, Maintenance and Civil Works Contractors for UNRWA Operations in Jordan”.
+- Published 17 December 2026; deadline 31 December 2027 13:00 (GMT+3); beneficiary country Jordan. It seeks a roster of qualified contractors for future works and is a prequalification/EOI, not an immediate priced works tender.
+- Source: https://www.ungm.org/Public/Notice/325990
+- Classification: UN agency EOI/prequalification. Keep in a distinct notice type and do not imply guaranteed future invitations or contract award.
+
+### International Organization for Migration (IOM)
+- Verified UNGM RFQ 30000036882, reference JO10-2026-285 / JO42000003616, IT equipment for the EU-funded Support to Access to Justice in Jordan project.
+- Published 12 November 2026; deadline 26 November 2026 13:42 (GMT+0), expired at this research snapshot. The procurement supports the Ministry of Justice and selected courts, but the issuer is IOM, not the Ministry.
+- Source: https://www.ungm.org/Public/Notice/322394
+- Classification: IOM procurement / donor-funded support project; preserve IOM as issuer and Ministry of Justice as beneficiary/implementing counterpart.
+
+### World Health Organization (WHO) Jordan
+- Verified EOI/EM/JOR/11/01, reference EM/ACO/JOR/P/0009747, for prequalification of vendors across multiple categories including events, IT, medical/lab equipment, medical supplies, construction, catering and logistics.
+- Published 9 November 2026; deadline 21 November 2026 00:00 (GMT+3), expired. The notice explicitly states that the EOI is not a solicitation and does not invite a financial offer; it may create a vendor pool for later RFQs/ITBs/RFPs.
+- Source: https://www.ungm.org/Public/Notice/321704
+- Classification: vendor prequalification/EOI, not a tender invitation.
+
+### UNHCR Jordan
+- Official UNHCR supplier page states that notices are listed newest-first and, if no notices are listed, UNHCR is not currently requesting proposals or quotations: https://www.unhcr.org/jo/get-involved/become-supplier
+- UNGM examples verified in 2026 include RFP/UNHCR/JOR/2026/3295 for interactive self-service kiosks (published 2 August; deadline 12 September 2026), ITB/UNHCR/JOR/2026/2600 for toners and cartridges (deadline 24 May 2026), and RFQ 3702 for CCTV maintenance in Azraq Camp (deadline 29 October 2026). All are expired at the research snapshot.
+- Classification: UNHCR country supplier page plus UNGM notices; use the official page as an additional status channel and UNGM as a structured discovery channel. Do not infer a currently open opportunity from historical UNGM notices.
+
+### Food and Agriculture Organization (FAO) Jordan
+- Verified UNGM ITB 2026/FNJOR/FNJOR/138646 for a vehicle for FAO Jordan, published 20 October 2026; deadline 15 November 2026, expired.
+- Verified UNGM RFP 2026/FNJOR/FNJOR/138657 for services supporting alternative local market access for smallholder horticulture farmers in the Jordan Valley, published 15 October 2026; deadline 19 November 2026, expired.
+- Both notices require submission through UNGM. Sources: https://www.ungm.org/Public/Notice/318902 and https://www.ungm.org/Public/Notice/318377
+- Classification: FAO procurement opportunities in Jordan; keep separate from government procurement and distinguish goods ITB from services RFP.
+
+### UNOPS Jordan — notice-level evidence
+- Verified UNGM RFQ/2026/65084 for conservation/restoration tools for the Department of General Antiquities, Jordan; published 20 October 2026; deadline 3 November 2026, expired. The notice states that responses are submitted through UNOPS eSourcing via UNGM.
+- Source: https://www.ungm.org/Public/Notice/318907
+- This provides notice-level evidence of UNOPS procurement benefiting a Jordanian government department. It does not establish that the Department of General Antiquities itself issued the procurement; issuer remains UNOPS.
+
+### WFP — channel caveat
+- WFP supplier guidance describes its e-tendering platform as In-Tend and explains that supplier registration/roster approval is distinct from receiving an invitation to bid. The guidance is general and does not verify a Jordan-specific live notice in this pass.
+- Sources: https://www.ungm.org/Shared/KnowledgeCenter/Document?documentId=482822&widgetId=1008#page=6 and https://www.ungm.org/Shared/KnowledgeCenter/Document?documentId=482822&widgetId=1008#page=4
+- Classification: do not assume every WFP opportunity is discoverable on UNGM; search its official In-Tend channel separately. No current Jordan-specific WFP notice or automated feed verified here.
+
+### International opportunity status and data model
+- New candidate current opportunity at snapshot: UN Women RFP UNW-JOR-2026-00092 (deadline timezone must be validated).
+- Long-horizon EOI/prequalification: UNRWA EOIW-26-001 (deadline 31 December 2027); not an immediate tender.
+- Verified expired notices: IOM, WHO, UNHCR, FAO and UNOPS examples above. Keep them as history only, not open cards.
+- Preserve issuer, beneficiary country, implementing counterpart, donor/project, notice reference, notice type, published timestamp, deadline plus timezone, revisions, attachment list and submission system as separate fields.
+- No production integration, adapter, scheduled fetch, merge or deployment was performed. Notice-level source discovery is verified; API/feed automation, attachments, status refresh and republication permissions remain untested.
