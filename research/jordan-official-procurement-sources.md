@@ -8700,3 +8700,74 @@ Research date: 20 December 2026 (Jordan time). Primary UNGM notices are used bel
 - For a roster, store its validity period and state “future procurement may follow; no award guaranteed.”
 - For secondary-only notice 3126001434, retain the source URL and flag primary_notice_unverified; do not promote it to verified open status without the official record.
 - No supplier registration, expression of interest, bid submission, email, payment, source activation, code integration, merge or deployment was performed in this research pass.
+
+
+## 20 Dec 2026 continuation — UNOPS, WFP and UNHCR Jordan: logistics, facility services and supplier channels
+
+Research date: 20 December 2026 (Jordan time). Scope is Jordan-specific procurement. This pass found no new currently open UNOPS, WFP or UNHCR tender for warehouse rental, transport, freight or distribution in the accessible official notice records. The records below distinguish expired notices from agency-wide supplier guidance.
+
+### UNOPS — Jordan notices and system transition
+
+1. **ITB/2026/62422 — cleaning services and consumables for UN agencies in Jordan (LTA)**
+   - Official UNGM notice: https://www.ungm.org/Public/Notice/302781
+   - Published 2 Jun 2026; extended deadline 28 Jun 2026 09:00 GMT; expired.
+   - Shared LTA across UN agencies in Jordan. The notice's clarifications state that agency usage is as-needed and no minimum service volume is guaranteed; estimates are forecasts only. Bidders needed to price in JOD, demonstrate at least one similar high-end-premises cleaning contract completed in the preceding three years, and have Jordanian commercial registration or an eligible local representation showing cleaning as a business purpose.
+   - Status: primary notice verified closed; useful as a future buyer-demand pattern, not an open opportunity.
+
+2. **RFQ/2026/65580 — security services for UNOPS office in Amman**
+   - Official UNGM notice: https://www.ungm.org/Public/Notice/323049
+   - Published 19 Nov 2026; deadline 3 Dec 2026 09:00 GMT; expired.
+   - Status: primary notice verified closed. Security-services demand signal only.
+
+3. **SOL-2026-6370 — supply and delivery of maintenance and safety equipment**
+   - Official UNGM procurement listing search result: https://wwwtest3.ungm.org/Public/Notice
+   - The indexed listing identifies UNOPS, Jordan, and a deadline of 25 Nov 2026 09:00 GMT. It is expired. The listing was retrieved from a UNGM test-domain page and the exact primary notice detail was not independently inspected; retain as an index-level historical lead, not a verified detailed tender record.
+
+4. **RFQ/2026/63356 — joint evaluation of labor-intensive maintenance in public areas, Jordan**
+   - Official UNGM notice: https://www.ungm.org/Public/Notice/304420
+   - Published 17 Jun 2026; deadline 30 Jun 2026 09:00 GMT; expired.
+   - Consultancy/evaluation services, not a works contract or general maintenance service procurement.
+
+5. **UNOPS procurement platform transition**
+   - Official announcement dated 9 Dec 2026: https://www.unops.org/news-and-stories/news/unops-begins-transition-to-new-etendering-platform-market
+   - Selected new tenders may direct suppliers to Market+; existing eSourcing tenders continue in parallel during transition. Do not hard-code eSourcing as the only response channel; capture the exact system URL and instructions from each notice.
+
+6. **UNOPS Jordan country presence**
+   - Official country page: https://www.unops.org/jordan
+   - Lists UNOPS Jordan office in Amman and project history including school maintenance/cleaning work. Country-page/project information is organizational context, not an active tender notice.
+
+### WFP — supplier channel and logistics guidance
+
+- Official WFP supplier page: https://www.wfp.org/do-business-with-wfp
+- WFP directs potential suppliers to register through UNGM; registration does not guarantee an invitation to bid. WFP assesses experience, ability to perform and financial soundness.
+- For transport and associated logistics services, WFP directs interested providers to contact the nearest WFP office. Other goods/services and supplier-platform questions are directed to wfpsuppliers.srm@wfp.org / goods-services.procurement@wfp.org; international food supplier assistance is NewSuppliers@wfp.org.
+- WFP is gradually migrating procurement to SmartSourcing/Coupa; supplier guides are linked on the official page.
+- No new open Jordan-specific WFP procurement notice for warehousing, transport, freight, distribution or general services was verified in this pass. This is a search result, not proof that none exists outside the accessible notice index.
+- No supplier registration or email was sent.
+
+### UNHCR — Jordan facility services and warehousing signals
+
+1. **RFP/UNHCR/JOR/2026/3145 — cleaning, janitorial, gardening, pest control and minor maintenance**
+   - Official UNGM notice: https://www.ungm.org/Public/Notice/306276
+   - Published 7 Jul 2026; deadline 11 Aug 2026 23:59 GMT+3; expired.
+   - Scope covered UNHCR premises in Jordan and a framework agreement. Attachments listed on the notice include ToR, technical evaluation criteria, financial offer form and vendor registration form. Historical demand signal only.
+
+2. **RFP/UNHCR/SUP/MENA/2023/046 — warehouse rental and management services**
+   - Official UNGM notice: https://www.ungm.org/Public/Notice/199766
+   - Published 7 May 2023; historical/expired.
+   - Beneficiary country Jordan; scope was warehouse rental and management for UNHCR Global Stockpile Management in Amman. This is a strong historical demand signal for warehousing, but not a current opportunity.
+
+3. **UNHCR global supplier guidance**
+   - Official page: https://www.unhcr.org/doing-business.html
+   - Examples of goods/services UNHCR procures include warehouse rental, transport, pre-fabricated warehouses, construction materials, facility construction, office security, cleaning and maintenance. The page points suppliers to UNGM for bidding opportunities.
+   - Global categories are not evidence of a live Jordan opportunity; use them as watchlist keywords only.
+
+### TenderHub data and classification rules
+
+- Maintain an agency-specific source registry: UNOPS, WFP and UNHCR, with UNGM as the notice-discovery source and each agency's actual response platform captured per notice.
+- UNOPS channel must support both eSourcing and Market+ during the transition; determine the response system from each individual notice.
+- WFP supplier registration is a prequalification/discovery channel, not an invitation or guarantee of tenders. Transport/logistics interest has a distinct contact route to the nearest office.
+- UNHCR's global procurement categories can seed search keywords, but only beneficiary-country Jordan notices should enter the Jordan active-opportunity feed.
+- Historical warehouse notice (2023), expired UNOPS shared cleaning LTA, expired UNHCR cleaning RFP, and expired UNOPS security RFQ must be tagged historical_demand_signal / primary_notice_verified_closed, never active.
+- No new active UNOPS/WFP/UNHCR Jordan logistics or warehousing tender was confirmed in this pass. Keep this as no_open_notice_verified_in_checked_sources, not as a claim of total absence.
+- No registrations, supplier applications, EOIs, bids, emails, payments, source activation, code integration, merge or deployment were performed.
