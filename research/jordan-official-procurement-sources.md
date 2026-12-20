@@ -292,3 +292,12 @@ Official Arabic listing: https://mwi.gov.jo/AR/Modules/tenders
 NEPCO status is now: **official listing verified; GitHub Actions live read successful; read-only parser diagnostic successful; production importer not implemented or enabled**.
 
 No tender records were imported. No pull request was merged. No main branch or Pages deployment was changed.
+
+
+### Ministry of Water and Irrigation — pagination evidence requires recheck
+
+A separate page-open inspection of the official Arabic URL returned a snapshot whose footer says last modified 12/02/2026 and shows page 1 of 23, with ten visible detail links. This conflicts with a fresher search-index snapshot that showed different notices and 40 pages. One detail URL was not accessible to the research browser. Therefore:
+- Do not hard-code a 23- or 40-page count.
+- Do not treat the indexed dates/records as a verified live feed.
+- The page appears to include a loading step and a selector for Ministry / Water Authority / Jordan Valley Authority; dynamic loading and filter behavior need direct runner inspection.
+- Status remains: official page confirmed; current dynamic listing, pagination, detail access, and automated retrieval unverified.
