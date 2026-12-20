@@ -413,3 +413,45 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Official JONEPS listing is publicly searchable and exposes procurement ID, tender title, buyer, type, publication date, deadline, and status flags. Example current snapshot includes buyer “الجامعة الأردنية” with ID 2026005120-00 and deadline 04/01/2027.
 - Source: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
 - The snapshot is time-sensitive and must be fetched afresh at ingestion; do not reuse search-index dates as a current live status.
+
+
+## Municipalities and Aqaba authorities — additional source review (2026-12-20)
+
+### Aqaba Special Economic Zone Authority (ASEZA)
+- Official Arabic current-tenders page: https://www.aseza.jo/Ar/Modules/Tenders
+- The official page exposes a current-tenders section, a separate expired-tenders route, filters, and a link to the authority's tender automation platform.
+- The captured page includes mixed record types: invitations, amendments/addenda, preliminary financial-opening results, technical evaluation results and preliminary awards. The parser must classify these separately; do not display results or addenda as new open opportunities.
+- Example invitation shown in the captured listing: supplies tender 144/2026, dated 2026-12-01 to 2026-12-22. Its status must be refreshed from the official detail page at ingestion time.
+- Official automation-platform guide page: https://aseza.jo/AR/Pages/منصة_أتمتة_عطاءات_السلطة?View=8469 . It provides user guidance for login, registration and purchasing tender copies. Do not assume the portal's underlying data is open or scrape behind authentication.
+- Official department page identifies a Directorate of Engineering Bids and a Tender Department: https://aseza.jo/AR/Pages/مديرية_العطاءات_الهندسية
+- Status: official listing and organizational responsibility confirmed; dynamic pagination/detail retrieval, automated runner access and reuse permission not tested. Research-only.
+
+### Aqaba Development Corporation (ADC) — separate procuring entity
+- Official procurement portal: https://www.adc.jo/procurement-tenders?lang=en
+- The portal describes a supplier/contractor opportunity platform and exposes tender cards with reference number, category, published date and deadline. Indexed snapshots show 20 open procurement opportunities in the portal header; individual page snapshots also show older 2026 notices, so do not treat the header count or stale card status as live without a fresh retrieval.
+- Pagination snapshots expose separate records such as tender 24/A/2026 and pre-announcement/award-result notices. Classify invitation, pre-announcement, amendment and award/result separately.
+- ADC is ASEZA's development arm, not the same buyer as ASEZA; keep separate publisher/entity IDs and do not merge their notices.
+- Status: official procurement portal confirmed; live status, pagination completeness, machine access and reuse terms remain untested. Research-only.
+
+### Greater Irbid Municipality
+- Official tenders and bids category page: https://irbid.gov.jo/?page_id=7050
+- Official tenders page: https://irbid.gov.jo/?page_id=9263 . The indexed page shows procurement-style posts (e.g. galvanized sheet and traffic-record books) dated 2025-10-12; category archive https://irbid.gov.jo/?cat=75 shows older tender/auction posts from 2024.
+- Official announcements page: https://irbid.gov.jo/?page_id=6998 includes a structured tender invitation format with tender number, title, bid security, document price, sale deadline, submission deadline and opening date; it also states that tender documents are obtained from the municipality's Tenders Department for a fee and may require commercial registration/authorization.
+- Municipality's own public material identifies a Tenders Department. The public pages contain historic and potentially repeated content; a fresh current opportunity was not confirmed in this search snapshot.
+- Status: official tender/announcement pages confirmed; currentness, pagination, direct detail consistency, automation and republication permission untested. Research-only. Preserve document fees and bidder requirements when explicitly shown.
+
+### Greater Madaba Municipality
+- Official municipal engineering directorate page: https://madaba.gov.jo/مديريّات-البلديّة/مديريّة-الأشغال-والخدمات-الهندسيّة/
+- It identifies a dedicated Tender Section within the Engineering and Works Services Directorate. This confirms procurement responsibility, but not a public tender-list feed.
+- A Petra news item dated 2026-08-18 reported that the municipality issued a stormwater tender; this is secondary reporting, not the municipality's own procurement listing: https://petra.gov.jo/ag/ang/index.php/en/news/madaba-tenders-jd1-million-water-drainage-project
+- Status: official municipal department confirmed; no dedicated official public listing/feed verified. Do not ingest the Petra story as a primary municipal tender record. Continue searching for official listing or JONEPS canonical record.
+
+### Other municipality checks
+- No verified official tender-list URL for Zarqa Municipality was established in this pass. Do not invent a path or onboard a generic municipality homepage as a feed.
+- JONEPS remains the central discovery/cross-check channel for municipal buyers where an exact buyer and tender reference are shown.
+
+### Implementation and legal cautions
+- Treat ASEZA, ADC, Greater Irbid Municipality and Greater Madaba Municipality as separate entities.
+- Distinguish tender invitations from addenda/extensions, opening results, technical evaluation, preliminary awards, auctions and archived notices.
+- Do not infer a current open status from search-index snapshots or a page header count; refresh the exact detail page and its dates/status at ingestion.
+- No importer was enabled and no tender data was added to the live application. This inventory update is documentation only on the research branch.
