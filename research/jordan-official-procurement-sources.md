@@ -1741,3 +1741,48 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - JONEPS is the central live invitation index and exposes buyer, requesting entity, tender type, publish date, deadline and lifecycle stage. Use it as the canonical common discovery/index layer for public entities that issue through the platform; preserve issuer pages as corroborating/detail sources.
 - Integration rule: do not add every public company as an independent feed solely because it appears as a buyer on JONEPS. Register buyer identity separately from the source endpoint. A company may have its own public page that mirrors JONEPS, a genuinely separate portal, or no public feed at all.
 - No adapter, scraper, schedule, production import, merge or deployment was performed. Research-only; automation, attachment checks, terms, rate limits and reuse permissions remain pending.
+
+
+## Health, hospitals and universities — procurement-source verification (2026-12-20)
+
+### Government Procurement Department (GPD) — centralized public-health procurement
+- Official English portal: https://www.gpd.gov.jo/Default/EN/ . GPD states its remit is unified procurement of medicines and medical supplies for the public health sector, including Ministry of Health and Royal Medical Services.
+- The official site explicitly says its bid information is previous/archived and directs users to JONEPS for current bids. It separately exposes medicines and supplies notices, bid-opening records, referrals/awards, archives and annual purchase plans.
+- TenderHub rule: model GPD as a central procurement issuer/channel and JONEPS as the current tender publication platform where the live solicitation is hosted. Do not create a second live tender from GPD's archived copy. Preserve GPD's historical lifecycle documents as supporting records.
+- Classification: official remit and archive/current-platform distinction verified; current tender source should be JONEPS.
+
+### Jordan University Hospital (JUH)
+- Official hospital tender-document host: https://hospital.ju.edu.jo/tender_sub/ . Official PDFs show a dedicated Tenders and Supply Department, procurement request numbers, supplier instructions and formal referral/award documents.
+- A recent third-party listing reports an anaesthesia/resuscitation medical-equipment tender with deadline 4 Jan 2027, but this pass did not retrieve its original official solicitation PDF or verify its official current status. Treat this as a discovery lead only; confirm through JONEPS and/or the hospital's own PDF before importing.
+- Historical official PDF example: purchase request 224001192 for medical supplies. It establishes the direct document pattern but is not a current opportunity.
+- Classification: first-party document repository confirmed; no independently verified current open JUH notice in this pass. Do not treat third-party tender aggregators as primary sources.
+
+### Jordan University of Science and Technology (JUST)
+- Official tenders page: https://www.just.edu.jo/ar/News/Pages/Tenders.aspx . It has separate “New Tenders” and “Awarding Tenders” sections. The university also lists a Central Tenders Department and Central Supplies Unit in its official organization directory.
+- This pass confirmed a first-party tender landing page, but its current notice rows/documents were not independently extracted from the official page. Third-party indexed current examples are discovery leads only and must be matched to the original JUST notice or JONEPS.
+- Classification: official tender page and responsible department verified; live notice ingestion requires direct-page and document validation.
+
+### The Hashemite University (HU)
+- Official tender announcement page: https://hu.edu.jo/unitcenter/tender_anno.aspx?t=0 . It exposes year, tender number, description, publication date, start date, closing date, document fee, guarantee, notes and downloadable documents.
+- Official current snapshot includes 2026 tender 53 for HVAC chillers at the library (re-tender), closing 13 Jan 2027; tender 83 stationery, closing 11 Jan 2027; tender 79 computers/printers, closing 11 Jan 2027. It also shows notices with 21 Dec deadlines; those must be closed after the deadline and not shown as live.
+- Tender 73 for chronic-disease medicines for the university health centre is a university procurement notice, not automatically a national Ministry of Health/GPD medicines tender. Keep the buyer as The Hashemite University.
+- Classification: first-party live listing and downloadable documents confirmed; preserve each row's dates and amendments and validate PDF content.
+
+### Royal Medical Services (RMS) and UN procurement
+- GPD's official remit includes public-health medicine/supply procurement for RMS; current centralized medicines/supplies bids should be sourced through JONEPS/GPD as applicable.
+- UNGM official notice ITB/2026/65229, issued by UNOPS, concerns medical equipment for Princess Muna Al-Hussein Maternity Hospital at King Hussein Medical Center/RMS. It was published 26 Nov 2026 and the notice includes amendments and clarifications; the beneficiary is RMS, but the contracting/procuring issuer is UNOPS. Its response is through UNOPS eSourcing/UNGM.
+- TenderHub must create an UNOPS-issued record with RMS as beneficiary, not an RMS-issued record. Track amendments and latest deadline from the official UNGM notice. Verify deadline from the latest amendment before displaying an open status.
+- Third-party RMS tender listings are discovery only unless the solicitation is confirmed through JONEPS, RMS official channels, or UNGM when UNOPS is the issuer.
+
+### Ministry of Health and other public hospitals
+- GPD is the central procurement route for medicines and medical supplies for the public health sector; do not assume every Ministry of Health or hospital maintenance/works procurement is centrally handled by GPD.
+- For each MoH directorate, hospital, Royal Medical Services unit, and university hospital, identify the contracting entity and verify whether the actual solicitation is on JONEPS, a first-party portal, or an international agency system.
+- No separate current Ministry of Health direct public tender feed was verified in this pass. Keep MoH and hospitals in the source inventory, but do not activate an unverified adapter.
+
+### TenderHub integration and data-quality rules
+- Maintain separate entities: GPD (central buyer/channel), JONEPS (publication platform), MoH, RMS, JUH, JUST, The Hashemite University, UNOPS, and the beneficiary hospital/site.
+- A university's own procurement for its health centre is not automatically GPD national medicine procurement.
+- A UNOPS solicitation for an RMS facility is UNOPS-issued and RMS-beneficiary; never collapse issuer and beneficiary.
+- Distinguish invitation, re-tender, extension, addendum, bid opening, referral/award, archive and annual plan. A procurement plan is not an invitation.
+- Use official downloadable PDF/document as the evidence record; preserve document checksum, source URL, tender number, dates, addenda, buyer and beneficiary. Compare official portal metadata against the original PDF and flag conflicts for human review.
+- No adapter, scraper, schedule, production import, merge or deployment was performed. Research/documentation only; reuse permissions and automated access remain unverified.
