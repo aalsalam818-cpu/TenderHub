@@ -4106,3 +4106,41 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - JONEPS remains an essential central discovery source; do not infer that it replaces direct university/hospital feeds. Conversely, do not count duplicate cross-posts as separate tenders.
 - Next unresolved coverage work: verify a complete live direct tender list for University of Jordan; inspect the remaining public universities and military/teaching hospitals; identify whether each municipality has a first-party portal or relies on JONEPS; then produce a Jordan coverage/gap matrix.
 - No source in this research note has been activated in production. No scraper integration, scheduled update test, deployment, or national coverage-complete claim is made.
+
+
+## Research update — 20 December 2026: German Jordanian University, Greater Amman international tenders, JONEPS municipal records and hospital feed notes
+
+### German Jordanian University (GJU) — direct first-party tender evidence
+- Official GJU-hosted tender PDF: https://www.gju.edu.jo/sites/default/files/jobvacancies/wthyq_mnqs_shr_khdmt_mdyr_dyr_lmwrd_lbshry.pdf
+- The document is titled شروط المناقصة رقم (2/ل ر/2026), for procurement of HR Director services. It identifies the Main Supplies Procurement Committee, paper tender method, email submission and a deadline of 29 December 2026 at 12:00 noon. It is a direct official university procurement notice and should be tracked as a tender, not as a job vacancy merely because the PDF is stored under a jobvacancies path.
+- GJU also publishes a tender inquiries contact page: https://www.gju.edu.jo/content/contact-information-tender-inquiries-11157. Works tenders use works.tenders@gju.edu.jo; supplies inquiries are directed through the university's procurement contacts. Do not infer a single unified feed from the contact page.
+- Another official GJU PDF for tender 1/ل/2026 concerns supplies for maintenance and is explicitly an earlier 2026 notice; its deadlines have passed and it belongs in historical/closed records unless an amendment is found.
+- Extraction should preserve Arabic tender number, committee, procurement method, issue date, deadline, delivery/submission method, attachment URL and any amendments. Verify each PDF's latest page/version before assigning an open status.
+
+### Greater Amman Municipality (GAM) — international tender portal refresh
+- Official portal: https://www.gamtenders.gov.jo/internationaltenders.aspx
+- Snapshot retrieved 20 December 2026 lists current international tender 1/1/2027: supply, installation and operation of smart cameras and a traffic management/monitoring platform; announcement date 7 December 2026; entry guarantee JOD 150,000; document price JOD 800.
+- The same page warns that online documents are for viewing only and interested bidders must obtain the official tender copy from the Tender Department, even if it is free. This is an important participation instruction, not merely a scraper limitation.
+- Older records remain in the same table. Do not treat every listed row as current: classify by deadline and latest amendment/award/cancellation evidence. The portal's “Current Tenders” heading is not sufficient by itself to override a passed deadline.
+- This is a direct municipal source distinct from GAM's local-tender portal and JONEPS cross-listings. Preserve the tender number and source URL to deduplicate cross-posted records.
+
+### JONEPS — municipal buyer coverage and central discovery
+- Official invitation list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- Search snapshot includes municipal buyer records such as New Rehab Municipality tender 13/2026 for a multipurpose hall in Ain locality, published 9 December 2026 with a stated submission deadline 30 December 2026. The record is a second-call notice. This is central-platform evidence, not proof of a separate municipality-owned tender portal.
+- JONEPS search fields explicitly distinguish purchasing entity and requesting entity, tender status, financial year, publication date, deadline, procurement type and stage. In ingestion, retain both buyer and requesting entity rather than collapsing them.
+- The home page snapshot also shows several dated municipal and central-government notices. Treat home-page highlights as discovery only; fetch the canonical invitation record and all related amendments/opening/referral tabs before publishing a lifecycle state.
+- Do not use third-party tender aggregators as primary evidence; they may help discover candidate JONEPS reference numbers, but canonical records must resolve to JONEPS or the issuer's official site.
+
+### Ministry of Higher Education — no-current-tender message requires freshness check
+- Official page: https://www.mohe.gov.jo/EN/Modules/Tenders
+- The retrieved page states “There are no current tenders” but displays last update 29 July 2026. Because this timestamp is stale relative to this research snapshot (20 December 2026), it cannot support a claim that the Ministry has no tenders now. Keep the page as a monitored source and recheck its update timestamp/content on each collection run; supplement with JONEPS buyer/requesting-entity searches.
+
+### Jordan University Hospital — direct purchasing evidence, consolidated index still unresolved
+- Official hospital-hosted purchase request PDF: https://hospital.ju.edu.jo/tender_sub/226000002.pdf
+- The document identifies the hospital's Tenders and Supply Department and purchase request 226000002, with a submission deadline of 25 January 2026. It confirms a first-party hospital purchasing route and points users to the hospital website for local purchase announcements.
+- The PDF is historical by the 20 December 2026 snapshot. Do not present it as open. A current, complete, paginated official tender index and the exact canonical URL pattern for all notices remain to be established; keep this as a source-discovery lead, not a fully validated live feed.
+
+### Source status and implementation cautions
+- Research-verified direct sources in this update: GJU official PDF notice; GAM international tender page; JONEPS official invitation list; Ministry of Higher Education tender page; Jordan University Hospital official purchase-request PDF.
+- Not established by this update: automated extraction reliability, pagination completeness, amendment detection, attachment download permissions, technical integration, scheduled refresh, or production activation.
+- Source states must remain separate: discovered, first-party source verified, parser tested, integration tested, production active. This research update only advances source discovery/first-party verification for the items above.
