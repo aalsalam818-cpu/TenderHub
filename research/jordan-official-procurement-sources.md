@@ -2856,3 +2856,44 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Not verified as tender feeds: TRC and EMRC official profiles.
 - Do not infer tender availability from regulator mandates or institutional homepages. Deduplicate direct and JONEPS cross-posts by buyer + exact tender reference, preserve the original source URLs, and classify international tenders separately.
 - Research only: no source adapter, polling schedule, production activation, merge, or deployment was performed.
+
+
+## Jordan municipalities and public procurement portal refresh — 20 December 2026
+
+### Greater Amman Municipality (GAM) — confirmed live local and international listings
+- Official portal: https://www.gamtenders.gov.jo/
+- Local tender list: https://www.gamtenders.gov.jo/adlocaltenders.aspx
+- International tender list: https://www.gamtenders.gov.jo/internationaltenders.aspx
+- Official portal explicitly warns that online documents are for viewing; bidders must obtain the official tender copy from the Tenders Directorate even where the copy is free. This is an important document-access condition to preserve in each notice.
+- The local listing snapshot includes tender 2/1/2027 for supply and implementation of central smart-camera infrastructure, alongside local tenders 1337/2/2026 (server-room air conditioners), 1338/2/2026 (Hashemite Square large display), 1339/2/2026 (yellow corn), and 1335/2/2026 (street/park median lighting infrastructure).
+- The local current-list page also shows several notices with last date for purchasing documents of 20 December 2026. That date is not necessarily the bid-submission deadline; store it under the correct field and do not substitute it for the submission deadline.
+- International list includes smart-camera/traffic-management notice 1/1/2027 dated 7 December 2026, and older notices. The list's “current” label must be checked against detail pages and later lifecycle notices.
+- Separate official pages expose bid-opening results and referred/awarded tenders. Ingest these as lifecycle events, not as new open tenders:
+  - Opened bids: https://www.gamtenders.gov.jo/adopenlocentenders.aspx
+  - Referred tenders: https://www.gamtenders.gov.jo/adlocalreferral.aspx
+- Adapter decision: GAM is a high-confidence direct source with separate local, international, opening-result and referral streams. Preserve exact tender number, title, notice type, date fields, guarantee, document fee, official-copy requirement, detail link and attachments.
+- Evidence: official GAM portal pages surfaced 20 December 2026.
+
+### Greater Irbid Municipality — official RFP evidence, listing route still to map
+- Official municipal domain: https://www.irbid.gov.jo/
+- Official RFP document hosted by the Jordan Chamber of Commerce: https://www.jocc.org.jo/Docs/NIM.pdf
+- The PDF identifies Greater Irbid Municipality as the contracting authority for a New Irbid Market opportunity and directs interested parties to obtain the official RFP from the municipality's Investment and Real Estate Directorate. It states a submission deadline of 6 December 2026, now past.
+- The document is a PPP/investment-style RFP and expressly says the announcement is not a commitment to proceed to final tendering. Classify as a project/RFP opportunity, not a standard supply tender.
+- Since the document is hosted by a chamber rather than the municipality's own domain, preserve the municipal issuer identity but mark the file host as an external distributor; continue locating the canonical municipal notice/list page.
+- Evidence: RFP PDF surfaced 20 December 2026.
+
+### JONEPS — current municipal buyer discovery and lifecycle handling
+- Official invitations list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- Current result snapshot includes municipalities such as Al-Basaliya, Hosha and Al-Husseiniya, with procurement references, publication dates, buyer names, categories, deadlines and status labels. The snapshot also shows expired and cancelled notices.
+- Example: Al-Basaliya Municipality works tender 2026005164-00 was published 9 December 2026 with a displayed closing date of 17 December 2026; expired at the research date.
+- Example: Hosha Municipality computer procurement 2026005147-00 was published 9 December 2026 with displayed closing date 15 December 2026; expired at the research date.
+- Example: Al-Husseiniya Municipality roads tender 2026004623-00 is explicitly marked cancelled despite a displayed deadline of 17 November 2026. Cancellation must override the apparent date/status.
+- JONEPS is a discovery source for municipal buyers without proven standalone portals. Do not invent municipal websites or treat a buyer's appearance in JONEPS as proof of a direct feed.
+- Evidence: official JONEPS invitation list and search results surfaced 20 December 2026.
+
+### Municipal source inventory rules
+- Keep municipality legal identities separate from governorate directorates of central ministries, municipal investment/PPP opportunities, and national government procurement.
+- A municipal portal can publish local tenders, international tenders, bid-opening minutes, referral/award results, auctions, and investment RFPs. These are separate event/opportunity classes.
+- Distinguish “last date to purchase tender documents” from “last date to submit bids”; never map one into the other.
+- Where a portal says documents are view-only and official copies must be obtained directly, preserve that restriction and do not imply the downloadable preview is the bid package.
+- Research only: no adapter, polling schedule, production activation, merge, or deployment was performed.
