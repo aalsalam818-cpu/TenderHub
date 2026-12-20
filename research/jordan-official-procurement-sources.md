@@ -6169,3 +6169,31 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 - The same aggregator surfaced Miyahuna O-T-26-0085-A/2026, maintenance contract for wastewater-treatment-plant equipment, with a 28 Dec 2026 deadline and inquiry cutoff 20 Dec. Original Miyahuna notice and attachments not retrieved; secondary-only.
 - Secondary source: https://munaqasatai.com/en/
 - No source activated, merged or deployed.
+
+
+## 2026-12-20 — NEPCO official tender-board audit and JONEPS deadline cross-check
+
+### National Electric Power Company (NEPCO) — official tender board
+- NEPCO's official tenders page currently lists the following records and closing dates:
+  - 88/2026, General Safety Materials, JONEPS ID 2026005116, closing 28 Dec 2026, document fee JOD 50. The notice explicitly says the procurement is through JONEPS and document payment through eFAWATEERcom.
+  - 87/2026, computer consumables (toners), closing 20 Dec 2026, document fee JOD 25. Deadline is today in the 20 Dec snapshot; treat as closing-day, not safely open without portal status/time.
+  - 86/2026, transformer-oil testing equipment, closing 31 Jan 2027, document fee JOD 50.
+  - 84/2026, engineering/design/supply/installation/commissioning modifications to existing OHTL routes at crossings with the new phosphate railway and Ma'an dry port, closing 13 Jan 2027, document fee JOD 1,080.
+  - 83/2026, supply of filters for central air-conditioning and ventilation equipment, JONEPS ID 2026005108, closing 28 Dec 2026, document fee JOD 25.
+  - 82/2026, power inverters, JONEPS ID 2026005180, closing 31 Jan 2027, document fee JOD 125.
+  - 72/2026, replacement/addition of 132 kV busbar disconnectors at Ishtafina substation, closing 20 Dec 2026, document fee JOD 125; closing-day status requires portal confirmation.
+  - 60/2026, design/supply/installation/testing/commissioning of Marka Al-Jadida and Abu Nseir 132/33 kV substations, closing 1 Feb 2027, document fee JOD 5,000.
+- NEPCO official list: https://nepco.com.jo/tenders.aspx
+- The “Details” page reached from the 88/2026 row resolved to unrelated legacy tender text in this retrieval pass. Treat this as a broken/mismatched detail-page issue; do not attach that detail content to 88/2026. The listing row remains direct official index evidence; original JONEPS record and attachments still need separate verification.
+- Status: official index listing confirmed; attachment/BOQ inspection pending; no technical integration or production activation.
+
+### JONEPS cross-check
+- Official JONEPS search result snapshot includes:
+  - 2026005156-00, New Rehab Municipality, multi-purpose hall in Ain village, published 9 Dec 2026, bid deadline 30 Dec 2026.
+  - 2026005084-00, Ministry of Health, dental specialty centre at Al-Tawal Al-Janoubi health centre, published 9 Dec 2026, deadline 22 Dec 2026.
+  - 2026005120-00, University of Jordan Hospital, medical equipment for anaesthesia and intensive care, published 9 Dec 2026, deadline 4 Jan 2027.
+  - 2026005146-00, Government Procurement Department, cardiac electrophysiology/ablation, pacemaker and paediatric interventional catheterisation consumables for Prince Hamza Hospital, published 9 Dec 2026, deadline 3 Jan 2027.
+- Official JONEPS list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- A separate JONEPS result snapshot shows 2026004728-02 (file-store maintenance at Companies Control Department/Zarqa) deadline 21 Dec 2026; and 2026004572-02 (Oracle database technical-support renewal) deadline 23 Dec 2026. Both require official detail/attachments before full validation.
+- Preserve all listing deadlines as raw source fields; inspect amendments and current portal status before promoting records to verified-open.
+- No source activated, merged or deployed.
