@@ -9078,3 +9078,66 @@ Research date: 20 December 2026 (Jordan time). This pass found a historical IsDB
 - Preserve the source's displayed timezone. Convert to Amman only when the source timezone is explicit; for Shallala, ECEPP shows 10:00 and the current UK winter offset makes 13:00 Amman.
 - For every international procurement, preserve participation-country eligibility and any local licensing/classification requirements from the dossier; “open to any country” is specific to the Shallala ECEPP notice, not a blanket rule.
 - No portal registration, document purchase, EOI, bid, email, payment, source activation, code integration, merge or deployment was performed.
+
+
+## 20 Dec 2026 continuation — KfW, AFD and EIB Jordan opportunities (water, wastewater and energy)
+
+### 1. KfW 76/2026 — Mafraq water and wastewater networks (OPEN; secondary notice, primary dossier not yet inspected)
+- Reference: BMZ201767847/201867951/KfW514000; tender 76/2026; programme “Water and Wastewater Services for Syrian Refugees and Host Communities VII + VIII”.
+- Scope: rehabilitation, extension and commissioning of water supply and wastewater infrastructure and associated pumping stations in Mafraq Governorate, Package 1; FIDIC Pink Book conditions.
+- Published 7 Dec 2026; reported deadline 18 Jan 2027. Pre-bid clarification meeting reported for 15 Dec 2026 (already passed at this research snapshot).
+- Discovery/official German trade-promotion notice: https://www.gtai.de/en/trade/jordanien/tenders/construction-rehabilitation-of-water-supply-and-wastewater-infrastructure-water-and-wastewater--2048860
+- Cross-check listing: https://www.tendersontime.com/tenders-details/construction-rehabilitation-water-supply-and-wastewater-infrastructure-water-and-wastewater-926d178/
+- The GTaI notice identifies KfW financing, country, reference and scope; full tender dossier, precise submission hour/time zone, bid security, eligibility, buyer contact and any amendments were not inspected. Treat as a credible secondary-discovery lead, not a fully verified tender detail record.
+
+### 2. KfW 72/2026 — sludge mono-landfill clusters (UPDATED; prequalification, deadline requires primary confirmation)
+- Reference: BMZ202267235/KfW514007; ICB Tender 72/2026; Water Authority of Jordan (WAJ).
+- Scope: five regional sludge treatment/disposal clusters: Al Ekaider, East Amman (Gabawi), Lajoun, Ma’an and Aqaba. Three construction lots: Lot 1 Al Ekaider; Lot 2 East Amman; Lot 3 Lajoun/Ma’an/Aqaba. Works include solar drying, greenhouse drying at Al Ekaider only, mono-landfills and ancillary facilities; FIDIC Pink Book.
+- A German trade-promotion update dated 18 Dec reports an extension/addendum and gives 13 Jan 2027 as the deadline; the final date for questions is extended to 30 Dec 2026. This conflicts with the earlier newspaper notice for the original prequalification submission deadline of 16 Dec 2026. The 13 Jan date may refer to an amended prequalification deadline, but the addendum itself must be inspected before treating it as confirmed.
+- Update notice: https://www.gtai.de/en/trade/jordanien/tenders/construction-environmental-and-climate-friendly-sludge-mono-landfill-clusters-sewage-disposal--2039746
+- Earlier official newspaper notice: https://jordantimes.com/jordantimes/uploads/pdf/2026/11/09/-20261109-1.pdf#page=4
+- Earlier notice says Jordanian contractors must be Grade 1 in water/wastewater, international contractors must demonstrate equivalent qualifications; hard-copy prequalification; the original deadline was 16 Dec 2026 at 12:00 Jordan time. Preserve both records and the deadline conflict pending the official addendum.
+- The same update says final questions by 30 Dec; do not confuse clarification deadline with application submission deadline.
+
+### 3. KfW 51/2026 — Hisban brackish groundwater desalination studies/supervision (CLOSED)
+- Reference BMZ202068120/KfW514285; KfW reference 44973; Jordan tender 51/2026; project “Development of New Water Resources – Hisban Brackish Groundwater Desalination”.
+- Consultancy/prequalification for two linked contracts: preliminary study, pilot plant, hydrogeological studies, detailed engineering, preparation of tender documents and evaluation; then technical assistance during construction.
+- Extended deadline 9 Nov 2026; closed.
+- Official-ish KfW tender discovery pages: https://www.gtai.de/en/trade/jordan/tenders/consulting-preliminary-studies-and-construction-supervision-groundwater-desalination-plant--2022540 and https://www.gtai.de/de/trade/jordanien/ausschreibungen-projekte/consulting-vorstudien-und-bauueberwachung-grundwasserentsalzungsanlage--2022540
+- Secondary details: https://www.tendersontime.com/tenders-details/consulting-services-preliminary-studies-and-construction-supervision-groundwater-desalination-plan-8eb9c93/
+- Historical only; do not show as open.
+
+### 4. KfW 49/2026/SW-C1 — Greater Irbid water networks (CLOSED; amendment history)
+- WAJ contract 49/2026/SW-C1, financed by AFD, KfW and EU.
+- Scope includes 32.278 km ductile iron pipelines DN200–DN600, 17.495 km HDPE pipelines, valves/meters/hydrants, pumping and booster stations, warehouse and SCADA.
+- Original official EEAS invitation says deadline 28 Sep 2026 12:00 Jordan time, physical submission, mandatory pre-bid meeting 18 Aug and document fee JOD2,000: https://www.eeas.europa.eu/delegations/jordan/invitation-bids_en
+- An AFD/dgMarket mirror shows a later notice/update dated 26 Nov with reported deadline 29 Dec 2026 12:00 and five attached solicitation documents, but the body text still reproduces the original 28 Sep deadline. This is an internal inconsistency; do not advertise as open or as extended until the latest signed WAJ addendum and ECEPP/AFD dossier are checked: https://afd.dgmarket.com/tender/112563388
+- Eligible bidders in the reproduced original: Jordanian Grade 1 water/wastewater contractors, or international contractors with equivalent experience, either alone or in JV/association.
+
+### 5. KfW other recent leads — not confirmed as open
+- Secondary KfW index lists “Construction, Water Distribution Networks (Host Communities and Refugees)” with reported deadline 29 Dec 2026, reference/document number not exposed: https://www.tendersontime.com/jordan/authority/kfw-bankengruppe-tenders-118c/
+- No primary tender notice, scope or signed dossier was retrieved; retain as an unverified watchlist lead only.
+- The same index lists the KfW 72/2026 sludge prequalification and 76/2026 Mafraq works; do not duplicate these as separate tender records.
+
+### 6. EIB — National Conveyance Readiness Infrastructure (PROJECT PIPELINE, NOT A LIVE TENDER)
+- EIB Environmental and Social Data Sheet dated 18 Nov 2026, Project 2024-0850, Jordan: https://www.eib.org/attachments/registers/286609837.pdf#page=1
+- The proposed project comprises four of eleven readiness programme bulks (4, 5.1, 5.2, 10 and 11 as described in project documents), including water transmission pipelines, reservoirs, pumping stations and primary distribution works serving northern, central and southern governorates.
+- MWI is line ministry; WAJ expected to implement with the National Conveyance Project Management Unit readiness team.
+- EIB announcement says the non-binding letter of intent envisages up to EUR200m EIB financing and a proposed EUR50m EU investment grant, subject to EIB approval and contractual processes; expected implementation 2027–2030: https://www.eib.org/en/press/all/2026-422-jordan-eu-and-eib-back-flagship-water-system-providing-water-for-11-million-people-from-one-of-the-worlds-largest-desalination-plants
+- No procurement notice or package-specific tender was verified in this pass. Monitor WAJ/MWI/NCPMU and EIB procurement notices; do not create a live tender from the project pipeline.
+
+### 7. Jordan PPP Unit — Al-Mujib 450 MW pumped hydro energy storage RFQ (OPEN)
+- Official PPP Unit announcement: https://www.pppu.gov.jo/En/NewsDetails/Request_for_Qualification_RFQ_Announcement
+- Project: develop, finance, design, construct, own, operate and maintain a 450 MW pumped hydro storage facility adjacent to Al-Mujib Dam under a BOOT PPP.
+- Two-stage procurement: RFQ shortlisting, followed by RFP only for shortlisted applicants.
+- Official RFQ application deadline: 18 Jan 2027, 12:00 noon Jordan local time.
+- RFQ documents request procedure: email PHES.PPP@moin.gov.jo with subject “Al-Mujib PHES RFQ Documents”, identify the applicant, attach company registration certificate and bank transfer receipt for non-refundable JOD1,000 (or USD1,410) fee. This is a paid document process; no email, payment, registration or application was made.
+- Classification: major PPP/developer/investor opportunity, not a routine supply tender. Full technical and financial thresholds are in the RFQ documents and were not inspected.
+
+### 8. TenderHub status/eligibility rules
+- Do not collapse the KfW 72/2026 original prequalification deadline (16 Dec) and later reported addendum date (13 Jan) into one confirmed date; preserve amendment lineage and require signed addendum.
+- Keep KfW 76/2026 Mafraq as a secondary discovery record until primary notice/dossier is obtained.
+- Keep 49/2026/SW-C1 closed unless the signed 26 Nov amendment proves a new deadline; the mirrored page's original body conflicts with its updated metadata.
+- Distinguish RFQ/PPP shortlisting from final RFP, and clearly mark document fees and company-registration requirements. Do not initiate any paid step.
+- EIB readiness financing remains pipeline-only until WAJ/MWI publishes actual procurement.
+- No registrations, paid document requests, email, EOI, bid, payment, source activation, code integration, merge or deployment were performed.
