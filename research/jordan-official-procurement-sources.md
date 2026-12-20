@@ -2029,3 +2029,35 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Live/current 2026 OCDS API or dataset: **not verified**.
 - Automated current tender updates via OCDS: **not ready**.
 - Historical archive use for internal parser/normalization tests: **candidate only, pending download, validation and reuse review**.
+
+
+## Jordan Open Government Data Portal — GPD tender datasets audit — 2026-12-20
+
+### Clarification of the previously identified dataset
+- The dataset titled “Tenders of government entities and units benefiting from the Government Procurement Department” is published by the Government Procurement Department (GPD) under the Jordanian Open Government Data License.
+- Its activity page shows two update events described only as “updated” around one year ago; the dataset is described as annual financial values of tenders benefiting government entities/units. This is not evidence of a live feed of current tender invitations.
+- The portal API guide documents CKAN-style metadata retrieval using package_show and the package identifier: tenders-of-government-entities-and-units-benefiting-from-the-government-procurement-depart-1231-2020. Metadata retrieval is documented, but actual resource file contents were not downloaded or inspected in this pass.
+- Dataset page: https://opendata.gov.jo/ar/dataset/groups/tenders-of-government-entities-and-units-benefiting-from-the-government-procurement-depart-1231-2021
+- API guide: https://opendata.gov.jo/ar/dataset/api_guide/tenders-of-government-entities-and-units-benefiting-from-the-government-procurement-depart-1231-2020
+- Activity: https://opendata.gov.jo/ar/dataset/activity/tenders-of-government-entities-and-units-benefiting-from-the-government-procurement-depart-1231-2021
+
+### Better-matched GPD tender invitation datasets found
+- “Tender invitations of supplies” (2022 dataset) is published by GPD, provides a CSV resource, and portal metadata says last updated 16 July 2025; the dataset year remains 2022. Its CSV resource metadata reports a 2022 description and a 16 July 2025 resource update. This is a historical annual dataset, not proof of a 2025/2026 live feed.
+  - Dataset: https://opendata.gov.jo/ar/dataset/tender-invitations-of-supplies-2414-2022
+  - Metadata: https://opendata.gov.jo/ar/dataset/metadata/tender-invitations-of-supplies-2414-2022
+- “Tender invitations of consultancy and non-consultancy services” (2022 dataset) also provides a CSV resource; metadata says last updated 16 July 2025, while the dataset describes invitations for 2022. The resource metadata says the data store is not enabled and does not contain all records from the source file, so API preview/query should not be assumed complete; the original CSV download must be checked directly.
+  - Dataset: https://opendata.gov.jo/ar/dataset/tender-invitations-of-services-2415-2022
+  - Resource metadata: https://opendata.gov.jo/ar/dataset/tender-invitations-of-services-2415-2022/resource/9d861f8c-2a01-47a7-8d4d-2bfd7592b42a
+- GPD's own “Supplies Tenders” page explicitly says its tender information is previous/archived and directs users to JONEPS for current tenders. Thus the legacy GPD tender page is not a current feed.
+  - Official page: https://gpd.gov.jo/Ar/Pages/SuppliesTenders
+- GPD's e-services guide says JONEPS is where users can view all published tender invitations. This supports JONEPS as the primary current-publication portal, but does not by itself prove anonymous machine-readable access or scraping permission.
+  - Official guide: https://www.gpd.gov.jo/AR/List/دليل_خدمات_الدائرة_الالكترونية
+- The Jordan government open-data portal overview says data published under the Jordanian Open Government Data License may be reused and redistributed subject to the license and policy conditions. Check the actual license text and each dataset's metadata before republishing any files.
+
+### Practical decision for TenderHub
+- Government open-data portal API: suitable for discovering dataset metadata and resource URLs; not yet validated as a dependable live tender API.
+- GPD 2022 supplies/services CSVs: useful candidate historical fixtures only after downloading and inspecting exact file contents, columns, dates, and completeness.
+- GPD annual financial-value dataset: context/statistics only; do not classify it as tender notices.
+- GPD archived tender page: historical reference only.
+- JONEPS remains the primary current invitation source. Public access is confirmed at a human-viewable level; anonymous stable structured feed, update cadence, and automated reuse permission remain unverified.
+- No resource CSV was downloaded or parsed, no API client/poller was implemented, and no production ingestion or deployment was started.
