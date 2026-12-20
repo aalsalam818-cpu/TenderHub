@@ -6073,3 +6073,22 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 ### Integration decision
 - No source activated, no production status changed, and no deployment performed.
 - Next verification target: inspect official Yarmouk 092 declaration/annex links and obtain primary Miyahuna/JONEPS records or document the portal-access limitation precisely.
+
+
+## 2026-12-20 — Yarmouk Hofa tender official listing recheck and Miyahuna primary-source gap
+
+### Yarmouk Water Company — C-T-W-2026-092
+- Official Yarmouk English tender-under-assignment listing currently displays C-T-W-2026-092, “Replacement of Three Pumps and Rehabilitation of Hofa Pump Station”.
+- Official listing fields: document-sale start 6 Dec 2026; last date for sale 21 Dec 2026; last date for deposit/submission 28 Dec 2026; advertisement-copy price JOD 125. The Arabic tender listing independently shows the same bid deadline and sale cutoff.
+- Official listing exposes separate links for the advertisement and appendices, but this research pass could not retrieve or inspect the linked attachment contents. Therefore the listing dates are official-page evidence; detailed scope/BOQ, bond, eligibility and any addendum terms remain unverified from original documents.
+- MunaqasatAI secondary record describes dismantling three existing pumps and supplying/installing/testing/commissioning three new pumping units, with electromechanical, control-panel, suction/discharge piping, valves and support-platform works. Treat this as secondary descriptive text only, not a substitute for the official BOQ.
+- Classification: official tender listing confirmed; original notice/appendix content not yet inspected; do not mark source technically integrated or production-active.
+- Official URLs: https://www.yw.com.jo/en/Tenders.aspx/ContactUs.aspx and https://www.yw.com.jo/Tenders.aspx
+- Secondary lead: https://munaqasatai.com/en/tender/YWC-C-T-W-2026-092
+
+### Miyahuna — C-T-26-0094-A/2026 and C-T-26-0098-A/2026
+- Search pass did not retrieve matching primary notices or signed addenda from Miyahuna's official domain or JONEPS.
+- MunaqasatAI continues to list C-T-26-0094-A/2026 (wastewater pipeline extension, parcel 1381, basin 4, Al-Mustanadat and Umm Za'roura) and C-T-26-0098-A/2026 (water-pipeline extension and new household connections across Amman), both with 22 Dec 2026 bid deadlines.
+- Keep both as secondary-source leads pending original documents. Their document-sale cutoff is listed as 17 Dec 2026; preserve that separately from the bid deadline. Do not infer that the bid deadline is extended merely because an aggregator continues to show the record.
+- Secondary URLs: https://munaqasatai.com/en/tender/MIYAH-2026-48675 and https://munaqasatai.com/en/tender/MIYAH-2026-85489
+- No source activated, merged or deployed.
