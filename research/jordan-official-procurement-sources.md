@@ -8771,3 +8771,77 @@ Research date: 20 December 2026 (Jordan time). Scope is Jordan-specific procurem
 - Historical warehouse notice (2023), expired UNOPS shared cleaning LTA, expired UNHCR cleaning RFP, and expired UNOPS security RFQ must be tagged historical_demand_signal / primary_notice_verified_closed, never active.
 - No new active UNOPS/WFP/UNHCR Jordan logistics or warehousing tender was confirmed in this pass. Keep this as no_open_notice_verified_in_checked_sources, not as a claim of total absence.
 - No registrations, supplier applications, EOIs, bids, emails, payments, source activation, code integration, merge or deployment were performed.
+
+
+## 20 Dec 2026 continuation — FAO, ILO and UN Women Jordan opportunities
+
+Research date: 20 December 2026 (Jordan time). Notices below are Jordan-beneficiary records. Deadlines are normalized to Amman time where the source timezone permits. Do not infer detailed technical specifications from titles; the solicitation documents remain controlling.
+
+### FAO — laboratory equipment and kits
+
+1. **2026/FNJOR/FNJOR/139290 — Procurement of Laboratory equipment and kits**
+   - Official UNGM notice: https://www.ungm.org/Public/Notice/325388
+   - Published 10 Dec 2026; deadline 16 Jan 2027 23:59 GMT+3 (Amman).
+   - Invitation to bid. Delivery destinations explicitly include Amman, Karak and Irbid.
+   - Minimum UNGM Basic Registration with FAO; offers are accepted only through UNGM. The public notice does not expose the itemized BOQ/specifications; mark scope_details_pending_documents, not guessed.
+   - Contact shown on notice: FAO-JO@fao.org. No contact was made and no supplier registration was attempted.
+
+2. Historical FAO demand signals:
+   - **2026/FNJOR/FNJOR/138657** — local market access services for smallholder horticulture farmers in Jordan Valley, including HORECA/B2B/B2C buyer linkages and digital market coordination tool; deadline 19 Nov 2026 23:59 Amman; expired. Official notice: https://www.ungm.org/Public/Notice/318377
+   - **2026/FNJOR/FNJOR/139039** — technical assistance on green construction and water-saving policy frameworks in Madaba, Karak, Tafila and Ma'an; deadline 13 Dec 2026 23:59 Amman; expired. Official notice: https://www.ungm.org/Public/Notice/323286
+   - **2026/FNJOR/FNJOR/138646** — vehicle for FAO Jordan office; deadline 15 Nov 2026 23:59 Amman; expired. Official notice: https://www.ungm.org/Public/Notice/318902
+
+3. **FAO vendor channel**
+   - Official guide: https://www.fao.org/unfao/procurement/doing-business-with-fao/doingbusinesswithfao/
+   - FAO says vendors must register through UNGM; registration alone does not guarantee invitations. Selection depends on experience, capacity, financial soundness and relevance of goods/services. Keep vendor registration as a distinct optional supplier workflow, never imply that registration is a tender or an invitation.
+
+### ILO — current Jordan notices
+
+1. **RFQ/493/2026/DHM/ROAS — Interpretation, Translation, Formatting and Printing Services**
+   - Official UNGM notice: https://www.ungm.org/Public/Notice/326056
+   - UNGM reference rfx_15633_ROAS; published 17 Dec 2026; deadline 3 Jan 2027 09:59 GMT+1 = 11:59 Amman.
+   - Request for quotation. Full service mix and conditions are in the annexes; public description confirms offer submission through ILO e-Sourcing (Jaggaer). If the platform cannot be used, the notice gives Amman@ilo.org as the contact route. Do not assume the exact language pairs, volumes or printing quantities without annex inspection.
+
+2. **RFQ/497/2026/DHM/ROAS — Hotel Venue and Catering Services**
+   - Official UNGM notice: https://www.ungm.org/Public/Notice/326040
+   - Reference rfx_15637_ROAS; published 17 Dec 2026; deadline 3 Jan 2027 09:59 GMT+1 = 11:59 Amman.
+   - Request for quotation; submission via ILO e-Sourcing (Jaggaer). Detailed venue, event, meal, capacity and eligibility requirements must be taken from the solicitation annexes, not inferred from the title.
+   - Official notice lists social sustainability considerations, including gender equality, labor rights and accessibility.
+
+3. **JOR/23/54/NLD - IA - PROS - 27 — Implementing partner to set up a cost-shared Cooperative Finance Facility**
+   - Official UNGM notice: https://www.ungm.org/Public/Notice/324294
+   - Published 2 Dec 2026. The notice header shows 21 Dec 2026 00:00 GMT+2, while the detailed submission instructions explicitly state 21 Dec 2026 11:59 pm Amman. Preserve this source conflict and use the detailed Amman deadline only with a visible deadline_conflict flag; urgent verification against any revision is necessary.
+   - Opportunity type: implementing-partner RFP, not an ordinary supplier tender. Eligibility is for qualified non-profit organizations/entities. Scope includes coaching and validating agricultural cooperative business plans, operating a competitive cost-shared grant facility for approximately 15 cooperatives, grant administration, monitoring, reporting and technical support. Total grants administered under the facility are capped at USD 250,000; participating cooperatives must contribute at least 20% of investment costs.
+   - Proposals: separate technical and financial submissions, sent by email to info.prospect-jo@ilo.org; both valid for 90 days. Bidder query deadline 18 Dec 2026 has passed. Do not classify as a normal product/service procurement or as a direct grant to any individual supplier.
+
+4. **rfx_15182_ROAS — National Expert on Agricultural Workers’ Organization and Representation**
+   - Official UNGM search result: https://www.ungm.org/Public/Notice/324508
+   - Call for individual consultants; beneficiary Jordan; published 2 Dec 2026; deadline 31 Dec 2026 10:00 GMT+1 = 12:00 Amman.
+   - Assignment covers technical support for agricultural workers' organization and representation, policy dialogue, committee workplans/database, capacity building and monitoring. Detailed terms are accessed through ILO e-Sourcing. Treat as an individual consultancy, not a vendor tender.
+
+5. Historical ILO signal:
+   - **rfx_12056_ROAS** — hotel venue and catering for an ILO event in Aqaba; deadline 29 Oct 2026; expired. The notice stated that only quotations submitted directly by hotels would be considered. Official notice: https://www.ungm.org/Public/Notice/319613
+
+### UN Women — Jordan RFP
+
+1. **UNW-JOR-2026-00092 — RFP for Market Assessment, Product Selection**
+   - Official UNGM notice: https://www.ungm.org/Public/Notice/325639
+   - Published 14 Dec 2026. The currently opened notice detail states deadline 10 Jan 2027 04:00 GMT-5 = 12:00 Amman.
+   - A search-index result surfaced a conflicting earlier deadline of 26 Dec 2026 03:47 GMT-5. Preserve deadline_conflict and prioritize rechecking the live Quantum negotiation/revisions before any user deadline alert or bid decision. The detail page presently displays 10 Jan.
+   - The public notice does not expose the market/product category or full scope. Mark scope_details_pending_quantum_documents.
+   - Existing suppliers respond through the Quantum Supplier Portal. New suppliers follow the supplier registration link in the UNGM notice; solicitation documents are under Links > Negotiation Document(s), after opening the preliminary access link. Contact shown: jordan.procurement@unwomen.org. No registration or email was made.
+
+2. Historical UN Women signal:
+   - **UNW-JOR-2026-00090** — vehicle procurement RFQ; published 23 Nov; deadline 1 Dec 2026 10:00 GMT-4; expired. Official notice: https://www.ungm.org/Public/Notice/323407
+
+### TenderHub classification and alert rules
+
+- Separate ITB, RFQ, RFP, individual_consultant_call, and implementing_partner_call; do not merge all UN notices into one generic tender type.
+- Store raw source deadline and timezone, normalized Amman deadline, plus a deadline_conflict boolean and the conflicting source values where present.
+- FAO laboratory equipment notice: active verified primary record; destination cities known, itemized BOQ not yet inspected.
+- ILO translation/printing and hotel/catering RFQs: active verified primary UNGM records; Jaggaer response channel; detailed annexes not inspected.
+- ILO cooperative finance implementing-partner RFP: eligibility restricted to non-profit entities, deadline conflict; queries closed 18 Dec. Do not recommend it as a regular supplier opportunity.
+- ILO agricultural workers' expert call: individual consultant category, not goods/services tender.
+- UN Women market assessment RFP: active primary record, Quantum channel, scope not yet inspected, conflicting indexed deadline must remain flagged until live negotiation/revisions are checked.
+- FAO UNGM registration is not a guarantee of tender invitations. Supplier onboarding must never be represented as an awarded contract or an invitation.
+- No registrations, bids, emails, clarifications, payments, supplier applications, source activation, code integration, merge or deployment were performed.
