@@ -3701,3 +3701,29 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - NEPCO: first-party listing verified and cross-references JONEPS tender IDs; deduplicate by exact procurement identity.
 - JONEPS: central invitation feed verified; 776/78 is snapshot metadata only.
 - No source in this section is production-active.
+
+
+## Jordan central procurement governance and live-feed recheck — 20 December 2026
+
+### JONEPS current invitation feed — fresh homepage snapshot
+- Official portal: https://www.joneps.gov.jo/
+- The 20 Dec 2026 search snapshot showed current notice rows dated 7 Dec 2026, including road patching, asphalt works for Al-Maarad Municipality, medical syringes, drainage/road works, interpretive heritage signage for Mafraq, and a 2027–2030 backup power-supply maintenance agreement. The homepage also exposes category filters for works, supplies, services, technical services and medicines.
+- This is evidence that the central feed is being refreshed and covers multiple procurement categories; the visible homepage is not the complete inventory. Use the invitation list and its pagination/detail records as the ingestion route, not homepage snippets alone.
+- Capture source timestamp and retrieval time; do not treat a search-engine crawl date or homepage row as a stable API contract.
+
+### Government Procurement Department (GPD) — scope and source boundary
+- Official site: https://www.gpd.gov.jo/Default/EN/
+- The department describes its centralized role for supplies and consultancy services for government entities/units and links current bids to JONEPS. Its own displayed bid information is explicitly previous/archived.
+- Keep GPD archive, medicine/supplies opening minutes, referrals and annual plans as historical/lifecycle or planning sources. Do not duplicate current JONEPS invitations as a separate current GPD feed unless a distinct first-party notice/reference is evidenced.
+- Official department history states it is the administrative/legal successor to the General Supplies Department and Unified Procurement Department, and describes the unified procurement framework and e-procurement rollout. This is institutional context, not a separate tender source.
+
+### Government Tenders Department (GTD) — works and technical-services boundary
+- Official site: https://www.gtd.gov.jo/Default/En
+- GTD describes its remit as managing procurement procedures for works and technical services. The site also links JONEPS e-bidding activation support, referred central bids and yearbooks.
+- Distinguish GTD's role as purchaser/procuring entity for central works/technical-service tenders from JONEPS as the publication/e-procurement platform. Preserve both GTD notice/reference and JONEPS reference where present; do not create duplicates.
+- Older homepage news items from 2018/2019 and legacy central tender notices are historical, not evidence of current invitations.
+
+### Source-family model reinforcement
+- The Jordan ingestion model must preserve: (1) issuer/procuring entity, (2) publication/e-procurement platform, (3) notice family (invitation, prequalification, EOI, annual plan), and (4) lifecycle event (extension, opening, referral, cancellation, award).
+- A platform row is not automatically a new tender when it is a referral/opening/cancellation event; match on buyer + exact original reference and link the event to the canonical procurement record.
+- No new source in this section has been technically integrated or activated in production.
