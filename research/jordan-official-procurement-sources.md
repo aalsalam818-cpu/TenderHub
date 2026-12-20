@@ -3320,3 +3320,32 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - These are research-verified official source surfaces, not technically integrated or production-active connectors.
 - Recheck current tender status, amendments, deadlines, pagination, and attachment links at ingestion time. Never infer that a listing's "current" category means a deadline has not passed.
 - Respect supplier login, document fees, and any access restrictions. Do not scrape behind authentication or bypass payment/access controls.
+
+
+## Jordan electricity distributors — IDECO verified, EDCO portal lead (20 Dec 2026)
+
+### Irbid District Electricity Company (IDECO)
+- First-party tender listing verified: https://www.ideco.com.jo/ideconewsite/Tenders
+- Listing displayed 10 available tender records in the observed snapshot and exposes tender title/number, status, closing date, and tender-copy download/detail route.
+- Examples observed: Tender 104-2026 for 36kV pole-mounted automatic sectionlizer and Tender 105-2026 for 33kV voltage transformers, both listed closing 13 Jan 2027; call-off contracts 94-2026 (low-voltage copper cables) and 90-2026 (low-voltage aluminum cables), listed closing 30 Dec 2026.
+- Detail route verified for tender 105-2026: https://www.ideco.com.jo/ideconewsite/Tenders/Details/3763?type=1
+- IDECO states tender copies are purchased for a non-refundable fee; bidders must provide commercial registration, bid security where required, technical and financial offers, and submit sealed envelopes at the company tender department. Respect these access and submission conditions.
+- The listing's publication dates are shown as unspecified for the examples; store null rather than inventing a date.
+
+### Electricity Distribution Company (EDCO)
+- An EDCO tender advertisement reproduced in Al-Ghad newspaper gives the company's own tender URL as https://edco.jo/BidsPages/BidsAndTenders and supplier registration at https://edco.jo/Identity/Account/Register?url=%2F.
+- This confirms an official EDCO procurement/tender route exists, but the tender listing endpoint could not be independently opened in this research pass. Mark as first-party route identified / live listing content not yet verified; do not mark as fully validated feed.
+- The advertisement for EDCO tender 2026/28 (power transformers) closed 3 Jun 2026 and is historical, not a live opportunity. Third-party current EDCO listings are discovery leads only and are not adopted as source data.
+- A direct opening attempt for the tender URL returned inaccessible in the research browser; this is not proof that the site is down or that the portal is unavailable to normal users.
+- Official company domain and identity are also corroborated by EDCO's published contact information and app listing, but those are not tender-feed evidence.
+
+### University and central-system cross-check
+- JONEPS's own invitation list currently identifies the University of Jordan as buyer on active notices, including medical equipment for Jordan University Hospital, notice 2026005120-00, with a listed deadline of 4 Jan 2027. Treat JONEPS as the authoritative route for that notice; separate university PDF files and hospital purchasing pages may be document copies or local purchases, not automatically duplicate opportunities.
+- An official University of Jordan tender PDF hosted at https://tenders.ju.edu.jo/Tenders/21-2026.pdf is a dated historical example (tender 2026/21 closed 16 Feb 2026); it proves the university-hosted document route, not a current complete listing feed.
+- Third-party directories claiming consolidated live feeds for multiple universities and utilities are not accepted as source-of-record evidence.
+
+### Integration status
+- IDECO: official listing research-verified; no technical connector or production ingestion activated.
+- EDCO: official portal URL identified from a company tender advertisement; endpoint/list content still unverified.
+- University of Jordan: JONEPS buyer records verified; direct tender document route exists, but a complete current first-party list endpoint remains unverified.
+- Continue checking EDCO access and remaining university procurement pages before declaring Jordan coverage complete.
