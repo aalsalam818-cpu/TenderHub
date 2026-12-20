@@ -668,3 +668,41 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Recruitment for procurement staff, corporate news, regulatory consultations and historical RFP PDFs must not be mixed into open tenders.
 - Only ingest telecom-company procurement opportunities when an official public notice/listing is verified and its current status/deadline can be checked without login or access-control bypass.
 - No source in this section has been enabled in production. Documentation only on feature/jordan-joneps-source; no tender import, merge or Pages deployment.
+
+
+## Public health, medicines and medical-device procurement audit (2026-12-20)
+
+### Jordan Food and Drug Administration (JFDA)
+- Official current-tenders listing: https://www.jfda.jo/AR/Modules/Tenders
+- Official procurement unit page: https://www.jfda.jo/Ar/Pages/وحدة_العطاءات_والمشتريات
+- Official detail pages expose notice title, buyer, procurement/tender number where assigned, goods/services description, document price, deadline, bid-opening time, requirements and sometimes attachments. The list separates current tenders from ended tenders.
+- Examples in the indexed snapshot include tender 37-2026 (Dell Storage + VMware maintenance) and tender 36-2026 (supply and installation of split air conditioners); both have historical November 2026 deadlines and must be treated as closed, not current.
+- The JFDA also publishes direct-purchase quotation requests, which may have no conventional tender number. Preserve notice type and any “no number” value; do not fabricate a tender ID.
+- Status: official listing, procurement unit and detail structure confirmed. The list's dynamic loading, pagination and GitHub-runner retrieval are not tested. No production ingestion.
+
+### Government Procurement Department (GPD) — centralized medicine and medical-supply procurement
+- Official department homepage: https://www.gpd.gov.jo/Default/EN/
+- The department describes its mandate as unified procurement of medicines and medical supplies for the public health sector, including the Ministry of Health, Royal Medical Services and Jordan's university hospitals/other approved participants.
+- Its navigation exposes Medicines Tenders and Supplies Tenders, with advertisements, opening minutes, referrals, archives and live-broadcast pages. The live-broadcast bidders/participants portals explicitly require username and password.
+- Important distinction: the department's generic “Tenders” section says its displayed bid information is previous/archived and directs users to JONEPS for current bids. Do not confuse archived bid records, opening minutes, referrals or login-only bidder portals with a public live opportunity feed.
+- Official law page describes the joint procurement scope and participating public bodies: https://www.gpd.gov.jo/EN/Pages/Laws__
+- Status: official mandate, navigation and access restrictions confirmed; public live medicines/supplies list endpoints, machine-readable data and unauthenticated runner access still need separate tests. Research-only.
+
+### Ministry of Health (MoH)
+- Official tender landing page previously identified: https://moh.gov.jo/ar/modules/tenders
+- MoH procurement includes medicines, vaccines, consumables, hospital maintenance and medical equipment. Some purchases are centralized through GPD/JONEPS; retain the named procuring entity from each actual notice rather than automatically attributing all health tenders to MoH.
+- The ministry's annual statistical report identifies dedicated procurement/supply directorates and a special-tenders unit, but this does not establish a separate public feed for each hospital or directorate.
+- Status: official ministry and tender page confirmed in prior source inventory; current list contents and automated retrieval are not verified in this audit.
+
+### Royal Medical Services (RMS), University Hospitals and King Hussein Cancer Center
+- The GPD's official mandate identifies Royal Medical Services and official university hospitals among public-sector participants in joint medicine/supplies procurement. A separate historical US Commercial Service guide says the Royal Medical Services and University of Jordan Hospital also issue some of their own tenders; treat this as a discovery lead, not current proof of an active feed.
+- University of Jordan Hospital's tender PDF endpoint and independent buyer identity are already documented in the earlier hospital section of this file.
+- King Hussein Cancer Center is a distinct institution; this pass did not verify an official public procurement/tender listing. Do not treat its contact pages or third-party tender listings as a tender source.
+- Status: separate-buyer candidates retained for discovery; no new live feed verified for RMS or KHCC in this pass.
+
+### Data rules for health procurement
+- Model joint framework/central medicine procurement separately from direct hospital procurement and from regulator (JFDA) procurement.
+- Separate tender invitation, direct-purchase request for quotations, prequalification, opening minutes, referral/award, cancellation and archive.
+- A tender can concern medicine or medical equipment without being issued by JFDA; JFDA is a regulator and also a buyer for its own institutional needs. Use the issuer printed on each notice.
+- Do not crawl username/password portals or infer private bidder access. Public notices may link to paid or restricted bidding documents; preserve those application requirements without attempting to access them.
+- No source in this section has been enabled in production. Documentation only on feature/jordan-joneps-source; no tender import, merge or Pages deployment.
