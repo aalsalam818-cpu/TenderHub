@@ -2897,3 +2897,34 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Distinguish “last date to purchase tender documents” from “last date to submit bids”; never map one into the other.
 - Where a portal says documents are view-only and official copies must be obtained directly, preserve that restriction and do not imply the downloadable preview is the bid package.
 - Research only: no adapter, polling schedule, production activation, merge, or deployment was performed.
+
+
+## Jordan municipal source refresh — Salt and Rihab evidence — 20 December 2026
+
+### Greater Salt Municipality — official bids page with mixed notice types
+- Official bids page: https://www.salt.gov.jo/ar/bids
+- The municipal page is an official notice feed but mixes procurement tenders with planning/regulatory announcements, auctions, investment notices, and other municipal publications. Classification is required before ingestion.
+- The page snapshot includes a stormwater drainage tender for Salt and its areas, reference 48/2026, alongside tender notices 2026/12 and 2026/13. It also includes investment/lease announcements and planning notices; these must not be mislabeled as ordinary procurement tenders.
+- Adapter decision: credible official municipal discovery/listing endpoint. For each notice, open the attached/detail document and extract the exact buyer, procurement type, reference, issue date, document-sale deadline, bid-submission deadline, and attachments. If the page does not expose a field, leave it unknown rather than infer it.
+- Evidence: official Greater Salt Municipality bids page surfaced 20 December 2026.
+
+### New Rihab Municipality — current JONEPS buyer record
+- Official JONEPS invitations list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y
+- JONEPS lists tender 13/2026, “تنفيذ قاعة متعددة الاغراض بلدة عين / بلدية رحاب / للمرة الثانية”, buyer New Rihab Municipality, procurement reference 2026005156-00, published 9 December 2026, with a displayed bid deadline of 30 December 2026.
+- This is a current candidate at the 20 December 2026 snapshot. Recheck the detail page and any later addendum/cancellation before presenting it as open.
+- This confirms a municipality-specific buyer and tender record in the central platform, not a separate municipal website or standalone feed.
+- Evidence: official JONEPS listing surfaced 20 December 2026.
+
+### Third-party municipal directories — discovery only
+- A third-party procurement portal directory surfaced additional leads for Social Security Corporation, Ministry of Digital Economy and Entrepreneurship, Defence Procurement Directorate, Yarmouk Water, Jordanian mining companies, Customs, and municipalities.
+- Treat those directory entries and indexed notice counts as leads only. They are not official evidence that a listed source has a complete, public, legally reusable, or currently functioning tender feed.
+- Before adding any such source to the production inventory, independently verify the official issuer domain, canonical listing/detail URLs, notice documents, current lifecycle, and applicable website/API terms.
+- No third-party indexed notice, source count, “open” badge, or portal description is to be copied as a verified official fact without primary-source confirmation.
+
+### Municipal coverage and data-quality rules
+- Greater Amman Municipality: verified separate local and international listing pages plus opening/referral result routes (documented above).
+- Greater Salt Municipality: verified official bids/announcements page; mixed content requires classification.
+- Greater Irbid Municipality: verified one municipal RFP document distributed via an external chamber site; canonical municipal listing route remains pending.
+- Other municipalities: use JONEPS as central discovery where official buyer records are present; do not assume an independent portal exists.
+- Distinguish municipality from similarly named central-government governorate directorates, and distinguish tender invitations from auctions, land/property leases, planning notices, investment/PPP RFPs, opening minutes, referrals and awards.
+- Research only: no source adapter, polling schedule, production activation, merge, or deployment was performed.
