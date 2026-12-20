@@ -881,3 +881,37 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Treat SMEHub as a discovery surface only until its data provenance and reuse terms are documented. Do not treat its appearance of a tender as proof of a separate issuer.
 - A listing with an expired deadline is historical even if a page category or status badge says "Open"; recheck the detail, extensions and cancellation notices.
 - No adapter, production import, merge or Pages deployment was performed for these findings.
+
+
+## Water utilities — official tender pages and ownership map (2026-12-20)
+
+### Aqaba Water Company (شركة مياه العقبة)
+- Official tender category: https://aw.jo/category/العطاءات/
+- Official tender archive/list: https://aw.jo/العطاءات/
+- The official page displays dated tender announcements and downloadable notice attachments. It includes invitation notices, re-tenders, extensions and other procurement-related notices; the same category also includes at least one scrap auction and management/operation project notices.
+- Ownership context: official Ministry of Water and Irrigation sector report describes Aqaba Water Company as 85% owned by Water Authority of Jordan and 15% by Aqaba Development Corporation. Keep it as its own buying entity, linked to its parent owners; do not merge it with WAJ or ADC.
+- Classification: public-sector affiliated water utility / direct tender publisher.
+- Status: official listing and attachment pattern confirmed; current items in the captured page were dated September–November 2026, so they are not automatically open as of 20 December. Automated fetch, full pagination, attachment extraction and reuse terms remain untested.
+- Data rule: distinguish tender invitations, re-tenders, extensions, contract/management project notices and auctions. A downloadable notice is not necessarily permission to republish its full document.
+
+### Yarmouk Water Company (شركة مياه اليرموك)
+- Official current tenders page: https://www.yw.com.jo/Tenders.aspx
+- Official archive: https://yw.com.jo/ArchTenders.aspx
+- Official notice explaining the publication-channel change: https://www.yw.com.jo/News.aspx?ID_Contant=6303
+- On 21 June 2026 the company announced it would stop publishing tender announcements in local newspapers and publish all tender notices and related correspondence on its website and the notice board of its Tenders and Procurement Directorate.
+- The current page exposes reference, title, publication date, sale/submission dates, document price and links to notice documents. The page snapshot also contains apparent date inconsistencies (for example a displayed 2026 notice with a February 2026 date while other rows are December 2026); never infer deadline validity from a single malformed table row. Parse the attached signed notice and amendments.
+- Classification: WAJ-owned water utility / direct tender publisher; distinct from Water Authority of Jordan and from Miyahuna/Aqaba Water.
+- Status: official feed and official publication-channel change confirmed; automated fetch, pagination and PDF parser not tested.
+
+### Miyahuna (شركة مياه الأردن — مياهنا)
+- Official company website: https://www.miyahuna.com.jo/
+- The Ministry of Water and Irrigation sector report identifies Miyahuna as a WAJ-owned utility responsible for water and sanitation in Amman, Zarqa and Madaba areas. Keep it as a distinct buyer.
+- A World Bank procurement notice published in April 2026 identifies Miyahuna as the procuring organization for the Al Hizam DZ02 water-network design/build contract and gives its official website and procurement contact. That specific notice had a 20 May 2026 submission deadline and is historical, not open.
+- Status: buyer identity and a donor-funded procurement example confirmed; this pass did not validate a current public tender-list URL on Miyahuna's own domain. Do not use third-party tender aggregators as the canonical feed and do not create a crawler until the official page/feed is located and tested.
+- PPP projects involving MoIN/PPPU and WAJ/Miyahuna must retain the actual contracting authority, implementing utility and PPP publisher as separate roles; do not create duplicate buyer notices.
+
+### Water-sector buyer relationships and source rules
+- WAJ created/owns the three operating utilities Miyahuna, Aqaba Water and Yarmouk Water; retain four separate buyer IDs (WAJ plus each utility) and model ownership/parent relationships separately.
+- The Ministry of Water and Irrigation's official report records Aqaba Water's 85% WAJ / 15% ADC shareholding. Do not infer that ADC is the issuer of Aqaba Water's notices.
+- JONEPS is the central cross-check for government procurement, while each utility's official page may carry its own notices, amendments and attachments. Deduplicate only on exact tender reference plus buyer identity or a reviewed cross-reference.
+- No water-company adapter, production import, merge or Pages deployment was performed in this pass.
