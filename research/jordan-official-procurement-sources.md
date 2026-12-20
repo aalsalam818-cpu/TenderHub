@@ -3812,3 +3812,31 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - MPWH: first-party tender listing confirmed; snapshot records found were expired by 20 Dec 2026; current live availability requires detail/amendment checks.
 - JONEPS remains the central procurement invitation platform; ADVS and ministry pages are complementary discovery/provenance sources, not assumed substitutes.
 - No source in this section has been technically integrated or activated in production.
+
+
+## Jordan Ministry of Agriculture and Public Security Directorate procurement sources — 20 December 2026
+
+### Ministry of Agriculture (MoA)
+- Official current-tenders page: https://www.moa.gov.jo/ar/modules/tenders
+- The first-party page separates current tenders from ended tenders and showed two notices in the 20 Dec 2026 search snapshot: laboratory equipment for the National Agricultural Research Center tissue laboratories (11 Oct–9 Nov 2026; expired), and a ministry announcement with a displayed period 10 Mar–16 Dec 2026 (expired at snapshot time).
+- The ministry's official announcement explains that suppliers must register in JONEPS for supplies tenders and with GTD for works tenders. This is a useful procurement-routing rule: retain MoA as the requesting/beneficiary entity, but preserve the actual purchasing entity and platform (JONEPS/GTD) from each specific notice.
+- Source status: first-party tender page verified; the visible snapshot rows were expired. Detail pages and linked documents should be parsed before classifying each opportunity. Do not assume the MoA page is a complete substitute for JONEPS/GTD.
+
+### Public Security Directorate (PSD)
+- Official tenders landing page: https://psd.gov.jo/ar-jo/المحتوى/العطاءات/
+- The official page exposes separate procurement families: central purchasing committee tenders, miscellaneous tenders, unified purchasing committee tenders, and works/technical services tenders. This is strong evidence of a distinct first-party PSD procurement route in addition to JONEPS.
+- A contemporaneous public notice copy in Al-Ghad newspaper dated 6 May 2026 records PSD tender 73/ع م/أنظمة/2026 for vehicle AVL tracking units, and directs bidders to PSD's own website under Purchasing Department / Tenders / Central Tenders / Current Tenders for technical specifications and standard documents. The newspaper is discovery/corroboration only; the PSD website remains canonical.
+- The PSD page could not be opened by the browser in this pass, so current item rows, pagination, document links and update frequency remain unverified. Classify as a verified official tender landing page with unverified current listing extraction; do not import newspaper copies as primary notices.
+- Adapter should separately crawl each of the four tender families and retain tender number, exact title, buyer, issue date, sale/submission deadlines, security amount, document price, attachments, and later amendments/cancellations/referrals.
+
+### JONEPS current-feed recheck (snapshot only)
+- Official invitation list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- A search snapshot showed 774 results across 78 pages; counts vary across crawls and must never be hardcoded.
+- Visible examples included Rahab New Municipality tender 2026005156-00 (deadline 30 Dec 2026), Jordan University Hospital medical equipment via University of Jordan 2026005120-00 (deadline 4 Jan 2027), Ministry of Health dental-center works 2026005084-00 (deadline 22 Dec 2026), and GPD medical supplies for Prince Hamzah Hospital 2026005146-00 (deadline 3 Jan 2027). These are snapshot values and must be checked against live detail pages/amendments at retrieval time.
+- The same page showed expired and cancelled records among the visible rows. Use explicit cancellation state and deadlines; visibility in a list is not equivalent to an open opportunity.
+
+### Status summary
+- MoA: official tender listing confirmed; visible records in this snapshot expired.
+- PSD: official procurement landing page and four tender families confirmed; current feed extraction remains unverified.
+- JONEPS: central current invitation list confirmed; 774/78 is a variable snapshot count only.
+- No source in this section has been technically integrated or activated in production.
