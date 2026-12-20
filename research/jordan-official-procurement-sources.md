@@ -2959,3 +2959,36 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Keep JONEPS invitations, expressions of interest, prequalification, bid openings, referrals/awards, plans and archived notices as distinct event types.
 - Do not use a third-party tender directory as evidence of an official standalone SSC source or to overwrite the buyer named by JONEPS.
 - Research only: no adapter, polling schedule, production activation, merge, or deployment was performed.
+
+
+## Jordan state-linked companies and SME procurement access — 20 December 2026
+
+### Jordan Phosphate Mines Company (JPMC) — verified direct tender portal
+- Official current tenders page: https://www.jpmc.com.jo/ar/tender
+- The page separates current tenders from expired tenders and displays tender reference, title, start date and closing date.
+- Snapshot examples include T2026/51 SH (phosphogypsum-to-sulfuric-acid BOOT investment opportunity; extended notice shown with dates 13–28 December 2026) and T2026/55 SH (open-pit mining and phosphate beneficiation plant BOOT opportunity; closing 31 January 2027).
+- Classification: company procurement invitation / investment concession / BOOT opportunity as stated by each notice. Do not flatten all records into ordinary goods-and-services tenders.
+- Adapter decision: strong candidate for a dedicated official-company source, preserving the page's current/expired distinction and opening each detail page for authoritative attachments and amendments.
+
+### Arab Potash Company (APC) — verified active tenders portal
+- Official active tenders page: https://www.arabpotash.com/EN/Modules/Tenders
+- Page exposes IFB number, description, purchase date, closing date, copy price, bid bond and vendor qualifications, plus a separate awarded-tenders route and pagination.
+- Snapshot examples include IFB 202604166/EB (digital-twin consultancy; closing 10 January 2027), IFB 202604128/ZM (600 radial tubeless tires; closing 10 January 2027), and IFB 202603994/NA (package substations; closing 27 December 2026).
+- Important bidder-access metadata: notices show document-copy fees, bid bonds and qualification conditions. Capture these fields accurately; do not imply that every notice or attachment is free/publicly downloadable.
+- Adapter decision: strong candidate for a dedicated official-company source. Preserve IFB exactly, dates, copy price, bond, qualification and award status.
+
+### Social Security Corporation (SSC) — third-party feed is not accepted as official evidence
+- A commercial aggregator claims a large SSC tender feed, but this pass did not verify the claimed notices or a canonical tender listing on the SSC official domain.
+- Do not ingest the aggregator's claimed tender IDs, titles, deadlines or counts as official records. Treat it only as a discovery lead until every item is matched to JONEPS or an SSC-hosted notice.
+- Petra's 19 July 2026 report about SSC requesting service-contract and procurement-tender copies from contracting entities is regulatory/compliance context, not an SSC invitation to bid: https://petra.gov.jo/utf-8/index.php/en/news/ssc-seeks-service-contracts-to-verify-compliance-with-social-security-law
+- Status: direct SSC tender feed remains unverified.
+
+### SMEHub / JEDCO — procurement participation support, not a tender source
+- Petra reported launch of SMEHub by Jordan Enterprise Development Corporation on 15 December 2026, in partnership with the Ministry of Industry, Trade and Supply and with GPD/GTD cooperation: https://petra.gov.jo/ourwebftp/index.php/en/news/jedco-launches-smehub-to-expand-business-access-to-government-contracts
+- Treat SMEHub as a business-support/classification/financing and government-contract access service, not as an issuer's tender notice feed. A separate verified tender listing endpoint was not established in this pass.
+- This may later be a useful user-facing resource for SME onboarding, but should not be mixed into the tender ingestion pipeline unless it publishes canonical procurement opportunities.
+
+### Source governance update
+- Prioritize verified official direct company portals (JPMC, APC) alongside JONEPS; keep buyer identity and original reference intact.
+- Distinguish ordinary tenders, investment opportunities, BOOT/PPP concessions, awarded notices and expired notices as separate types/states.
+- Research only: no production adapter, polling schedule, source activation, merge or deployment was performed.
