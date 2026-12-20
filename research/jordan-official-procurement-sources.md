@@ -324,3 +324,41 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Important distinction: the Government Procurement Department (GPD) English page says its bids information is previous/archived and points users to JONEPS for current bids. Do not mix GPD archive entries with current GTD notices.
 - Latest GTD probe workflow commit: `400390cc856d5c04da3fb50a283f2711887eb83c2a80e34e437b5d0fee7c7bb1`. GitHub Actions lookup returned no run, so runner connectivity and parsing remain unverified.
 - Source state: official GTD PDF evidence confirmed; candidate listing page and read-only probe prepared; no production import, merge, or deployment.
+
+
+### Universities and Greater Amman Municipality — official source review (2026-12-20)
+
+#### Mutah University — strongest university candidate
+- Official central tenders list: https://www.mutah.edu.jo/Lists/Tenders/Tenders.aspx
+- Official list exposes tender numbers, titles and links to detail records. Detail records expose issue date, closing date and attached PDF names.
+- Example detail page: https://www.mutah.edu.jo/Lists/Tenders/Disp_Form.aspx?ID=462
+- The indexed detail for 80/ل ف/2026 shows issue date 2026-12-15 and closing date 2026-12-20. It is now at its stated closing date, so do not show it as open without checking the current time/status and official page.
+- Classification must separate invitations from sales/auctions (بيع), awards/results and re-tenders. List/detail structure is confirmed from official pages; automated access, pagination completeness and permission for republication remain untested.
+
+#### Jordan University of Science and Technology (JUST)
+- Official central tenders list: https://www.just.edu.jo/Units_and_offices/Units/IndependentUnits/CentralTendersDepartment/Pages/Tenders.aspx
+- Official page separates “New Tenders” from “Awarding Tenders” and provides individual announcement links.
+- Example official detail page: https://www.just.edu.jo/News/Lists/New%20Tenders/display.aspx?ContentTypeId=0x010400CAA0184EDC00D749A0C4197BDCA6A47A00DE6F66DDAFDF50408B4BE2C367C4D1D5&ID=1537&List=cdfc7bf7-a587-4994-9758-1dd157eaab70
+- Detail contains a tender notice and attachments; some opportunities require company registration and payment for tender documents. Never infer that the tender package is free or that public announcement equals unrestricted reuse.
+- Official list/detail confirmed; live automated retrieval and pagination still require a controlled runner test.
+
+#### Yarmouk University
+- Official tendering portal: https://tendering.yu.edu.jo/tendering/
+- Current indexed portal says “لا يوجد عطاءات حاليا” (no current tenders).
+- The portal explicitly warns that displayed specifications/conditions are for viewing only and may change; the purchased copy from the university procurement department is the authoritative version.
+- Treat empty current listing as a valid zero-result snapshot, not a broken source. Do not manufacture placeholder tenders. Official portal confirmed; automated retrieval not tested.
+
+#### Greater Amman Municipality
+- Official tender announcement list: https://media.ammancity.gov.jo/AR/List/اعلانات_العطاءات
+- Official detail example: https://media.ammancity.gov.jo/AR/ListDetails/اعلانات_العطاءات/1117/37
+- The list contains dated announcements; detail pages expose tabular tender/auction numbers, titles, bid securities, document prices, bidder qualifications and key deadlines.
+- The source mixes tenders and auctions and may use attached announcement images; OCR would require confidence thresholds and human review. Parse table text where available; never infer values from low-confidence OCR.
+- Official listing and detail structure confirmed; direct automated retrieval, pagination and reuse permission not yet tested.
+
+#### Deduplication / classification rules
+- Preserve each issuer's own reference number and source URL.
+- Do not merge a university or municipality notice with a JONEPS/NEPCO/ADC item based only on similar title or tender number; require an exact cross-reference or human review.
+- Distinguish invitation, re-tender, amendment/extension, auction/sale, award/result, and archive.
+- Store sale of assets/auctions separately from procurement opportunities unless the product explicitly supports both.
+- Recheck deadline and status at ingestion time; old indexed snapshots are not proof of an open opportunity.
+- All four sources remain research-only. No production import, no PR merge, and no Pages deployment.
