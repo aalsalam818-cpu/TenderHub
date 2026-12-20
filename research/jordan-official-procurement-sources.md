@@ -1058,3 +1058,40 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Treat RFQs, tenders, framework agreements, opening minutes, referrals, awards, amendments and archived notices as distinct lifecycle event types.
 - JONEPS snapshot dates are discovery evidence only; recheck detail page, extensions and cancellations immediately before publishing any open/closing status.
 - No health-sector adapter, production import, merge or Pages deployment was performed in this pass.
+
+
+## Economic, industrial and Aqaba-zone procurement — follow-up (2026-12-20)
+
+### Aqaba Special Economic Zone Authority (ASEZA) — fresh notice-level checks
+- Official tender portal: https://www.aseza.jo/Ar/Modules/Tenders
+- Official invitation PDF, engineering tender 39/2026: https://www.aseza.jo/EBV4.0/Root_Storage/AR/EB_Tenders/عطاءات%20هندسيه/2026/39/اعلان_دعوة_39.pdf
+- The official PDF states a final written-questions deadline of 22 December 2026 and bid submission deadline of 11 January 2027 at noon. Treat as a potentially live notice on the 20 December checkpoint, but verify amendments and cancellation before showing it.
+- Official amended invitation PDF 37/2026: https://www.aseza.jo/EBV4.0/Root_Storage/AR/EB_Tenders/عطاءات%20هندسيه/2026/37/اعلان_معدل_37.pdf states bid submission deadline 21 December 2026 at noon. It is closing imminently; never display as safely open after the deadline without a fresh official check.
+- Official supplies invitation 136/2026 for various vehicles is dated 18 November 2026: https://www.aseza.jo/EBV4.0/Root_Storage/AR/EB_Tenders/العطاءات/2026/136/اعلان_دعوة_العطاء_لوازم_رقم_136-2026.pdf. Extract and verify its exact deadline from the full PDF before classifying status.
+- Official supplies tender 51/2026 for supplying and operating a mobile application system is documented in its tender document: https://aseza.jo/EBV4.0/Root_Storage/AR/EB_Tenders/العطاءات/2026/51/وثائق_العطاء.pdf. This is evidence of a notice/document, not evidence that it remains open.
+- Classification: public authority / direct procurement publisher. Separate engineering works from supplies, services, amendments and award lifecycle events.
+- Status: official PDFs and deadline text verified in search snapshots; full portal pagination, attachment completeness, crawler and terms/reuse not tested.
+
+### Ministry of Industry, Trade and Supply (MIT)
+- Official website: https://www.mit.gov.jo/Default/En
+- The official website navigation exposes a Tenders section. The current pass confirmed the official ministry site and section but did not establish a current open notice or a stable public listing endpoint.
+- Classification: ministry buyer / candidate direct publisher. Do not create a recurring feed adapter until the Tenders section and notice details are verified.
+- Status: official site and tender navigation confirmed; live feed and automation untested.
+
+### Jordan Enterprise Development Corporation (JEDCO) — SMEHub launch
+- Official JEDCO website: https://www.jedco.gov.jo/EN/Pages/About_JEDCO
+- SMEHub: https://www.smehub.jo/
+- Petra announcement dated 15 December 2026 confirms JEDCO launched SMEHub in partnership with MIT, with cooperation from GPD and GTD. It consolidates business support and lets enterprises explore government procurement opportunities; it is an access/discovery platform, not the original contracting authority.
+- Data rule: keep SMEHub as a discovery channel and link opportunities to their true JONEPS/issuer records. Do not create duplicate tenders from SMEHub cards. Its underlying catalogue/API/feed and reuse terms have not been tested.
+- Status: launch and institutional role confirmed; no automated retrieval or production source activation.
+
+### Industrial and free-zone entities — unresolved buyer leads
+- Government entity directory includes Jordan Industrial Estates Company, Free Zones Corporation and other public entities. These remain buyer-registry leads, not tender feeds, until an official current procurement page or JONEPS buyer record is verified.
+- Do not treat Jordan Chamber of Industry or Amman Chamber of Industry as government buyers; they are membership/business associations. They may be private procurement publishers only if a public tender page is verified.
+- Status: no new recurring official tender feeds for these industrial/free-zone leads were established in this pass.
+
+### Economic-sector source rules
+- ASEZA is the issuer for its own notices even when works are located in Aqaba or concern industrial/port infrastructure.
+- Distinguish notice PDFs, amendments, bid deadlines, opening minutes and awards. A PDF found by search does not prove current open status.
+- SMEHub is a discovery interface; JONEPS and the named procuring entity remain the authoritative record.
+- No economic/industrial adapter, production import, merge or Pages deployment was performed.
