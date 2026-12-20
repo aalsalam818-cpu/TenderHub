@@ -1,0 +1,34 @@
+name: Probe NEPCO official tender listing
+on:
+  push:
+    branches: [feature/jordan-joneps-source]
+    paths:
+      - "scripts/probe_nepco.py"
+      - ".github/workflows/probe-nepco.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Check out Jordan source research branch
+        uses: actions/checkout@v6
+        with:
+          ref: feature/jordan-joneps-source
+      - name: Validate Python syntax
+        run: python3 -m py_compile scripts/probe_nepco.py
+      - name: Read official NEPCO public listing (read-only)
+        shell: bash
+        run: |
+          set -o pipefail
+          timeout --signal=TERM 150s python3 scripts/probe_nepco.py | tee nepco-probe.json
+      - name: Save diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nepco-probe
+          path: nepco-probe.json
+          if-no-files-found: ignore
+          retention-days: 7
