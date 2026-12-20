@@ -8447,3 +8447,24 @@ The official available-tenders page displayed three records:
 - The JCI sector page is `industry_association_sector_profile`; it should support discovery and sector mapping, not be ingested as tender notices.
 - No live packaging/plastics/carton tender and no public supplier onboarding portal was verified in this pass. A missing public feed is not proof of no procurement.
 - Research documentation only; no source activation, integration, merge or deployment.
+
+
+## 20 Dec 2026 continuation — Jordan printing, paper and packaging buyers: supplier-channel verification
+
+### Additional first-party company sources
+- **MM Packaging Jordan:** global MM Group's official plant page confirms a Jordan facility in Hanina Industrial Zone and production of printed folding cartons for pharmaceutical, food, household and tobacco markets. Official contact email `info.jordan@mm.group` and phone +962 5 3252220 are published. No public procurement/tender register or supplier portal identified on the reviewed plant page. Classify as `company_homepage` + `buyer_contact`, not a tender feed. Source: https://mm.group/locations/mm-packaging-jordan/
+- **Perfect Printing Press (Nuqul/Fine Hygienic Holding):** first-party site confirms packaging/carton production for food, pharmaceutical, tissue, detergent and cosmetic products. It publishes sales contact `MJoudeh@finehh.com` and +962 79 741 8316. This is a sales/customer contact, not a procurement contact; no supplier onboarding or public tender feed verified. Sources: https://pppjordan.com/ and https://pppjordan.com/about-us/
+- **Zeidan Plastic Packaging & Containers:** first-party page confirms paper rolls, paper bags, BOPP bags and rolls, with `info@zeidanpackaging.com` and +962 79 310 0222. Contact is general buyer/company contact; no tender register identified. Source: https://zeidanpackaging.com/about-us/
+- **Baraka Jordan for Packaging:** first-party homepage describes a packaging plant established in Al-Hassan Industrial Zone in 2013 and a paper raw-material trading activity. The reviewed page is a company profile and does not establish a supplier portal or public procurement feed. Source: https://barakapack.com/
+- **Al-Ameer Paper & Board Trading:** first-party homepage describes a Jordanian paper/board supplier and trading company with warehouse and customer network; this is supplier discovery, not a procurement feed. Source: https://alameer2.com/
+- **United East Trading:** first-party homepage describes paper and board trading for printers and packaging converters in Jordan and regional markets. Supplier/distributor directory candidate only, not a tender source. Source: https://united-east.com/
+
+### Association and factory-directory cross-check
+- Jordanian Businessmen Association's 2025 members guide identifies Canning Industries Co. (`info@sayeghgroup.com`), Daoudco Agricultural Polyethylene Film (`daoud@daoudco.jo`), Fine/Nuqul, and Alhadaf International as packaging/paper/cardboard/printing sector contacts. This is a business-membership directory, not evidence of a tender portal. Source: https://jba.com.jo/wp-content/uploads/2025/03/دليل-أعضاء-الجمعية-2025-3.pdf#page=44
+- The Made in Jordan directory lists Fine Hygienic Holding-related tissue-paper factories Al-Snober and Al-Keena, with corporate-domain emails and telephone details. Treat as factory discovery/contact metadata only. Source: https://madeinjordan.jo/factories.aspx?lang=ar&subCatId=96
+
+### Source-quality and ingestion decisions
+- The strongest new global corporate source is MM Group's official Jordan plant page; it verifies the plant and products but not procurement opportunities.
+- Distinguish sales contacts from procurement/supplier onboarding contacts. Do not label PPP's sales email as procurement.
+- Add the above records as `company_homepage`, `industry_directory`, or `buyer_contact` only where supported. Do not ingest company profiles or membership guides as tender notices.
+- No open tender or public supplier registration portal was verified in this pass. Research only; no contact sent, account created, supplier registered, source activated, integrated, merged or deployed.
