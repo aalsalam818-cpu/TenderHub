@@ -9386,3 +9386,43 @@ Research date: 20 December 2026 (Jordan time). This pass found a historical IsDB
 - Use the official register date end as displayed date only; don't silently add a time zone or submission hour.
 - The secondary 145/2026 listing says 29 Dec 2026, correcting the previous pass's tentative 28 Dec date.
 - No supplier account, document purchase, e-invoicing registration, site visit, bid, email, payment, source activation, integration, merge or deployment was performed.
+
+
+## 20 Dec 2026 continuation — Jordan aviation and airport procurement portals
+
+### 1. Royal Jordanian (RJ) dedicated procurement portal — live open requests snapshot
+- Official procurement portal: https://procurement.rj.com/
+- Portal snapshot on 20 Dec 2026 lists the following open requests. Portal deadline column is explicitly GMT; normalize to Amman (GMT+3) for display while preserving original timezone and exact source string.
+- **Refurbished - Ramp Passengers Bus With Immediate Delivery** — category Vehicle & GSE; sealed offer; enquiry deadline 15 Dec 2026; closing 24 Dec 2026 11:59 GMT (= 14:59 Amman). Enquiry cutoff passed.
+- **Cloud Contact Center, Agentic AI and Customer Experience Platform** — category IT; sealed offer; enquiry deadline 20 Dec; closing 22 Dec 2026 12:00 GMT (= 15:00 Amman). Very short window; enquiry cutoff is current date.
+- **Construction of an Employee Entrance from the Rear Parking Garage** — category Maintenance and services; uploaded offer; enquiry deadline 17 Dec; closing 26 Dec 2026 23:59 GMT (= 27 Dec 02:59 Amman).
+- **Forklift 20 Ton** — category Vehicle & GSE; sealed offer; enquiry deadline 17 Dec; closing 23 Dec 2026 23:40 GMT (= 24 Dec 02:40 Amman).
+- **Consultancy Service for Design & Optional Construction Administration for RJ Cargo Truck Yard Rehabilitation at Queen Alia International Airport** — category Maintenance and services; sealed offer; enquiry deadline 23 Dec; closing 30 Dec 2026 13:00 GMT (= 16:00 Amman). This is a design/engineering consultancy for cargo truck yard rehabilitation, not a construction works contract at this stage.
+- Additional portal entries at snapshot: Ice Maker Supply (Catering) closes 20 Dec 00:00 GMT and Water Ramp Truck & Water Ramp Lavatory Truck closes 24 Dec 11:59 GMT; Car for Tunisia Station closes 21 Dec 12:00 GMT. Do not treat 20 Dec 00:00 as open at later capture.
+- The portal search result did not expose request reference numbers or detailed attachments for these rows; mark portal listing verified, full specifications/eligibility/bond/offer submission instructions not inspected.
+
+### 2. Queen Alia International Airport (QAIA) — master commercial concessions
+- Airport International Group (AIG), QAIA operator, announced RFQ for Master Duty Free, Food & Beverage, and Convenience concessions through 2039.
+- Published 6 Nov 2026; expression-of-interest deadline 1 Dec 2026; closed by the 20 Dec snapshot.
+- This is a long-term commercial concession / operator prequalification, not a routine goods tender. Formal RFP was expected in following months; monitor AIG for that next stage.
+- Official AIG page: https://www.aig.aero/en/commercial-tenders-items/master-concessionaires-to-develop-and-operate-commercial-offerings-at-queen-alia-international-airport/
+- ACI industry announcement: https://www.aci-asiapac.aero/media-centre/news/queen-alia-international-airport-launches-rfq-for-major-commercial-concessions
+- AIG contact stated in announcement: CRR.tenders@aig.aero; no email sent.
+
+### 3. Aqaba King Hussein International Airport — tender channel status
+- Aqaba Airports Company (AAC) official site/contact: https://aac.jo/Page/contact-us
+- Current AAC operator site snapshot says “Currently there are no new tenders”: https://khiaops.com/aac/
+- Secondary GlobalTenders index shows a CIP Lounge business-lounge management/investment opportunity at King Hussein International Airport, Aqaba, deadline 6 Jan 2027; no matching official AAC/ADC invitation was retrieved in this pass. Keep as secondary lead only, not verified open tender: https://www.globaltenders.com/tenders-middle-east/middle-east-airports-tenders
+- Historical ADC airport management/operation RFQ for King Hussein International Airport closed 10 Feb 2025; do not list as current: https://www.jordantenders.com/tender/management-operation-and-development-king-husseininternational-airport-aqaba-6b7f2d6.php
+
+### 4. Airport cargo and ground-handling eligibility watchlist
+- UNGM historical EOI for ground handling at QAIA, Marka and Aqaba airport lists stringent requirements: valid CARC approvals for relevant airports, IATA membership, ISAGO implementation, and additional industry certifications. This is a historical notice, not a live opportunity; use it only as an eligibility signal: https://www.ungm.org/Public/Notice/274385
+- CARC regulated-agent list identifies licensed/regulated aviation cargo agents and locations; this is a regulatory list, not a procurement notice: https://www.carc.gov.jo/index.php/en/regulated-agent-certificate
+- Jordan Airports Company (JAC) is a government airport investment/operations arm with responsibilities including Amman Civil Airport, cargo inspection centre at QAIA, infrastructure, handling, warehouses and airport development; annual report profile: https://www.rj.com/-/media/RJ-Annual-Report-2025-En-Final-Compressed.pdf#page=31
+
+### 5. TenderHub classification and action boundary
+- RJ procurement portal entries are private airline procurement requests; keep buyer portal and request type separate from JONEPS public-sector notices. Preserve original GMT deadline and normalized Amman equivalent.
+- QAIA master concessions RFQ is closed EOI/prequalification; future formal RFP is a watch item, not yet an open tender.
+- Aqaba CIP lounge opportunity is secondary-only until official AAC/ADC notice is retrieved. AAC page snapshot reports no new tenders.
+- Historical UNGM ground-handling EOI and CARC regulated-agent list are eligibility/regulatory context, not active tender notices.
+- No vendor registration, document download/purchase, enquiry, email, bid, payment, source activation, integration, merge or deployment was performed.
