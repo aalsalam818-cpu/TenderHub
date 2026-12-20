@@ -9732,3 +9732,38 @@ Research date: 20 December 2026 (Jordan time). This pass found a historical IsDB
 - Preserve raw deadline timezone and normalized Amman time. Flag the KfW 72/2026 extension as secondary-reported until the official signed addendum is obtained.
 - Do not treat a project pipeline, EBRD financing disclosure, completed/ongoing construction project, material auction, or old GAM tender listing as an open supplier opportunity.
 - No portal registration, draft response, tender-document purchase, bid, inquiry, email, payment, source activation, code integration, merge or deployment was performed.
+
+
+## 21 Dec 2026 continuation — Jordan circular-economy procurement status check and wastewater reuse cross-check
+
+### 1. UNDP / ASEZA circular-economy centre — live notice rechecked
+- **UNDP-JOR-00744,1 — Real-Time Carbon Monitoring System (RT-CMS)** remains listed on the official UNGM notice with deadline **30 Dec 2026, 04:00 GMT-5 (12:00 noon Amman)**. This is a real RFP for design, supply, installation, commissioning and integration of a digital system for end-to-end material traceability, including weighing, material identification, transaction tracking, data management and carbon accounting at Aqaba's Creative Circular Economy Center.
+- The official UNGM notice currently says no revisions have been made to the tender requirements; it records a 1 Dec amendment only for online pre-bid meeting and site-visit arrangements (both dates have passed). The notice asks prospective bidders to create a draft response if they intend to bid so they can receive amendment notifications. No draft response, portal login, registration, question or bid was submitted.
+- Official primary source: https://www.ungm.org/Public/Notice/320820
+- Petra reported on 15 Dec that the CCEC is under construction, spans over 5,000m² and is planned to open in 2027; facilities include sorting, treatment, repair, reuse and remanufacturing. This is project progress context, not another tender: https://petra.gov.jo/F3Site/index.php/en/news/aqabas%C2%A0ccec-set-to-open-in-2027-to-boost-recycling-shift
+
+### 2. WAJ / KfW sludge mono-landfill prequalification — deadline conflict resolved as an amendment, still secondary
+- **Tender 72/2026; BMZ202267235 / KfW 514007** covers five sludge-treatment/disposal clusters in three construction lots: Al-Ekaider; East Amman/Al-Ghabawi; and Lajoun, Ma'an and Aqaba.
+- The original WAJ invitation reproduced in the Jordan Times states hard-copy prequalification submission by **16 Dec 2026 at 12:00 noon Amman**, local contractors Grade 1 in water and wastewater, international contractors with equivalent qualifications, three lots, 18-month construction and 12-month defects notification period, FIDIC Pink Book.
+- A trade notice updated 18 Dec now reports an extension to **13 Jan 2027** and questions deadline **30 Dec 2026**. Treat the new deadline as **secondary-reported amendment only** until the official signed WAJ addendum is retrieved. Do not use the expired 16 Dec date as current, but preserve it as the original deadline in the record.
+- Original invitation: https://jordantimes.com/jordantimes/uploads/pdf/2026/11/09/-20261109-1.pdf#page=4
+- Amendment report: https://www.gtai.de/en/trade/jordan/tenders/construction-environmental-and-climate-friendly-sludge-mono-landfill-clusters-sewage-disposal--2039746
+- KfW procurement reference: https://www.kfw-entwicklungsbank.de/
+- No hard-copy submission or clarification request was made.
+
+### 3. Greater Amman Municipality — future MBT opportunity, not yet an open tender
+- Petra's sector report says GAM is preparing a tender for an intensive-labour Mechanical Biological Treatment (MBT) facility, co-financed by KfW and GAM. It also reports awarded recycling centres at Tla' Al-Ali and Wadi Al-Seer and municipal reverse-vending-machine deployment by Vision Amman for Processing and Recycling.
+- These are reported project developments and planned procurement, not an invitation with a published reference, deadline or bidding documents. Keep them in a **pipeline/watchlist** state only.
+- Source: https://org.petra.gov.jo/Include/InnerPage.jsp?ID=91283&cat=en_news&lang=en&name=en_news
+
+### 4. National treated-wastewater reuse masterplan — closed consultancy, not a current opportunity
+- **RFP_026 — National Treated Wastewater and Reuse Masterplan**, Water Efficiency and Conservation Activity (US Embassy-funded, ARD implementation), was extended to **24 Nov 2026**. It is expired as of this 21 Dec status check.
+- This was a consultancy for qualified companies to develop the national treated-wastewater reuse masterplan, not a construction or equipment supply tender. Do not show it in open opportunities.
+- Secondary notice carrying the RFP and extension text: https://www.tenderjo.com/tender/1380598/ref-withheld-treated-wastewater-and-reuse-masterplan?country=ps&lang=en
+
+### 5. Classification / quality controls
+- Keep the CCEC carbon-monitoring RFP separate from physical recycling-plant equipment and civil works.
+- Keep sludge mono-landfill construction separate from municipal solid-waste landfill operation and from treated-wastewater reuse consultancy.
+- Mark GAM MBT as pipeline-only until an official invitation and procurement reference appear.
+- Preserve both the original and amended dates for Tender 72/2026, with source provenance and amendment-verification status.
+- No registration, portal action, draft response, document purchase, bid, email, inquiry, payment, source activation, code integration, merge or deployment was performed.
