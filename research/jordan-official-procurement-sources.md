@@ -3569,3 +3569,38 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Official ACT page: https://akamai.apmterminals.com/en/aqaba
 - Official terminal overview confirms ACT is operated through the ADC/APM Terminals arrangement, but the pages reviewed did not expose a public tender/RFP listing.
 - Status: operator identity and official website verified; tender-feed endpoint not verified. Do not ingest ACT as an active source until a first-party procurement route or JONEPS buyer records are independently confirmed.
+
+
+## Aqaba Water, Greater Amman Municipality and remaining transport-regulator gaps — source verification (20 December 2026)
+
+### Aqaba Water Company — first-party tender evidence confirmed
+- Official domain: https://aw.jo/
+- First-party tender notice PDF: https://aw.jo/wp-content/uploads/2026/09/اعلان-المناقصة.pdf
+- The official PDF announces tender 14/M/2026 for fixed equipment, laptops and printers. It records document-sale deadline 24 Sep 2026, enquiries deadline 27 Sep, and bid submission deadline 6 Oct 2026 at noon. This is an expired notice in the 20 Dec 2026 snapshot.
+- The notice provides procurement contact email procurement@aw.com.jo and identifies the company tender/supplies department. Tender documents cost JOD 25 and bidder eligibility/document requirements apply.
+- Source status: an official first-party notice and document route are verified; a continuously updated consolidated tender index/feed is not yet verified. Monitor official site notices/PDFs only after checking pagination and stable URLs; do not infer a live feed from one PDF.
+
+### Greater Amman Municipality — international tender portal and official-use warning
+- Official portal: https://www.gamtenders.gov.jo/internationaltenders.aspx
+- The page exposes a current international tender list with reference, issue date, bid guarantee and document price, plus pagination. Example: tender 1/1/2027 for supply, installation and operation of smart cameras and traffic monitoring/violation platform, dated 7 Dec 2026.
+- Important official restriction displayed on the portal: online documents are for viewing only; companies wishing to participate must obtain the official version from the tender department even when the online copy is free.
+- Integration notes: retain this notice as a first-party discovery source and preserve the official-document requirement. Validate each tender's deadline/status from its detail/official notice; do not rely on a generic “Current Tenders” section label. Separate international and local tender routes if both are monitored.
+
+### Land Transport Regulatory Commission (LTRC) — contact and tender evidence, but no consolidated feed
+- Official LTRC website: https://ltrc.gov.jo/
+- An LTRC-hosted procurement/RFP PDF identifies the Tenders Committee, Amman office, tender@ltrc.gov.jo and the commission website. This confirms a first-party procurement contact and issuer identity, but the PDF is not itself proof of a current tender list.
+- Separate central GTD/JONEPS notices can name LTRC as beneficiary rather than purchaser. Preserve purchaser, beneficiary and publishing platform as separate fields. Example already documented above: GTD central tender 2026/93 for Zarqa departure/arrival centre, with GTD as purchaser and LTRC as beneficiary.
+- Status: no stable consolidated LTRC tender listing/feed verified in this pass. Do not activate a crawler against a guessed endpoint.
+
+### National public-entity inventory — coverage checklist, not tender source
+- Jordan General Budget Department entity/sector listing: https://www.gbd.gov.jo/en/releases/law-min/2025
+- This official inventory enumerates additional public entities and companies across sectors, including Jordan Airports Company, Housing and Urban Development Corporation, Jordan Silos and Supply General Company, Samra Electric Power Company, Miyahuna, Aqaba Water, Jordan Food and Drug Administration, Jordan Atomic Energy Commission and others.
+- Use the inventory as a completeness checklist to identify buyers whose tender channels still need first-party verification. It is not a tender notice feed and must never be ingested as tender content.
+- Next research targets from this list: Jordan Airports Company, Housing and Urban Development Corporation, Jordan Silos and Supply General Company, Samra Electric Power Company, Jordan Atomic Energy Commission, Jordan Food and Drug Administration and Miyahuna.
+
+### Verification and integration status
+- Aqaba Water: official tender PDF verified; consolidated feed not verified; example notice expired.
+- Greater Amman Municipality international portal: official list and viewing-only warning verified; each notice still needs detail/deadline validation.
+- LTRC: official contact identity verified through its hosted RFP PDF; consolidated tender feed not verified.
+- General Budget Department entity list: official coverage checklist only, not an opportunity source.
+- None of these sources has been activated in production; no deployment or merge performed.
