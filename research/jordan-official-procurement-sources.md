@@ -3997,3 +3997,28 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Verified current official JONEPS examples now exist for public university, health-sector and municipal procurement. Direct local hospital notices are evidenced by official PDFs, but the live hospital listing route remains unresolved.
 - Do not infer that all universities, hospitals, or municipalities are comprehensively covered from the examples. Maintain one row per legal buyer and separate requesting entity/beneficiary, plus direct portal and central-system routes.
 - No automated crawling, attachment ingestion, pagination test, lifecycle reconciliation, or production activation was executed in this research pass. No merge or deployment was performed.
+
+
+## Further university and municipal source verification — German Jordanian University and JONEPS snapshot (20 December 2026)
+
+### German Jordanian University (GJU)
+- GJU's official website has a dedicated Tender content section and published a 2026 tender entry for cleaning services for university buildings and facilities. The page identifies the Main Purchase Committee, date 4 November 2026, document attachment, and procurement reference 2026004558. This confirms a direct first-party university tender publication route, not merely a JONEPS buyer listing. Official detail: https://www.gju.edu.jo/content/tender-22911 . (Web research: turn942647search2.)
+- GJU's official tender inquiry page identifies separate contacts for works tenders and gives the works.tenders@gju.edu.jo mailbox. This supports separate works-vs-supplies/cleaning notice channels and should be stored as contact metadata, not a tender notice. (Web research: turn942647search4.)
+- A separate official GJU PDF for tender 1/ل/2026 (maintenance supplies) states a document purchase period ending 27 August 2026 and a bid deadline of 9 September 2026. This is historical by the 20 December 2026 review date; preserve as an archive record and do not show as open. (Web research: turn942647search14.)
+
+### JONEPS municipal and university rows — lifecycle safeguards
+- The current official JONEPS list snapshot contains Jordan University as purchasing entity for a food-service/supplies tender 2026004729-01, published 9 December 2026 with deadline 28 December 2026; it also shows a Jordan University medical-equipment row in the same page snapshot. These are direct university-buyer examples; confirm each detail page before presenting full title/attachments. (Web research: turn942647search0 and turn942647search1.)
+- The same JONEPS snapshot contains New Rehab Municipality tender 2026005156-00 (multi-purpose hall, deadline 30 December 2026), and municipality records including Al-Basiliya and Hosha. A separate row for Al-Husseiniya Municipality tender 2026004623-00 is explicitly marked cancelled, despite its displayed deadline being earlier than the snapshot date. Status must be read from lifecycle events and not inferred solely from dates. (Web research: turn942647search0 and turn942647search1.)
+- The JONEPS homepage snapshot reports 774 results / 78 pages while another official endpoint snapshot reports 776 / 78 pages. This discrepancy may reflect dynamic updates, differing query states, or crawl timing; do not hard-code a total or use it as a coverage metric. (Web research: turn942647search0 and turn942647search1.)
+
+### Annual procurement plans — entity discovery, not invitations
+- The official JONEPS annual-plan list shows 69 plans across 7 pages in the captured snapshot, including Greater Mafraq Municipality, Cities and Villages Development Bank, NEPCO, Ministry of Foreign Affairs, Ministry of Agriculture, National Agricultural Research Center, Mazar Municipality, Petra Development and Tourism Region Authority, Al-Balqa Applied University, and Jordan Post Company. These records are valuable to seed the buyer crosswalk and discover planned procurement entities, but an annual plan is not an invitation to bid and must not appear in the live tender feed. Official list: https://www.joneps.gov.jo/ep/prpn/selectListPrcureAnnuPlanAL.do . (Web research: turn942647search7.)
+
+### Municipal rollout evidence and caution
+- Petra News Agency reported on 25 April 2026 that the Minister of Local Administration directed municipalities to reactivate JONEPS to improve transparency and fairness in tendering. This is evidence of a policy/implementation push, not proof that every municipality is fully onboarded or that all municipal purchases are published there. (Web research: turn942647search5.)
+- Keep the municipality source matrix split into (a) JONEPS buyer, (b) annual-plan entity only, (c) direct official municipal portal, (d) archived/opening/referral source, and (e) unverified. Do not merge municipalities and governorate directorates simply because names overlap.
+
+### Technical status
+- Newly confirmed direct first-party source: GJU tender detail page and tender inquiry contact route.
+- JONEPS confirms live university and municipal invitations, but the result-count discrepancy and cancelled-row example require robust pagination snapshots and explicit lifecycle parsing.
+- No crawler, attachment download, amendment watcher, automated refresh, or production activation was executed in this research update. No merge or deployment was performed.
