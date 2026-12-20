@@ -1264,3 +1264,44 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - EMRC's documented 2026/07/06 notice is an asset sale, not a buyer-side tender.
 - A regulator with procurement authority is only a candidate buyer until an actual procurement invitation or stable official listing is found.
 - No regulator adapter, production import, merge or Pages deployment was performed in this pass. All findings remain research-only pending dynamic-page inspection, parser tests, access and reuse review.
+
+
+## Customs, land administration and national security institutions — verification pass (2026-12-20)
+
+### Jordan Customs Department (JCD)
+- Official notice confirms that the department began using JONEPS for procurement of goods and services: https://www.customs.gov.jo/Ar/NewsDetails/الجمارك_تعلن_عن_استخدام_نظام_الشراء_الإلكتروني__JONEPS__في_عمليات_الشراء_والخدمات
+- The department's announcement was last updated 11 August 2026 and explicitly describes JONEPS as the electronic purchasing route for its supplies and services. Treat JONEPS as the canonical tender listing for current Customs procurement, rather than relying on a separate assumed Customs feed.
+- JONEPS public expression-of-interest listing includes historical Customs-related records, including 2026001403-02 (equipment procurement for Customs, published 6 May 2026) and 2024000609-03 (logistics/operations/maintenance project at New Amman Customs Center, published 17 April 2024). In the captured EOI list, the displayed buying entity for the 2026 item is Ministry of Digital Economy and Entrepreneurship; preserve the exact JONEPS buyer field and do not override it based on the beneficiary named in the title.
+- A Customs official statement of interest for GIS asset-management feasibility is a market-sounding/RFI-style announcement, not a commitment to issue a tender or contract: https://www.customs.gov.jo/En/NewsDetails/Statement_of_Interest
+- Status: official adoption of JONEPS confirmed; separate current Customs tender-list page not established. Treat Customs as a JONEPS buyer/beneficiary identity and keep RFIs/market-sounding separate from tender invitations. A 2026 maintenance tender found only on third-party aggregators is not used as primary evidence until resolved to its official JONEPS record.
+- Automated retrieval and republication permissions remain untested.
+
+### Department of Lands and Survey (DLS)
+- Official department homepage: https://www.dls.gov.jo/default/en
+- Official Open Government Data Portal dataset: https://opendata.gov.jo/ar/dataset/metadata/tenders-from-the-department-of-lands-and-survey-3337-2024
+- The dataset is explicitly titled “Tenders from the Department of Lands and Survey”, classified as public/non-private, and lists the Open Jordanian License. It contains five downloadable PDF resources including generator maintenance, printer/plotter maintenance extensions, fire-alarm maintenance and electronic-payment service maintenance.
+- Dataset last updated 16 July 2025. This is a useful official open-data historical archive, not evidence of a current 2026 tender feed. Do not label these old PDFs as open opportunities.
+- Current DLS opportunities should be discovered and cross-checked through JONEPS; a third-party 2026 listing surfaced reference 2026004892-02 for Eaton UPS maintenance, but this pass did not retrieve the official JONEPS detail page, so do not treat that third-party result as verified tender evidence.
+- Status: official dataset and licence metadata confirmed; current DLS listing/feed and automated download/update schedule not tested.
+
+### National Cyber Security Center (NCSC)
+- Official site: https://ncsc.jo/Ar/Modules/Tenders
+- Official JONEPS tender detail example: https://www.joneps.gov.jo/pt/pcm/selectAdminNoticeDetail.do?menuId=PT01000000&noneMn=Y&seqno=521&subMenuId=PT01010101&upperMenuId=PT01010000
+- Official JONEPS work-detail example: https://www.joneps.gov.jo/ep/invt/WorkDetails.do?frameworkAgreementSeq=&intrlLocalTypeCd=EP0061&invtYn=Y&searchConditions=undefined&tendCategCd=EP1312&tendMthodCd=EP0021&tendNo=2025001260&tendSeq=00
+- JONEPS identifies NCSC as buyer for tender 2025001260-00 (specialized training to solve Capture the Flag challenges), with the buyer field explicitly showing the National Cyber Security Center. The JONEPS attachments index also exposes 2026 RFP documents for “Waei platform content enhancement” and “Cybersecurity Ambassadors”. These establish current/recent procurement activity through the central system.
+- NCSC's official tender page directs users to JONEPS for its 2025 tender listings and links to its expired-tenders archive. The page rendered an empty/loading placeholder in the captured current snapshot; do not treat that as a functioning live independent feed.
+- Classification: independent national cybersecurity authority and confirmed JONEPS buyer. Use JONEPS as canonical live source; NCSC site/archives are supplementary.
+- Status: buyer identity and official tender documents confirmed; current independent NCSC listing payload and automation not tested.
+
+### National Center for Security and Crisis Management (NCSCM) — distinct entity
+- Official current-tenders page: https://www.ncscm.gov.jo/AR/Modules/Tenders
+- The official page snapshot lists procurement notices for wireless phones, GPU data-processing server, Tableau licences, OTP authentication system, network switches, computers and server/storage development, with date ranges extending to 31 December 2026. It also shows pagination (three pages).
+- This entity is the National Center for Security and Crisis Management, not the National Cyber Security Center (NCSC). Keep separate authority IDs, names and source domains.
+- Status: official current-tenders listing and multiple notice titles/date ranges confirmed in indexed snapshot. Before showing any as open, inspect each notice detail and latest addenda/cancellation; the page's common end date may be a listing validity date rather than bid deadline. Detail fields, attachments, pagination completeness, automated fetch and reuse permission not tested.
+
+### Entity separation and data rules
+- Jordan Customs, Department of Lands and Survey, National Cyber Security Center, and National Center for Security and Crisis Management are four distinct buyer identities.
+- Do not confuse NCSC (cybersecurity) with NCSCM (security and crisis management); their official domains and tender channels differ.
+- Do not treat an RFI/statement of interest, an open-data archive resource, an EOI, a procurement plan or a third-party aggregator card as an active tender invitation.
+- Prefer JONEPS for current tender status where the entity uses it; preserve the buyer and requesting-entity fields exactly as the central record shows.
+- No customs/lands/security adapter, production import, merge or Pages deployment was performed. Findings remain research-only pending notice-level parser tests, network access, and terms/reuse review.
