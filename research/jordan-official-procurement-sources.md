@@ -90,3 +90,42 @@ https://github.com/aalsalam818-cpu/TenderHub/actions/runs/50634251466
 6. Deduplicate central JONEPS notices and ministry mirrors using the tender reference and canonical source.
 7. Do not move any source to production until its parser, dates, pagination, attachments, rate limits and legal basis pass tests.
 
+
+
+## Additional ministry pages verified (2026-12-20)
+
+The following official pages were independently discovered in web search. A page's existence does not imply every listed notice is an open opportunity; notices may be amendments, awards, expired bids, procurement plans or general announcements.
+
+| Entity | Official page | What the indexed page shows | Status |
+|---|---|---|---|
+| Ministry of Water and Irrigation | https://mwi.gov.jo/AR/Modules/Tenders | "Current tenders" listing with pagination (40 pages indexed) and separate expired-tenders link; includes Water Authority/Jordan Valley Authority notices. | Confirmed distinct listing; verify each notice and date. |
+| Ministry of Energy and Mineral Resources | https://www.memr.gov.jo/ar/modules/tenders | Official tender listing and expired-tenders link; examples include tender notices and query addenda. | Confirmed listing; inspect current status on detail page. |
+| Ministry of Education and Human Resources Development | https://moehrd.gov.jo/ar/tenders-section1/1 | "Building and International Projects Tenders" section with multiple pages of notices, maintenance/energy announcements and preliminary awards. | Confirmed specialized tender section; classify notice types. |
+| Ministry of Digital Economy and Entrepreneurship | https://www.moict.gov.jo/AR/modules/advancedtenders | Structured table with tender number, title, status, purchase deadline, submission deadline and opening date; includes open framework agreement and annual procurement plan. | Confirmed structured page; distinguish procurement plan from tender invitation. |
+| Ministry of Higher Education and Scientific Research | https://www.mohe.gov.jo/ar/modules/tenders | Official current-tenders page; indexed result said no current tenders at time captured. | Confirmed page; zero current notices in captured result, not a broken source. |
+| Ministry of Local Administration | https://mola.gov.jo/AR/Modules/Tenders | Official current-tenders page with entries, including long-term training tender and older notices. | Confirmed listing; classify validity and close dates carefully. |
+| Ministry of Finance | https://www.mof.gov.jo/AR/Modules/Tenders | Official tender module with search fields, but indexed page displayed zero results at capture. | Confirmed page; need direct live-page check and pagination/API inspection. |
+| Ministry of Public Works and Housing | https://www.mpwh.gov.jo/ar/modules/tenders | Listing includes notices for the ministry and other public entities (e.g. Ministry of Foreign Affairs-related work). | Previously identified; note buyer may differ from publisher. |
+
+## Central source confirms coverage beyond ministries
+
+JONEPS public listing includes buyer names such as Civil Aviation Regulatory Commission and Balasmeh Municipality, alongside tender reference, title, category, publish date and submission deadline:
+- https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+
+Government Tenders Department has a dedicated "Tenders Under Offering" page with tender number, title, issue date, submission date, documents, attachments, addenda and announcement columns:
+- https://gtd.gov.jo/AR/Modules/TendersUnderOffering
+
+These are strong candidate sources for discovery and cross-checking, but automated collection/republication still requires terms/permission review and a reliable network path.
+
+## Newly discovered sources still to investigate
+
+The Prime Ministry directory lists many subordinate and independent bodies. Next research pass should check each body independently, prioritizing:
+- Water Authority and Jordan Valley Authority (also appear under Ministry of Water and Irrigation)
+- National Agricultural Research Center, Agricultural Credit Corporation and Jordan Cooperative Corporation
+- Jordan Food and Drug Administration and public hospitals
+- Social Security Corporation, Vocational Training Corporation, Development and Employment Fund
+- Land Transport Regulatory Commission, Civil Aviation Regulatory Commission, Jordan Maritime Commission
+- Telecommunications Regulatory Commission and National Information Technology Center
+- Public universities, municipalities, public utilities and state-owned companies
+
+Do not assume a parent ministry's tender page covers its affiliated bodies. Verify their own pages and whether notices are centrally published on JONEPS.
