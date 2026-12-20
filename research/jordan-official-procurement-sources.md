@@ -4251,3 +4251,44 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Reconfirmed: GPD general tender area is historical/archived; current bid notices are directed to JONEPS. Separate GPD medicines, supplies, opening, referral and archive pages remain useful for lifecycle and historical records.
 - SMEHub is not a tender feed and must not be counted as a procurement source.
 - Not established: full Customs news pagination/history, direct notice metadata completeness, every customs procurement's JONEPS cross-link, automated parser reliability, all JONEPS pagination/API behavior, scheduled refresh, attachment rights, integration testing or production activation.
+
+
+## Research update — 20 December 2026: NEPCO live tender index, Yarmouk Water official notice, Aqaba Water notice and electricity-sector ownership
+
+### National Electric Power Company (NEPCO) — direct official tender index refreshed
+- Official Arabic tender list: https://nepco.com.jo/tenders.aspx
+- Official English tender list: https://www.nepco.com.jo/en/tenders.aspx
+- Snapshot retrieved 20 December 2026 shows:
+  - 88/2026 general safety materials, closing 28 December 2026; the page says it is offered through JONEPS reference 2026005116 and the document is paid through eFAWATEERcom.
+  - 87/2026 computer consumables/toners, closing 20 December 2026; deadline-day record, recheck amendments/status rather than assuming still open.
+  - 86/2026 transformer-oil testing devices, closing 31 January 2027.
+  - 84/2026 design, engineering, supply, installation and commissioning changes to overhead transmission-line routes at crossings with the new phosphate railway and Ma'an dry port, closing 13 January 2027.
+  - 83/2026 HVAC filters, closing 28 December 2026, cross-listed on JONEPS as 2026005108.
+  - 82/2026 power-conversion devices, closing 31 January 2027, cross-listed on JONEPS as 2026005180.
+  - 60/2026 new Marka and Abu Nseir 132/33 kV substations, closing 1 February 2027.
+- This confirms a direct first-party NEPCO listing with detail links and cross-reference clues. Deduplicate with JONEPS using buyer + exact NEPCO tender number/JONEPS ID; preserve both source URLs and payment/submission instructions.
+- Do not infer that every NEPCO listing is outside JONEPS: the page explicitly identifies several e-procurement cross-listings.
+
+### Yarmouk Water Company — official notice PDF and stale-date control
+- Official Yarmouk Water-hosted invitation PDF: https://yw.com.jo/ImageUpload/Invitation%20for%20Bid.pdf
+- Tender YWC-FARA-IV-2.3.1/2026: supply of HDPE pipes. The PDF states a document-purchase deadline of 29 November 2026 and a bid-submission deadline of 7 December 2026 at noon. Both had passed by the 20 December 2026 research snapshot.
+- The notice states the procurement is funded by the US Government and specifies eligibility/geographic-code requirements. Preserve these as tender conditions and funding metadata, not as generalized requirements for other YWC bids.
+- The company portal/source inventory already contains a Yarmouk Water tender page and examples such as Hakama Well 9. Continue to capture each original notice/PDF and extensions; do not use third-party aggregator “open” labels to override the issuer's dated PDF.
+
+### Aqaba Water Company — direct notice with official attachments
+- Official notice page: https://aw.jo/اعلان-عطاء-5-ع-2026/
+- The page for tender 5/ع/2026 provides separate attachments: tender announcement, conditions, bill of quantities, technical specifications, standard documents and supplier information form.
+- The page explicitly warns that the displayed copy is for viewing and is not official unless purchased through the proper process. Store this participation instruction with the notice; do not imply the public preview is the official bidding copy.
+- The page itself is a direct source, but this snapshot alone does not establish the full tender deadline/status. Open the announcement attachment and reconcile amendments before assigning lifecycle state.
+
+### Electricity-sector ownership and issuer classification
+- NEPCO official sector structure: https://www.nepco.com.jo/en/SectorStructure.aspx
+- NEPCO describes itself as a public shareholding company wholly owned by the Government of Jordan and the national transmission company.
+- The same official sector page lists the distribution companies: Jordan Electricity Company (JEPCO), Irbid District Electricity Company (IDECO), and Electricity Distribution Company (EDCO), and states that these distribution companies are currently privately owned.
+- A separate company profile confirms EDCO was acquired by Kingdom Electricity Company in 2008 and describes its concession area. Source: https://www.kec.jo/electricity-distribution-company-edco
+- Therefore TenderHub must not classify JEPCO, IDECO or EDCO as government-owned entities merely because they are regulated utilities or appear in the electricity-sector structure. Keep ownership class separate from public-service role and procurement buyer type. Direct first-party live tender feeds for each distributor must be verified independently before treating them as official sources.
+
+### Scope and verification limits
+- Newly refreshed/confirmed direct sources: NEPCO Arabic/English tender listings; Yarmouk Water official notice PDF; Aqaba Water official tender notice page; NEPCO official sector ownership description.
+- Not established by this update: complete feed coverage for all distribution companies, full Aqaba Water attachment extraction, complete Yarmouk Water pagination/history, amendment polling, parser tests, scheduled refresh, attachment reuse rights, technical integration or production activation.
+- Aggregator-only claims about open tenders are not accepted as official source evidence unless resolved to a dated first-party notice or canonical JONEPS record.
