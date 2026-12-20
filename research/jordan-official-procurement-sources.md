@@ -253,3 +253,42 @@ The official English listing was opened directly and exposes eight visible tende
 Important: the count in this live snapshot is eight visible cards, not seven. Dates at the listing level are explicit. Treat 87/2026 and 72/2026 as closing on the snapshot date and verify the current state before showing them as open. NEPCO detail notices also include bid security and procurement-document fees; preserve these fields only when actually extracted from the original notice. JONEPS cross-reference mapping must be stored as an alternate source identifier, not as a second opportunity.
 
 Technical probe status: the source's current public path is `https://www.nepco.com.jo/en/tenders.aspx`. The committed probe uses this path. The Actions lookup for commit `325fb395a39a11f285692253a03b83ea7a0984a97978db2e75121fe62a1239bb` returned no workflow run; therefore no automated-runner test has yet been verified. Public browser inspection is not equivalent to a successful GitHub Actions fetch.
+
+
+## Corrections and verified automation results (2026-12-20)
+
+### NEPCO probe — successful GitHub Actions run
+
+The earlier pending/timeout statements above are superseded by the completed read-only run:
+- Workflow run: https://github.com/aalsalam818-cpu/TenderHub/actions/runs/50635693060
+- Commit tested: `31283dda4d13aa8b8a90ce260238a1155de8bc7a1f0b5702c02cb45cc268c316`
+- Result: job completed successfully; official Arabic listing returned HTTP 200 and 83,375 bytes.
+- Parser detected 8 listing records, 8 detail links, 8 closing dates, and 3 JONEPS reference numbers.
+- This was a read-only probe. It did not import, deduplicate, or publish tenders.
+
+### NEPCO-to-JONEPS crosswalk diagnostic — successful
+
+Added a per-listing candidate crosswalk to `scripts/probe_nepco.py` and reran the workflow:
+- Commit: `97a7cb52298bf2376b7bb5d53ff8d93751f8dced8a5110d627776dd943c0e83e`
+- Workflow run: https://github.com/aalsalam818-cpu/TenderHub/actions/runs/50635867115
+- Result: all job steps completed successfully, including Python syntax validation, live official listing read, and artifact upload.
+- The diagnostic associated these references with the corresponding NEPCO cards:
+  - 88/2026 → JONEPS 2026005116
+  - 83/2026 → JONEPS 2026005108
+  - 82/2026 → JONEPS 2026005180
+- The other five records had no numeric JONEPS reference captured in their individual listing-card text. This is not proof that they do not exist in JONEPS.
+- Crosswalk values are candidate identifiers for deduplication review, not permission to merge records automatically.
+
+### Ministry of Water and Irrigation — live listing snapshot
+
+Official Arabic listing: https://mwi.gov.jo/AR/Modules/tenders
+- The indexed official page reports a 40-page listing and includes notices attributed to the Ministry, Water Authority and Jordan Valley Authority.
+- The English listing snapshot reports "There are no current tenders" while the Arabic page contains records. Treat language variants as potentially different content snapshots; do not assume an empty English page means the Arabic source is empty.
+- The visible Arabic snapshot includes mixed record types, including invitations and preliminary awards, and several dates in September–October 2026. These must be classified and checked against current status before display.
+- This confirms the official listing page and pagination exist. It does not yet verify machine-readable retrieval from GitHub Actions, stable pagination, complete record extraction, or permission to republish.
+
+### Source state correction
+
+NEPCO status is now: **official listing verified; GitHub Actions live read successful; read-only parser diagnostic successful; production importer not implemented or enabled**.
+
+No tender records were imported. No pull request was merged. No main branch or Pages deployment was changed.
