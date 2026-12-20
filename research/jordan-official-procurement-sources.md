@@ -1458,3 +1458,42 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Verified expired notices: IOM, WHO, UNHCR, FAO and UNOPS examples above. Keep them as history only, not open cards.
 - Preserve issuer, beneficiary country, implementing counterpart, donor/project, notice reference, notice type, published timestamp, deadline plus timezone, revisions, attachment list and submission system as separate fields.
 - No production integration, adapter, scheduled fetch, merge or deployment was performed. Notice-level source discovery is verified; API/feed automation, attachments, status refresh and republication permissions remain untested.
+
+
+## Development-bank and bilateral-donor procurement — verification pass (2026-12-20)
+
+### European Bank for Reconstruction and Development (EBRD) — ECEPP
+- EBRD states that procurement, prequalification, shortlisting and contract-award notices for EBRD-loan or EBRD-administered-grant financed contracts are now published on its Client eProcurement Portal (ECEPP): https://www.ebrd.com/home/work-with-us/project-procurement/procurement-notices.html
+- Verified Jordan notice: project 56399, “Jordan: Shallala Wastewater Treatment Plant Rehabilitation and Expansion Works including Operation and Maintenance”; client Water Authority Jordan (WAJ); ECEPP ID 45743808; works; invitation for prequalification; published 28 September 2026; notice page shows closing date 12 January 2027 10:00. Search results have shown a conflicting 14 December 2026 close date in an older ECEPP index snapshot, so status/deadline must be re-read from the live detail notice and latest addenda before display.
+- Official notice: https://ecepp.ebrd.com/delta/viewNotice.html?accessCode=NDE97GG5HH&locale=en
+- Verified related consultancy prequalification under the same project: ECEPP ID 45744314, “PIU Support and Construction Supervision Consultancy Services”, published 19 August 2026, deadline 12 October 2026; closed at this research snapshot. Official notice: https://ecepp.ebrd.com/delta/viewNotice.html?accessCode=36RE2839AN&locale=en
+- Verified EBRD General Procurement Notice for “NEPCO-Grid upgrades (NEPCO-Northern green substations and Northern green transmission line)”, project 55727, Jordan, client National Electric Power Company (NEPCO), published 26 July 2026. This is a General Procurement Notice (forward pipeline), not a live invitation to bid: https://ecepp.ebrd.com/delta/noticeSearchResults.html
+- Classification: EBRD is financier; WAJ/NEPCO are client/implementing entities; ECEPP is notice and procurement channel. Keep all roles separate. EBRD's general procurement page explicitly says ECEPP is the primary publication platform for these client procurements.
+- ECEPP listing and detail pages are notice-level sources; automated pagination/API, attachment retrieval, revisions and reuse permissions were not tested.
+
+### European Union Delegation to Jordan / EEAS
+- Official EU Delegation notice for service vehicle, reference EEAS/DELJORA/2026/005, published 19 October 2026; expression-of-interest registration deadline 2 November 2026. The notice anticipated a later procurement procedure. The registration deadline is past at this snapshot; do not display as open: https://www.eeas.europa.eu/delegations/jordan/call-expression-interest-provision-service-vehicle-duty-free-vehicle_en
+- Official EU Delegation notice for ICT support services, reference EEAS/DELJORA/2026/003, published 20 September 2026; EOI registration deadline 4 October 2026; anticipated a negotiated procedure in October. Expired EOI stage: https://www.eeas.europa.eu/delegations/jordan/call-expression-interest-provision-ict-support-services_en
+- Official EU Delegation notice for communication/social-media services, reference EEAS/DELJORA/2026/002, published 2 August 2026; EOI deadline 16 August 2026. It states eligible provider establishments in Jordan, Lebanon, Palestine and Egypt; expired EOI stage: https://www.eeas.europa.eu/delegations/jordan/call-expression-interest-provision-communication-and-social-media-services-mena-region-1_en
+- Classification: EU/EEAS procurement is separate from Jordan government procurement. An expression-of-interest registration deadline is not necessarily the later bid deadline; track stages and subsequent invitation separately. No current open EEAS opportunity verified in this pass.
+
+### German development cooperation — GIZ Jordan
+- GIZ Jordan's official LinkedIn company account publishes tender invitations and directs interested Jordan-registered companies to email an expression of interest to JO_Quotation@giz.de to receive documents after screening. Examples include tender 7000018525 (EV charging workshop; deadline 30 July 2026), 7000015821 (conference systems; deadline 8 July 2026), 10023932 (IT equipment; deadline 29 June 2026), and 10036514 (digital platform for desalination facilities; EOI deadline 23 August 2026). These examples are all expired at the 20 December 2026 snapshot.
+- GIZ says on its posts that its company page is where its Jordan tenders are announced: https://www.linkedin.com/company/giz-jordan
+- Individual examples: https://www.linkedin.com/posts/giz-jordan_invitation-for-tender-number-7000018525-activity-7487016382539427840--wHU ; https://www.linkedin.com/posts/giz-jordan_invitation-for-tender-number-7000015821-activity-7478319063832788992-XY-A ; https://www.linkedin.com/posts/giz-jordan_invitation-for-tender-number-10023932-procurement-activity-7475057619808894977-SoIl
+- Classification: official organization social channel is a discovery surface, while solicitation documents are supplied after eligibility screening. Treat each post as a procurement notice only after validating date, eligibility, reference and actual solicitation; preserve EOI registration versus bid submission stages. Social-channel ingestion reliability and reuse permissions remain untested.
+
+### Agence Française de Développement (AFD)
+- AFD's official procurement guidance states that bid invitations, EOIs, prequalification and award notices for projects financed by AFD abroad are published through its AFD/dgMarket notice portal: https://www.afd.fr/en/bid-invitations-and-procurement
+- Portal: https://tenders-afd.dgmarket.com/index.do
+- This pass did not verify a specific Jordan-beneficiary AFD procurement notice with sufficient notice-level detail. Treat AFD/dgMarket as a potential discovery source to filter by Jordan and verify actual notices, not as evidence of a current Jordan opportunity.
+
+### KfW and other bilateral channels
+- No KfW-specific Jordan procurement notice or official Jordan tender feed was verified in this pass. Do not add a KfW active-source adapter based on project finance or country presence alone.
+- For donor-funded procurements, search the financing institution's notice system and the implementing buyer's official channel; keep the financier, borrower, client, issuer and beneficiary as distinct fields.
+
+### Donor-funded opportunity integration rules
+- Distinguish EBRD ECEPP, EU/EEAS, GIZ social-channel notices, AFD/dgMarket, UNGM and World Bank project procurement as separate source adapters and issuer classes.
+- Notice types must preserve General Procurement Notice, Invitation for Prequalification, EOI, RFQ, ITB, RFP, invitation to tender and contract award as distinct lifecycle stages.
+- Do not count a General Procurement Notice or EOI as an open bid invitation. Keep all deadlines with timezone and stage label.
+- No adapter, scheduled fetch, production import, merge or deployment was performed. Research-only; automation, attachment retrieval, live revision checks and reuse permissions remain pending.
