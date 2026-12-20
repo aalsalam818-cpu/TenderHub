@@ -9209,3 +9209,44 @@ Research date: 20 December 2026 (Jordan time). This pass found a historical IsDB
 - Keep company RFQs, individual consultant EOIs, works prequalification, financing disclosures and procurement-plan pipeline as separate record types.
 - Preserve physical submission requirements and local-bank bid-security restrictions for the two urgent MoPIC RFQs; do not imply that international bidders can satisfy them without confirming local banking/eligibility rules.
 - No documents were downloaded, no supplier or consultant account registered, no email sent, no bid submitted, no fee paid, and no source activated/integrated/merged/deployed.
+
+
+## 20 Dec 2026 continuation — Jordan railway interfaces, NEPCO 84/2026, and remaining World Bank consultant notice
+
+### 1. NEPCO Tender 84/2026 — confirmed official listing
+- Official NEPCO tender index lists Tender 84/2026 for design, engineering, supply, installation and commissioning to modify existing overhead transmission-line routes at crossing points with the new phosphate railway and Ma'an Land Port.
+- Official listing deadline: 13 Jan 2027; tender document price: JOD 1,080. The official listing does not expose the submission hour in its index snapshot; do not infer the hour from a secondary listing.
+- Official tender index: https://nepco.com.jo/en/Tenders.aspx
+- Detail page: https://nepco.com.jo/en/TenderPage.aspx?q=jbB2x2ZmFH0kLSvbJAHUKnCVQxJp3DSW%2BaExdHDVbmdeyskawDTJcYkpXXsdyOd8HGu2h2%2BXCc9%2B%2F0cQmldP8g%3D%3D&sig=3j8tDTZwjPHIVEIhVGd1yFbohGXDqPUofadllcz1EqI%3D
+- Secondary FreeTender reproduction states 13 Jan 2027 14:00 Amman and JOD158,000 bid security; these details are secondary until matched to the signed NEPCO tender document. https://freetender.net/tender/procurement-of-design-engineering-supply-installation-and-commissioning-for-the-following--jo-84-2026
+- Classification: official index listing verified; full tender dossier/technical eligibility and exact security terms not inspected.
+
+### 2. Aqaba–Shidiya–Ma'an railway — project procurement pipeline, not yet an open tender
+- Ministry of Investment announcement says agreements were signed to initiate implementation and establish a Jordanian–Emirati joint company to construct and operate the railway; project value about USD2.3bn, 360km of phosphate/potash routes, and financial close expected early 2027.
+- Official announcement: https://www.moin.gov.jo/En/NewsDetails/Prime_Minister_Jaafar_Hassan_and_Sheikh_Mansour_bin_Zayed_Witness_Signing_of_Agreements_to_Launch_Aqaba_Port_Railway_Project
+- Petra reported the railway is intended to connect phosphate/potash production sites to Aqaba port and the construction schedule is anticipated to start 1 Jan 2027; this is project schedule context, not a procurement notice: https://petra.gov.jo/catalog/index.php/en/news/two-year-transport-drive-expands-bus-network-renews-freight-fleet-advances-aqaba-railway
+- Monitor the joint project company, Ministry of Investment, Jordan Phosphate Mines Company, Arab Potash Company, and NEPCO for future civil works, signalling, communications, rolling stock, logistics, power-crossing and O&M packages. Do not create tender records until a buyer publishes a formal notice.
+
+### 3. World Bank / AFD co-financed individual consultant — hydrology and hydraulics
+- Reference JO-JVA-114-CS-INDV, Jordan Valley Authority, Jordan Water Sector Efficiency Program (P176619).
+- Individual consultant EOI for a Hydrology and Hydraulic Expert / Panel of Experts for Nukheila and Tlal Al-Dahab dams; independent advisory role.
+- Deadline 18 Jan 2027, 12:00 Jordan time; hard copy and/or email to the Jordan Valley Authority as stated in the notice.
+- Qualification requirements in the notice include Master's degree or higher in a relevant discipline, at least 20 years relevant experience, dam/flood hydrology and hydraulic modelling, and participation in at least two dam safety panels/expert review teams. This is a specialist individual-consultant opportunity, not a general supplier tender.
+- Notice text and source links: https://go.laise.app/tenders/jo/consulting/individual-technical-support-for-jva-hydrologist-aab99da/
+- Official World Bank procurement-detail source is linked from the notice; secondary reproduction was inspected. Retain status as notice text reviewed via secondary reproduction, pending direct official detail-page inspection.
+
+### 4. World Bank procurement snapshot correction
+- JO-SRSSP-GO-RFQ-005 (OP00486196) remains shown as Published in the World Bank procurement detail snapshot with deadline 21 Dec 2026 11:00; at the 20 Dec 2026 research snapshot it is imminent, not expired. Official page: https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486196?lang=en
+- JO-SRSSP-GO-RFQ-006 / OP00486232 is described by secondary tender aggregators as IT equipment for the same meeting room, deadline 21 Dec 2026 11:00; retain secondary-only status until the World Bank primary notice is independently retrieved.
+- Continue to distinguish these short-deadline RFQs from individual consultant EOIs JO-JVA-113/114 and planned procurement-plan items. No claim is made that any of these remain open after their recorded deadline.
+
+### 5. Energy pipeline versus live procurement
+- NEPCO's official tender index also lists 86/2026 (transformer-oil testing equipment, 31 Jan 2027, JOD50), 82/2026 (power inverters, 31 Jan 2027, JOD125), and 60/2026 (new Marka and Abu Nseir 132/33kV substations, 1 Feb 2027, JOD5,000). These are separate live index entries, not railway tenders.
+- Official NEPCO index: https://nepco.com.jo/en/Tenders.aspx
+- NEPCO's announced 200MW solar, 100MW wind, 700MW IPP8 combined-cycle, 100MW/400MWh battery, and 450MW pumped-storage concepts are investment pipeline only unless and until formal procurement notices are issued: https://petra.gov.jo/en/news/nepco-highlights-investment-opportunities-in-electricity-gas-sectors-at-jordan-eu-investment-conference
+
+### 6. Data-quality and action boundary
+- Record source status separately: official index listing; official notice/detail page; primary dossier inspected; secondary reproduction; project pipeline; expired.
+- For NEPCO 84/2026, do not promote secondary security/hour fields to verified facts until the official tender document is inspected.
+- For Aqaba railway, do not fabricate procurement lots or assume a public tender is open from project launch agreements.
+- No supplier account, EOI, bid, email, fee payment, tender-document purchase, source activation, integration, merge, or deployment was performed in this continuation.
