@@ -2616,3 +2616,50 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Distinguish tender invitation, results, preliminary/final award, archive, annual plan and project notice.
 - Never claim all utility companies or public universities are covered based on one example.
 - No crawler, polling schedule, production source activation, merge, or deployment was performed.
+
+
+## Follow-up verification — electricity utilities, water companies, and universities (20 Dec 2026)
+
+### Electricity distribution utilities
+
+#### Jordan Electric Power Company (JEPCO)
+- Official tender invitation route: https://www.jepco.com.jo/ar/Home/Tender-Invitation
+- The official page identifies itself as “Tender Invitation” and says amendments/clarifications are published on the same page. The visible indexed example is JEP 70/2021 with a January 2022 deadline. This verifies an official tender route, **not** a current, regularly refreshed 2026 feed.
+- Intake rule: monitor page changes and linked documents; never treat the old indexed example as active. Capture addenda/clarifications as revisions to the same tender record.
+
+#### Irbid District Electricity Distribution Company (IDECO) and Electricity Distribution Company (EDCO)
+- Official corporate profiles:
+  - EDCO: https://www.kec.jo/electricity-distribution-company-edco
+  - IDECO: https://www.kec.jo/irbid-district-electricity-distribution-company-ideco
+- These pages establish utility identity and service areas, but are **not procurement/tender feeds**. No dedicated official current tender listing was verified in this pass.
+- Do not mark either as a source endpoint until an official procurement page or authoritative cross-posting route is located. Aggregators may be used only as discovery leads.
+
+### Water utilities
+
+#### Miyahuna (Jordan Water Company)
+- Official corporate site: https://www.miyahuna.com.jo/
+- A third-party tender index reports multiple indexed notices and describes a Miyahuna buyer portal, but this does not prove the canonical official listing URL or current status.
+- An August 2026 newspaper-hosted notice references Miyahuna's website and electronic tender-registration system. This is historical process evidence, not a live source feed.
+- Status: utility identity and historical procurement evidence established; canonical current tender listing still requires direct official-site verification. Do not use aggregators/newspaper copies as primary production sources.
+
+#### Aqaba Water Company
+- Official corporate website identified in institutional sector references: https://aw.jo/web/
+- No direct current official tender list was verified in this pass. Third-party indexed results mentioning Aqaba Water Company are discovery leads only.
+- Status: official website candidate; procurement endpoint unresolved. Do not ingest aggregator-only notices as official records.
+
+### Universities
+
+#### German Jordanian University (GJU)
+- Official tender listing: https://www.gju.edu.jo/tenders-0
+- Official 2026 filtered listing: https://www.gju.edu.jo/tenders-0?field_tender_date_value_1%5Bvalue%5D%5Byear%5D=2026
+- The official page exposes tender number, purchase type, date and document links. The 2026 snapshot includes multiple tender invitations and repeated entries for the same procurement, including repeated cleaning-services notices and an initial notice plus extension for another requirement.
+- This is a verified institution-specific tender source. Preserve each publication/revision date and attachment; deduplicate repeated postings by buyer + procurement reference, retain notice history, and distinguish extension/addendum from a new tender.
+- Official tender inquiry contact page: https://www.gju.edu.jo/content/contact-information-tender-inquiries-11157 (contact information only; not a tender feed).
+
+### Remaining coverage gaps
+- JEPCO: official route found, but current-feed freshness not established.
+- IDECO and EDCO: official utility profiles found; procurement endpoint not verified.
+- Miyahuna and Aqaba Water Company: official corporate sites identified; canonical live tender listing not verified. Third-party notices remain discovery-only.
+- GJU: official tender listing verified.
+- University of Jordan, Hashemite University, Yarmouk University, Mutah University, Al-Balqa Applied University, and Al al-Bayt University: institution-specific current tender endpoints still require verification. Do not assume the Ministry of Higher Education's own “Currently Offered Tenders” page represents all university procurement.
+- No crawler, polling schedule, production source activation, merge, or deployment was performed.
