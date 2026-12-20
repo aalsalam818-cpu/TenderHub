@@ -6,6 +6,7 @@ import sys
 import urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
+from urllib.parse import urljoin
 
 URL = "https://www.nepco.com.jo/en/tenders.aspx"
 MAX_BYTES = 3 * 1024 * 1024
@@ -39,7 +40,7 @@ class PageParser(HTMLParser):
 
 def main():
     req = urllib.request.Request(URL, headers={
-        "User-Agent": "TenderHub-readonly-source-check/1.0",
+        "User-Agent": "TenderHub-readonly-source-check/1.1",
         "Accept": "text/html,application/xhtml+xml",
     })
     with urllib.request.urlopen(req, timeout=25) as response:
@@ -56,10 +57,13 @@ def main():
     numbers = re.findall(r"Bidding\s+No\.?\s*:\s*([A-Z0-9/-]+)", text, flags=re.I)
     close_dates = re.findall(r"Close\s+Date\s*:\s*(\d{4}-\d{2}-\d{2})", text, flags=re.I)
     detail_links = [
-        link for link in parser.links
+        {"text": link["text"], "url": urljoin(final_url, link["href"])}
+        for link in parser.links
         if link.get("href") and "TenderPage.aspx" in link["href"]
     ]
-    joneps_refs = sorted(set(re.findall(r"JONEPS\s*\(?\s*(?:رقم\s*)?([0-9]{10,})", text, flags=re.I)))
+    joneps_refs = sorted(set(re.findall(
+        r"JONEPS\s*\(?\s*(?:رقم\s*)?([0-9]{10,})", text, flags=re.I
+    )))
 
     report = {
         "checked_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -79,10 +83,15 @@ def main():
             "has_tender_numbers": bool(numbers),
             "has_close_dates": bool(close_dates),
             "has_detail_links": bool(detail_links),
+            "detail_links_are_absolute": all(
+                item["url"].startswith(("https://", "http://"))
+                for item in detail_links
+            ),
         },
     }
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    if status != 200 or not numbers or not close_dates or not detail_links:
+    if (status != 200 or not numbers or not close_dates or not detail_links
+            or not report["parser_guard"]["detail_links_are_absolute"]):
         raise SystemExit("NEPCO listing did not pass minimum structural checks")
 
 if __name__ == "__main__":
