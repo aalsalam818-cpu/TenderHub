@@ -4022,3 +4022,41 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Newly confirmed direct first-party source: GJU tender detail page and tender inquiry contact route.
 - JONEPS confirms live university and municipal invitations, but the result-count discrepancy and cancelled-row example require robust pagination snapshots and explicit lifecycle parsing.
 - No crawler, attachment download, amendment watcher, automated refresh, or production activation was executed in this research update. No merge or deployment was performed.
+
+
+## Direct-source university and municipal refresh; Ministry of Health channel reconciliation (20 December 2026)
+
+### Al-Balqa Applied University (BAU) — direct active tender table verified
+- BAU's official Procurement Department has a dedicated current-tenders table: https://www.bau.edu.jo/bauar/Units/Tenders/Tender_Main.aspx . The 20 December 2026 snapshot lists 99-2026 through 106-2026 and re-tenders 89-2026 and 97-2026. Examples with future deadlines at the snapshot: 101-2026 elevator maintenance closes 28 December 2026; 102-2026 and 103-2026 bookstore concessions close 6 January 2027; 104-2026 to 106-2026 bookstore concessions close 13 January 2027. Entries 99-2026 and 100-2026 have deadlines 15 and 16 December respectively and must not be displayed as open absent an extension. The page exposes price, deadline, opening date, guarantee and specifications columns. (Web research: turn566718search3.)
+- BAU's procurement department explains its responsibility for goods and works for the university and its affiliated colleges, and publishes tender news separately. This is a direct source for BAU and college-level procurement; concessions/bookshop investment should be classified as operation/investment opportunity, not ordinary goods purchase. (Web research: turn566718search2.)
+
+### Mutah University — direct tender list verified
+- Mutah University's official central tenders page lists current-year tender references and titles, including 75/T/2026 for internal transport operation via golf carts (re-tender), supplies, construction/design work, and asset-sale auctions. Official list: https://www.mutah.edu.jo/Lists/Tenders/Tenders.aspx . (Web research: turn566718search4.)
+- Preserve re-tender suffix/event and classify asset-sale auctions separately from procurement. Individual notice documents and current deadlines require opening each detail/attachment; the search snapshot itself is a list, not a complete lifecycle record.
+
+### Al-Hussein Bin Talal University (AHU) — rich direct procurement lifecycle table
+- AHU official tender search currently reports 167 results and exposes columns for tender reference, title, issue date, submission date, document-sale expiry, opening time, preliminary/final referral decision, objections, attachments, procurement method and committee. Official search: https://ahu.edu.jo/TenderAr.aspx?ID=0&Keyword=&Type=11 . (Web research: turn566718search7.)
+- Example 10/2026 is a re-tender for maintenance/operation of the Innovation and Entrepreneurship Center elevator for two years, published 10 December 2026, with document sale ending 27 December 2026. Example 9/2026 had a November deadline and referral announced 8 December, so it is a completed lifecycle record, not an open opportunity. The university also exposes separate tabs for preliminary/final referrals, objections, general notices and archive. Official page: https://www.ahu.edu.jo/TenderAr.aspx . (Web research: turn566718search7 and turn566718search14.)
+- Distinguish AHU's ordinary tenders from public auctions (e.g., olive harvest, restaurant lease) using the procurement-method field.
+
+### Hashemite University — direct current tender announcements
+- The Hashemite University official tender-announcements page shows current entries with detailed dates and downloadable documents. Snapshot examples: tender 53/2026 for HVAC chiller systems (re-tender), published 17 December with closing 13 January 2027; tender 83/2026 stationery closes 11 January 2027; tender 79/2026 computers/printers closes 11 January 2027. Official page: https://hu.edu.jo/unitcenter/tender_anno.aspx?t=0 . (Web research: turn566718search13.)
+- These are direct first-party university announcements and should be reconciled with JONEPS only where exact references and buyer identity match.
+
+### Ministry of Health — empty direct current page does not mean no health procurement
+- The Ministry of Health's direct “currently offered tenders” page returned “no current tenders” in the 20 December 2026 snapshot. Official page: https://www.moh.gov.jo/ar/modules/tenders . (Web research: turn566718search5.)
+- The Ministry's Supply and Procurement Directorate states it is the principal supplier of medicines and medical/non-medical supplies for Ministry hospitals and medical centers, and purchases them through tenders and local purchases. Official page: https://moh.gov.jo/ar/Subsite/supply . (Web research: turn566718search6.)
+- A Ministry of Health tender document for maintenance of Al-Ramtha Government Hospital (ص/8/2026) instructs eligible contractors to obtain documents and submit through JONEPS, demonstrating why direct ministry page and JONEPS must both be monitored. (Web research: turn566718search19.)
+- GPD states its statutory remit includes medicines and medical supplies/equipment for MoH, Royal Medical Services, Prince Hamzah Hospital and official university hospitals. Preserve GPD as purchaser when shown on the notice and hospital/health institution as requesting entity or beneficiary. (Web research: turn566718search10.)
+
+### Greater Amman Municipality (GAM) — official live portal and participation caveat
+- GAM's official tender portal page displays current tenders and warns that documents shown on the site are for viewing only; bidders must obtain the official copy from the Tenders Department to participate, even if the online copy is free. The 20 December snapshot shows multiple notices with copy-sale deadlines of 20 December 2026, which are deadline-day entries and should be rechecked for extension/closure before displaying as open. Official page: https://www.gamtenders.gov.jo/joinus.aspx . (Web research: turn566718search9.)
+- Preserve this participation restriction as source metadata; a public attachment preview does not mean the bidder has completed official document acquisition.
+
+### JONEPS and source reconciliation
+- JONEPS current invitation results show a Hashemite University medical tender, a Jordan University medical tender, Ministry of Health works, GPD-purchased Prince Hamzah Hospital supplies, and municipal invitations. The same snapshot includes a municipality tender explicitly marked cancelled. Official results: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do . (Web research: turn566718search12.)
+- GPD confirms its own displayed bids are archived and directs users to JONEPS for current bids. (Web research: turn566718search8.)
+- This pass adds direct verified university feeds for BAU, Mutah, AHU and Hashemite University; reinforces Ministry of Health and GAM channels; it does not establish complete coverage of every public university, hospital or municipality.
+
+### Technical status
+- These are research-verified first-party pages and current snapshot evidence, not proof of a working automated connector. No pagination crawler, scheduled refresh, attachment archive, or amendment/cancellation watcher was executed in this pass. No production source was activated; no merge or deployment was performed.
