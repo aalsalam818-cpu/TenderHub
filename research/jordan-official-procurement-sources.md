@@ -3205,3 +3205,42 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - SSC: one official MoDEE/JONEPS-linked SSC-related competition verified; independent SSC live feed not verified.
 - GPD: continues to identify JONEPS as current source and its own historical bid pages as archived; do not duplicate archive listings as current invitations.
 - No source activated in production. This is research documentation only; no merge or deployment.
+
+
+## Jordan utility-source refresh — Yarmouk Water and electricity — 20 December 2026
+
+### Yarmouk Water Company (YWC) — first-party live tender index verified
+- Official Arabic tender list: https://yw.com.jo/Tenders.aspx
+- Official English tender list: https://www.yw.com.jo/EN/Tenders.aspx
+- Official archive: https://yw.com.jo/ArchTenders.aspx
+- Official notice changing publication practice: https://www.yw.com.jo/News.aspx?ID_Contant=6303
+- YWC announced on 21 June 2026 that it would stop publishing tender invitations in local newspapers and would publish all tender announcements and related correspondence on its own website and the notice board of its Tenders and Procurement Directorate. This is strong first-party evidence that the company website is a primary notice channel.
+- The live Arabic index exposes tender reference, title, document-sale start/end, inquiry deadline, response date, bid-submission deadline, document price, notice/document link, addenda and preliminary referral. It also has pagination and separate archive and “under referral” categories.
+- Current snapshot includes tender O-T-S-2026-179, maintenance and treatment of Hakama Well 9, with submission deadline 21 Dec 2026; tender C-T-W-2026-092 for replacement of three pumps and rehabilitation of Hofa Pump Station, deadline 28 Dec 2026; and other notices. Refresh exact detail pages and amendments before showing as open.
+- Official PDF invitation YWC-FARA-IV-2.3.1/2026 for HDPE pipes shows deadline 7 Dec 2026, already passed as of 20 Dec. This demonstrates why each record's own detail/PDF deadline must be retained rather than using the index's general “current” grouping.
+- YWC's official index says it publishes opening/referral information and has separate archived tender list. Treat invitation, addendum, opening, preliminary referral, final award and archive as separate lifecycle records.
+- A source page can contain inconsistent or malformed dates (for example a row with February 2026 dates among December 2026 notices); flag date anomalies for review instead of auto-correcting.
+
+### National Electric Power Company (NEPCO) — first-party current index cross-check
+- Official English tender page: https://www.nepco.com.jo/en/tenders.aspx
+- Current captured page shows bidding 88/2026, linked to JONEPS reference 2026005116, closing 28 Dec 2026; bidding 86/2026, closing 31 Jan 2027; bidding 84/2026 for transmission-line modifications, closing 13 Jan 2027; and other notices.
+- Some NEPCO entries explicitly state that the tender is issued through JONEPS and give the central JONEPS reference. Store NEPCO as issuer/notice publisher and JONEPS as the transaction platform, with both URLs and references; do not create duplicate tender records.
+- NEPCO also lists document prices and payment/guarantee instructions; these are participation details, not a reason to infer that all documents are publicly downloadable.
+
+### Jordan Electric Power Company (JEPCO) — official page found, currentness not established
+- Official tender invitation page: https://www.jepco.com.jo/ar/Home/Tender-Invitation
+- The publicly indexed page currently exposes a 2021 tender (JEP 70/2021) with multiple addenda and a bid deadline in January 2022. This confirms an official page exists, but does not establish a current 2026/2027 tender feed. Do not rely on third-party directory claims of current JEPCO tenders without verifying the exact notice on JEPCO's domain.
+- Keep JEPCO status as “official page identified; current feed not verified”; monitor for newly published first-party records.
+
+### Miyahuna and Aqaba Water Company — issuer identities vs feed verification
+- Miyahuna official domain: https://www.miyahuna.com.jo/ (English route historically referenced as https://miyahuna.com.jo/en)
+- Aqaba Water Company is a separate utility and buyer; its public first-party tender index/detail route was not verified in this pass.
+- World Bank procurement notices identify Miyahuna as the employer/buyer for specific donor-financed projects, including “Design and Build of Water Networks in Al Hizam DZ02” (reference JO-MWC-107-1-CW-RFP; submission deadline 20 May 2026, expired) and Yarmouk Water Company as the buyer for separate project notices. Such donor notices are useful corroborating records, but retain the actual notice issuer/platform and do not treat an externally hosted notice as proof of a complete first-party corporate feed.
+- A third-party tender directory currently advertises numerous “open” Miyahuna and Aqaba Water notices. Those counts and deadlines are discovery leads only and must not be ingested as authoritative records without matching first-party or official donor-platform evidence.
+
+### Water and utility ingestion rules
+- YWC: confirmed first-party current tender index; monitor index, detail PDFs, addenda, opening/referral and archive.
+- NEPCO: confirmed first-party tender index; cross-reference JONEPS where the notice explicitly supplies a central reference.
+- JEPCO: official page identified, but only old indexed notice surfaced in this audit; current feed remains unverified.
+- Miyahuna / Aqaba Water: issuer identity and individual donor-funded records may be confirmed, but first-party current public feed endpoint remains unverified in this pass.
+- Never promote a third-party aggregator's “open” badge or count into TenderHub's official feed. No source activated in production; research only, no merge/deployment.
