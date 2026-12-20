@@ -8468,3 +8468,28 @@ The official available-tenders page displayed three records:
 - Distinguish sales contacts from procurement/supplier onboarding contacts. Do not label PPP's sales email as procurement.
 - Add the above records as `company_homepage`, `industry_directory`, or `buyer_contact` only where supported. Do not ingest company profiles or membership guides as tender notices.
 - No open tender or public supplier registration portal was verified in this pass. Research only; no contact sent, account created, supplier registered, source activated, integrated, merged or deployed.
+
+
+## 20 Dec 2026 continuation — Jordan transport, freight, shipping and logistics sources
+
+### Verified current opportunity — UNICEF Jordan local transportation
+- Official UNGM notice **LRPS-2026-9207656**: establishment of a long-term arrangement for local transportation services for **authorized ride service providers in Jordan**. Published 2 Dec 2026; official notice deadline shown as 23 Dec 2026 00:00 GMT+3, while the notice body explicitly instructs receipt by **11:59 AM Amman time on 23 Dec 2026**. Preserve this discrepancy between the portal deadline field and the notice-body cutoff; do not normalize it silently. Source: https://www.ungm.org/Public/Notice/324524
+- Submission instructions in the notice: separate technical and financial proposals, submitted to `JORDANBIDS@UNICEF.ORG`; technical proposal must not contain pricing. The stated eligibility is authorized ride service providers in Jordan. Tender documents listed on UNGM include LRPS PDF, Terms of Reference and BOQ spreadsheet. Do not claim attachments reviewed unless downloaded and inspected.
+- Status on research date 20 Dec 2026: open by the notice-body deadline, subject to official amendments and bidder eligibility. This is an international-organization procurement opportunity, not a Jordanian government tender. No bid submitted and no UNGM account created.
+- FreeTender mirror displayed 22 Dec 21:00 UTC, which conflicts with UNGM's displayed 23 Dec 00:00 GMT+3 and the body cutoff 23 Dec 11:59 AM GMT+3. Treat UNGM as primary and preserve the discrepancy. Secondary mirror: https://freetender.net/tender/request-for-proposal-for-services-lrps-2026-9207656-establishment-of-long-term-arrangement-324524
+
+### Official transport/shipping market procedures
+- Jordan Trade Portal procedure for contracting a shipping company describes shipping-company engagement, bill of lading, commercial invoice and customs requirements; last modified 27 Sep 2026. It identifies the Freight Forwarding Department as a government contact point. This is regulatory/procedural information, not a tender feed. Source: https://tradeportal.customs.gov.jo/procedure/1748/step/9083?l=en
+- Jordan Trade Portal procedure for contracting a transportation company says the transport provider should be licensed by the Land Transport Regulatory Commission and describes the contract/document process. This can inform eligibility metadata and validation for future transport tenders; it is not a tender feed. Source: https://tradeportal.customs.gov.jo/procedure/1748/step/10749?l=en
+
+### Jordan logistics companies and industrial port buyer discovery
+- **Jordan Industrial Ports Company (JIPC):** first-party site describes Aqaba industrial port operations serving fertilizer commerce, vessel handling, loading/unloading, storage, weighing and maintenance services. The reviewed homepage exposes operational service requests and contacts but no public tender register. Classify `industrial_port_company_homepage` and `public_tender_feed_not_found_in_review`, not no procurement. Source: https://jipc-jo.com/
+- **Euro Shipping Services (ESS):** first-party site describes sea/land/air freight, customs clearance, warehousing, project cargo, cold chain and chemical logistics; publishes business contact details. No public tender or supplier portal verified on the reviewed page. Source: https://ess.com.jo/
+- **GAC Jordan:** first-party country page describes freight, international land transport, shipping, contract logistics and Aqaba operations, with Amman office contact details. No public tender feed identified in the reviewed page. Source: https://www.gac.com/jordan
+- **Dana Freight Services:** first-party site describes licensed freight forwarding, shipping, storage and door-to-door logistics from Amman and Aqaba; publishes operations contact. No public procurement/tender portal identified in the reviewed page. Source: https://www.dana-frt.com/
+
+### TenderHub source classification and data quality
+- Add JIPC, ESS, GAC Jordan and Dana Freight as company/watchlist entities, not tender publishers unless a first-party procurement page is found.
+- Keep transport licensing and customs procedures as `regulatory_reference`, separate from `procurement_notice`.
+- Keep UNICEF LRPS-2026-9207656 as an individual opportunity with issuer UNICEF, category passenger/local transportation, eligibility note "authorized ride service providers in Jordan", official source UNGM, and a deadline discrepancy field preserving both portal metadata and notice-body deadline.
+- No company tender feed or supplier portal was verified in this pass. Research only; no account creation, registration, contact, bid, source activation, integration, merge or deployment.
