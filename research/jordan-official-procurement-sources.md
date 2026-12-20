@@ -8000,3 +8000,38 @@ The official available-tenders page displayed three records:
 - Keep primary official list entries distinct from third-party municipal intelligence aggregators. Aggregators are leads; only official detail, original invitation or corrigendum can upgrade evidence.
 - Preserve tender reference suffixes (`-00`, `-01`, `-02`) and exact source strings; do not collapse similar titles or infer re-tender relationships.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — Aqaba, Arab Potash and phosphate-sector procurement research
+
+### Aqaba Special Economic Zone Authority (ASEZA) — official notice verified
+- Official ASEZA PDF: https://www.aseza.jo/EBV4.0/Root_Storage/AR/EB_Tenders/عطاءات%20هندسيه/2026/39/اعلان_دعوة_39.pdf#page=2
+- Works tender `39/2026` — official invitation PDF confirms clarification deadline 22 Dec 2026 and submission deadline 11 Jan 2027 at 12:00 noon. Offers are submitted to the physical tender box at ASEZA Tenders & Supplies Directorate. Suppliers/contractors must be registered in the national e-invoicing system. The indexed page excerpt did not expose the full tender title/technical scope; do not infer it from the folder path or label it beyond the official title once full PDF page 1 is inspected.
+- ASEZA has a separate official tenders/document repository and must be treated as a distinct publisher/source, even when some opportunities use JONEPS for electronic submission.
+- Additional ASEZA lead `37/هـ/2026` — modified invitation for cemental metrics/works in Ram-Aqaba, dated 21 Dec 2026 in TenderDaleel. No matching official notice/PDF retrieved in this pass; secondary lead only.
+- Secondary ASEZA leads: `145/2026` electronic tender `310`, supply of assorted construction materials/tools, claimed submission 29 Dec 2026; `140/2026`, electronic collection and financial-assets management system, claimed submission 29 Dec 2026. Neither original ASEZA/JONEPS notice was retrieved here; do not upgrade beyond secondary lead.
+- A Christmas-tree event supply notice `143/2026`, electronic `308`, shown closed 15 Dec 2026 by MunaqasatAI; it is closed and secondary evidence only.
+
+### Arab Potash Company (APC) — official independent active-tender page
+- Official active tender page: https://arabpotash.com/en/modules/tenders
+- `IFB No. 202603994/NA` — design, manufacturing, testing and supply of package substations for township; purchase date 13 Dec 2026; closing 27 Dec 2026; copy price JOD232; bid bond JOD17,500; qualifications “specialized companies”. Official APC page marks it under Active Tenders. This is a first-party industrial-company procurement, outside JONEPS.
+- The APC page also lists `202602583/AS` supply/design/installation/commissioning of racking systems at APC Main Warehouse as a “Remarks”/related item under the active package-substation row; it does not show a distinct closing date in the visible text. Do not create a separate open tender without opening its own detail.
+- Other displayed APC records have expired deadlines (e.g. 3 Dec, 1 Dec, 9 Dec and earlier); classify as closed, not current.
+
+### Jordan Phosphate Mines Company (JPMC) — independent channel discovery
+- Official company profile confirms JPMC operates phosphate mines and fertilizer/industrial complexes including Aqaba: https://www.jpmc.com.jo/en/about-us
+- Secondary MunaqasatAI listing reports `JPMC-T2026-55-SH` — open-pit mining and BOOT beneficiation plant for areas 1, 2 and 3 at Shidiya; deadline 31 Jan 2027. No matching official JPMC notice or tender portal record was retrieved. Treat as `secondary_discovery_lead_only`; do not publish as an official live tender.
+- Secondary MunaqasatAI buyer page claims an official buyer portal/contact for JPMC, but it is not itself primary evidence of the specific tender. Do not copy its contact claims as authoritative without checking JPMC's own site.
+- JPMC sustainability report notes procurement budget and local supplier participation, supporting relevance of a supplier registration/procurement source, but does not validate current tender listings: https://jpmc.dot.jo/uploads/2025/07/jpmc-sustainability-report-2024-english.pdf#page=35
+
+### Aqaba Development Corporation (ADC) — source-discovery note
+- ADC FAQ states procurement tenders are typically announced on ADC's official website and communicated through Investor Affairs/Corporate Communications; contact is available on official FAQ: https://www.adc.jo/contact-us/faq?lang=en
+- No specific current ADC tender was verified in this pass. Treat ADC as an independent future source to monitor, distinct from ASEZA; ADC is described by its official FAQ as ASEZA's development arm and owner/developer of strategic assets, ports and airport.
+
+### Evidence and source-status decisions
+- ASEZA tender 39/2026: official invitation PDF verified for clarification and submission deadlines; full scope/technical documents still require page 1 and attachments review.
+- APC 202603994/NA: official active-list metadata verified; underlying invitation/specification not inspected.
+- ASEZA 37/2026, 145/2026, 140/2026 and JPMC-T2026-55-SH: secondary discovery leads only.
+- ADC: official source-discovery evidence only; no live tender verified.
+- Keep government authority, state-owned/development corporation, and private/public shareholding industrial-company buyers in separate source categories. Do not conflate JPMC or APC opportunities with government/JONEPS tenders.
+- No source activated, integrated, merged or deployed. Research documentation only.
