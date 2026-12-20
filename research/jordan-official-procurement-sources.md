@@ -4562,3 +4562,30 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Expand entity registry beyond NEPCO's six-company roster to include EMRC-licensed generators (including Zarqa and Attarat) and newly approved projects (Mafraq) with explicit entity types and dated relationships.
 - Next: inspect official Attarat and Zarqa project-company procurement channels; check whether NEPCO, AIIB, EBRD, or sponsor pages publish project procurement notices; then continue renewable developer and solar/wind operator coverage. Keep government-issued tenders, private IPP procurement, lender procurement and project-finance announcements as distinct source/event classes.
 - No source parser, automated polling, integration test, production activation, merge, or deployment was performed in this update.
+
+
+## Jordan — Attarat, Zarqa generation and renewable-energy tender validation (20 December 2026)
+
+### Attarat Power Company (APCO) / Attarat Mining Company / O&M company
+- APCO's current official website identifies Attarat Power Company as developer, owner and operator of the 470 MW-net oil-shale station, with two 235 MW units; it separately identifies Attarat Mining Company and an operations-and-maintenance entity. Keep these as related but distinct legal/operating entities for buyer and issuer matching. [Sources: https://attaratpower.com.jo/ ; https://attaratpower.com.jo/about-us/]
+- The company history says the EPC and mining tender process began in 2012 and EPC contract was signed in 2014–2015. This is historical project procurement, not a current tender. No current public tender/procurement index was identified on APCO's official pages in this pass. Record APCO as an important private power-sector buyer candidate, but source status “corporate site verified; public procurement feed not found”.
+
+### Zarqa Power Generation Company / ACWA Power
+- Jordan's 2025 statistical yearbook lists ACWA / Zarqa as a generation company and records 3,405.7 GWh electricity production (table 8.6). This is official sector evidence, not procurement evidence. [Source: https://dosweb.dos.gov.jo/databank/yearbook/YearBook_2025.pdf#page=116]
+- An EBRD project disclosure identifies the Zarqa Power Plant project, ACWA Power as project contact, and a project company contact in Jordan. This is project-level evidence, not an official company tender portal. [Source: https://www.ebrd.com/home/work-with-us/projects/psd/47412.html]
+- No first-party current tender/procurement listing for Zarqa Power Generation Company was verified in this pass. Treat any aggregator notices as discovery leads only until matched to ACWA/project-company official notice or a lender procurement notice.
+
+### MEMR — 500 rooftop solar systems for families of martyrs (re-tender; expired)
+- Official PDF re-tender notice: https://www.memr.gov.jo/EBV4.0/Root_Storage/AR/EB_Tenders/TN1-M-Works-2026-EA.pdf
+- Tender ref 1/M/Works/2026: design, supply, installation, operation and maintenance of grid-connected solar systems and inverters for 500 homes across governorates, under the licences of the three electricity distribution companies. Eligibility requires specified government-contractor classification or EMRC renewable-energy licence. The official notice states document-sale period 25–29 October 2026. This window is past as of 20 December 2026; do not display as open. Extract the final bid-submission deadline only from the complete original PDF/addenda before calculating its lifecycle. The document confirms a re-tender event and must be linked to its prior notice if exact reference lineage is confirmed.
+- This is a Ministry-issued public procurement for distributed solar installations, not a private developer tender. The three distribution companies are implementation/licence context, not necessarily the contracting issuer. Preserve MEMR as issuer and the named programme/beneficiary separately. [Source: official MEMR PDF above]
+
+### Official generation-sector cross-check — 2025 output table
+- Jordan Department of Statistics 2025 Statistical Yearbook, table 8.6, attributes generation to ACWA/Zarqa, CEGCO, AES/Attarat Power, SEPGCO/Samra, IPP1 and IPP4 (Nebras Power), IPP2/Qatrana, IPP3/Amman Asia, and renewable-energy companies connected to the transmission network. It records 4,337.5 GWh for renewable-energy companies in the transmission network. This is a valuable entity/sector crosswalk, but it is output statistics—not a tender feed, live capacity register, or ownership source. [Source: https://dosweb.dos.gov.jo/databank/yearbook/YearBook_2025.pdf#page=116]
+- Note naming variation: NEPCO/EMRC may use historical plant/operator labels (e.g. AES/Attarat, IPP1/IPP4), while current corporate groups use newer brands (e.g. Nebras). Store source-specific names and dated aliases; never overwrite raw names.
+
+### Renewable energy — procurement coverage decision
+- MEMR's official re-tender for 500 solar systems is a concrete first-party example of renewable-energy procurement and demonstrates eligibility/licensing fields that should be captured.
+- No direct current public procurement feed was confirmed for APCO or Zarqa/ACWA in this pass. The official sector statistics establish operators but do not prove that those companies publish tenders publicly.
+- Continue next with official tender portals of solar/wind project companies and EPC buyers, and distinguish: government solar programmes; private IPP maintenance/supply; land/investment announcements; lender procurement; and completed EPC contracts. Never classify a signed project or generation statistic as a tender.
+- No parser, scheduler, automated refresh, integration tests, production activation, merge, or deployment was performed in this research update.
