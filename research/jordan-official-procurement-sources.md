@@ -6292,3 +6292,48 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 - Official NEPCO index snapshot lists tender 72/2026 (132 kV busbar disconnectors at Ishtafina substation) with close date 20 Dec 2026. Because no closing time/current portal status was confirmed, classify as closing-date-today / exact cutoff unknown, not verified-open.
 - Official NEPCO list: https://nepco.com.jo/tenders.aspx
 - No source activated, merged or deployed.
+
+
+## 2026-12-20 — Primary-source verification: World Bank-funded MoPIC RFQs and EBRD Shallala PQQ
+
+### MoPIC / World Bank project — JO-SRSSP-GO-RFQ-005 (meeting-room furniture)
+- World Bank procurement notice OP00486196, project P512635, is published and identifies procurement method as Request for Quotations.
+- Procuring entity: Ministry of Planning and International Cooperation (MoPIC); beneficiary: Ministry of Social Development / Support to Resilient and Sustainable Social Protection Program; financing: World Bank.
+- Requirement: supply, installation and furnishing of custom office furniture for a meeting room.
+- Official notice deadline: 21 Dec 2026 at 11:00 (notice does not explicitly state timezone in the retrieved page; retain as stated, do not convert).
+- Bid submission: signed/stamped sealed envelope delivered to MoPIC, Amman, 3rd Circle, Building 4, 1st Floor, Office 129.
+- Bid security: 3% of total bid value, bank guarantee or certified cheque issued by a local Jordanian bank.
+- Documents are stated to be free via the MoPIC official download link. Notice lists general conditions, technical specifications/BoQ, special conditions, drawings, pricing schedule, bidder info, World Bank anti-corruption annex, environmental/social requirements and forms.
+- Official World Bank notice: https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486196?lang=en
+- Status: primary procurement notice inspected; attachment files themselves not downloaded/parsed in this pass. Deadline is imminent (21 Dec); do not claim still open after cutoff.
+
+### MoPIC / World Bank project — JO-SRSSP-GO-RFQ-006 (meeting-room IT equipment)
+- Official MoPIC Arabic tender page identifies Invitation JO-SRSSP-GO-RFQ-006.
+- Procuring entity: MoPIC; beneficiary: Ministry of Social Development / Support to Resilient and Sustainable Social Protection Program; financing: World Bank.
+- Requirement: supply and installation of IT equipment for a meeting room.
+- Official notice deadline: Monday 21 Dec 2026 at 11:00; sealed signed/stamped envelope delivered to MoPIC, Amman, 3rd Circle, Building 4, 1st Floor, Office 129.
+- Bid security: 3% of total bid value, bank guarantee or certified cheque from a local Jordanian bank.
+- Tender documents are free via official MoPIC download link. Listed attachments include general conditions, technical specifications/special conditions, BoQ, drawings, pricing schedule, bidder information, World Bank anti-corruption annex, environmental/social annex and forms.
+- Official MoPIC page: https://www.mop.gov.jo/Ar/TendersDetails/دعوة_مناقصة_رقم_JOSRSSPGORFQ006
+- Status: primary notice inspected; attachment files not downloaded/parsed in this pass. Deadline is imminent (21 Dec); do not claim still open after cutoff.
+
+### EBRD / WAJ — Shallala Wastewater Treatment Plant PQQ, ECEPP 45743808
+- Official EBRD ECEPP notice identifies Water Authority of Jordan (WAJ) as client and Invitation for Prequalification for design-build rehabilitation and expansion works including operation and maintenance.
+- ECEPP project ID 56399; notice ID 45743808; publication 28 Sep 2026; issue 28 Sep 2026 at 15:00; closing 12 Jan 2027 at 10:00 UK time (as displayed by ECEPP search results). Preserve the portal's stated timezone rather than converting silently.
+- Contract scope described by ECEPP as design-and-build works for a new treatment train plus rehabilitation/expansion and O&M. EBRD project summary says loan up to USD 55m to Government of Jordan for WAJ beneficiary; do not treat loan amount as contract value.
+- Official ECEPP notice: https://ecepp.ebrd.com/delta/viewNotice.html?accessCode=NDE97GG5HH&locale=fr
+- Official EBRD project summary: https://www.ebrd.com/home/work-with-us/projects/psd/56399.project-summary-document.html
+- A MEED report previously cited a 16 Nov 2026 deadline, conflicting with current ECEPP notice's 12 Jan 2027 deadline. The current ECEPP notice is the authoritative portal record retrieved in this pass, but any formal extension/addendum should still be retained if available.
+- Status: official ECEPP notice inspected; prequalification document package and amendments not yet audited.
+
+### NEPCO 84/2026 — deadline conflict remains open
+- Original invitation PDF page 30 states 23 Dec 2026 at 14:00 Amman local time.
+- Current NEPCO official tender list displays 13 Jan 2027. No signed extension/addendum was retrieved in this pass.
+- Preserve both dates and flag deadline conflict; do not describe the 13 Jan date as supported by a signed addendum.
+- Original PDF: https://www.nepco.com.jo/store/DOCS/finance/Tender%2084-2026%20.pdf#page=30
+- Current official index: https://www.nepco.com.jo/en/Tenders.aspx
+
+### Data model notes
+- Separate procuring entity, beneficiary, funder, portal, notice type, procurement method, submission channel, timezone, bid security basis/type, and attachment-verification status.
+- Distinguish RFQ from open tender and prequalification; do not merge these into one undifferentiated “tender” category.
+- No source activated, merged or deployed.
