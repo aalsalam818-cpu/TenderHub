@@ -9628,3 +9628,40 @@ Research date: 20 December 2026 (Jordan time). This pass found a historical IsDB
 - Store official notice status and the raw date/time/timezone separately from aggregator display dates. Keep primary_notice_verified, signed_boq_reviewed, deadline_amendment_verified, and bid_submission_method independent.
 - Do not mark the Al-Bashir furniture tender as open: the detailed secondary page says it closed 15 Dec, and no official extension was verified.
 - No supplier registration, UNGM/World Bank account action, document download requiring login, inquiry, email, bid, payment, source activation, code integration, merge or deployment was performed.
+
+
+## 20 Dec 2026 continuation — Jordan vehicles, fleet, spare parts and municipal transport procurement audit
+
+### 1. Ministry of Local Administration — three secondary open leads requiring JONEPS primary verification
+- FreeTender buyer profile snapshot reports three open fleet/vehicle opportunities:
+  - Purchase and supply of two 11–14 passenger minibuses, JONEPS reference `2026004695-00`, reported deadline 21 Dec 2026.
+  - Purchase and supply of a medium passenger bus, reference not exposed in the buyer-profile summary, reported deadline 28 Dec 2026.
+  - Purchase of three 15m³ tipper trucks for Al-Azraq sanitary landfill, reference not exposed in the summary, reported deadline 6 Jan 2027.
+- These remain **secondary-only** until the corresponding JONEPS individual notices and signed specifications are retrieved. As the snapshot is late on 20 Dec, the two-minibus deadline is imminent; do not present it as a comfortably available lead. Buyer profile: https://freetender.net/buyer/buyer-jo-003f20
+- A secondary JONEPS mirror separately lists `2026004695-00` with deadline 21 Dec; it is discovery evidence only: https://www.tenderdaleel.com/app?lang=en&source=joneps
+
+### 2. Ministry of Public Works and Housing — two distinct minibus notices
+- **`2026004898-03`** — one 11–14 passenger minibus for permanent technical committees at the National Building Council. Secondary detail page says deadline 20 Dec 2026, open for submission in its snapshot, 3% bid security, 10% performance security and 0.6% stamp duty. At the late-evening 20 Dec research timestamp, treat as deadline-day/likely closed; official JONEPS record and signed BOQ were not retrieved. Secondary: https://munaqasatai.com/en/tender/2026004898-03
+- **`2026004901-02`** — one 11–14 passenger minibus for Ministry headquarters. Secondary detail page likewise says deadline 20 Dec, 3% bid security, 10% performance security and 0.6% stamp duty. Treat as deadline-day/likely closed, not as a future open opportunity; primary signed documents not inspected. Secondary: https://munaqasatai.com/en/tender/2026004901-02
+- Separate notice **`2026004899-01`** for a headquarters minibus is explicitly recorded by FreeTender as closed on 13 Dec 2026 at 12:00 Amman; keep historical: https://freetender.net/tender/purchase-of-one-1-small-passenger-bus-1114-seats-for-the-ministry-headquarters-jo-2026004899-01
+- Preserve the different reference suffixes; do not merge 4898, 4901 and 4899 into one record.
+
+### 3. Ministry of Social Development — vehicle supply, secondary detailed notice
+- **`2026004670-03` — Supply of 10 vehicles**: five electric saloon cars, two double-cabin 4WD diesel pickups (2026 model or newer), and three hybrid saloon cars (2025 model). Secondary detail gives document fee JOD125, 3% bid security valid 90 days, 10% performance security, and 0.6% stamp duty; full official deadline/status and eligibility need JONEPS primary verification. The source exposes technical attachment names but this pass did not inspect the actual files. Secondary: https://munaqasatai.com/tender/2026004670-03?lang=en
+- Do not count it as currently open until the JONEPS detail page and any amendments are checked.
+
+### 4. Municipal fleet maintenance and service contracts
+- **Fuheis Municipality, `15/س/2026/2027`** — washing, dry cleaning, oil-change and lubrication services for municipal vehicles and machinery. Secondary BidsFactory record says published 1 Dec 2026, updated 2 Dec; current deadline/status not established from the primary notice. Treat as an unverified service lead, not an open tender: https://bidsfactory.com/en/tenders/15-2026-joneps_jo-297229895826fb9b
+- **Greater Amman Municipality, `2025/1/55`** — 20 large 12m Euro 5 buses; the official GAM PDF excerpt describes maintenance including fast-wearing spare parts/consumables for 104 weeks and driver training. This is a prior procurement document/technical specification and should not be represented as an active 2026 invitation without a current live listing: https://www.gamtenders.gov.jo/site_doc/24247555.pdf
+- Ministry of Transport organisational guide confirms a fleet-procurement and maintenance function covering vehicles, spare parts, tyres, oils, batteries and vehicle services; this is a buyer-function clue, not tender evidence: https://moh.gov.jo/EchoBusV3.0/SystemAssets/Quality/دليل%20وصف%20مهام%20الوحدات%20التنظيمية%20استنادًا%20إلى%20التنظيم%20الإداري%20لوزارة%20الصحة%20لسنة%202020%20-%20الاصدار%20الثاني.pdf
+
+### 5. Closed/historical fleet notices
+- Ministry of Local Administration purchase of five automatic pickups `2026003988-03` closed 7 Dec 2026 at 09:30 Amman; historical only: https://freetender.net/tender/purchase-and-supply-of-five-pickups-with-automatic-transmission-jo-2026003988-03
+- Ministry of Culture one new 2026+ bus `2026004838-00` closed 23 Nov 2026 at 10:59 Amman; historical only: https://freetender.net/tender/9-14-jo-2026004838-00
+- Legislation and Opinion Bureau purchase of three vehicles `2026004904-02` and one saloon `2026004876-02` appear in the secondary data-lab snapshot, but detailed primary notices/status were not inspected: https://munaqasatai.com/datalab
+
+### 6. TenderHub data-quality rules and action boundary
+- Keep vehicle purchases, buses, pickups, trucks, fleet maintenance, washing/lubrication, spare parts/tyres/oils/batteries, and public transport bus procurements as separate categories.
+- Store the JONEPS reference including suffix exactly as published; do not normalize away -00/-01/-02/-03 suffixes.
+- Separate official invitation, secondary detail, buyer-profile summary, and historical technical specification. Preserve deadline timezone, document-sale cutoff, clarifications, bond, performance security, tax/stamp charges and attachment-review status.
+- No JONEPS supplier registration, document purchase, procurement inquiry, email, bid, payment, source activation, code integration, merge or deployment was performed.
