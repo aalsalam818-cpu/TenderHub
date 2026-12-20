@@ -8035,3 +8035,35 @@ The official available-tenders page displayed three records:
 - ADC: official source-discovery evidence only; no live tender verified.
 - Keep government authority, state-owned/development corporation, and private/public shareholding industrial-company buyers in separate source categories. Do not conflate JPMC or APC opportunities with government/JONEPS tenders.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — Jordan public universities: official portals and current opportunity leads
+
+### Mutah University — official central tender list
+- Official list: https://www.mutah.edu.jo/Lists/Tenders/Tenders.aspx
+- The official page currently displays these procurement notices: `75/ت/2026` operation and management of internal transportation using golf carts (re-tender); `78/ل ف/2026` supply and installation of curtain-wall and security-screen interfaces; `77/ل ف/2026` supply, operation and installation of UPS devices for the Faculty of Science; `76/ل ف/2026` granite supply for the Faculty of Educational Sciences; `74/ش/2026` design/preparation of drawings, BOQ and specifications for the clinical building of the Faculty of Dentistry; and `ج م ل5/17/2026` installation of raised letters.
+- Same page also contains student Umrah travel and sale/disposal notices (`8/ب م/2026`, `9/ب ص/2026`, `10/ب ص/2026`); classify travel service separately from goods/works and sale/disposal separately from supplier procurement.
+- A third-party DGMarket snapshot reports `75/ت/2026` deadline 30 Dec 2026 and Umrah trip deadline 20 Dec; the official Mutah page excerpt itself does not expose dates in the visible result. Thus only the existence/title and re-tender status are official-list verified; deadline needs detail-page/notice verification.
+
+### Yarmouk University — official portal presently says no tenders
+- Official portal: https://tendering.yu.edu.jo/tendering/
+- The portal currently states “لا يوجد عطاءات حاليا” (no current tenders). It explains that online specifications are for viewing only and the purchased official copy from the Procurement and Supplies Department is authoritative; it also describes the 3% bid security and required supplier documents.
+- This is an official current page snapshot, but absence of a listed tender is only a snapshot, not proof the university never publishes elsewhere. Keep as a monitored independent source.
+- Secondary index shows medical equipment tender `2026004926-01` for Yarmouk University, published 30 Nov and closed 14 Dec 2026; historical/closed only, not current.
+
+### Jordan University of Science and Technology (JUST) — independent notice list plus JONEPS cross-check
+- Official “New Tenders” page: https://www.just.edu.jo/News/Lists/New%20Tenders/AllItems.aspx
+- Official tender `26/2026` for development of ReTour-MED innovation hub platform (IT development/UX services) is a 2026 historical record: official notice says submission 1 July 2026, fee JOD50, bid security JOD850. Do not treat as open in December.
+- TendersOnTime secondary index lists three JUST opportunities with claimed 23 Dec 2026 deadline: purchase of 6,000 leather items; equipment for Smart Agriculture Laboratory under scientific research `40/2026` (tax/customs exempt as stated by mirror); and 5,000 student graduation gowns. No corresponding original JUST notice or JONEPS details were retrieved in this pass. Status: secondary discovery leads only.
+- Official JUST notice page should be queried by date/reference and attachment before promoting these leads.
+
+### University of Jordan Hospital — official JONEPS list record
+- Official JONEPS list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y
+- `2026005120-00` — supply, installation, operation and maintenance of medical equipment for the Anaesthesia and Recovery Department at University of Jordan Hospital; official JONEPS list displays publication 9 Dec 2026 and bid deadline 4 Jan 2027. This is official list-level evidence; detail/BOQ/guarantee/attachments not inspected.
+- Do not confuse this with secondary-list records for University Hospital packing materials `2026004825-00`, whose displayed deadline 21 Dec 2026 is secondary evidence in this pass.
+
+### Evidence boundaries and source handling
+- Mutah and Yarmouk are separate official university tender portals; JUST maintains an official tender-news list; JONEPS also lists some university/hospital procurements. Preserve publisher and submission-platform as separate fields and deduplicate matching references.
+- Do not infer deadline from list presence. For Mutah the official visible list had no dates; for JUST three 23 Dec leads are secondary; for Yarmouk the official portal explicitly says no current tenders.
+- No attachments were downloaded in this pass for the listed Mutah notices or University of Jordan Hospital 2026005120-00. Do not mark specifications inspected.
+- No source activated, integrated, merged or deployed. Research documentation only.
