@@ -966,3 +966,45 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Separate procurement invitations from sales of scrap/land, asset disposals, award notices, clarifications and addenda.
 - For a page with old dated rows, retain it as an official historical/archive source but do not show old rows as live opportunities.
 - No new energy-sector adapter, production import, merge or Pages deployment was performed in this pass.
+
+
+## Transport, rail, ports and airport procurement — follow-up (2026-12-20)
+
+### Jordan Hejaz Railway Corporation (JHR)
+- Official tender archive/list: https://jhr.gov.jo/tenders-archive
+- Official Ministry of Transport partner profile: https://www.mot.gov.jo/EN/ListDetails/Partners/42/3
+- The official archive lists distinct tender announcements with reference, description and date ranges. Examples in the captured page include 8/2026 (maintenance of engineers' building / Amman station; 18–25 November 2026), locomotive diesel-engine spare parts (October 2026), legal collection services and a BOT investment/land auction.
+- Classification: statutory railway corporation / direct publisher. Keep its tender notices separate from investment auctions and BOT concessions.
+- Status: official archive confirmed; examples above had expired by 20 December 2026. Detail pages, latest amendments, attachment downloads and automated fetch have not been tested. No active opportunity is asserted.
+
+### Jordan Maritime Commission (JMC)
+- Official tender page: https://www.jma.gov.jo/en/tenders/
+- Official homepage: https://www.jma.gov.jo/en/
+- The official homepage links to current tender notices, while its latest captured notices section says no notices are currently available. The dedicated tender page exists but the captured page did not expose individual records.
+- Classification: maritime regulator / potential direct buyer for its own procurement; it is not a port operator or the issuer of Aqaba Development Corporation/port-company tenders.
+- Status: official tender endpoint and current zero-notice state confirmed; no individual live notice, attachments, pagination or automated fetch verified. Monitor zero-result status rather than treating the source as broken.
+
+### Ministry of Transport (MoT)
+- Official currently offered tenders: https://www.mot.gov.jo/EN/modules/tenders
+- Official archived tenders: https://www.mot.gov.jo/AR/Modules/ArchivedTenders
+- The current-tenders page explicitly reports no current tenders in the captured snapshot. The archive exposes dated notices including procurement invitations, maintenance, IT projects, resale auctions and preliminary award notices.
+- Classification: ministry direct buyer / official archive. Separate invitations from resale/asset auctions and award events.
+- Status: official current and archive pages confirmed; current listing is zero-result in this snapshot. Archived examples are not open opportunities. Automated retrieval not tested.
+
+### Aqaba Development Corporation — port and terminal project classification
+- Official detailed notice: https://adc.jo/procurement-tenders/tender-no-90a2026
+- Tender 90/A/2026 concerns EPC marine works for a new oil terminal at Aqaba Port. The detail page showed a deadline of 16 December 2026; therefore it is expired as of the 20 December 2026 checkpoint unless a formal extension/re-tender is published.
+- Classification: ADC is the issuer; the port/terminal location does not make Jordan Maritime Commission or another port operator the buyer. Preserve ADC as buyer and tag the opportunity with port infrastructure / EPC / energy logistics sectors.
+- Status: detail and original deadline confirmed; no extension or current reopening verified. Do not show as open.
+
+### Jordan Airports Company and airport authorities — source boundary
+- The current JONEPS invitation list includes Civil Aviation Regulatory Commission as the buying entity for a maintenance tender at Queen Alia International Airport (reference 2026004658-01 in the captured listing, published 9 December 2026 with a stated submission date 13 December 2026).
+- This is a Civil Aviation Regulatory Commission procurement notice, not evidence that Jordan Airports Company issued it. The stated deadline has passed by the research checkpoint.
+- Jordan Airports Company remains a distinct entity from Civil Aviation Regulatory Commission and airport operators. No independent current public tender listing for Jordan Airports Company was verified in this pass.
+- Implementation: use JONEPS buyer identity exactly as displayed; do not infer issuer from airport/site/location names.
+
+### Transport opportunity type and source rules
+- Classify conventional procurement, railway maintenance, rolling-stock spares, investment/land auctions, BOT/PPP concessions, opening/award events and asset disposals as separate record types.
+- JHR and MoT archives are valid official historical sources but dated entries must not be presented as current invitations.
+- JMC's empty official notice area is a valid zero-result check, not proof of a broken page.
+- No new transport-sector adapter, production import, merge or Pages deployment was performed.
