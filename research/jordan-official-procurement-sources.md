@@ -4529,3 +4529,36 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - NEPCO's official generation-sector map identifies the remaining generation-company coverage targets: East Amman, Al-Qatrana, Oman Asia Energy (IPP3), and AES Levant (IPP4). Their individual procurement feeds are not verified yet.
 - Renewable developers such as Kawar Energy and project companies such as Fujeij Wind Power Company are private-sector/project entities. Their corporate profiles and project descriptions are discovery/entity-resolution context only; do not present them as official public tender feeds without a first-party procurement page and an actual invitation.
 - No parser code, polling schedule, integration tests, production source activation, merge, or deployment was performed in this research update.
+
+
+## Jordan generation-sector entity crosswalk — East Amman, Qatrana, Amman Asia, Nebras/AES and Mafraq (20 December 2026)
+
+### Sector roster and regulator cross-check
+- NEPCO's official sector structure lists six generation companies: CEGCO, Samra, East Amman, Qatrana, Amman Asia Power (IPP3), and AES Levant (IPP4). Its same page states NEPCO is wholly government-owned and distribution companies are private-sector-owned; this is a sector roster, not a procurement directory. [Source: https://www.nepco.com.jo/en/SectorStructure.aspx]
+- EMRC's official operations page additionally lists generation licences for AES Levant IPP4 (241 MW), Zarqa Generation Company (485 MW), and Attarat (470 MW oil shale). This shows NEPCO's sector roster and EMRC's licensed-generation roster are not identical; TenderHub must maintain separate “sector membership” and “licensed operator” entity relationships rather than assume one list is exhaustive. [Source: https://emrc.gov.jo/AR/ListDetails/العمليات_الرئيسية_لتوليد_الكهربائي/1327/1]
+- EMRC's 2024 annual report gives plant availability indicators for East Amman, Qatrana, Amman Asia, AES Levant, CEGCO, Samra and Zarqa. This is operational context, not evidence of procurement activity. [Source: https://emrc.gov.jo/ebv4.0/root_storage/ar/eb_list_page/التقرير_السنوي_للعام_2024_.pdf]
+
+### East Amman and AES Levant — current brand/operator name requires entity aliasing
+- Nebras Power Jordan's official “About Us” page identifies the business formerly known as AES Jordan and describes IPP1 (formerly AES Jordan PSC) and IPP4 (formerly AES Levant Power Plant), with IPP4 operating a 241 MW tri-fuel plant. The official IPP4 project page repeats the former AES Levant name and current Nebras Power Jordan ownership/operation. [Sources: https://nebras-power.com.jo/en/about-us ; https://nebras-power.com.jo/en/projects/levant-tri-fuel-power-plant]
+- NEPCO's roster still uses the historical AES Levant label for IPP4. Preserve “AES Levant” as an alias/historical legal-project name and connect it to Nebras Power Jordan only with a dated, sourced relationship; do not silently rewrite historical notices. [Source: NEPCO sector structure + Nebras official pages]
+- Nebras' Amman East asset page states a 381 MW gas-fired plant, with NEPCO purchasing output under a long-term PPA until 2034; this conflicts with other secondary/older descriptions using 400/472 MW. Store capacity with source/date and do not treat capacity as a stable identity key. [Source: https://nebras-power.com/assets/listing/amman-east]
+- EBRD's IPP4 project page says business opportunities/procurement should be directed to the client company and references historical project procurement. This is a project-level route to the sponsor, not a live public tender list. [Source: https://www.ebrd.com/home/work-with-us/projects/psd/44284.procurement.html]
+- No public current procurement/tender feed for East Amman or Nebras IPP4 was verified in this pass. Treat as private IPP buyer candidates; do not claim official live tender coverage.
+
+### Qatrana Electric Power Company (QEPC)
+- Xenel's official company page describes Qatrana as a 373 MW combined-cycle gas turbine plant, joint venture between Xenel and Korea Electric Power Corporation, with a 25-year offtake from NEPCO. This is corporate/project information, not a procurement feed. [Source: https://xenelgroup.com/companies/qatrana-electric-power-company-qepc/]
+- No first-party Qatrana procurement/tender index was found in this pass. The third-party TenderDaleel result labelled “Al-Qatrana Power” points to a World Bank project, not a Qatrana company-issued tender; discovery-only, do not ingest as a tender record. [Source: https://www.tenderdaleel.com/tender/4718?lang=en]
+
+### Amman Asia Power Company (IPP3)
+- NEPCO confirms IPP3 in the generation-sector roster. A Jordan industry directory gives a company contact and describes a 600 MW plant, while ASTRACO's project portfolio references Jordan IPP3 as a project with Amman Asia Electric Power Company as owner. These are entity-resolution clues, not authoritative tender feeds. [Sources: NEPCO roster; https://grc-jordan.org/info_card/amman-asia-east-generation-company/ ; https://www.astraco.com.jo/water--power/]
+- No official company tender/procurement page or live invitation feed was located in this pass. Treat procurement access as not publicly verified; do not invent a website or tender endpoint from a contact listing.
+
+### New Mafraq Power Plant — project procurement watch, not yet a tender
+- AIIB's project page says financing of USD 325 million was approved on 16 December 2026 for a proposed 698.9 MW combined-cycle gas-fired plant in Mafraq. Sponsor: Etihad Development Company; implementing project company: Sharikat Al Khanasri Lil Taqa PSC; a 25-year PPA with NEPCO is stated. The project is marked “Approved”; this is project-finance approval, not an invitation to bid or proof construction procurement is open. [Source: https://www.aiib.org/en/projects/details/2026/approved/jordan-mafraq-power-plant.html]
+- Monitor AIIB project disclosures, sponsor/project-company announcements and any lender procurement notices as separate potential procurement channels; never convert project approval into a tender notice.
+
+### Sector coverage decision
+- First-party public tender feeds found for Samra and CEGCO (with lifecycle/age limitations); no public live feed verified for East Amman/Nebras IPP1, Nebras IPP4/AES Levant, Qatrana QEPC or Amman Asia IPP3.
+- Expand entity registry beyond NEPCO's six-company roster to include EMRC-licensed generators (including Zarqa and Attarat) and newly approved projects (Mafraq) with explicit entity types and dated relationships.
+- Next: inspect official Attarat and Zarqa project-company procurement channels; check whether NEPCO, AIIB, EBRD, or sponsor pages publish project procurement notices; then continue renewable developer and solar/wind operator coverage. Keep government-issued tenders, private IPP procurement, lender procurement and project-finance announcements as distinct source/event classes.
+- No source parser, automated polling, integration test, production activation, merge, or deployment was performed in this update.
