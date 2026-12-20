@@ -5607,3 +5607,42 @@ Selected notices whose displayed deadlines are still upcoming on the 20 Dec snap
 - Treat Samra's “Open Tenders” page as a source bucket, not a guaranteed live/open state. Reconcile closing date, extensions, details, award/results and archived records before displaying a live badge.
 - Distinguish opportunity feed, supplier registration, bid-opening results, archived records, project/ownership pages, and financier notices as separate source types.
 - No East Amman or Qatrana public tender feed is marked integrated or production active. Samra is identified as a first-party feed candidate only; no scraper/API integration or deployment has been performed.
+
+
+## Jordan electricity distribution utilities: first-party tender portals and current leads (20 December 2026)
+
+### Sector scope and company separation
+- NEPCO's official sector-structure page lists exactly three distribution companies: Jordan Electricity Company (JEPCO) for central Jordan, Irbid District Electricity Company (IDECO) for the north, and Electricity Distribution Company (EDCO) for the south/east. These are separate legal buyers and should not be merged with NEPCO or generation companies. Source: https://www.nepco.com.jo/en/SectorStructure.aspx
+- KEC's company profiles describe IDECO's northern concession and EDCO's southern/eastern concession, and explain that EDCO acquired 55.4% of IDECO in 2009. Record ownership separately from the contracting entity; do not merge the two utility profiles. Sources: https://www.kec.jo/irbid-district-electricity-distribution-company-ideco and https://www.kec.jo/electricity-distribution-company-edco
+
+### JEPCO: first-party current-tenders page located
+- Official Arabic current-tenders page: https://www.jepco.com.jo/ar/Home/عرض-المناقصات-الحالية
+- The indexed official page currently shows tender numbers 42/2026, 72/2026, 73/2026 and 74/2026, with delivery dates 12–17 November 2026. As of 20 December 2026 those displayed dates have passed. Do not label them open merely because the page is named “current tenders”; check detail/specification links, extensions, award results and archive state.
+- The page says bids are delivered in sealed envelopes to JEPCO's tender department by 2:00 p.m. on the specified date, and electronic copies of specifications are available from the company's website. Preserve submission method and cutoff time as first-class fields.
+- Implementation candidate: monitor the official current-tenders page and its “conditions/specifications” links; retain tender number, subject, document fee, closing date/time, delivery address, and attachments. No live scraper/API integration has been tested.
+
+### IDECO: first-party tender portal with multiple current rows
+- Official tenders page: https://www.ideco.com.jo/ideconewsite/Tenders
+- The page currently reports 10 available results and displays, among others:
+  - 104/2026: 36 kV, 630 A, three-phase pole-mounted automatic sectionalizer; closing 13 January 2027.
+  - 105/2026: 33 kV outdoor voltage transformers; closing 13 January 2027.
+  - Call-off 94/2026: low-voltage copper cables; closing 30 December 2026.
+  - Call-off 90/2026: low-voltage aluminium cables; closing 30 December 2026.
+  - 103/2026: 36 kV overhead-line air-break switch; closing 6 January 2027.
+  - Call-off 97/2026: 36 kV pole-mounted automatic circuit reclosers; closing 6 January 2027.
+- The page itself states that tender copies are purchased from IDECO's offices in Irbid and submissions are sealed; it specifies a 2:00 p.m. cutoff on the closing date, bank guarantee/certified cheque, current commercial registration, and technical/financial envelopes.
+- Important: the page states publication date is unspecified for these rows. Do not invent a publication date. Capture the linked tender document for each row and check for amendments before displaying “open”.
+- Third-party MunaqasatAI lists IDECO 110/2026 and Call-off 94/2026, but its extra descriptions/financial/eligibility terms are not authoritative until confirmed in the official tender booklet. Use the official IDECO page and linked PDF as primary. Sources: https://munaqasatai.com/en/tender/IDECO-110-2026 and https://munaqasatai.com/en/tender/IDECO-94-2026
+
+### EDCO: first-party procurement feed still not verified
+- KEC's official profile confirms EDCO's identity and concession geography, but is not a tender feed: https://www.kec.jo/electricity-distribution-company-edco
+- Third-party DGMarket indexes EDCO 124/2026, “Automation of main distribution stations (supply and installation)”, publication 8 December 2026, deadline 30 December 2026, document fee JOD 100, buyer Electricity Distribution Company. This is a discovery lead only; it has not been matched to an EDCO first-party notice or official JONEPS record in this pass. Source: https://www.hr.dgmarketbd.com/Notice/118938503
+- Third-party MunaqasatAI indexes historical EDCO notices but is not a substitute for the buyer's original tender document. Source: https://munaqasatai.com/entity/edco-electricity-distribution
+- Search did not verify an official public EDCO tender listing or current public procurement portal. Continue via EDCO's official website/contact and JONEPS buyer records; do not mark EDCO as having no tenders merely because its public page was not located.
+
+### Data model and source quality
+- JEPCO and IDECO are verified first-party portal candidates. EDCO remains a buyer entity with an unresolved first-party tender-feed URL.
+- Keep tender portal source, legal buyer, geographic concession, owner/shareholder, and submission venue as separate fields.
+- A page titled “current tenders” may contain expired records. Status must be derived from tender detail, amendments, closing time, cancellation, award, and archive evidence—not the page title.
+- Third-party listings are discovery leads only; their deadlines, document fees, bidder eligibility, and technical scope require confirmation against the original issuer notice/BOQ.
+- No distribution-company source has been integrated into TenderHub or marked production active. This update is research only; no deployment or source activation occurred.
