@@ -5278,3 +5278,28 @@ Scope: re-check of the two previously unresolved Government Tenders Department (
 - “Issuer table currently lists” is distinct from “issuer addendum inspected.”
 - A visible attachment/addenda link is evidence of an attachment relationship only; its contents remain unknown until the actual file is retrieved and parsed.
 - Preserve original document deadline, current issuer-table deadline, and amendment-document status as separate fields. Never silently overwrite dates.
+
+
+## Jordan official tender table snapshot: Yarmouk Water 179 and NEPCO 84 recheck (20 December 2026)
+
+### Yarmouk Water O-T-S-2026-179 — current issuer table rechecked
+- The official Yarmouk Water Arabic tenders table indexed on 20 Dec 2026 lists O-T-S-2026-179, “صيانة ومعالجة بئر حكما 9”, with document-sale end date 20 Dec 2026 and last deposit date 21 Dec 2026. The same official table visibly includes separate links/columns for the announcement copy, addenda (“ملاحق”), and preliminary referral (“الاحالة الاولية”).
+- The official English table repeats the same row and dates. This confirms what the issuer currently publishes in its table; it does not prove the content of the addendum because the page's link target was not retrievable by the web reader (opening the official page returned an access error).
+- The indexed PDF remains the original tender document (filename includes “معدل 1” dated 10-11-2026) and is not itself evidence of any later extension to 21 Dec.
+- Safe status: current issuer-table deadline = 21 Dec 2026; original tender document deadline = 30 Nov 2026; addenda link visible but attachment contents not retrieved. Preserve both deadlines and the unresolved attachment status. Given the current date of this snapshot, treat the 21 Dec deadline as imminent and do not state the tender is still open after the deadline without a further issuer check.
+- Official sources: `https://www.yw.com.jo/Tenders.aspx`; `https://www.yw.com.jo/en/Tenders.aspx/Price.aspx`; original PDF `https://www.yw.com.jo/ImageUpload/O-T-S-2026-179%20%D9%85%D8%B9%D8%AF%D9%84%201%20%2810-11-2026%29.pdf`.
+
+### NEPCO 84/2026 — current issuer listing persists
+- NEPCO's official Arabic and English tender indexes crawled 20 Dec 2026 continue to list 84/2026 with close date 13 Jan 2027 and copy price JOD 1,080.
+- The original 277-page tender PDF remains indexed with the earlier 23 Dec 2026 date in its instructions. No formal extension addendum was retrieved. Current issuer index and original PDF must remain separate evidence records.
+- Official indexes: `https://nepco.com.jo/tenders.aspx`; `https://www.nepco.com.jo/en/Tenders.aspx`. Original PDF: `https://nepco.com.jo/store/DOCS/finance/Tender%2084-2026%20.pdf`.
+
+### New Yarmouk Water opportunity discovered in same official table
+- C-T-W-2026-092: “Replacement of Three Pumps and Rehabilitation of Hofa Pump Station”; official issuer table shows document-sale end date 21 Dec 2026 and last deposit date 28 Dec 2026; document price JOD 125. This is a separate Yarmouk Water procurement notice, not an amendment to O-T-S-2026-179.
+- Capture it as a new candidate notice from the first-party Yarmouk Water table; retrieve the announcement and addenda documents before claiming scope details beyond the title or confirming its live lifecycle.
+- Source: `https://www.yw.com.jo/Tenders.aspx` and English table `https://www.yw.com.jo/en/Tenders.aspx/Price.aspx`.
+
+### Retrieval and implementation notes
+- Search indexing can expose table rows and column labels even when direct page opening fails. Mark evidence as “issuer page indexed/crawled” and separately record “direct retrieval failed”; do not pretend attachment links were opened.
+- For tables with announcement, addenda, and preliminary-referral links, preserve each as a distinct attachment relation with retrieval state (visible, URL resolved, downloaded, parsed).
+- Do not infer “amended” from the existence of an addenda column; inspect the specific attachment.
