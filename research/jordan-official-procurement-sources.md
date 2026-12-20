@@ -2663,3 +2663,51 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - GJU: official tender listing verified.
 - University of Jordan, Hashemite University, Yarmouk University, Mutah University, Al-Balqa Applied University, and Al al-Bayt University: institution-specific current tender endpoints still require verification. Do not assume the Ministry of Higher Education's own “Currently Offered Tenders” page represents all university procurement.
 - No crawler, polling schedule, production source activation, merge, or deployment was performed.
+
+
+## University procurement source verification — 20 December 2026
+
+### Hashemite University — official tender announcements and archives
+- Official English tender announcements page: https://hu.edu.jo/en/tenders_anno.aspx?t=0
+- The university page explicitly separates central tenders, sub-tenders, and their respective archives. Treat each category as a distinct notice stream, while preserving the institution as buyer.
+- The page is a credible official discovery/listing endpoint. For each notice, capture its own notice detail and attachment, then independently verify deadline and lifecycle before calling it open.
+- Evidence: official university page surfaced in web search on 20 December 2026.
+
+### Mutah University — official structured list with notice details
+- Official central tenders list: https://www.mutah.edu.jo/Lists/Tenders/Tenders.aspx
+- Structured all-items list: https://mutah.edu.jo/Lists/Tenders/AllItems.aspx
+- The official list exposes tender number, date, closing date, title, price, and attachment links. Individual detail pages expose the same fields and attachments.
+- Example verified record: 75/ت/2026, “تشغيل وادارة النقل الداخلي بواسطة عربات الغولف (Golf Carts)/ اعادة طرح”, posted 15 December 2026, closing 30 December 2026. This is a direct university notice, not an aggregator record.
+- Another listed item, 80/ل ف/2026, had a closing date of 20 December 2026; at the research date it is at its stated deadline, so do not label it open without a time-zone/time-of-day check.
+- Treat the list as a strong candidate for a dedicated source adapter; retain original notice IDs and all amendments/attachments.
+- Evidence: official university list and notice detail pages surfaced 20 December 2026.
+
+### Al al-Bayt University — official Procurement Department announcements
+- Official Procurement Department page: https://aabu.edu.jo/en/departments/tenders/pages/default.aspx
+- Official all-announcements page: https://www.aabu.edu.jo/en/departments/tenders/pages/AllAnnouncements.aspx
+- The official pages show dated tender announcements and an archive route. Individual notices include tender reference, closing date, and attached PDF documents.
+- Example official notice 30/2026 (“توريد زيوت للسيارات والاليات ومركبات الجامعة”) states a submission deadline of 18 August 2026; this is historical and must not be shown as currently open.
+- Example official PDF for tender 2026/13 gives buyer as Al al-Bayt University and a 30 June 2026 deadline; also historical.
+- Use announcement detail pages and attached official PDFs as primary evidence; do not infer current status from the department landing page alone.
+- Evidence: official university announcements and tender PDF surfaced 20 December 2026.
+
+### Al-Balqa Applied University — official tender route, endpoint pending
+- Official university homepage: https://www.bau.edu.jo/index.aspx
+- The official homepage exposes an e-services item named “Tenders and Awards”. The exact destination URL and whether it provides a complete machine-readable/current listing were not resolved in this pass.
+- Record as a verified navigation lead only; do not activate a source adapter until the destination and notice structure are inspected.
+
+### University of Jordan — official-hosted tender document, complete listing not yet verified
+- An official-hosted tender document was found under the university's tenders subdomain: https://tenders.ju.edu.jo/Tenders/21-2026.pdf
+- This establishes that official tender documents are served from the university's own tender host. It does not, by itself, establish the canonical complete listing page or a reliable current-feed endpoint.
+- Do not substitute third-party buyer hubs or aggregators for the university's official feed. Continue resolving the canonical listing route.
+
+### Yarmouk University — tender portal currently unavailable
+- Candidate tender portal: https://tendering.yu.edu.jo/
+- The page returned “Under Construction” in the 20 December 2026 search snapshot. Mark unavailable/pending, not an active feed. Continue checking the university's official main site and JONEPS buyer notices for current procurement.
+- Do not crawl the placeholder as a tender source.
+
+### Source inventory update and adapter decision
+- Verified institution-specific listing candidates: Hashemite University, Mutah University, and Al al-Bayt University.
+- Verified official navigation/document leads only: Al-Balqa Applied University and University of Jordan.
+- Unavailable candidate: Yarmouk University tender portal (under construction).
+- This is research documentation only. No source adapter was implemented, no polling was scheduled, no production source was activated, and no merge or deployment was performed.
