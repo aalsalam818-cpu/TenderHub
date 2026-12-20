@@ -7966,3 +7966,37 @@ The official available-tenders page displayed three records:
 ### Evidence boundary
 - Official buyer notice verified for JYIF; GAM source is a newspaper reproduction of the original municipal announcement; university items remain secondary/list-level until the primary JONEPS dossiers are retrieved. MOHE portal page is stale.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — Municipal tenders outside Greater Amman: JONEPS snapshot and primary-evidence boundaries
+
+### Official JONEPS municipal records visible in 20 Dec 2026 snapshot
+- Official JONEPS list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- `2026005156-00` — New Rehab Municipality, tender 13/2026, construction of a multipurpose hall in Ain town, second re-tender; listed bid deadline 30 Dec 2026. This is an official list-level record; detail, BOQ, guarantee and amendments not inspected in this pass.
+- `2026005164-00` — Al-Basaliyah Municipality, opening/paving/asphalt mix and pipe/box culverts for streets outside zoning; listed bid deadline 17 Dec 2026. Closed by the 20 Dec snapshot; list-level evidence only.
+- `2026005147-00` — Hosha Municipality, purchase of computers; listed bid deadline 15 Dec 2026. Closed by the 20 Dec snapshot; list-level evidence only.
+- `2026004623-00` — Al-Husseiniyah Municipality, construction/maintenance of roads; JONEPS list marks it cancelled, despite the historical row showing a past date. Must not be presented as open.
+- The JONEPS page snapshot reports 776 records over 78 pages, mixing open, closed, awarded and cancelled statuses. Pagination is a discovery surface, not proof that every record is current.
+
+### Municipal secondary leads requiring primary detail verification
+- `2026005106-00` — Greater Ma'an Municipality, opening and paving streets; FreeTender mirror states bid deadline 23 Dec 2026 at 10:00 UTC (13:00 Amman) and opening 10:05 UTC. The official JONEPS detail/corrigenda were not retrieved; treat date/time as secondary until verified on JONEPS.
+- `2026005103-00` — Sahab Municipality, maintenance of lighting lines and installation of floodlights at Sahab municipal stadium; FreeTender mirror states submission deadline 20 Dec 2026 10:30 Amman and opening 11:00; inquiry cutoff 10 Dec 14:00; bid validity 90 days. Deadline is today in the snapshot and may have passed depending on the exact local time; do not mark open without checking JONEPS status/time.
+- `2026005097-01` — Al-Taybeh Municipality, rehabilitation of access road to Eagle Al-Taybeh Solar Energy Project; secondary municipal index reports inquiry by 20 Dec and bid deadline 27 Dec. No primary detail inspected.
+- `2026005182-01` — Suwayma Municipality, supply and delivery of precast concrete New Jersey barriers; secondary index reports inquiry cutoff 20 Dec and bid deadline 27 Dec. No primary JONEPS detail or original notice retrieved.
+- `2026005151-01` — Umm Al-Basateen Municipality, RFQ for cleaning works of municipal halls; secondary index reports deadline 22 Dec. No primary detail retrieved.
+- `2026005098-00` / `2026005098-01` — New Bala'ama Municipality, laboratory-tested basecourse aggregate for streets, two lot/reference variants. Secondary municipal index reports publication 10 Dec; original JONEPS detail and closing date not verified. Preserve each suffix as a distinct record until official detail establishes relationship.
+- `2026005021-01` / `2026005021-02` — Al-Ash'ari Municipality, rehabilitation of Al-Manshiyya sports field/stadium; secondary index only. Preserve suffixes and titles separately; no primary dossier inspected.
+- `2026005005-02` — Al-Salhiyah and Nayfah Municipality, fuel supply; secondary index only.
+- `2026004964-02` — New Rehab Municipality, stormwater channels and pipe culverts; secondary index only.
+
+### New public-works notice from Balqa — newspaper reproduction of official invitation
+- Newspaper PDF page: https://96dc09d9641a6c61b3e059656053b51a.r2.cloudflarestorage.com/omamjo-media/assets/9ddb1d96-b584-4a3c-b729-43ed4daf3f09/9ddb1d96-b584-4a3c-b729-43ed4daf3f09.pdf#page=7
+- Tender `ش ب / 2 / 2027` — construction and improvement of secondary, rural and agricultural roads in Balqa Governorate; beneficiary is Ministry of Public Works and Housing / Balqa Public Works Directorate.
+- JONEPS reference `2026-5204-00` (preserve exact punctuation as printed; likely normalization to `2026005204-00` must be confirmed against JONEPS, not assumed).
+- Invitation states eligible Jordanian contractors classified in road construction/maintenance, Grade 3 or 4, and says invitation is obtained through JONEPS from 16 Dec 2026. Newspaper reproduction is primary-notice evidence, but deadline, security and full dossier not captured in the indexed excerpt; do not mark live until official JONEPS detail checked.
+
+### Source architecture and ingestion decisions
+- JONEPS is the official list/submission system for these municipal records. Municipality name is the procuring entity; beneficiary/technical directorate may differ (as in Balqa public-works tender). Preserve both fields where stated.
+- Keep primary official list entries distinct from third-party municipal intelligence aggregators. Aggregators are leads; only official detail, original invitation or corrigendum can upgrade evidence.
+- Preserve tender reference suffixes (`-00`, `-01`, `-02`) and exact source strings; do not collapse similar titles or infer re-tender relationships.
+- No source activated, integrated, merged or deployed. Research documentation only.
