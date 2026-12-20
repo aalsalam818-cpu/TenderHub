@@ -7699,3 +7699,35 @@ The official available-tenders page displayed three records:
 - Mark closed as of 2026-12-20; retain as historical evidence, not a currently actionable bid.
 - Add a source-coverage state such as `partial_rollout` / `coverage_not_exhaustive`; never equate “not shown on current list” with “no tender exists”.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — Additional Jordan Armed Forces procurement channels and tender 1267 review
+
+### JAFDOP tender 1267 — paper materials (official PDF inspected; closed; date conflict)
+- Official PDF: https://jafdop.jaf.mil.jo/Home/DownloadPdf/1267?isReoffer=False
+- The portal record is displayed as tender 1267, while the underlying invitation identifies the procurement as م ش ع/49/1/2026 (central purchasing committee).
+- Subject: purchase of paper materials; quantities/specifications are in attached Annex B. The extracted first-page text does not provide the individual item list, so do not invent products or quantities.
+- Copy fee: JOD125, payable electronically through the portal/E-Fawateercom; the notice says companies must be registered in the national e-invoicing system to buy the invitation.
+- Extension notice says invitation sales through 23:59 on 4 Dec 2026 and sealed offers due by 13:00 on 15 Dec 2026; bid security at least 3% of total offered value; technical and financial envelopes separated.
+- The embedded invitation text on the same PDF contains a conflicting submission date written as 15 Jan 2026, while the extension notice states 15 Dec 2026. Preserve both verbatim and flag the extension notice as the later controlling announcement pending confirmation from the authority; status is closed by 20 Dec 2026 either way.
+- Another date in the same extension notice is written 4/12/2026; retain the original date string and normalize to 4 Dec only with locale assumption.
+- No purchase, payment, supplier registration, or contact with the authority was attempted.
+
+### Royal Medical Services — separate official procurement channel
+- Official procurement information page: https://jrms.jaf.mil.jo/contents/Central_Procurement_Divisionar.aspx
+- The page explains that Royal Medical Services use direct purchase below JOD10,000 and tender procedures above JOD10,000; tender may be advertised in newspapers or invited from approved suppliers. It describes a dedicated tender directory showing specifications, quantities, general/special conditions and the responsible tender secretary.
+- Official tender portal (Arabic): https://jrms.jaf.mil.jo/Contents/Tendersar.aspx
+- Treat JRMS as a distinct Armed Forces procurement channel, not merely a JONEPS mirror or a guaranteed JAFDOP feed. Its supplier invitation route can include approved-source invitations, so public portal coverage may not be exhaustive.
+- No new JRMS tender attachment was inspected in this pass; previously catalogued JRMS listing records remain listing-level until their original invitation/attachments are examined.
+
+### Official JAFDOP public-list snapshot — refreshed 20 Dec 2026
+- Current page text lists only 1270 (sale of iron/copper), 1269 (sale of electronic waste/electrical devices), and 1265 (purchase of network materials).
+- The list does not show 1267 or 1266 in the current available list snapshot. Do not interpret absence as proof of cancellation or proof no other Armed Forces procurement exists.
+- Official list: https://jafdop.jaf.mil.jo/Home/Bidding
+- Official homepage states JAFDOP's remit includes procurement of supplies, systems, services and equipment, as well as sales of surplus/unserviceable assets; maintain separate procurement vs disposal classifications.
+- JAF-MEPS first-phase launch announcement says rollout across procurement entities is gradual: https://www.jaf.mil.jo/NewsViewEn.aspx?NewsId=62156
+
+### Coverage and ingestion decisions
+- Add JRMS as a separate official source candidate with coverage_not_exhaustive until its public tender directory and approved-supplier route are fully mapped.
+- For JAFDOP tender 1267, preserve the portal ID, underlying invitation number, original date strings, and conflicting date fields; do not silently overwrite the inconsistent 15 Jan / 15 Dec dates.
+- No source activated, integrated, merged or deployed. Research documentation only.
