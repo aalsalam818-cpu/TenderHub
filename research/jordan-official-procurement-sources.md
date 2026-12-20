@@ -4848,3 +4848,51 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Distinguish official index found, official notice verified, attachments verified, amendments checked, and automated polling tested. Do not collapse these into a single “verified” boolean.
 - Keep an opportunity visible with a warning when a portal is official but its current data cannot be independently refreshed; never infer current/open from a stale “current tenders” page label.
 - For World Bank-funded procurements, borrower reference and World Bank notice ID are separate identifiers; retain both and link the public agency as procuring entity and the World Bank as financier.
+
+
+## Jordan procurement refresh — JONEPS, UNGM and EBRD snapshot (20 December 2026)
+
+### First-party JONEPS snapshot
+- Official invitation list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- Search-engine snapshot exposed 776 results / 78 pages (volatile; never hardcode this count).
+- Visible examples in the 20 Dec snapshot:
+  - 2026005156-00, New Rehab Municipality, second call for multipurpose hall in Ain, closing 30 Dec 2026.
+  - 2026005084-00, Ministry of Health, specialist dental centre at Al-Tawal Al-Janoubi health centre, closing 22 Dec 2026.
+  - 2026005120-00, University of Jordan, supply/install/operate/maintain anaesthesia and ICU medical equipment, closing 4 Jan 2027.
+  - 2026005146-00, Government Tenders Department, cardiac electrophysiology/ablation and paediatric interventional catheterization supplies for Prince Hamzah Government Hospital, closing 3 Jan 2027.
+  - 2026005164-00, Al-Basiliya Municipality roads/culverts works, closing 17 Dec 2026 (expired in this snapshot).
+  - 2026005147-00, Hosha Municipality computers, closing 15 Dec 2026 (expired).
+- These are snapshot-derived leads; re-fetch the official notice and amendments before presenting live status. Preserve exact buyer, title, reference and deadline. JONEPS listing itself is first-party; no assumption that search result snippets are complete.
+
+### NEPCO direct listing cross-check
+- Official index: https://nepco.com.jo/en/Tenders.aspx
+- 88/2026 general safety materials, JONEPS 2026005116, close 28 Dec 2026; NEPCO explicitly says electronic unified procurement.
+- 87/2026 computer consumables/toners, close 20 Dec 2026; deadline date is current-day in snapshot and should be treated as closing/possibly expired pending exact cut-off confirmation.
+- 86/2026 transformer-oil testing devices, close 31 Jan 2027.
+- 84/2026 OHTL route modifications at crossings with new phosphate railway and Ma'an land port, close 13 Jan 2027; prior research found discrepancy with a PDF date, so keep conflict flag until original tender document/addenda resolve it.
+- 83/2026 HVAC filters, JONEPS 2026005108, close 28 Dec 2026.
+- 82/2026 power conversion devices, JONEPS 2026005180, close 31 Jan 2027.
+- NEPCO direct index and JONEPS cross-posts must be deduplicated to one procurement record where buyer/reference match, retaining both source URLs.
+
+### UNGM — Jordan beneficiary opportunities
+- FAO, reference 2026/FNJOR/FNJOR/139290, procurement of laboratory equipment and kits for delivery to Amman, Karak and Irbid; published 10 Dec 2026; deadline 16 Jan 2027 23:59 Jordan time. Offers only through UNGM portal; Basic registration required. Official notice: https://www.ungm.org/Public/Notice/325388
+- UN Women, reference UNW-JOR-2026-00092, market assessment/product selection RFP; published 14 Dec 2026; displayed deadline 26 Dec 2026 03:47 GMT-5. Preserve the portal's timezone as displayed and normalize only after confirming the notice's actual submission instructions. Official notice: https://www.ungm.org/Public/Notice/325639
+- UNDP RBAS Hub, reference UNDP-R47-00370, long-term agreement for general building maintenance in Amman; published 17 Dec 2026; displayed deadline 4 Jan 2027 03:00 GMT-5. Treat as regional hub procurement with Jordan beneficiary/location, not a Jordan government tender. Official notice: https://www.ungm.org/Public/Notice/326011
+- UNRWA, reference RFI/UNRWA/CSSD/(SH)/165/2026, request for information on pharmaceutical items for Jordan Field; published 13 Dec 2026; deadline 12 Jan 2027 15:00 Jordan time. This is market research / supplier identification (RFI), not a bid invitation or awardable tender; keep separate type. Official notice: https://www.ungm.org/Public/Notice/325584
+- UNICEF, reference LITB 9207825, printers and desktops; published 13 Dec 2026; deadline 20 Dec 2026 12:00 Amman time. Deadline has passed at the 20 Dec evening snapshot; preserve as recently closed, not open. Official notice: https://www.ungm.org/Public/Notice/325591
+- UNGM's general opportunity search page supports beneficiary-country and opportunity-type filtering: https://www.ungm.org/public/notice. Search result snapshots are not a complete or stable feed; query Jordan and inspect each notice.
+
+### EBRD ECEPP — confirmed active prequalification snapshot
+- Water Authority of Jordan client, EBRD project 56399, ECEPP exercise 45743808: Shallala Wastewater Treatment Plant Rehabilitation and Expansion Works including Operation and Maintenance.
+- Notice type: Invitation for Prequalification; design-and-build works with O&M; open two-stage tender with PQQ.
+- Published 28 Sep 2026; closing 12 Jan 2027 10:00 (portal time as displayed).
+- EBRD sovereign loan plus EU grant and borrower financing. Procurement is conducted in ECEPP; registration and portal submission are required.
+- Official notice: https://ecepp.ebrd.com/delta/viewNotice.html?accessCode=NDE97GG5HH&locale=fr
+- Treat as one WAJ procurement opportunity, not multiple notices for its financing sources. Recheck ECEPP for addenda and closing-date changes.
+
+### Classification and ingestion controls
+- Distinguish procurement invitation (JONEPS / NEPCO / ECEPP), RFP, RFI, regional UN LTA, and closed notice.
+- A Jordan beneficiary-country filter on UNGM does not imply the issuer is a Jordanian public authority.
+- Keep portal timezone text, normalized timestamp, and normalization confidence as separate fields; never silently reinterpret a displayed GMT offset.
+- Keep expired and deadline-day records in lifecycle history; do not show as open without current official evidence.
+- No new production connector was implemented or activated by this research update.
