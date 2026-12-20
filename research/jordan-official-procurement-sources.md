@@ -8518,3 +8518,75 @@ The official available-tenders page displayed three records:
 - Keep IOM 30000035839 as secondary_closed_notice until the original UNGM record is found; never include it in open-opportunity counts.
 - Keep port/transport procedure pages under regulatory_reference or buyer_contact, not procurement_notice.
 - This pass found no additional currently open Jordan-specific transport/logistics procurement notice beyond UNICEF LRPS-2026-9207656. Research only: no bids, emails, registrations, source activation, integration, merge or deployment.
+
+
+## 20 Dec 2026 continuation — UN agencies Jordan procurement sweep (UNRWA, UNDP, IOM, UN Women)
+
+Review scope: official UNGM notice pages and UNRWA's official procurement-tenders page, focused on Jordan-beneficiary opportunities in facilities, maintenance, construction, warehouse/logistics, supplies and general services. This is a dated discovery snapshot, not a claim that every UN agency notice has been exhausted.
+
+### Current / upcoming Jordan opportunities verified on primary UNGM or agency pages
+
+1. **UNRWA — copier / multifunction printer maintenance and genuine spare parts**
+   - Reference: `ITBS-3326000008-(BR)`; Invitation to Bid.
+   - Scope: regular and emergency maintenance plus original spare parts for Develop, Konica, Olivetti and Sharp photocopiers / multifunction printers at UNRWA Headquarters-Amman.
+   - Published 3 Dec 2026; deadline 21 Dec 2026, 13:00 Amman time (GMT+3). As of this 20 Dec review, deadline is imminent.
+   - Primary UNGM notice: https://www.ungm.org/Public/Notice/324583
+   - Clarification cutoff was 10 Dec 2026 13:00 Amman, already passed. UNGM says tender documents are accessed after Express Interest and require UNGM registration; no registration or expression of interest made.
+   - Status: official_open_notice_verified; time-sensitive; documents not inspected.
+
+2. **UNDP regional hub in Amman — general building maintenance LTA**
+   - Reference: `UNDP-R47-00370`; Request for Quotation.
+   - One-year LTA, potentially renewable for two additional years, covering aluminium windows/roller shutters, carpentry and glass, boilers/heating, sanitary works and pest control, minor construction/whitewashing, electrical work, air conditioning, decontamination, and solar-panel maintenance.
+   - Published 17 Dec 2026; deadline 4 Jan 2027 03:00 GMT-5 (equivalent to 4 Jan 2027 11:00 Amman time, GMT+3).
+   - Primary UNGM notice: https://www.ungm.org/Public/Notice/326011
+   - Offers submitted through the UNDP system; registration guidance is linked from the notice. No registration or bid made.
+   - Status: official_open_notice_verified; documents not inspected.
+
+3. **UNRWA — prequalification roster for construction, maintenance and civil works contractors in Jordan**
+   - Reference: `EOIW-26-001`; Request for EOI.
+   - Seeks eligible contractors for a roster potentially used for future construction, renovation, rehabilitation, infrastructure, maintenance and emergency works across UNRWA operations in Jordan. This is a prequalification/roster opportunity, not a specific awarded project or guaranteed work.
+   - Published 17 Dec 2026; deadline 31 Dec 2027 13:00 Amman time (GMT+3).
+   - Primary UNGM notice: https://www.ungm.org/Public/Notice/325990
+   - Status: official_open_EOI_verified; future-work roster, not an immediate works contract.
+
+4. **UNRWA — construction of a new co-ed school at Marka Camp**
+   - Reference: `TBW-3526000035-(MI)`; construction tender, issuing location UNRWA HQ Amman.
+   - UNRWA's official procurement-tenders page lists publication 3 Dec 2026 and closing 30 Dec 2026 at 13:00 Amman time (GMT+3).
+   - Official listing: https://www.unrwa.org/procurement/tenders
+   - Status: official_open_listing_verified; primary listing seen, full tender document not inspected.
+
+5. **UNDP Jordan — supply, delivery, installation, testing, commissioning and training services**
+   - Reference: `UNDP-JOR-00741,1`; Request for Quotation.
+   - Published 1 Nov 2026; deadline 30 Dec 2026 04:00 GMT-5 (equivalent to 30 Dec 2026 12:00 noon Amman time, GMT+3).
+   - Primary UNGM notice: https://www.ungm.org/Public/Notice/320720
+   - Public notice title does not identify the actual equipment/system. Keep category as supply+installation (scope detail pending solicitation document); do not infer a product category. Notice says offers go through the system; no registration or bid made.
+   - Status: official_open_notice_verified; technical scope not yet verified.
+
+6. **UN Women Jordan — market assessment and product selection**
+   - Reference: `UNW-JOR-2026-00092`; Request for Proposal.
+   - Published 14 Dec 2026; deadline 26 Dec 2026 03:47 GMT-5 (equivalent to 26 Dec 2026 11:47 Amman time, GMT+3).
+   - Primary UNGM notice: https://www.ungm.org/Public/Notice/325639
+   - This is a consultancy / market-assessment opportunity, not warehouse, transport or goods supply. Solicitation documents are accessed through Quantum links on the notice. No registration or proposal made.
+   - Status: official_open_notice_verified; classification consultancy.
+
+### Closed Jordan notices — retain as historical, exclude from open counts
+
+- **IOM — Warehousing and Transportation Services in Jordan**, reference `30000035839`, Invitation to Bid. Primary UNGM notice confirms published 22 Nov 2026 and deadline 10 Dec 2026 12:00 GMT+0 (15:00 Amman time, GMT+3); expired. https://www.ungm.org/Public/Notice/323277. This corrects the earlier secondary-only classification: it is now primary_notice_verified_closed. No bid submitted.
+- **UNHCR — cleaning, janitorial, gardening, pest control and minor maintenance**, reference `RFP/UNHCR/JOR/2026/3145`; published 7 Jul, deadline 11 Aug 2026; expired. https://www.ungm.org/Public/Notice/306276. Useful historical evidence of recurring facility-service demand, not open.
+- **UNICEF — courier services LTA**, reference `LRPS 2026 - 9204701`; published 24 Jun, deadline 22 Jul 2026; expired. https://www.ungm.org/Public/Notice/305158. Historical only.
+- **UNHCR — interactive self-service kiosks design, upgrade, supply, installation and maintenance**, reference `RFP/UNHCR/JOR/2026/3295`; published 2 Aug, deadline 12 Sep 2026; expired. https://www.ungm.org/Public/Notice/309426. Historical only.
+- **UNOPS — construction of approx. 5,500 m² warehouse with pallet racking for 7,000+ pallets for JHCO**, reference `RFQ/2026/62154`; published 2 Apr, deadline 15 Apr 2026; expired. https://www.ungm.org/Public/Notice/296738. Historical demand signal only; not open.
+
+### Agency publishing / system notes
+
+- UNRWA states it publishes procurement opportunities on UNGM; some opportunities use In-Tend integrated with UNGM, and bids must be submitted in the relevant portal according to solicitation instructions. Official page: https://www.unrwa.org/procurement/tenders
+- UNOPS announced on 9 Dec 2026 a transition toward its new Market+ eTendering platform for selected tenders; UNOPS eSourcing remains in parallel during transition. This is a platform/process watch item, not a Jordan tender: https://www.unops.org/news-and-stories/news/unops-begins-transition-to-new-etendering-platform-market
+- The IOM and other expired notices must not inflate open opportunity counts. Multi-country beneficiary notices should be separately tagged as regional/multi-country, not mislabelled as Jordan-only.
+
+### TenderHub classification / QA rules from this pass
+
+- Store raw deadline, raw timezone, and normalized Amman time separately; retain the source's stated local deadline where supplied. Example: IOM 10 Dec 12:00 GMT+0 = 15:00 Amman; UNDP 4 Jan 03:00 GMT-5 = 11:00 Amman.
+- Distinguish official_open_notice_verified, official_open_EOI_verified, official_open_listing_verified, primary_notice_verified_closed, and historical_demand_signal.
+- EOI/prequalification roster is not a guaranteed tender award; a general title without an inspected solicitation must remain scope_unverified.
+- UNRWA printer maintenance deadline is 21 Dec 2026 13:00 Amman; mark urgent and do not silently roll it into a later date.
+- Research/documentation only. No supplier registration, expression of interest, bid submission, emails, payments, source activation, code integration, merge or deployment.
