@@ -8094,3 +8094,30 @@ The official available-tenders page displayed three records:
 - University of Jordan `2026005120-00` and `2026004729-01`: official JONEPS list-level metadata verified; detailed invitation and attachments pending.
 - Treat each university as an independent first-party publisher plus JONEPS as a procurement-platform feed where applicable. Deduplicate by official tender number/platform reference, not by title alone.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — JUST, German Jordanian University and Hashemite University tender channels
+
+### Jordan University of Science and Technology (JUST) — new university leads
+- Secondary listing `ل-98-2026` / tender `40/2026`: purchase equipment for Smart Agriculture Research Laboratory, tax/customs exemption; stated deadline 23 Dec 2026. Source: https://www.globaltenders.com/tender-detail/purchase-of-equipment-for-the-smart-agriculture-research-laboratory-no-40-2026-w-16987555. No matching original JUST/JONEPS notice or full tender documents retrieved; secondary lead only.
+- Secondary listing `JUST-2026-AB6ED07`: supply, installation, testing and commissioning of an electrical substation and replacement of existing 1MVA transformer; stated deadline 30 Dec 2026. Source: https://munaqasatai.com/en/tender/JUST-2026-AB6ED07. Technical scope and deadline not independently confirmed from JUST or JONEPS; secondary lead only. Do not copy detailed technical specifications into the live feed until primary invitation inspected.
+
+### German Jordanian University (GJU) — official tender portal and primary notices
+- Official 2026 tender archive: https://www.gju.edu.jo/tenders-0?field_tender_date_value_1%5Bvalue%5D%5Byear%5D=2026
+- `2026005107/2026` — purchase of simulation devices, mannequins and training supplies for the Child Nursing Laboratory, Faculty of Nursing; official GJU notice dated 6 Dec 2026. Official detail: https://www.gju.edu.jo/content/tender-23021. The PDF is listed but its deadline/conditions were not fully extracted in this pass; keep official notice verified, deadline pending.
+- `2/ل ر/2026` — procurement of Human Resources Department Director services. Official tender document: https://www.gju.edu.jo/sites/default/files/jobvacancies/wthyq_mnqs_shr_khdmt_mdyr_dyr_lmwrd_lbshry.pdf#page=5. Bid submission deadline 29 Dec 2026 at 12:00 noon; clarification cutoff 17 Dec 2026 at 12:00 noon; offer validity 120 days; no bid security required; offers by email to the address stated in the document. This is a formal public tender for a professional service/position, not a goods procurement; categorize as `professional_services` and review whether TenderHub includes recruitment-like service procurements.
+- `2026004558` — cleaning services for university buildings/facilities. Official GJU corrigendum PDF: https://www.gju.edu.jo/sites/default/files/tenders/mlhq_tmdyd_mwyd_t_lnzf_.pdf#page=1. It states last date for document sale 23 Nov 2026, clarification cutoff 17 Nov, bid submission/security/samples cutoff 24 Nov 2026 at 11:59, technical opening 24 Nov, financial opening 8 Dec. Closed; official corrigendum/notice is evidence of the dates, not a current opportunity.
+- Official GJU tender contact page confirms a dedicated tenders contact channel: https://www.gju.edu.jo/content/contact-information-tender-inquiries-11157. Contact details are source metadata only; do not surface personal contacts unless needed.
+
+### Hashemite University — secondary leads awaiting official confirmation
+- GlobalTenders reports `71/2026` maintenance of the main servers and central storage unit; publication 17 Dec 2026; deadline 21 Dec 2026. DGMarket separately reports the same title/reference and deadline. These are two aggregators describing one likely opportunity, not two tenders. No official Hashemite University tender detail or original invitation found in this pass. Treat as `secondary_discovery_lead_only`, deadline imminent and unverified.
+- GlobalTenders reports purchase of scientific/research computers and printers for the Technical College; published 15 Dec, deadline 29 Dec 2026. No official university notice retrieved.
+- GlobalTenders reports purchase of various stationery items for Supplies and Warehouses; published 15 Dec, deadline 29 Dec 2026. No official university notice retrieved.
+- Discovery sources: https://www.globaltenders.com/tender-detail/maintenance-of-the-main-servers-and-central-storage-unit-at-the-hashemite-university-Jordan and https://www.globaltenders.com/tender-detail/purchase-of-scientificresearch-computers-and-printers-for-the-technical-college
+
+### Cross-university ingestion rules
+- University first-party tender archives and JONEPS may coexist; retain publisher and platform separately and deduplicate by exact official tender reference.
+- A PDF listed on a university page is not evidence its contents were inspected. Record `attachment_listed` separately from `attachment_downloaded_and_reviewed`.
+- Aggregator agreement (GlobalTenders + DGMarket) is not equivalent to primary verification. Keep Hashemite and JUST items out of the verified-open category until an official university/JONEPS record is retrieved.
+- Professional services / appointment-like tenders need an explicit category policy so they are not misclassified as ordinary goods or construction tenders.
+- No source activated, integrated, merged or deployed. Research documentation only.
