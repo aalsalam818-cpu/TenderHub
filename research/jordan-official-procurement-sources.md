@@ -2928,3 +2928,34 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Other municipalities: use JONEPS as central discovery where official buyer records are present; do not assume an independent portal exists.
 - Distinguish municipality from similarly named central-government governorate directorates, and distinguish tender invitations from auctions, land/property leases, planning notices, investment/PPP RFPs, opening minutes, referrals and awards.
 - Research only: no source adapter, polling schedule, production activation, merge, or deployment was performed.
+
+
+## Jordan customs, Social Security and central procurement verification — 20 December 2026
+
+### Jordan Customs Department — official direct tender announcements and JONEPS adoption
+- Official tender announcement: https://www.customs.gov.jo/Ar/NewsDetails/إعلان_طرح_عطاءات
+- The official announcement states that the Customs Department is inviting bids for rehabilitation of part of the escort section wall in Ma'an and re-tendering maintenance of its electric generators.
+- Official procurement-system announcement: https://www.customs.gov.jo/Ar/NewsDetails/الجمارك_تعلن_عن_استخدام_نظام_الشراء_الإلكتروني__JONEPS__في_عمليات_الشراء_والخدمات
+- Customs explicitly announced use of JONEPS for purchasing and services. This supports using JONEPS as the main current electronic procurement route, while the Customs news page is a supplementary direct announcement/discovery stream.
+- A JONEPS expression-of-interest result includes a 2026 procurement for purchasing and supplying equipment for Customs, reference 2026001403-02, but lists Ministry of Digital Economy and Entrepreneurship as the purchasing entity. Preserve the buyer exactly as displayed; Customs may be the requesting/beneficiary department. Do not silently reattribute it.
+- Adapter decision: monitor JONEPS for current Customs procurements and the official Customs news announcements for direct notices, then deduplicate using the exact reference and distinguish buyer/requesting entity/beneficiary.
+- Evidence: official Customs pages and official JONEPS expression-of-interest listing surfaced 20 December 2026.
+
+### Social Security Corporation (SSC) — standalone tender listing not verified
+- Official corporation domain: https://www.ssc.gov.jo/
+- This research pass did not establish a canonical public tender-listing page on the corporation's official site. Do not claim a dedicated live tender feed based on third-party directory entries or the corporation homepage.
+- Treat SSC as an agency/buyer discovery lead. Search JONEPS buyer records and official SSC announcements for specific procurement notices; only promote to a direct source after locating a canonical official list/detail endpoint.
+- Status: official institution verified; standalone public tender endpoint pending.
+
+### Ministry of Digital Economy and Entrepreneurship — JONEPS buyer and requesting-entity distinctions
+- Official JONEPS expression-of-interest list: https://www.joneps.gov.jo/ep/invt/selectListEOIAL.do?menuId=EP03000000&subMenuId=EP03020410&upperMenuId=EP03020000
+- The official listing exposes invitation reference, title, purchasing entity, procurement type, publication date, and submission deadline.
+- Snapshot examples include an AI-supported digital-government service quality-monitoring agent (reference 2026004663-01, published 22 November 2026) and Customs equipment procurement (reference 2026001403-02, published 6 May 2026) with Ministry of Digital Economy and Entrepreneurship shown as the purchasing entity.
+- Treat the first as an expression-of-interest/technology-services opportunity, not a conventional goods tender. For the second, retain the Ministry as purchasing entity and Customs as the named requesting/beneficiary body only if the notice detail confirms it.
+- Adapter decision: JONEPS is the verified listing source; a separate ministry tender portal was not established in this pass.
+
+### Central procurement lifecycle clarification
+- Official GPD page states its general tender information is previous/archived and directs users to JONEPS for current tender information: https://www.gpd.gov.jo/Default/Ar
+- Keep JONEPS invitations, expressions of interest, prequalification, bid openings, referrals/awards, plans and archived notices as distinct event types.
+- Do not use a third-party tender directory as evidence of an official standalone SSC source or to overwrite the buyer named by JONEPS.
+- Research only: no adapter, polling schedule, production activation, merge, or deployment was performed.
