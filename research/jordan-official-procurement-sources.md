@@ -4214,3 +4214,40 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - MoDEE demonstrates why “status = open” cannot be trusted alone: the page can retain open status after the displayed purchase/submission/opening deadlines. Implement computed lifecycle checks using deadline, extension, cancellation, award and latest official notice, while retaining the raw source status.
 - Cross-posted ministry/JONEPS notices should be deduplicated by buyer + exact tender reference, with multiple canonical source URLs preserved. A procurement plan, EOI, framework agreement, amendment and tender invitation must remain distinct record types.
 - New source state: MoDEE direct first-party index/detail pages are research-verified; JONEPS remains a central first-party invitation channel. Parser reliability, complete pagination, automated amendment detection, attachment access rights, integration tests and production activation are not established by this research update.
+
+
+## Research update — 20 December 2026: Jordan Customs direct tender notices, JONEPS lifecycle, GPD archive distinction and SMEHub classification
+
+### Jordan Customs Department — direct first-party tender announcement channel
+- Official customs news/tender announcement: https://www.customs.gov.jo/Ar/NewsDetails/إعلان_طرح_عطاءات
+- The official announcement says the department is issuing a tender to rehabilitate part of the wall at Ma'an Escort Section and re-issuing a tender for maintenance of the department's electrical generators.
+- The announcement page is a first-party source and confirms that Customs publishes procurement notices through its news/announcement system. The retrieved summary does not expose enough structured tender metadata to establish deadlines, exact tender references, attachments or current status. Treat it as a discovery notice and open the full article/attachments before ingestion; do not invent missing fields.
+- Customs also appears as buyer in JONEPS prequalification records: invitation 2026001336-01 for electronic systems and equipment for a control/operations centre (published 28 April 2026), and an earlier RFID/camera prequalification record 2023001076-00 (published 8 August 2023). These are prequalification invitations, not necessarily live bid invitations. Preserve record type and follow the related tender invitation if/when published.
+- Official JONEPS prequalification list: https://www.joneps.gov.jo/ep/invt/selectListPQAL.do?menuId=EP03000000
+- Third-party tender aggregators surfaced recent Customs notices (e.g. camera/security equipment and maintenance support) but these are discovery leads only. Do not copy aggregator summaries as canonical source data; resolve every notice to the official JONEPS record or Customs page and verify dates/status there.
+
+### Government Procurement Department (GPD) — current vs archived source handling
+- Official GPD home: https://www.gpd.gov.jo/Default/EN/
+- GPD explicitly says the bids information on its general tender area represents previous/archived bids and directs users to JONEPS for current bid information.
+- The same official site provides distinct sections for medicines tenders, supplies tenders, opening minutes, live broadcasts, referrals, archived tenders, annual purchase plans and procedures. These are different lifecycle/document feeds and should not be flattened into one current-tender list.
+- A page labelled “Currently Offered Tenders” was retrieved with legacy 2016 examples, despite its title. This is a concrete stale-content warning: validate the underlying record dates and linked official invitation before using the page as a current feed.
+- GPD's stated remit includes unified medicines and medical supplies for public health institutions including Ministry of Health and Royal Medical Services. Model GPD as the purchasing/buyer entity where JONEPS says so, and retain the beneficiary/requesting hospital separately.
+
+### JONEPS — current official buyer search and lifecycle
+- Official invitation list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- Official prequalification invitation list: https://www.joneps.gov.jo/ep/invt/selectListPQAL.do?menuId=EP03000000
+- Official page snapshot shows filters for buyer, requesting entity, tender category/type, funding source, status, publication date, submission deadline and tender stage. The visible results snapshot is 776 results across 78 pages; this is volatile and must not be hardcoded.
+- Visible result examples include Jordan Customs, Ministry of Health, Greater Amman/other municipalities, CARC, University of Jordan and GPD. Some visible deadlines had already passed by 20 December 2026; one municipal notice is explicitly cancelled. Always compare deadlines and amendments and preserve cancellation/referral stages instead of trusting a generic “open” label.
+- The official JONEPS home shows procurement categories for works, supplies, services, technical services and medicines. Collect all categories and all pagination; do not limit Jordan coverage to works or the first page.
+
+### SMEHub — classify as business-support platform, not tender publisher
+- Petra/Jordan News Agency report dated 15 December 2026: https://petra.gov.jo/webftp/index.php/en/news/jedco-launches-smehub-to-expand-business-access-to-government-contracts
+- JEDCO's SMEHub was launched with government procurement partners to support SME classification, business data, assistance and access to support/financing programmes. The report describes it as a business-support and coordination platform, not a primary tender-notice portal.
+- Keep SMEHub outside the tender-source ingestion list unless it later exposes official tender invitations. It may be relevant as a future supplier/business-support resource, but must not be counted as additional tender coverage.
+
+### Jordan source inventory status — changes from this update
+- Newly confirmed first-party channel: Jordan Customs tender announcement/news page.
+- Confirmed structured central channel: JONEPS invitations and prequalification invitations, including Customs buyer records.
+- Reconfirmed: GPD general tender area is historical/archived; current bid notices are directed to JONEPS. Separate GPD medicines, supplies, opening, referral and archive pages remain useful for lifecycle and historical records.
+- SMEHub is not a tender feed and must not be counted as a procurement source.
+- Not established: full Customs news pagination/history, direct notice metadata completeness, every customs procurement's JONEPS cross-link, automated parser reliability, all JONEPS pagination/API behavior, scheduled refresh, attachment rights, integration testing or production activation.
