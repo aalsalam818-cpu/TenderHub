@@ -5038,3 +5038,34 @@ The following records were surfaced by independent tender aggregators on 20 Dec 
 - If official listing and official PDF conflict, set deadline_status to conflict; do not display an unqualified countdown or open badge.
 - If a third-party source reports an amendment but no official addendum is retrievable, store as unverified amendment candidate; never overwrite the original official date.
 - This update is research documentation only. No code integration, scraper, scheduler, connector, production activation, deployment or merge was performed.
+
+
+## NEPCO 84/2026 deeper document audit — submission method, eligibility and date conflict (20 December 2026)
+
+### Evidence read directly from the official 277-page tender document
+- Tender 84/2026 is an EPC/design-build procurement for modification of existing 132 kV overhead transmission lines at crossings with the phosphate railway and Ma'an land port, in two lots. The invitation requires bids for the whole project scope; partial-scope bids are not accepted.
+- Tender document price: JOD 1,080 (non-refundable).
+- Bid security: JOD 158,000.
+- Eligibility: invitation states open to tenderers from all countries; requires at least four completed 132 kV OHTL (or above) double-circuit contracts, at least two outside the bidder's home country (with stated local-tenderer/manufacturer exception), and evidence that projects have been in successful commercial operation for at least one year within the last ten years.
+- JV/consortium is allowed, subject to partner assessment and a signed agreement. After award, the bidder must partner with a local contractor and satisfy the stated Jordanian registrations/association requirements.
+- Submission instructions in the PDF specify four separately sealed envelopes (technical, financial, tender security, qualification/eligibility) delivered to NEPCO's procurement committee in Amman. This is a physical/sealed-envelope method in the document, not an assumption of JONEPS electronic submission.
+- Primary PDF sections: invitation pages 7–11; eligibility pages 14–15; deadline and envelope procedure pages 29–30; tender data/modified clauses pages 49–51.
+- Official PDF: https://www.nepco.com.jo/store/DOCS/finance/Tender%2084-2026%20.pdf
+- Official listing/detail page currently displays close date 13 Jan 2027. The PDF invitation and its tender-data replacement clause both explicitly retain 23 Dec 2026 at 14:00 Amman time. Search within the 277-page PDF did not find 13 Jan 2027 or a specific addendum title that explicitly replaces the deadline. The PDF contains amended/replaced contract clauses, but the retrieved amendment text does not resolve the deadline conflict.
+- Data-quality outcome remains deadline conflict: keep the official web listing/detail assertion (13 Jan 2027) and official PDF assertion (23 Dec 2026 14:00) side by side. Do not mark this notice as a safely open opportunity or calculate a definitive countdown until NEPCO publishes a clear corrigendum/addendum or confirms in writing.
+- Official sources: listing https://nepco.com.jo/en/Tenders.aspx ; detail page reachable from the listing; PDF above.
+
+### Other NEPCO notices — official detail pages should be fetched individually
+- NEPCO 88/2026 general safety materials: listing deadline 28 Dec 2026; official detail page states submission by 14:00 on 28 Dec 2026, document fee JOD 50 and bid security JOD 840. JONEPS reference 2026005116; online submission via JONEPS is stated for this notice.
+- NEPCO 87/2026 computer consumables/toners: official detail page gives 20 Dec 2026 at 14:00; at the 20 Dec evening snapshot, classify as closed unless a formal extension appears.
+- NEPCO 83/2026 HVAC filters: listing close 28 Dec 2026, JONEPS 2026005108, document fee JOD 25; fetch its own detail/addenda for exact time and bid security before full ingestion.
+- NEPCO 82/2026 power conversion devices: listing close 31 Jan 2027, JONEPS 2026005180, document fee JOD 125; fetch its own detail/addenda for exact time and bid security before full ingestion.
+- NEPCO 86/2026 transformer-oil testing devices: listing close 31 Jan 2027, document fee JOD 50; fetch detail for exact time, bid security and submission channel.
+- NEPCO 72/2026 132 kV busbar disconnectors at Ishtafina substation: listing close 20 Dec 2026; treat as deadline-day/closed at evening snapshot unless an official extension exists.
+
+### Product/data model implications
+- Submission channel is a per-notice field; do not infer JONEPS electronic submission for every NEPCO tender merely because some NEPCO notices use JONEPS.
+- Capture document fee and bid security separately; these are bidder participation costs/requirements, not contract value.
+- Eligibility criteria and whole-scope/lot constraints must be extracted from the primary document, not generated from a translated title.
+- A listing/detail deadline and a PDF deadline can both be first-party evidence yet conflict; keep both assertions and raise a human verification task rather than automatically choosing the newest crawl.
+- This is research documentation only; no production connector, scraper, scheduler, activation, deployment or merge was performed.
