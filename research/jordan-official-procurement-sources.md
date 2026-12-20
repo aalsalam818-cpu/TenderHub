@@ -7844,3 +7844,33 @@ The official available-tenders page displayed three records:
 - The official JRMS detail pages were searchable and their metadata was reconfirmed; direct opening of those pages failed in this web retrieval, and actual attachments were not downloaded. Status remains `official_detail_metadata_verified; attachment_pending`.
 - No new current Logistics Supply Directorate notice was found in this search; the latest located official examples remain September 2026 and July 2026, both closed. Do not describe them as live.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — JRMS detail-page refresh: surgical soap and suction-system date anomaly
+
+### P61-2027 — Surgical soap (official detail metadata inspected)
+- Official detail: https://jrms.jaf.mil.jo/TendersView.aspx?Id=62563
+- Tender title: الصابون الجراحي; start 14 Dec 2026; close 10 Jan 2027; extension field 10 Jan 2027; document price JOD125; authorized person code 63407.
+- Detail page lists “الوصف و القوانين الخاصة” and “الشروط العامة”; actual attachment files were not retrieved or inspected. Status: official detail metadata verified, attachments pending.
+
+### Replacement medical suction system at Al-Hussein Hospital — major date-field anomaly
+- Official detail: https://jrms.jaf.mil.jo/TendersView.aspx?Id=62567
+- Tender title: استبدال نظام الشفط الطبي في مستشفى الحسين; start 16 Dec 2026; close 17 Jan 2027; extension field 17 Jul 2027; copy fee JOD50; authorized person code 64332.
+- The official current list displays 17 Jan 2027, while the official detail page separately shows 17 Jul 2027 in its extension field. This is a six-month difference and may be a data-entry error or genuine extension; no signed extension document was retrieved. Preserve both fields, flag `extension_date_conflict`, and do not advertise 17 Jul as a confirmed new deadline. Until clarified, present the list/detail close date 17 Jan with a prominent unresolved extension discrepancy.
+- Detail page shows “الوصف و القوانين الخاصة” only; attachment content was not retrieved.
+
+### Bone allograft — official detail cross-check
+- Official detail: https://jrms.jaf.mil.jo/TendersView.aspx?Id=62568
+- `P11-2027-4` BONE ALLOGRAFT: start 16 Dec 2026; close 17 Jan 2027; extension field 17 Jan 2027; copy fee JOD75; authorized person code 64336. Two attachment categories are listed; bytes/specifications not inspected.
+
+### JRMS current list and re-tender discovery boundary
+- Current official list: https://jrms.jaf.mil.jo/Tendersar.aspx
+- Current list still displays `P17-2027-B-10` conical lenses with the original close date 13 Dec 2026. A secondary aggregator reports a separate re-introduction published 16 Dec 2026 with deadline 1 Apr 2027, but no matching official new JRMS tender ID/detail was located in this pass. Keep this as a secondary discovery lead only; do not mark the new 1 Apr opportunity official or active until a primary notice is found.
+- Current official list includes blue waterproof fabric with displayed close 30 Nov 2026 and electrical appliances with displayed close 13 Jan 2026; neither is a confirmed current opportunity from the list snapshot. Preserve the electrical-appliances date-order anomaly already recorded.
+- Official list snapshot includes current opportunities and historic/cancelled/expired rows together; status must be evaluated per row and detail page.
+
+### Ingestion rules
+- Do not collapse list close, detail close, and extension date into one field. In particular, the suction-system 17 Jan vs 17 Jul discrepancy is a high-priority manual review case.
+- A secondary re-introduction record does not supersede the original official listing until a matching primary notice is found.
+- Attachment labels are not attachment contents; keep technical specifications, quantities, and conditions unverified until files are actually retrieved.
+- No source activated, integrated, merged or deployed. Research documentation only.
