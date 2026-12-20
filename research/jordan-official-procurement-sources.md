@@ -1786,3 +1786,44 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Distinguish invitation, re-tender, extension, addendum, bid opening, referral/award, archive and annual plan. A procurement plan is not an invitation.
 - Use official downloadable PDF/document as the evidence record; preserve document checksum, source URL, tender number, dates, addenda, buyer and beneficiary. Compare official portal metadata against the original PDF and flag conflicts for human review.
 - No adapter, scraper, schedule, production import, merge or deployment was performed. Research/documentation only; reuse permissions and automated access remain unverified.
+
+
+## Additional official university and health procurement verification — 2026-12-20
+
+### Al-Balqa Applied University (BAU)
+- First-party procurement/tenders page: https://www.bau.edu.jo/bauar/Units/Tenders/Tender_Main.aspx
+- Official page exposes current tender number, subject, copy fee, closing date, opening date, bid security and specification/document access. Its procurement directorate states that it procures supplies and works for the university and affiliated colleges.
+- Snapshot observed 20 Dec 2026: tender 97-2026 for admission/registration printing supplies has a listed deadline 28 Dec 2026; tender 89-2026 diesel and tender 99-2026 training services and tender 100-2026 curtains show 15/16 Dec deadlines and must not be treated as open on the snapshot date without an official extension.
+- The university news feed also lists repeated procurement notices throughout 2026. Treat the tender table as primary and news feed as a discovery/notification channel.
+- Classification: first-party source and structured listing confirmed; document downloads and amendments should be captured per tender. Do not infer opening/closing time where only a date is published.
+
+### Mutah University
+- First-party central tenders list: https://www.mutah.edu.jo/Lists/Tenders/Tenders.aspx
+- Official SharePoint list exposes tender number, publication date, closing date, title and linked documents; individual tender detail pages and original PDFs are available.
+- Snapshot observed 20 Dec 2026: tender 75/ت/2026 for operation/management of internal golf-cart transport is a re-tender with listed closing date 30 Dec 2026. Tender 80/ل ف/2026 for an Umrah trip has closing date 20 Dec 2026; because no exact closing time is visible, mark deadline-day status for human/time validation rather than assuming it remains open all day. Several November notices have passed their listed deadlines.
+- Official PDF for 77/ل ف/2026 confirms tender-document structure and the university's procurement contact, but its 23 Nov deadline is historical.
+- Classification: first-party list + individual detail pages + PDFs confirmed. Preserve re-tender status, attachments and deadline date; monitor changes to individual SharePoint list items.
+
+### Government Procurement Department (GPD) / centralized health procurement
+- Official site: https://www.gpd.gov.jo/Default/EN/
+- GPD explicitly says its bid information represents previous/archived bids and directs users to JONEPS for current bids. Its remit includes unified medicine and medical-supply procurement for the public health sector, including Ministry of Health and Royal Medical Services.
+- Classification: official historical/archive and context source; do not ingest its archived bid lists as current opportunities. Use JONEPS for current centralized procurement and retain GPD for archive, referrals, opening minutes and purchasing-plan context where available.
+
+### Jordan University Hospital (JUH)
+- Official hospital document domain: https://hospital.ju.edu.jo/tender_sub/
+- Official PDF example 226000002 is a purchase request/quotation form with a deadline 25 Jan 2026, so it is historical evidence of first-party document publishing, not a current opportunity.
+- A third-party index reports a medical-equipment procurement for the Anesthesia and Resuscitation Department, allegedly closing 4 Jan 2027. This pass did not locate the matching official JUH notice/PDF; treat it strictly as a discovery lead and do not import as confirmed until matched against the hospital's official tender page/PDF or JONEPS.
+- Classification: first-party PDF pattern confirmed; no independently verified current JUH live tender in this pass.
+
+### UNOPS procurement benefiting Royal Medical Services (RMS)
+- Official UNGM notice: https://www.ungm.org/Public/Notice/323860
+- ITB/2026/65229 was issued by UNOPS for medical equipment at Princess Muna Al-Hussein Maternity Hospital / King Hussein Medical Center (RMS beneficiary). UNGM shows publication 26 Nov 2026 and a displayed deadline 5 Jan 2027, while the amendment history says the bid deadline was extended by two weeks and instructs suppliers to consult the UNOPS eSourcing record for the updated deadline.
+- Treat the amendment-history/displayed-deadline mismatch as a mandatory human-review flag; the latest eSourcing deadline must be checked before showing an open status. Issuer=UNOPS; beneficiary=RMS.
+- Classification: official international procurement channel confirmed; preserve amendments, clarifications and linked eSourcing documents.
+
+### Cross-source rules added
+- Keep each university as its own buyer/source where it publishes a first-party independent procurement list; do not collapse BAU or Mutah notices into JONEPS unless the exact same procurement reference is demonstrably duplicated there.
+- Treat date-only closing deadlines as ambiguous on the deadline day unless the official document supplies a time/time zone.
+- A first-party listing may contain expired items; calculate lifecycle from closing date plus verified amendments, not the page heading “current tenders”.
+- Third-party aggregator records remain discovery leads only. Require matching official notice/document before ingestion.
+- No scraper, adapter, scheduler, production import, merge or deployment was performed. Research/documentation only; automated access and reuse permissions remain unverified.
