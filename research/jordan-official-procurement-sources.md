@@ -1903,3 +1903,52 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - RSS is independent/non-governmental; do not classify as a government procurement authority without a specific buyer/issuer notice.
 - Separate formal tenders, direct purchases/requests for quotations, archived notices, annual plans and awards. Do not show closed November/October 2026 notices as open on 20 Dec 2026.
 - No scraper, adapter, schedule, production import, merge or deployment was performed. Research/documentation only; automated access and reuse permissions remain unverified.
+
+
+## Jordan-wide source inventory and automation-readiness audit — 2026-12-20
+
+### Tier A — primary channels confirmed; suitable for controlled adapter feasibility tests
+1. JONEPS — national e-procurement invitation, prequalification, EOI, annual plans, contract/open-data guidance. Official listing exposes buyer, reference, title, procurement type, publication date, closing date and lifecycle-stage controls. It is the first priority for central-government current notices. The portal also exposes terms of use and procurement/open-contracting standards; inspect these before any automated extraction or reuse.
+2. Government Tenders Department (GTD) — official works-tender channel and archive. Keep separate from JONEPS where the department is the actual issuer; detect mirrored records by buyer + exact reference.
+3. ASEZA / ADC — official Aqaba procurement pages and project-specific notices; separate the authority and development corporation as distinct buyers, and deduplicate cross-posted opportunities.
+4. JPMC and Arab Potash Company (APC) — official company tender pages with original notices/documents. Preserve company identity and any BOOT/PPP/concession structure; do not treat signed project contracts as open invitations.
+5. JIEC, JFDA, NARC, NCRD, The Hashemite University, Al-Balqa Applied University, Mutah University, University of Jordan and JUST — first-party pages or repositories confirmed in the preceding sector entries. Treat each as an independent source only where the actual buyer and notice are first-party verified; cross-check JONEPS before creating a separate record.
+6. NEPCO and other utility/municipal/university portals documented in their individual sections — controlled feasibility only after checking whether each is a true independent feed or a mirror.
+
+### Tier B — official source identified; page/data behavior or current notice evidence needs manual validation
+- Miyahuna, Water Authority of Jordan, Yarmouk Water, Aqaba Water, IDECO, JEPCO, EDCO, SEPCO, CEGCO, JPRC, MEMR/PPPU, JSMO, Jordan University Hospital, Ministry of Health direct notices, Royal Medical Services direct notices, Greater Amman Municipality, Customs, Civil Aviation Regulatory Commission, transport/rail/maritime entities and other ministries/municipalities listed in earlier inventory.
+- For each candidate, record: exact official landing page; whether the page is a listing or only a PDF/archive; pagination and dynamic-loading behavior; last observed update; whether attachments are public; whether login is required; and whether the same notice is already published on JONEPS or UNGM.
+- Do not promote a candidate to Tier A based only on a government-domain homepage, a directory entry, a third-party aggregator, or an empty page.
+
+### Tier C — discovery-only or exclude from government-buyer feeds
+- Third-party tender aggregators and scraped indexes: discovery leads only; never the canonical notice URL or status authority.
+- RSS and other independent/non-government institutions: do not classify as government buyers unless a specific public tender names them as issuer/buyer.
+- Investment announcements, signed contracts, procurement plans, archived awards, cancelled notices and future project pipelines: not open tender invitations.
+- UNGM/UNOPS/UNDP and other international agencies: maintain a separate international-procurement source family, with issuer and local beneficiary represented separately.
+
+### Confirmed architecture/data principles for Jordan
+- Use JONEPS as the national current-notice baseline, not as proof that every public corporation or independent company publishes there.
+- Model source portal, contracting buyer, requesting entity, beneficiary/site, funding agency and publication platform as separate fields/entities.
+- Canonical identity key: buyer/issuer + exact original tender reference. Use JONEPS reference as an additional cross-reference, not as a replacement for the issuer's own reference.
+- Preserve multiple official URLs for a single notice (JONEPS row, buyer detail page, original PDF, addenda, e-submission page) as source evidence on one record.
+- Lifecycle state must be derived from the latest official amendment plus closing timestamp and cancellation/award evidence. A portal status label alone is insufficient.
+- Date-only deadlines are timezone-ambiguous on the closing day; mark “deadline-day verification required” unless an official document supplies time and timezone.
+- Keep invitation, prequalification, EOI, RFQ/direct purchase, annual plan, clarification, addendum/extension, bid opening, cancellation, preliminary referral, final award and archive as distinct event types.
+- Publicly viewable documents do not automatically grant permission to scrape, republish, mirror attachments or reuse structured data. Check each portal's terms, robots/access restrictions, and applicable procurement/open-data rules before automation.
+
+### Proposed non-production automation test plan
+1. **Permission gate:** collect terms of use, robots/access policy, API/open-data availability and written reuse conditions for each Tier A source. No requests that bypass authentication, CAPTCHA, rate limits or technical restrictions.
+2. **Read-only discovery:** manually inspect one listing page and one original document per source; document pagination, stable identifiers, update cadence, encoding, RTL text, attachment formats and link stability.
+3. **Parser fixtures:** save a small set of already-public sample pages/PDFs as local test fixtures where permitted; tests must not call production websites by default.
+4. **Field extraction tests:** assert exact buyer, original reference, title, category, publish date, closing date/time/timezone, original URL, document URL, amendments, notice type and lifecycle stage. Missing/conflicting values must remain null/flagged, never guessed.
+5. **Deduplication tests:** same buyer + exact tender reference across JONEPS and buyer portal becomes one opportunity with multiple source links; different buyers or different references remain separate even if titles resemble one another.
+6. **Lifecycle tests:** expired deadline, amended deadline, cancelled notice, award notice, re-tender, date-only deadline and stale “open” label must produce correct state or human-review flag.
+7. **Change detection:** compare content hashes and key fields; distinguish a new notice from an amendment, attachment replacement, page redesign or archive movement. Retain prior versions and timestamps.
+8. **Reliability and safety:** bounded request rate, caching, retry/backoff, timeouts, parser failure alerts, source health dashboard, audit log, backups and restore test. A source outage must never silently erase existing opportunities.
+9. **Human review:** require review for conflicting dates, missing buyer/reference, changed attachment, ambiguous issuer/beneficiary, access restrictions, and uncertain cancellation/award status.
+10. **Release gate:** only after permission, fixture tests, duplicate tests, lifecycle tests, rollback and backup/restore all pass may a source be proposed for activation. User approval is required before production activation or deployment.
+
+### Current audit outcome
+- This is a research prioritization, not a claim that every listed source has been recently live-tested.
+- Tier A means the official publication channel was evidenced in the sector research; it does not mean automated access or republishing permission is approved.
+- No live scraper, adapter, cron/scheduler, background polling, production import, merge, deployment or paid service was started. Documentation only.
