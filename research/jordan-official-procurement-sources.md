@@ -2711,3 +2711,51 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Verified official navigation/document leads only: Al-Balqa Applied University and University of Jordan.
 - Unavailable candidate: Yarmouk University tender portal (under construction).
 - This is research documentation only. No source adapter was implemented, no polling was scheduled, no production source was activated, and no merge or deployment was performed.
+
+
+## Jordan public health procurement source verification — 20 December 2026
+
+### Jordan Electronic Government Procurement System (JONEPS) — Ministry of Health and hospital buyers
+- Official invitations list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y
+- Official supplies/invitations view: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y&subMenuId=EP03010100&upperMenuId=EP03010000
+- The current listing snapshot exposes buyer, procurement reference, title, category, publication date, closing date, and lifecycle/status labels. It includes Ministry of Health and hospital-related purchases.
+- Example: JONEPS reference 2026005084-00, Ministry of Health, works for a specialist dental centre at South Tawal Health Centre, published 9 December 2026, closing 22 December 2026.
+- Example: JONEPS reference 2026005146-00, General Procurement Department, medical supplies for Prince Hamzah Government Hospital, closing 3 January 2027.
+- Example: JONEPS reference 2026005120-00, Jordan University, medical equipment for the anaesthesia and intensive care department at Jordan University Hospital, closing 4 January 2027.
+- These are individual invitations within the central procurement system. Store the buyer/beneficiary distinctly where the listing buyer is GPD but the hospital is the end user. Do not create duplicate tender records if the same notice is also cross-posted elsewhere.
+- The result snapshot showed 776 records across 78 pages. This is a point-in-time UI result, not proof of an API or a stable machine interface.
+- Evidence: official JONEPS search results and official listing pages surfaced 20 December 2026.
+
+### Government Procurement Department (GPD) — medicine and medical supplies
+- Official site: https://www.gpd.gov.jo/Default/EN/
+- GPD states that its general bids information represents previous/archived bids and directs users to JONEPS for current bid information.
+- It separately exposes medicines and supplies tender sections, opening minutes, referrals, archives, purchasing plans, and related procedures. Treat these as historical/procedural/result streams unless a particular page clearly identifies a live invitation.
+- GPD's stated role includes unified procurement of medicines and medical supplies for the public health sector, including Ministry of Health and Royal Medical Services.
+- Adapter decision: use JONEPS as the current invitation source for the relevant central procurement notices; ingest GPD pages as separate archive/opening/referral/plan evidence, not as a second current-invitation feed by default.
+- Evidence: official GPD homepage surfaced 20 December 2026.
+
+### Jordan University Hospital — direct Tenders and Supply Department documents
+- Official hospital domain: https://hospital.ju.edu.jo/
+- Official tender-document example: https://hospital.ju.edu.jo/tender_sub/226000002.pdf
+- The official PDF identifies Jordan University Hospital's Tenders and Supply Department and a local purchase request reference 226000002. It includes a submission deadline of 25 January 2026 and states that local purchase announcements are available through the hospital's website.
+- This proves the hospital has its own tender/supply documentation and local purchase notice route. The example is expired; do not display it as open. The exact current complete listing page remains to be mapped.
+- Additional official-hosted 2025 award document: https://hospital.ju.edu.jo/tender_sub/97-0074-2025.pdf (historical award evidence only).
+- Adapter decision: preserve the hospital as a distinct issuer/buyer entity from the University of Jordan; do not merge their notices solely because they share a domain family.
+- Evidence: official hospital-hosted PDFs surfaced 20 December 2026.
+
+### Royal Medical Services (RMS) — central procurement coverage
+- The GPD official homepage identifies Royal Medical Services as part of the public health sector served by unified medicines and medical-supplies procurement.
+- JONEPS current listing contains hospital-related procurement notices, but this pass did not establish a complete, separate RMS tender listing endpoint.
+- Keep RMS as a buyer/beneficiary entity for correctly attributed JONEPS notices; do not mark an RMS standalone source active until its official endpoint and completeness are verified.
+
+### King Hussein Cancer Center (KHCC) — endpoint not verified
+- Official institutional website: https://www.khcc.jo/en/khcc1
+- This pass verified the institution's official website but did not locate a canonical public tender listing or procurement notice feed.
+- Do not infer procurement activity from its contact or institutional pages, and do not use third-party procurement aggregators as a primary source.
+- Status: discovery lead only; further official-site navigation required.
+
+### Health procurement source governance
+- Distinguish Ministry of Health, GPD, Royal Medical Services, Jordan University Hospital, University of Jordan, and KHCC as separate legal/operational entities. A beneficiary hospital named in a GPD/JONEPS notice is not automatically the issuing buyer.
+- Capture exact JONEPS reference, buyer, end-user/beneficiary, title, procurement category, publication/deadline dates, notice status, attachments, and amendments. Keep cancelled, awarded, expired, opening-minute, referral, and archived records out of the open-tender feed.
+- A status label such as “open” is not sufficient by itself: compare deadline and latest amendments/cancellation/award evidence.
+- Research only: no crawler, source adapter, polling schedule, production activation, merge, or deployment was performed.
