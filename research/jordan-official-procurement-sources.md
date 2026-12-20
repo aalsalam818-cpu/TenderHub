@@ -5897,3 +5897,18 @@ Selected notices whose displayed deadlines are still upcoming on the 20 Dec snap
 - Secondary tender lead, September notice: https://tenderimpulse.com/government-tenders/jordan/the-construction-of-the-national-conveyor-project-readiness-infrastructure-for-b-14823085
 - Secondary tender lead, October notice: https://tenderimpulse.com/government-tenders/jordan/the-construction-of-the-national-conveyor-project-readiness-infrastructure-for-b-15904700
 - JICA readiness implementation schedule: https://openjicareport.jica.go.jp/pdf/1000056446.pdf
+
+
+## National Water Carrier readiness procurement chronology correction — 20 December 2026
+
+### Important chronology correction: Bulk 1 / Bulk 2 / Bulk 6
+- Secondary record TendersPedia lists document reference 2/SW/2026 as a Water Authority of Jordan prequalification for contractors for construction of the National Conveyor Project Readiness Infrastructure, Bulk 1, Bulk 2 and Bulk 6. It reports publication 16 July 2026 and deadline 26 August 2026. This is a secondary-source lead, not an original notice.
+- A separate Tender Impulse record lists a notice dated 27 October 2026 with notice number rendered as “MWI-GOV-JO-Tender No. 2/SW/2026” and deadline 10 November 2026, for the same Bulk 1/2/6 scope. This creates a material chronology/type conflict: possible later invitation following prequalification, re-advertisement, data correction, or duplicate aggregation record. Do not assume either relation without original MWI/WAJ procurement documents.
+- Earlier Tender Impulse listing for 15 September 2026 has an apparently malformed notice number and deadline 30 September 2026, but same three bulk scope. Preserve as a separate unresolved secondary record; do not normalize its ID or merge it.
+- By 20 December 2026 all three secondary-reported deadlines have passed. No currently open bid is established by these records.
+- Another distinct notice appears in a Jordan Times newspaper PDF dated 11 November 2026: Request for Proposals for Engineering Consultancy Services for the Design of the Water Primary Systems for Amman Governorate, Tender No. 6/SW/2026. This is a separate consultancy procurement, not the Bulk 1/2/6 construction works. Original advertisement reproduction: https://jordantimes.com/jordantimes/uploads/pdf/2026/11/11/-20261111-1.pdf#page=4
+- JICA readiness schedule states procurement windows: Bulk 1 Jan 2026–Jan 2027; Bulk 2 Dec 2025–Feb 2027; Bulk 6 Dec 2026–Jan 2027. These are programme schedule windows, not tender deadlines or evidence of live notices. Source: https://openjicareport.jica.go.jp/pdf/1000056446.pdf#page=34
+- EIB project 2024-0850 identifies the readiness programme as 11 bulk packages and states that its financing covers Bulks 4, 5.1, 5.2, 10 and 11; MWI is line ministry and WAJ is expected implementation agency. Do not infer that EIB finances Bulks 1/2/6. Source: https://www.eib.org/attachments/registers/286609837.pdf#page=1
+- Official MWI tender index currently shows page 1 of 40 and historical water notices, but the retrieved snapshot does not show these readiness notices. Search remaining pages, archived tenders and WAJ procurement channels before treating this as an official absence.
+- Verification status: secondary leads only for 2/SW/2026 and September notice; newspaper reproduction for 6/SW/2026; official original MWI/WAJ attachments, addenda, award/closing status and JONEPS references still outstanding.
+- Do not activate any source or display these records as open tenders in the app. No integration, deployment, merge or activation performed.
