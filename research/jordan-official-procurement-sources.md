@@ -784,3 +784,41 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Use the General Budget Department's official entity directory as a cross-check for public buyer identity, not as a source of opportunities.
 - Prioritize JONEPS discovery for public entities, then cross-link official entity notices only by exact tender reference or manual review.
 - No source in this section has been enabled in production. Documentation only on feature/jordan-joneps-source; no tender import, merge or Pages deployment.
+
+
+## Follow-up verification — JONEPS buyer coverage and entity discovery (2026-12-20)
+
+### JONEPS current invitation list — live discovery checkpoint
+- Official invitation-list page: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=0000000000&subMenuId=EP03020000&upperMenuId=EP03000000
+- Current search snapshot displayed invitations dated 2026-12-09, including New Rahab Municipality, Ministry of Health and the University of Jordan Hospital/University of Jordan procurement.
+- Example references in that snapshot: 2026005156-00 (New Rahab Municipality), 2026005084-00 (Ministry of Health), 2026005120-00 (University of Jordan hospital requirement).
+- Treat these only as discovery examples from the captured page, not a guaranteed current/open status at ingestion time. Always re-fetch the invitation detail and deadline immediately before display.
+- JONEPS prequalification/EOI page: https://www.joneps.gov.jo/ep/invt/selectListPQAL.do?menuId=EP03000000. It exposes separate lists for prequalification and expressions of interest; these must not be mislabeled as ordinary tender invitations.
+
+### German Jordanian University (الجامعة الألمانية الأردنية)
+- Official notice PDF discovered: https://www.gju.edu.jo/sites/default/files/tenders/ln_ltrh.pdf
+- The notice explicitly identifies the German Jordanian University as a public university and says its tenders are issued through JONEPS. The notice carries a JONEPS invitation reference and directs bidders to obtain documents and submit through the electronic system.
+- Classification: government university / buying entity. JONEPS remains the canonical opportunity source; the university PDF is an official supplementary notice/document source.
+- Do not ingest the indexed example as an open opportunity: its stated document-purchase and submission dates are in October/November 2026 and must be rechecked against JONEPS for status and amendments.
+- Status: official source and procurement-channel relationship confirmed; no independent recurring feed or automated fetch test established.
+
+### Official government entity directory — additional buyer leads
+- Official directory: https://gbd.gov.jo/en/government-websites/
+- It lists public entities including Free Zones Corporation, General Supplies Department, Civil Service Consumer Corporation, Jordan Enterprise Development Corporation (JEDCO), Jordan Industrial Estates Company, Jordan Standards and Metrology Organization, Jordan Food and Drug Administration, Jordan Post, Jordan Radio and Television Corporation, Jordan Securities Commission, Jordan Customs and others.
+- This is an entity directory, not a tender feed. Use it to expand the buyer registry and then verify each entity against JONEPS and its own official procurement pages.
+- Search performed for Jordan Post, Free Zones Corporation, Jordan Industrial Estates Company, Jordan Standards and Metrology Organization and Civil Service Consumer Corporation did not establish a current official public tender listing for those entities. Keep them as buyer-discovery leads only; do not invent source URLs or adapters.
+
+### Government Procurement Department (GPD) archive distinction
+- Official page: https://www.gpd.gov.jo/Default/EN/
+- The department explicitly states that its general tenders information represents previous/archived bids and directs users to JONEPS for current bid information. It separately exposes medicines and supplies sections, including opening minutes, referrals and archived tenders.
+- Classification: archive and supplementary lifecycle-document publisher, not the primary current invitation feed. Do not mark archived entries as open.
+
+### Aqaba Development Corporation (ADC) status-quality warning
+- Official portal: https://www.adc.jo/procurement-tenders?lang=en
+- The portal mixes invitations with lifecycle announcements (including pre-audit financial offer results) in the same results area. Some cards may display an "Open for Bidding" badge while their dates are already past in the captured page.
+- Implementation: status must be derived from notice type, explicit deadline, amendments/cancellation and latest detail—not from a badge alone. Keep invitations, opening results, evaluation results and awards as distinct event types.
+- Status: official portal confirmed; no automated runner test or production import claimed.
+
+### Implementation checkpoint
+- All findings above are research documentation only on feature/jordan-joneps-source.
+- No source adapter was enabled, no live production tender data was imported, no pull request was merged and no GitHub Pages deployment was triggered.
