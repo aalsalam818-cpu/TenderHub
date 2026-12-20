@@ -4466,3 +4466,40 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - EDCO: first-party route is corroborated but current records remain unverified.
 - JONEPS: large paginated list is discoverable; status labels are not sufficient for lifecycle.
 - No parser code, scheduled polling, integration tests, production activation or deployment were performed in this research update.
+
+
+## Jordan energy sector — renewable energy, petroleum and generation companies (20 December 2026)
+
+### Ministry of Energy and Mineral Resources (MEMR) — tender lifecycle and renewable project context
+- First-party ended-tenders route: https://www.memr.gov.jo/En/Modules/ArchivedTenders . The page exposes five pages and explicitly mixes invitations, re-tender notices, extensions, initial referrals and cancellations. Example: tender 11/M/WORKS/2026 for technical services to optimize oil and petroleum-product storage capacities appears as an invitation (21 July–21 August 2026), an extension (20–31 August 2026), and a re-tender invitation (15–25 October 2026). Treat these as events for one tender lineage, not three unrelated currently-open opportunities. The archive is historical/ended, not an active feed. [Source: https://www.memr.gov.jo/En/Modules/ArchivedTenders]
+- Petra's report dated 18 October 2026 independently confirms re-issuance of 11/M/WORKS/2026 and identifies the technical scope and inquiry deadline of 20 October 2026. It does not establish a later bid-submission deadline; do not infer one. [Source: https://petra.gov.jo/eduTrac/index.php/en/news/energy-ministry-reissues-tender-to-expand-jordans-oil-storage-capacity]
+- MEMR's 2025 renewable-project PDF is a project/operator inventory, not a tender feed. It lists operational wind projects in Tafileh (Jordan Wind Farm 117 MW; Mass Energy 100 MW; Abour 51.75 MW; Daehan/KOSPO 51.75 MW). Use it for entity/project crosswalk and sector context only, never as evidence of an open procurement. [Source: https://www.memr.gov.jo/EBV4.0/Root_Storage/EN/Project/Renewable_projectsEN2025.pdf]
+- MEMR sector overview identifies EMRC as independent regulator; NEPCO as state-owned transmission company; Samra as state-owned generation company; CEGCO as 51% ACWA Power / 49% government owned in the cited overview; and several privately owned generators/distributors. Ownership is time-sensitive and must be sourced separately from tender status. [Source: https://www.memr.gov.jo/ebv4.0/root_storage/ar/eb_list_page/sofcgdnj.pdf]
+
+### Public-Private Partnership Unit — Al-Mujib pumped hydro storage
+- Official RFQ announcement: https://www.pppu.gov.jo/En/NewsDetails/Request_for_Qualification_RFQ_Announcement
+- Project: Al-Mujib 450 MW pumped hydro energy storage, BOOT/PPP, adjacent to Al-Mujib Dam. The official announcement states RFQ applications deadline 18 January 2027 at 12:00 noon Jordan time. It is a two-stage procurement (RFQ shortlist then RFP to shortlisted applicants), not an ordinary supply tender.
+- Important access/cost condition: RFQ documents are obtained by email and require company registration evidence plus a non-refundable JOD 1,000 (or USD 1,410 equivalent) fee. Record document access as paid/controlled; do not imply the full tender pack is freely downloadable. [Source: official PPPU RFQ announcement above]
+
+### National Petroleum Company (NPC) — direct tender index
+- Official current-tenders index: https://npc.com.jo/EN/Modules/Tenders
+- Search snapshot crawled 20 December 2026 exposes multiple first-party notices dated 13 December 2026, including 67-2026-S (Elmago brake unit overhaul), 66-2026-S (DC traction motor overhaul), 65-2026-S (electrical instruments/hand tools), 17-2026-C (handling tools), 16-2026-C (Amra drilling rig spares), 15-2026-C (drill collars), and 14-2026-C (Jerash drilling rig spares). The same index also shows 63-2026-S and 62-2026-S dated 1 December 2026.
+- Index visibility is verified; submission deadlines, amendments, attachments, and whether each record remains open must be extracted from its detail page/document. Do not label these current/open solely because the index heading says “Currently Offered Tenders”. [Source: official NPC index above]
+
+### Jordan Petroleum Products Marketing Company (JPPMC / Jopetrol)
+- Official bids route: https://www.jppmc.jo/en/Bids
+- First-party listing exposes bid/tender references including 3/2026 (electrical installation supplies), 23/2026 (CCTV systems), 25/2026 (lighting), 44/2026 (metalwork/materials), and 49/2026 (actuators and ball valves).
+- Listing route and examples are identified, but dates, status, amendments and document access were not exposed in the indexed snapshot. Keep as a source candidate requiring direct page/detail extraction; do not infer that the examples are still open. [Source: official JPPMC bids route above]
+
+### Renewable-energy market directory — discovery only
+- The 2026 Who's Who in Jordan's Energy, Water & Environment directory names developers/EPC contractors including Jordan Wind Project Company, Fujeij Wind Power Company, Kawar Energy, Philadelphia Solar, Yellow Door Energy and others. This is a company directory, not an official procurement source. Use names only to enrich buyer/supplier/project entity resolution; never ingest directory entries as tender notices or proof of current activity. [Source: https://whoswhoinewe.com/sites/default/files/2026-01/pdf_whos_who_jordan_energy_water_environment_ewe_2026.pdf]
+- A secondary project update reports a 25 MW wind project in Ma'an under Samra Electric Power Generation Co. and an EPC contractor, but this is a signed-project/contract development rather than an invitation to tender. It should be represented, if needed, as project/award context, not an open opportunity. [Source: https://www.arabnews.com/energy/jordan-uae-sign-epc-contract-for-25mw-wind-power-project-in-maan-2653215]
+
+### Sector-source status and next checks
+- Verified first-party route with visible tender rows: NPC.
+- Verified first-party bids route with visible references but incomplete dates/status: JPPMC.
+- Verified MEMR ended-tenders archive with lifecycle event families; it is not the current-invitations feed.
+- Verified PPPU RFQ with explicit deadline, two-stage process and paid document-access condition.
+- MEMR renewable-project PDF and 2026 industry directory are context/entity-resolution datasets only, not procurement feeds.
+- Still to inspect directly: detail pages and PDFs for NPC/JPPMC samples; current (not archived) MEMR tenders route and pagination; Samra, CEGCO, AES Jordan, Al-Qatrana, Oman Asia and Zarqa Power Plant official procurement routes; renewables developers' own procurement pages where they publish buyer-side opportunities. Distinguish independent power producers from government buyers and private EPC/vendor opportunities.
+- No source parser, scheduled refresh, integration test, production activation, merge or deployment was performed in this research update.
