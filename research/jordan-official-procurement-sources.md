@@ -9454,3 +9454,55 @@ Research date: 20 December 2026 (Jordan time). This pass found a historical IsDB
 - Store licensed transport/clearance directories as supplier-market reference data, not as tender sources.
 - Record official procurement notices separately from market-size news, trade procedures and company contact pages.
 - No supplier registration, account creation, email, enquiry, bid, payment, source activation, integration, merge or deployment was performed.
+
+
+## 20 Dec 2026 continuation — Jordan telecom, internet, fiber and data-centre procurement audit
+
+### 1. Ministry of Digital Economy and Entrepreneurship / National Information Technology Center (NITC)
+- Official advanced tender register: https://nitc.gov.jo/En/Modules/AdvancedTenders (Arabic: https://nitc.gov.jo/AR/modules/advancedtenders).
+- The official register snapshot lists **58/eGovt/2025 — Open Framework Agreement Request for Proposal for Internet and Connectivity Services** as Open. It is an older framework entry; the public list did not expose a closing date or detailed scope. Treat as an open framework listing requiring official detail-page review, not as a newly published 2026 invitation.
+- Same register lists 2026 entries 22/eGovt/2026 and 17/eGovt/2026 in Bids Evaluation; not open invitations.
+- **58/eGovt/2026 — AI-Powered Quality Control Agent for Government Digital Services** appears as Open in the page table, but its last purchase, submission and opening dates all show 25 Nov 2026. Treat as stale/ambiguous status until detail/award page confirms; do not call it currently actionable based only on status label.
+- Annual Procurement Plan 2026 appears in the register; plan is pipeline/discovery, not a live tender.
+- Official page search result: https://nitc.gov.jo/En/Modules/AdvancedTenders
+
+### 2. Social Security Corporation (SSC) — fiber redundancy link
+- Secondary listing ref **SSC-2026-42246**, title “Establishment of Redundant Fiber Optic Communication Link Connecting Data Center to General Administration Headquarters”, deadline shown 30 Dec 2026.
+- Secondary page describes underground redundant backhaul, trenching, HDPE ducts, optical cable pulling, manholes, integration with core routing hardware, OTDR testing and failover commissioning. Fees, bond and contractor grade remain “per official BOQ”; not verified.
+- Secondary detail: https://munaqasatai.com/en/tender/SSC-2026-42246
+- Page links to SSC official tender documents at https://www.ssc.gov.jo/ but the primary notice/PDF was not independently retrieved in this pass. Mark as **secondary lead; primary notice not verified** and deadline/timezone not independently confirmed.
+
+### 3. Jordan Atomic Energy Commission — network switches and fiber
+- Secondary listing for JONEPS ref **2026004884-00**, “Supply, installation and operation of networked switches (Switch) and fibre optic cables and supplies”. Published 18 Nov 2026; deadline 9 Dec 2026; closed by 20 Dec snapshot.
+- Secondary detail: https://tenderdaleel.com/tender/17771
+- No official signed invitation or BOQ inspected in this pass; historical/closed lead only.
+
+### 4. International internet capacity — historical benchmark, not open
+- Ministry of Digital Economy tender **3/eGovt/2026**, supply and operation of 15 Gbps international internet capacity, status Final Award.
+- Official details: https://www.modee.gov.jo/En/TendersAdvancedDetails/Supply_and_operation_of_international_internet_capacity_of_15_Gbps
+- Document fee JOD125; bid bond JOD1,500; purchase window 15–30 Mar 2026; submission 30 Mar 2026 12:00; awarded. Historical benchmark for large wholesale internet capacity only.
+
+### 5. Telecom operators and supplier portals — supplier registration is not a tender
+- Zain Jordan has an official Prospective Supplier Portal: https://www.jo.zain.com/english/Pages/ProspectiveSupplier.aspx. It states submitted profiles enter a potential-supplier database; registration is not approval and does not imply a procurement relationship or future contract. No registration made.
+- Telecommunications Regulatory Commission (TRC) official current licensees list: https://trc.gov.jo/EN/List/Current_Licensees. Use as an authoritative operator/licensee directory, not a tender list.
+- TRC licensing FAQ explains that certain public telecommunications licenses may be awarded through tender or application procedures; this is regulatory licensing, distinct from a vendor supply tender: https://www.trc.gov.jo/AR/Modules/FAQ
+- No verified public tender feed for Orange Jordan or Umniah was identified in this pass. Their absence from the search results is not evidence they do not procure; keep as watchlist targets only.
+
+### 6. National Broadband Network — project and infrastructure context
+- NITC official National Broadband Network page describes the government fiber network, approximately 6,400 km of fiber, and services including government-site connectivity, maintenance, fiber/duct leasing to licensed private telecom firms and dark fiber for military entities: https://nitc.gov.jo/En/Pages/National_Broadband_Network_Program
+- This is program/infrastructure information, not a live tender. Use it to identify likely future procurement categories: fiber construction/repair, ducts, network equipment, connectivity, NOC operations and maintenance.
+
+### 7. Government procurement registration process — not performed
+- JONEPS supplier registration page: https://www.joneps.gov.jo/um/suplr/UMSRMSuplrRgtW.do?menuId=UM03000000&subMenuId=UM03010100&upperMenuId=UM03010000
+- Official registration guide states company registration requires entity national number, authorized representative, email/mobile verification, UNSPSC categories and signed/stamped application with commercial registration and valid profession license submitted to the relevant procurement/tenders department. This is not an instruction to register now; no account was created and no documents were submitted.
+- Guide PDF: https://www.joneps.gov.jo/um/attachment/9c134d05-0b75-447b-89d0-08b6e4527600/download
+
+### 8. Sector news / pipeline context
+- Petra 16 Dec 2026 report notes government technology investments spanning data centres, cloud computing, AI and advanced technology; this is sector context, not procurement notices: https://petra.gov.jo/script/index.php/en/news/jordan-advances-digital-transformation-cybersecurity-and-telecommunications-in-november-1
+- Jordan Digital Transformation Strategy 2026–2028 includes government private cloud, government data centres, backup centres, broadband and 5G expansion; strategy is not a tender: https://www.modee.gov.jo/ebv4.0/root_storage/en/eb_list_page/jordanian_digital_transformation_strategy_and_the_implementation_plan_2026-2028.pdf#page=10
+
+### 9. TenderHub classification and quality rules
+- Keep NITC framework listings, stale Open status, annual plans, awarded tenders, private supplier portals, TRC licensee directories and network strategy documents in distinct source/record classes.
+- SSC fiber link remains secondary-only until original SSC notice and BOQ are retrieved; do not publish as confirmed active tender.
+- Keep closed network-switch tender and awarded 15 Gbps internet-capacity tender as historical demand signals only.
+- No company registration, account creation, email, enquiry, bid, payment, document purchase, source activation, code integration, merge or deployment was performed.
