@@ -4965,3 +4965,42 @@ The following records were surfaced by independent tender aggregators on 20 Dec 
 - Duplicate matching must use buyer/issuer + exact procurement reference, with cross-posted portal URLs stored as aliases. Never merge solely by similar translated titles.
 - A record with missing exact title/reference or an unresolved amendment remains “needs verification”, not “open”.
 - This update is research documentation only. No scraper, connector, scheduler, production source activation, deployment or merge was performed.
+
+
+## Jordan JONEPS first-party live snapshot and NEPCO refresh (20 December 2026)
+
+### Official JONEPS first-party listing — newly retrieved
+- Official invitation listing: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- The search-rendered official listing is now directly readable in this retrieval session. This supersedes the earlier note that the list could not be read by the retrieval route; it does not mean the portal had been down.
+- Snapshot counts differed by page rendering: 776 results / 78 pages on one view and 774 / 78 on another. Treat counts as volatile/cache-dependent; never hardcode them.
+- First-party records visible:
+  - 2026005156-00, New Rehab Municipality, 13/2026 works: multipurpose hall in Ain town, second call; published 09 Dec 2026; deadline 30 Dec 2026.
+  - 2026005084-00, Ministry of Health, works to establish specialist dental centre at Al-Tawal Al-Janoubi Health Centre, Balqa; published 09 Dec 2026; deadline 22 Dec 2026.
+  - 2026005120-00, University of Jordan, supply/install/operate/maintain medical equipment for Anaesthesia and Resuscitation Department; published 09 Dec 2026; deadline 04 Jan 2027.
+  - 2026005146-00, Government Tenders Department, cardiac electrophysiology/ablation, pacemaker and paediatric interventional catheterization consumables for Prince Hamzah Government Hospital; published 09 Dec 2026; deadline 03 Jan 2027.
+  - 2026004729-01, University of Jordan, food-service requirements (sweets and flour); published 09 Dec 2026; deadline 28 Dec 2026.
+  - 2026004728-02, Government Tenders Department, maintenance of Companies Control Department records warehouse in Zarqa; published 09 Dec 2026; deadline 21 Dec 2026.
+  - 2026005147-00, Hosha Municipality computers; deadline 15 Dec 2026 (expired).
+  - 2026004658-01, Civil Aviation Regulatory Commission, Queen Alia Airport air-traffic-control tower roof maintenance/waterproofing; deadline 13 Dec 2026 (expired).
+  - 2026004704-02, Government Tenders Department, disinfectants; deadline 13 Dec 2026 (expired).
+  - 2026004623-00, Al-Husseiniya Municipality roads; explicitly marked cancelled, despite a stale displayed deadline 17 Nov 2026. Lifecycle must be cancelled, not open.
+- JONEPS homepage also surfaced notices dated 08 Dec 2026: Wadi Al-Arab Dam access-road paving; Wala Dam sediment removal/road opening; Digital Skills Academy workshop rehabilitation; Al-Bashir Hospital monitoring equipment and dialysis equipment; and Irbid Works Directorate building maintenance. These are teaser titles only; fetch full notice for IDs/deadlines before creating records.
+- The official JONEPS page's status row contains workflow labels (inquiry, deposit, open, preliminary award, final award). Do not interpret the presence of a workflow label as proof that each tender is currently open; derive lifecycle from the notice's actual events and dates.
+
+### NEPCO first-party deadline refresh
+- Official tender index: https://www.nepco.com.jo/Tenders.aspx
+- 88/2026, general safety materials, JONEPS 2026005116, deadline 28 Dec 2026; document price JOD 50; electronic procurement via JONEPS.
+- 87/2026, computer consumables/toners, deadline 20 Dec 2026; deadline-day snapshot, treat as closing/possibly closed unless exact time and extension are checked.
+- 86/2026, transformer-oil testing devices, deadline 31 Jan 2027; document price JOD 50.
+- 84/2026, engineering/procurement/installation/commissioning for modifications to existing overhead transmission line routes at crossings with new phosphate railway and Ma'an land port, deadline 13 Jan 2027; document price JOD 1,080. Earlier research recorded a conflicting date in a PDF; resolve from official tender detail/addenda before final ingestion.
+- 83/2026, HVAC filters, JONEPS 2026005108, deadline 28 Dec 2026; document price JOD 25.
+- 82/2026, power conversion devices, JONEPS 2026005180, deadline 31 Jan 2027; document price JOD 125.
+- 72/2026, replacement/addition of 132kV busbar insulators at Ishtafina substation, deadline 20 Dec 2026; deadline-day status requires exact cut-off check.
+- 60/2026, design/supply/installation/testing/commissioning of Marka Al-Jadida and Abu Nsair 132/33kV substations, deadline 01 Feb 2027; document price JOD 5,000.
+- NEPCO's own notice confirms JONEPS as the electronic submission channel for several records. Retain NEPCO notice as issuer-side source and JONEPS URL as procurement-platform alias.
+
+### Ingestion rules / corrections
+- Treat 20 Dec 2026 deadline records as deadline-day, not safely open; exact time or formal extension is needed.
+- Record explicit cancelled state for JONEPS 2026004623-00.
+- Distinguish JONEPS official rows from third-party aggregator leads. Aggregator-only records in previous sections remain unverified until the corresponding first-party notice is matched.
+- This is a research refresh only; no source connector, scraper, scheduler, production activation, deployment or merge was performed.
