@@ -6975,3 +6975,59 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 - For NEPCO, the official tender list plus individual detail page can establish tender dates, document price and security; use the detail page as the primary status record when it is available.
 - For private IPPs, create a company procurement contact/source record and monitor company notices plus EBRD/IFC procurement disclosures where relevant. Do not invent supplier registration links or assume a public procurement API exists.
 - Preserve crawler observation timestamps and rendered-page freshness; a search-index snapshot and a live page may disagree.
+
+
+## 2026-12-20 — Jordan water and municipal procurement refresh
+
+### Water Authority of Jordan — Al-Naseem water networks, Tender 44/2026
+- Notice: Rehabilitation of Water Supply Networks in Al-Naseem Municipality, Jerash Governorate.
+- Employer: Water Authority of Jordan (WAJ); KOICA grant financing up to USD 7,558,653 and WAJ contribution USD 1,452,000; stated project ceiling USD 9,010,653.
+- Scope: rehabilitation, upgrading and restructuring of the water distribution network, including supply, installation, testing, commissioning and training.
+- Bid submission deadline stated in the invitation: 23 December 2026 at 12:00 Jordan local time.
+- Bid-document purchase window ended 30 November 2026; non-refundable fee JOD 700. Site visit was scheduled 1 December 2026; questions deadline 8 December 2026.
+- Bid security stated as JOD 160,000.
+- Evidence level: full invitation reproduced in Al-Ghad newspaper PDF, not the complete original WAJ bidding dossier. Treat the closing date and conditions as advertised; verify any subsequent addendum directly with WAJ before operational reliance.
+- Source: https://legacy.alghad.com/static/newspaper/2026/2026-11/2026-11-23.pdf#page=11
+- Official WAJ tender portal referenced by the notice: https://www.mwi.gov.jo/AR/Modules/tenders
+
+### Greater Amman Municipality — Smart traffic monitoring, Tender 1/1/2027
+- Official GAM tenders portal lists supply, installation and operation of smart cameras and traffic platform (Traffic Management and Monitoring, Smart Violation).
+- Tender number 1/1/2027; portal shows bid bond JOD 150,000 and document fee JOD 800.
+- Official portal page states the last date for purchasing tender documents was 7 December 2026. A Jordan Times invitation states proposal submission deadline 1 February 2027 at 12:00 noon Amman time.
+- Important: documents displayed on the GAM portal are for inspection only; the portal instructs bidders to obtain the official tender copy from the Tendering Department even if free.
+- Evidence level: official GAM listing plus published invitation; full RFP not inspected.
+- Official portal: https://www.gamtenders.gov.jo/adlocalentenders.aspx
+- International tenders page: https://www.gamtenders.gov.jo/internationaltenders.aspx
+- Published invitation: https://jordantimes.com/jordantimes/uploads/pdf/2026/12/03/-20261203-1.pdf#page=4
+
+### New Rehab Municipality — multipurpose hall, JONEPS 2026005156-00
+- Official JONEPS listing: Tender 13/2026, construction of a multipurpose hall in Ain locality, New Rehab Municipality, re-tendered for the second time.
+- Last bid date shown: 30 December 2026.
+- Evidence level: official JONEPS list row only; detail page, BOQ, guarantee and amendments not inspected.
+- Official list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y
+
+### Miyahuna — water tanker rental for Salt District, O-P-26-332-B/2026
+- Secondary aggregator reports a contract to rent tankers for drinking-water distribution under Salt District Water Directorate.
+- Reported document-sale window: 15–23 December 2026; inquiry cutoff 20 December; reported bid deadline 27 December 2026.
+- Evidence level: secondary lead only. No official Miyahuna/JONEPS tender detail or original document inspected. Do not label verified/open until the official record is retrieved.
+- Secondary lead: https://munaqasatai.com/en/tender/MIYAH-2026-37723
+- Reported buyer contact: tenders@miyahuna.com.jo — verify independently on official Miyahuna channels before use.
+
+### Jordan Valley Authority — dam-safety expert EOI, JO-JVA-113-CS-INDV
+- Secondary listing reproduces a World Bank-funded individual-consultant EOI for a Dam Safety Expert under the Jordan Water Sector Efficiency Project.
+- Reported publication date 8 December 2026; deadline 11 January 2027 at 12:00 Jordan time; hard-copy and/or email submission is described.
+- Evidence level: secondary reproduction referencing the World Bank Projects & Operations notice; original notice/TOR still needs retrieval. Classify as individual consultancy EOI, not a works tender.
+- Lead: https://go.laise.app/tenders/jo/consulting/individual-technical-support-for-jva-dam-safety-expert-b7dfbd2/
+
+### JONEPS municipal monitoring observations
+- Official JONEPS list shows 2026005156-00 (New Rehab Municipality multipurpose hall) with deadline 30 December 2026.
+- The same official list includes other municipal rows with deadlines already past or cancelled; do not infer open status from the page's generic status controls.
+- A third-party municipal portal aggregator reports additional records, including Sahab lighting, Muath Bin Jabal IT, Naour waste containers, and other municipalities; these remain discovery leads until matched to official JONEPS records and original documents.
+- Official JONEPS listing: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&subMenuId=EP03020100&upperMenuId=EP03020000
+- Secondary discovery page: https://munaqasatai.com/en/portals/municipalities-mola-irbid-zarqa-salt-tenders
+
+### Classification and integration decision
+- Keep WAJ 44/2026, GAM 1/1/2027, and JONEPS 2026005156-00 as verified published notices/listings with the evidence limitations above.
+- Keep Miyahuna O-P-26-332-B/2026 and JVA JO-JVA-113-CS-INDV as leads pending primary notice/document retrieval.
+- Preserve original buyer, issuer, financing source, notice type, reference, source URL, publication date, document-sale cutoff, inquiry deadline, bid deadline and timezone as separate fields.
+- No source activated, integrated, merged or deployed. Research documentation only.
