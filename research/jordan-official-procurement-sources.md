@@ -206,3 +206,23 @@ The public JONEPS list includes Ministry of Health, Civil Aviation Regulatory Co
 - ADC is a distinct corporate procurement publisher in Aqaba, not the same entity as ASEZA. Keep the publisher identity explicit.
 - ASEZA and JVA/WAJ have official tender documents confirmed, but a stable machine-readable list was not validated here; classify as "official documents found / listing unverified", not "automated feed ready".
 - For every source, distinguish invitation, prequalification, pre-announcement, addendum, cancellation, award/result and archived notice. A page showing a future or past deadline is not sufficient by itself to determine current status without checking the publisher's latest state.
+
+
+## Additional directly verified Jordan sources (2026-12-20)
+
+| Publisher | Official listing | Evidence verified | Integration status |
+|---|---|---|---|
+| National Electric Power Company (NEPCO) | https://www.nepco.com.jo/Tenders.aspx | Official site navigation links to "Tender Announcements" and "Closed Tenders". Current listing contains tender numbers 88/2026, 87/2026, 86/2026, 84/2026, 83/2026, 82/2026 and more, with titles, closing dates and document prices. Some entries explicitly cross-reference JONEPS IDs. | Confirmed direct listing with structured repeatable cards. Strong candidate for parser testing. Deduplicate against JONEPS when a JONEPS reference is present; do not omit document fees. |
+| Government Tenders Department (GTD) | https://www.gtd.gov.jo/default/ar | Official homepage itself displays current central tenders and separate financial-results entries; page footer reports last update 2026/11/05. | Confirmed direct official listing. Separate live invitations from financial results/awards and cross-check with JONEPS. |
+| Ministry of Local Administration | https://mola.gov.jo/AR/Modules/Tenders | Official current-tenders page includes tender title, date range and detail links; includes 2026 listing as well as older 2025 notices. | Confirmed direct ministry listing. Validate date semantics and expired/ongoing state before import. |
+| Greater Irbid Municipality | https://irbid.gov.jo/ | Official municipal site identified; an official municipality RFP notice hosted by Jordan Chamber of Commerce names the municipality as issuer, provides municipality contact details and refers to its official website. | Publisher confirmed, but a dedicated current tender listing/feed was not located. Do not use homepage/news as a tender feed. |
+| Ministry of Higher Education and Scientific Research | https://www.mohe.gov.jo/ar/modules/tenders | Official current-tenders page reports no current tenders in the retrieved snapshot and provides a separate expired-tenders link. | Confirmed page, currently empty in retrieved snapshot. Keep monitored; an empty result is not a parser failure and must not create placeholder records. |
+| Jordan University tender portal | https://tenders.ju.edu.jo/ | A third-party directory identifies this host as a university tender portal, but direct access returned "Request Rejected" during verification. | Unverified / access blocked in this check. Do not onboard until independently confirmed through the university's official site or a permitted access route. |
+
+### Technical implications
+
+- NEPCO's official list is the strongest new direct-feed candidate in this batch because it exposes tender number, title, closing date and fee in the public page, and links to detail pages.
+- NEPCO explicitly marks some opportunities as published through JONEPS and supplies the JONEPS number; implement cross-source deduplication before counting them as separate opportunities.
+- GTD's homepage mixes invitations and financial results; the parser must identify record type and must not present results/awards as open opportunities.
+- MOLA includes date ranges. Preserve source dates verbatim and determine whether the end date is a closing date or a general publication period from the detail page; do not infer.
+- These are research confirmations only. No scraper/importer was enabled, no production records were created, and no main branch or Pages deployment was changed.
