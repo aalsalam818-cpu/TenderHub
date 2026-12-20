@@ -5764,3 +5764,50 @@ Selected notices whose displayed deadlines are still upcoming on the 20 Dec snap
 - Use the named contracting authority on each official notice as issuer/buyer; use financier and project implementing agency as linked roles, not substitutes.
 - Treat JO-JVA-113-CS-INDV and the new Yarmouk pipe references as leads pending full official source documents and date checks.
 - No source in this section has been integrated into TenderHub or marked production active. Research-only update; no deployment or public activation.
+
+
+## Jordan water procurement: WAJ KfW/EBRD notices and updated World Bank plan evidence (20 December 2026)
+
+### WAJ / KfW: Al-Naseem water network rehabilitation, Tender 44/2026
+- A WAJ invitation published in the 23 November 2026 Al-Ghad tender pages identifies Water Authority of Jordan as the buyer and KOICA as grant financier for rehabilitation of water supply networks in Al-Naseem Municipality, Jerash Governorate.
+- Scope in the notice includes rehabilitation/upgrading/restructuring of the distribution system, with labour, materials, equipment, testing, commissioning and training.
+- Document purchase deadline shown: 30 November 2026, 09:00–12:00; site visit: 1 December 2026; questions by 8 December 2026. These dates have passed as of 20 December 2026. The retrieved notice excerpt did not include the final bid submission deadline, so do not invent one or mark the procurement as awarded/closed without a later issuer record.
+- Source reproduction: https://legacy.alghad.com/static/newspaper/2026/2026-11/2026-11-23.pdf#page=11
+- Treat as an official WAJ notice reproduced by a newspaper; seek the original WAJ tender document and any later corrigenda/results.
+
+### WAJ / KfW: sludge mono-landfill clusters, Tender 72/2026
+- WAJ notice for “Environmental and Climate-Friendly Sewage Sludge Disposal in Jordan” / construction of five semi-regional sludge mono-landfill clusters (Al Ekaider, East Amman/Ghabawi, Lajoun, Ma'an and Aqaba), BMZ 202267235, Tender 72/2026 / KfW procurement 514007.
+- Procurement stage is prequalification, not an invitation for final priced bids. The notice asks for sealed prequalification applications, hard copy plus USB, with submission by 16 December 2026 at 12:00 Jordan time. That date has passed; do not display as open.
+- Official WAJ is the named procuring authority; KfW is the financier. The project covers multiple sites, but should remain one procurement record with five geographic work clusters/lots unless the original documents specify separate tender IDs.
+- Notice reproduced in Al-Ghad: https://legacy.alghad.com/static/newspaper/2026/2026-11/2026-11-09.pdf#page=13
+- The notice says prequalification documents are downloadable from WAJ website at no charge; direct original document and any extension/results should be retrieved before lifecycle closure.
+
+### WAJ / EBRD: Shallala wastewater treatment plant rehabilitation and expansion
+- EBRD ECEPP notice identifies WAJ as client and the project as Shallala Wastewater Treatment Plant Rehabilitation and Expansion, EBRD Project ID 56399.
+- Works procurement exercise “Shallala Wastewater Treatment Plant Rehabilitation and Expansion Works including Operation and Maintenance”, ECEPP ID 45743808, is an invitation for prequalification, published 28 September 2026, with closing date 12 January 2027 at 10:00 (portal local time).
+- Scope is design-and-build works including a new treatment train and O&M. The notice states ECEPP is the official communication/response channel and provides an opportunity response URL.
+- ECEPP notice: https://ecepp.ebrd.com/delta/viewNotice.html?accessCode=NDE97GG5HH
+- Separate PIU support/construction-supervision consultancy notice ECEPP ID 45744314 closed 12 October 2026. Keep it separate from the works PQQ; do not merge because both belong to the same project.
+- Closed consultancy notice: https://ecepp.ebrd.com/delta/viewNotice.html?accessCode=36RE2839AN
+
+### World Bank P176619: procurement plan updated 7 October 2026
+- World Bank document page identifies a final procurement plan for Jordan Water Sector Efficiency Project P176619, document date and disclosure date 7 October 2026.
+- Official World Bank document page: https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099100726095540606
+- This is a planning document, not a list of live tenders. Extract planned packages and compare them with MWI/WAJ/JVA/company notices by exact buyer, package title, project ID and STEP reference. A plan entry must not be promoted to “advertised” until a notice is found.
+- The project restructuring paper states implementing agencies are WAJ, JVA, MWI and the three water companies, and describes the procurement sequence of design/supervision services followed by works packages. Source: https://documents1.worldbank.org/curated/en/099032726042556066/pdf/P176619-571b6c70-055a-418f-a03b-dc64477e960f.pdf
+
+### MWI / JVA individual Dam Safety expert EOI: details and status
+- JO-JVA-113-CS-INDV is an individual-consultant EOI for a Dam Safety expert / Chair of the Panel of Experts for Nukheila and Tlal Al-Dahab dams, under Jordan Water Sector Efficiency Program P176619. It is not a works contract or generic consulting firm tender.
+- A specialist index reproduces the TOR criteria: master's degree or higher in civil/hydraulic engineering or closely related discipline, and at least 20 years of relevant experience in hydraulic infrastructure/large dams. The submission deadline is reported as 11 January 2027. Until the official MWI detail page/TOR is fetched, keep those details as secondary transcription and link the MWI tender index as issuer source.
+- Secondary notice: https://go.laise.app/tenders/jo/consulting/individual-technical-support-for-jva-dam-safety-expert-b7dfbd2/
+- Official MWI tender index: https://mwi.gov.jo/AR/Modules/tenders
+
+### Miyahuna direct-source status
+- No new first-party Miyahuna tender detail or original attachment was retrieved in this pass. Keep recent third-party notices as discovery leads only. The earlier newspaper-reproduced company notice supports existence of an electronic procurement/registration workflow, but not current live status.
+- Do not infer that the lack of a retrieved page means Miyahuna has no tenders.
+
+### Data and lifecycle rules
+- Keep buyer (WAJ/JVA/MWI), financier (KOICA/KfW/EBRD/World Bank/AFD/EU), implementing agency, project, and portal (WAJ/MWI/ECEPP) as distinct linked entities.
+- Model prequalification (PQQ), EOI, works IFB, consultancy, procurement plan, and award as separate procurement-stage/event types.
+- Do not use newspaper publication date as the bid deadline. Capture document-sale cutoff, clarification cutoff, site visit, PQQ/bid submission deadline, and opening time as separate fields.
+- No source in this section has been integrated into TenderHub or marked production active. Research-only update; no deployment or public activation.
