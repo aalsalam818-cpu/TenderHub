@@ -6566,3 +6566,40 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 - Preserve original bid deadlines, document-sale cutoffs, clarification deadlines and opening times as separate fields.
 - Use explicit status labels: index-only, original notice inspected, attachment package inspected, deadline passed, cancelled, awarded, or conflict pending.
 - No source activated, integrated, merged or deployed.
+
+
+## 2026-12-20 — JONEPS deadline-priority check and new MPWH/GTD records
+
+### Official JONEPS index re-check
+- Official JONEPS list page currently exposes 774 results / 78 pages in the retrieved snapshot and shows: 2026005156-00 (New Rehab Municipality, multipurpose hall in Ain village) deadline 30 Dec 2026; 2026005084-00 (Ministry of Health, specialized dental center at Al-Twal Al-Janoubi Health Center) deadline 22 Dec 2026; 2026005120-00 (University of Jordan Hospital anaesthesia/recovery medical equipment) deadline 4 Jan 2027; 2026005146-00 (GPD for Prince Hamza Hospital cardiac electrophysiology/ablation and related consumables) deadline 3 Jan 2027; 2026004729-01 University of Jordan food-service supplies deadline 28 Dec 2026; 2026004728-02 Companies Control Department file-store maintenance deadline 21 Dec 2026.
+- Official index: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y
+- These are list-level official records; no full dossier verification in this pass. At 20 Dec 2026 evening, 2026005084 and 2026004728-02 are urgent next-day deadlines. Preserve exact cutoff times as unknown until original notice is inspected.
+
+### Ministry of Health S/2026/88 — dossier metadata from indexed attachment listing
+- Ref 2026005084-00; specialized dental center at Al-Twal Al-Janoubi Health Center, Balqa; deadline 22 Dec 2026 per official JONEPS index.
+- Secondary dossier page reports booklet fee JOD 50, fixed bid bond JOD 600 valid 90 days, and eligibility as GTD Buildings Construction or Buildings Maintenance category 4 or 5 with active JCCA/tax/social-security status. Original attachment is listed as “وثيقة نهائية 88-signed.pdf”.
+- Treat fee/bond/eligibility as secondary extracted fields until the PDF itself is downloaded and parsed; deadline is official index-level only.
+- Secondary dossier: https://munaqasatai.com/en/tender/2026005084-00
+
+### GTD Central Tender 127/2026 — asphalt and road works South Region (deadline conflict)
+- Ref 2026004955-00; scope described as asphalt mix rehabilitation, road maintenance, traffic safety and water-structure protection works in South Region; procuring authority Government Tenders Department; secondary dossier lists JOD 500 booklet fee, JOD 65,000 bid bond, roads classification grade 1 or 2.
+- Conflicting closing dates: one current MunaqasatAI tender dossier says 21 Dec 2026; TenderDaleel indexed feed lists 30 Dec 2026. No original signed notice/extension was inspected in this pass. Preserve both values as a deadline conflict; do not state 30 Dec as a confirmed extension or claim the tender remains open.
+- MunaqasatAI dossier: https://munaqasatai.com/en/tender/2026004955-00
+- TenderDaleel feed: https://www.tenderdaleel.com/app?active=1&country=JO&lang=en&page=9&sort=deadline_asc&source=joneps
+
+### MPWH / Balqa rural roads — official gazette re-tender
+- Tender Sh B/2/2027, JONEPS reference printed in official gazette as 2026-5204-00 (note formatting differs from JONEPS standard padded references); beneficiary: MPWH / Balqa Public Works Directorate.
+- Scope: realignment of three rural roads, milling and hot asphalt maintenance of a secondary road, construction/realignment of agricultural roads, road markings and delineators in Balqa.
+- Eligibility: Jordanian contractors with valid GTD classification in roads construction/maintenance category 3 or 4.
+- The official gazette announcement says documents are available via JONEPS from 16 Dec 2026, but the retrieved notice excerpt does not show a bid deadline. A secondary portal reports a 6 Jan 2027 date; do not treat this as primary-confirmed until the JONEPS dossier is checked.
+- Official gazette page: https://96dc09d9641a6c61b3e059656053b51a.r2.cloudflarestorage.com/omamjo-media/assets/9ddb1d96-b584-4a3c-b729-43ed4daf3f09/9ddb1d96-b584-4a3c-b729-43ed4daf3f09.pdf#page=7
+- Secondary portal: https://munaqasatai.com/en/portals/mpwh-public-works-housing-jordan-tenders
+
+### MPWH / GTD new index leads (secondary discovery only)
+- Secondary MPWH portal lists refs 2026005208-00 (Ma'an general maintenance, second call; displayed 28 Dec 2026), 2026005210-00 (Petra region maintenance, lighting and stormwater drainage; 28 Dec), 2026005214-00 (Al-Dulaylah/American University road reconstruction phase 2; 30 Dec), and 2026004407-01 (governorate road traffic safety; 29 Dec). Primary JONEPS records and attachments not inspected; keep as leads only.
+- Secondary MPWH portal: https://munaqasatai.com/en/portals/mpwh-public-works-housing-jordan-tenders
+
+### Classification and action status
+- Do not auto-promote a secondary dossier deadline when sources conflict. Store source-specific dates and evidence timestamps; mark conflict_pending.
+- Official JONEPS list fields may establish indexed reference/title/deadline, but do not establish detailed bid security, fees, technical scope, cutoff time or addendum history.
+- No source activated, integrated, merged or deployed.
