@@ -5069,3 +5069,43 @@ The following records were surfaced by independent tender aggregators on 20 Dec 
 - Eligibility criteria and whole-scope/lot constraints must be extracted from the primary document, not generated from a translated title.
 - A listing/detail deadline and a PDF deadline can both be first-party evidence yet conflict; keep both assertions and raise a human verification task rather than automatically choosing the newest crawl.
 - This is research documentation only; no production connector, scraper, scheduler, activation, deployment or merge was performed.
+
+
+## Jordan NEPCO official-document confirmation and fresh JONEPS deadline leads (20 December 2026)
+
+### NEPCO 83/2026 — primary PDF confirms submission instructions
+- Official PDF: https://www.nepco.com.jo/store/DOCS/finance/%D8%B9%D8%B7%D8%A7%D8%A1%2083-2026%D9%81%D9%84%D8%A7%D8%AA%D8%B1%20%D8%A7%D9%84%D8%AA%D9%83%D9%8A%D9%8A%D9%81.pdf
+- Supply of filters for central air-conditioning and ventilation systems.
+- The invitation page states electronic submission through JONEPS by Monday 28 Dec 2026 at 14:00 Amman time.
+- NEPCO listing maps this tender to JONEPS reference 2026005108; copy price JOD 25.
+- This is an official document-level confirmation, not merely the listing date. Retrieve remaining clauses/addenda for bid security and technical eligibility before full record completion.
+
+### NEPCO 88/2026 — primary PDF confirms submission instructions
+- Official PDF: https://www.nepco.com.jo/store/DOCS/finance/Tender%2088-2026%20%D9%85%D9%88%D8%A7%D8%AF%20%D8%B3%D9%84%D8%A7%D9%85%D8%A9.pdf
+- General safety materials; electronic submission through JONEPS by Monday 28 Dec 2026 at 14:00 Amman time.
+- NEPCO listing maps to JONEPS reference 2026005116; copy price JOD 50.
+- Primary PDF is direct evidence of the exact deadline and channel. Remaining document clauses and amendments still need extraction before full ingestion.
+
+### NEPCO 82/2026 — official detail-page fields
+- Power conversion devices; JONEPS reference 2026005180.
+- Official detail states deadline 31 Jan 2027 at 14:00, copy price JOD 125, bid security JOD 3,300 (bank guarantee).
+- Detail page: https://www.nepco.com.jo/en/TenderPage.aspx?q=FOK7eeYTThMjrPvXyQQtkoA9QN9ze2bFRCI4mK%2B3HvGHFq9%2Bp4DnFfsrQCeR77ZzIvP6SRpHWGof2UpiK5fjKg%3D%3D&sig=s0Fl%2FJSd%2FvR0brmKVPs9laBaP4nZBnkfo5ikGgLovrQ%3D
+- The detail says offers should be submitted to the secretary of NEPCO purchasing committee at the company address, while the listing also says the tender is launched through JONEPS. Treat submission channel as needing reconciliation with the full notice/JONEPS record; do not infer online submission solely from the listing note.
+
+### Fresh Jordan tender leads — third-party aggregator snapshot, not yet primary-verified
+The 20 Dec snapshot from tender aggregators surfaced additional candidate records. They are discovery leads only until the exact JONEPS notice, document and amendments are retrieved:
+- Ministry of Health: viral-test materials and reagents, including PCR, genetic and serum/virus reagents for Prince Hamzah Hospital; several entries show 20–21 Dec deadlines.
+- University of Jordan: original printer toner for computer labs, CBC device for a research project, GC system for scientific research, 2027 packaging materials, and cleaning services for an academy building; displayed deadlines 20–21 Dec.
+- Ministry of Health: maintenance agreement for addiction rehabilitation centre / sera and vaccines building, reference shown by aggregator as S/2026/82; displayed 22 Dec.
+- Jordan Customs: Dell EMC XC Core server support/maintenance; displayed 22 Dec.
+- Aqaba Works Directorate: construction of pedestrian bridges, central procurement references 130/2026 and 131/2026 (integrity commission expansion design and Al-Hussein district health centre design); displayed 21 Dec.
+- Government Tenders Department: central tender 120/2026 for rehabilitation/maintenance of Desert Highway; displayed 27 Dec.
+- Government Tenders Department: central tender 127/2026 for asphalt mix rehabilitation/maintenance in southern region; displayed 30 Dec.
+- Municipal opportunities include hot asphalt mix (Rabiyat Al-Koura), fuel supply (Basiliya), concrete pipes (Greater Irbid), metal waste containers (Central Shouneh), and fuel for Kafr Anja municipal vehicles; deadlines displayed 21–27 Dec.
+- A separate UNOPS medical-equipment opportunity for Princess Muna Al-Hussein Maternity Hospital appears in aggregator results. Keep it as UNOPS procurement, not a Jordan government buyer, pending the official UNOPS notice.
+
+### Data quality and next actions
+- For NEPCO 82/2026, reconcile the listing's JONEPS reference with detail-page submission address and the actual JONEPS tender notice; retain both source assertions.
+- For NEPCO 83/2026 and 88/2026, store exact 14:00 deadline and JONEPS electronic submission from their primary PDFs.
+- All aggregator leads above remain unverified and must not be shown as active/open in TenderHub until matched to the primary notice.
+- This update is research documentation only. No scraping code, source connector, scheduler, production activation, deployment or merge was performed.
