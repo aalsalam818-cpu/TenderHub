@@ -2098,3 +2098,29 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - No byte-level file inspection was achieved. Accordingly, no claims are made about headers, rows, dates, encoding, references, or data quality.
 - The API-guide example shows a `license_url` value pointing to an Instagram URL while the license identifier/title says “Open Jordonian License”. Treat the license label as portal metadata only until the actual license text and its authoritative URL are verified; do not infer reuse rights from the malformed example field alone.
 - Practical decision unchanged: historical 2022 CSV remains a candidate fixture only; not a verified schema and not a current tender feed. Next safe route is to obtain the file from a normal browser session or request a verified direct resource from the portal owner, then inspect it locally before any adapter work. No production ingestion, polling, or deployment was started.
+
+
+## GPD services CSV and newer-year dataset check (2026-12-20)
+
+### Services tender invitations dataset
+- Official metadata page confirms a separate GPD dataset titled “عطاءات الخدمات الاستشارية وغير الاستشارية المطروحة على نظام الشراء الإلكتروني” / “tender invitations of services”.
+  - Metadata: https://opendata.gov.jo/ar/dataset/metadata/tender-invitations-of-services-2415-2022
+  - Dataset identifier: `tender-invitations-of-services-2415-2022`
+  - Publisher: Government Procurement Department.
+  - Dataset year: 2022.
+  - Resource count: 1; format listed as CSV.
+  - Metadata last updated: 2025-07-16 09:59.
+  - Portal state shown as active, which is the publication state of this dataset record, not evidence that notices within it remain open.
+- The 2022-filtered GPD organization listing shows eight datasets. It lists the services and supplies invitation datasets alongside estimated costs, procurement contracts, annual procurement-method statistics, objections statistics, and award data. These are distinct data categories, not eight live tender feeds.
+  - Listing: https://opendata.gov.jo/en/organization/gpdgov-migrated_2165?ds_year=2022
+- A search of the GPD organization listing and official annual-report evidence did not establish a newer (2023–2026) tender-invitations CSV dataset. The GPD 2023 annual report documents 2023 CSV datasets for purchase orders and estimated costs and reports 15 datasets published overall; it does not, in the evidence reviewed, establish a 2023 tender-invitations CSV.
+  - Annual report: https://gpd.gov.jo/ebv4.0/root_storage/ar/eb_list_page/annual_reports_2023-1_compressed.pdf#page=21
+- The government portal's open-data overview describes reuse and redistribution under the Jordanian Open Government Data License and related policy, but the specific dataset's API-guide example has a malformed `license_url` pointing to Instagram. Verify the authoritative license text before republication or redistribution.
+  - Government open-data policy overview: https://www.jordan.gov.jo/ar/custompages/opendata
+
+### Decision
+- The services CSV is another historical 2022 fixture candidate, not a current feed.
+- There is no verified evidence in the reviewed official catalogue for a newer 2023–2026 CSV of tender invitations from GPD.
+- The portal catalogue is useful for discovering official datasets, but its dataset-level “active” status and 2025 metadata timestamps must not be misrepresented as current tender activity.
+- Actual CSV bytes for the services resource have not been downloaded or parsed; headers, row count, dates, references, encoding, and completeness remain unknown.
+- Next research path: inspect the 2023 annual report and GPD's current JONEPS-facing public notices for any separately published newer tender-invitation data or official export/API. Do not create a production adapter or infer live data from historical CSVs.
