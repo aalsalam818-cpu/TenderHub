@@ -8133,3 +8133,30 @@ The official available-tenders page displayed three records:
 - Current Yarmouk source status: official standalone portal verified and currently empty; official procurement department site located; historical JONEPS tenders discovered via aggregators only, with primary details pending. No live Yarmouk tender verified as open in this pass.
 - Ingestion recommendation: register the standalone Yarmouk portal as a distinct first-party source endpoint, poll its tender list and retain its explicit empty-state response; separately ingest JONEPS records with procuring entity Yarmouk University. Preserve exact references and amendment provenance; do not mark aggregator-only items as primary verified.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## Mining and energy company procurement channels — official updates (20 Dec 2026)
+### Jordan Phosphate Mines Company (JPMC)
+- Official currently offered tenders page: https://www.jpmc.com.jo/en/tender
+- Official tender detail `T2026/55 SH`: open-pit mining and financing, design, construction, operation and transfer (BOOT) of phosphate beneficiation plant for Areas 1, 2 and 3 in Shidiya. Official page snapshot: start 13 Dec 2026; end 31 Jan 2027. This is a large project/BOOT opportunity, not a standard supply tender; classify as `investment_project` or `PPP_BOOT`, and keep the source's own tender label/reference. Official detail: https://www.jpmc.com.jo/ar/tender/tender-announcement-no-t202655-sh-open-pit-mining-and-the-financing-design-construction-operation-and-transfer-of-a-phosphate-beneficiation-plant-area-1-area-2-and-area-3-shidiya-hashemit
+- Official listing also shows extension announcement `T2026/51 SH`: investment opportunity to utilize phosphogypsum to produce sulfuric acid on a BOOT basis at Eshidiya, start 13 Dec 2026, end 28 Dec 2026. This is an investment/BOOT opportunity, not an ordinary goods/works tender. Listing page is primary evidence; extension notice and full dossier should be inspected separately before recording detailed terms.
+- JPMC official page is an independent corporate procurement channel and is not interchangeable with JONEPS. Poll the active-tenders page and follow each official detail/extension notice. Do not use aggregator buyer profiles as primary evidence.
+### Arab Potash Company (APC)
+- Official active tender page: https://www.arabpotash.com/EN/Modules/Tenders
+- Official page snapshot includes:
+  - `IFB No. 202604166/EB` — consultancy services for Digital Twin Framework & Deployment Enablement Project; purchase date 21 Dec 2026; closing 10 Jan 2027; copy price JOD116; bid bond JOD5,500; qualifications: specialist consultancy firms with relevant digital-twin experience aligned to ISO 19650.
+  - `IFB No. 202604128/ZM` — supply of 600 radial tubeless tires for semi-trailers; purchase date 21 Dec 2026; closing 10 Jan 2027; copy price JOD116; bid bond JOD9,750; specialist companies.
+  - `IFB No. 202603994/NA` — design, manufacture, testing and supply of package substations for township; purchase date 13 Dec 2026; closing 27 Dec 2026; copy price JOD232; bid bond JOD17,500; specialist companies.
+  - `IFB No. 202603609/NA` — two-calendar-year blanket purchase agreement for ready-mixed concrete (C30+C40); closing 20 Dec 2026; copy price JOD116; bid bond JOD6,300. Treat as closing today per listing; verify timezone and any addendum before making deadline assertions.
+- APC supplier registration guide: https://www.arabpotash.com/EBV4.0/Root_Storage/EN/Eservices/APC_New_Supplier_Registration_User_Manual.pdf. Guide describes prospective supplier registration fields, including company name and tax-country/tax-registration details; this is a registration prerequisite workflow, not an invitation to register or submit anything on the user's behalf.
+- APC official listing is primary evidence for metadata; individual invitation documents and addenda should be inspected for detailed scope, submission route, eligibility and current deadline before classifying as fully verified. Supplier registration portal should be recorded separately from the public tender feed.
+### National Electric Power Company (NEPCO) — cross-reference
+- Official tender page: https://www.nepco.com.jo/en/Tenders.aspx
+- `84/2026` remains listed with closing 13 Jan 2027, document fee JOD1,080 and bid security JOD158,000; official detail describes railway/phosphate and Ma'an land-port overhead-line route modifications. This shows energy utility tenders can be related to national mining/logistics projects while remaining a separate procuring entity and source channel.
+- `83/2026` HVAC filters (JONEPS `2026005108`) closes 28 Dec 2026; `82/2026` inverters (JONEPS `2026005180`) closes 31 Jan 2027. These are also cross-posted through JONEPS; preserve both the corporate publisher and JONEPS platform IDs and deduplicate carefully.
+### Classification and ingestion controls
+- JPMC BOOT opportunities must not be merged with standard procurement tenders or supplier contracts; classify investment/PPP/BOOT separately.
+- APC supplier registration is a supplier-onboarding workflow, not a tender/opportunity.
+- Store official listing dates, individual notice dates, amendments and deadline timestamps as separate fields. A corporate listing snapshot does not prove that all attached documents were downloaded or reviewed.
+- Do not treat secondary aggregator details as primary verification; follow the official company detail and attached documents.
+- No source activated, integrated, merged or deployed. Research documentation only.
