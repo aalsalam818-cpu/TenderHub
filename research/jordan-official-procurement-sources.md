@@ -2086,3 +2086,15 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Tender award data, purchase orders/contracts, and estimated-cost datasets should be modelled as separate procurement lifecycle / financial records, linked to tender notices only when exact reference identifiers are present and verified.
 - No actual CSV file was downloaded or parsed during this research step. The CSV schema and record-level suitability remain pending.
 - Safe next step: obtain and inspect the public CSV bytes in a controlled, low-rate manner, then record exact headers, sample row structure, row count, date/reference coverage, and encoding. Do not ingest historical records as current tenders. No polling, production adapter, or deployment has been started.
+
+
+## CSV resource verification attempt — download not completed (2026-12-20)
+
+- Rechecked the official dataset metadata page. It confirms dataset year 2022, publisher GPD, one resource, CSV format, listed size 131,950 bytes, and metadata last updated 2025-07-16. The dataset page's state is labelled active, but that describes the dataset record's publication state, not whether its tender notices are currently open.
+  - Metadata page: https://opendata.gov.jo/ar/dataset/metadata/tender-invitations-of-supplies-2414-2022
+- The official API-guide example response includes a quality-assessment note stating that the file had not been downloaded at the time of scoring; its CSV format score was inferred from the URL extension. Therefore the portal's displayed format/size metadata is not evidence that the file's actual content or schema was validated by the portal's quality scoring.
+  - API guide: https://opendata.gov.jo/en/dataset/api_guide/tender-invitations-of-supplies-2414-2022
+- Attempted to open the direct CSV download and CKAN `package_show` API through the available research browser; both returned an internal access error. A separate runtime download attempt failed at DNS resolution from this environment. These are limitations of this research environment and do not prove that the public portal itself is down or that the CSV URL is invalid.
+- No byte-level file inspection was achieved. Accordingly, no claims are made about headers, rows, dates, encoding, references, or data quality.
+- The API-guide example shows a `license_url` value pointing to an Instagram URL while the license identifier/title says “Open Jordonian License”. Treat the license label as portal metadata only until the actual license text and its authoritative URL are verified; do not infer reuse rights from the malformed example field alone.
+- Practical decision unchanged: historical 2022 CSV remains a candidate fixture only; not a verified schema and not a current tender feed. Next safe route is to obtain the file from a normal browser session or request a verified direct resource from the portal owner, then inspect it locally before any adapter work. No production ingestion, polling, or deployment was started.
