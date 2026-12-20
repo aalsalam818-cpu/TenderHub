@@ -4503,3 +4503,29 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - MEMR renewable-project PDF and 2026 industry directory are context/entity-resolution datasets only, not procurement feeds.
 - Still to inspect directly: detail pages and PDFs for NPC/JPPMC samples; current (not archived) MEMR tenders route and pagination; Samra, CEGCO, AES Jordan, Al-Qatrana, Oman Asia and Zarqa Power Plant official procurement routes; renewables developers' own procurement pages where they publish buyer-side opportunities. Distinguish independent power producers from government buyers and private EPC/vendor opportunities.
 - No source parser, scheduled refresh, integration test, production activation, merge or deployment was performed in this research update.
+
+
+## Jordan power generation companies — Samra and CEGCO direct tender pages (20 December 2026)
+
+### Samra Electric Power Generation Company (SEPCO)
+- Official open/archived tender landing page: https://www.sepco.com.jo/en/tenders . The company also exposes a separate tender-news lifecycle table: https://www.sepco.com.jo/ar/tenders-news . The landing page confirms distinct Open Tenders and Archived Tenders areas; the news table is useful for tracking publication and award events.
+- The official news table snapshot contains 2026 references including 108/2026 (mobile inventory management system), 107/2026 (computer equipment), 104/2026 (boiler steam outlet silencer fabrication), 103/2026 (Risha employee transport 2026/2027), 102/2026 (electrical control and low-voltage components), 106/2026 (valve spare parts), and 105/2026 (STG bypass spare parts). These are candidate notices from the first-party list, not proof that they are still open; retrieve each detail record and deadline.
+- Crucially, the same table mixes “Tender has been published”, “preliminary referral”, and “awarded” events, plus re-tender notices and malformed/inconsistent reference formatting (e.g. 752026 vs 75/2026; 1052026 vs 105/2026). Normalize reference cautiously while retaining exact raw reference and event history. Do not collapse re-tenders into the prior notice unless the detail page confirms the lineage.
+- The web crawler could read the tender-news table but could not open its page directly in this pass; record it as first-party route + indexed listing visible, while detail-page/PDF access, deadlines, attachments, and pagination remain to be tested. [Sources: official SEPCO routes above]
+
+### Central Electricity Generating Company (CEGCO)
+- Official site exposes three separate tender lifecycle routes: Advertised Tenders, Tenders under Evaluation, and Awarded Tenders, linked from its homepage. This is a useful first-party lifecycle structure and should map to separate event states rather than a single undifferentiated “tenders” feed. [Source: https://cegco.com.jo/]
+- Advertised Tenders route: https://cegco.com.jo/Advertised-Tenders . Current indexed first page shows four records, all old sale/disposal notices with closing dates in 2021–2023; pagination indicates pages 1–4. No currently open procurement was visible in the indexed snapshot. A sale/disposal notice must be typed separately from a procurement opportunity. [Source: official Advertised Tenders route]
+- Tenders under evaluation route: https://cegco.com.jo/Tenders-under-evaluation . Indexed sample contains legacy records from 2016/2018. Awarded Tenders route: https://cegco.com.jo/Awarded-tenders , with legacy records and pagination. The displayed date 01-01-2018 appears as a default/legacy value on multiple records; validate detail pages before treating it as a genuine event date.
+- The CEGCO homepage states its role as generator and describes operating stations at Aqaba and Risha; NEPCO's official sector-structure page lists CEGCO, Samra, East Amman, Al-Qatrana, Oman Asia and AES Levant as generation companies. This sector map supports entity coverage, not ownership or current tender status. [Sources: https://cegco.com.jo/ ; https://www.nepco.com.jo/SectorStructure.aspx]
+- Classification: CEGCO first-party tender portal and three lifecycle sections verified; indexed advertised list appears historical in this snapshot; current live procurement feed not established. Need inspect all four pages and detail/download links, and distinguish sale/disposal from purchases.
+
+### Ma'an 25 MW wind project — contract, not open tender
+- MEMR's official news states the EPC contract for the UAE-grant-funded 25 MW Batn Al-Ghoul wind project was signed on 2 August 2026 between Samra Electric Power Generation Company and the EPC contractor; the UAE/Masdar grant funds the project and Samra will operate/maintain it after commissioning. Represent as signed EPC/implementation project context, not a new open invitation. [Source: https://memr.gov.jo/EN//NewsDetails/2026080201]
+
+### Updated energy-sector coverage boundary
+- Samra: official open/archived route and a substantial official tender-news table identified; record-level deadlines and attachments still need extraction.
+- CEGCO: official advertised/evaluation/awarded lifecycle routes verified; indexed current advertised page is historical in the visible sample; no live open tender confirmed.
+- NEPCO's official generation-sector map identifies the remaining generation-company coverage targets: East Amman, Al-Qatrana, Oman Asia Energy (IPP3), and AES Levant (IPP4). Their individual procurement feeds are not verified yet.
+- Renewable developers such as Kawar Energy and project companies such as Fujeij Wind Power Company are private-sector/project entities. Their corporate profiles and project descriptions are discovery/entity-resolution context only; do not present them as official public tender feeds without a first-party procurement page and an actual invitation.
+- No parser code, polling schedule, integration tests, production source activation, merge, or deployment was performed in this research update.
