@@ -2189,3 +2189,30 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Public detail metadata is partially visible in the indexed page, but authenticated access requirements for deeper tender search and documents remain.
 - No crawler, scraper, polling schedule, production adapter, or automatic status derivation has been implemented or activated. No deployed app change has been made.
 - Next safe step: prepare a concise official request to JONEPS/GPD asking for a documented public API/OCDS export, anonymous fields/attachments access, update cadence, rate limits, and permission to store, translate, and republish notice metadata with attribution.
+
+
+## Official JONEPS/OCDS data-access request preparation (2026-12-20)
+
+### Verified contact routes
+- JONEPS official contact page lists the system email `joneps@gpd.gov.jo` and service-center phone numbers 0782007789 and 0782007791.
+  - Contact page: https://www.joneps.gov.jo/pt/plm/moveSinglePageContactUs.do
+- The dedicated OCDS contact page explicitly directs inquiries about the OCDS pilot to the National Information Line at `0096265301714`, Sunday–Thursday, 08:00–15:30 Asia/Amman, or through the JONEPS contact form.
+  - OCDS contact page: https://www.joneps.gov.jo/pt/plm/moveSinglePageContractOcds.do?menuId=PT05000000&subMenuId=PT05010300&upperMenuId=PT05010000
+- JONEPS describes its OCDS publication as a pilot based on archived financial data and provides downloadable JSON files for financial years 2019–2020 through 2022–2022. No current 2026 OCDS feed URL, refresh schedule, or API contract was found in the reviewed official pages.
+  - OCDS overview: https://www.joneps.gov.jo/pt/plm/moveSinglePageAboutOcds.do?menuId=PT05000000&subMenuId=PT05010100&upperMenuId=PT05010000
+  - OCDS downloads: https://www.joneps.gov.jo/pt/plm/moveSinglePageDownloadOcds.do?menuId=PT05000000&subMenuId=PT05010200&upperMenuId=PT05010000
+
+### Questions to request in writing
+1. Is there a current, documented public API, OCDS endpoint, bulk export, RSS feed, or other machine-readable feed for current notices and amendments?
+2. If available, provide the base URL, API/OCDS version, schema, pagination method, authentication requirements, and sample response.
+3. Which record types are covered: plans, invitations, prequalification, EOI, clarifications, amendments/extensions, cancellations, opening results, awards, contracts, and implementation?
+4. What is the update cadence and expected publication delay? Are historical records and changes retrievable?
+5. Which fields and attachments are anonymously accessible? Which require supplier login or payment?
+6. What request rate limits and technical usage rules apply?
+7. May TenderHub store, normalize, translate, cache, display, and republish notice metadata and links, with attribution to JONEPS/GPD? Are there restrictions on commercial use?
+8. Is there an official attribution statement or data-use agreement that should accompany republication?
+
+### Operational decision
+- The request is prepared as a draft only; no email, web form, or phone call has been sent or made.
+- Do not begin automated polling, downloading restricted attachments, or republishing metadata until JONEPS/GPD provides the relevant technical documentation and written reuse conditions.
+- If no API exists, ask whether a low-frequency read-only public-list integration is permitted and what access pattern they recommend.
