@@ -3244,3 +3244,45 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - JEPCO: official page identified, but only old indexed notice surfaced in this audit; current feed remains unverified.
 - Miyahuna / Aqaba Water: issuer identity and individual donor-funded records may be confirmed, but first-party current public feed endpoint remains unverified in this pass.
 - Never promote a third-party aggregator's “open” badge or count into TenderHub's official feed. No source activated in production; research only, no merge/deployment.
+
+
+## Jordan water companies, state-owned company and university source audit — 20 December 2026
+
+### Aqaba Water Company — first-party notice publishing confirmed; index completeness not yet verified
+- Official corporate website: https://aw.jo/
+- The official site identifies Aqaba Water Company as an independent water and wastewater utility established in 2004, serving Aqaba and linked to the Aqaba Special Economic Zone Authority and Aqaba Development Corporation.
+- A first-party tender PDF is hosted on the company's own domain: https://aw.jo/wp-content/uploads/2026/09/اعلان-المناقصة.pdf
+- Example: tender 14/M/2026 for fixed equipment, laptops and printers. The notice states sale closes 24 Sep 2026, inquiries close 27 Sep 2026 and bid submission 6 Oct 2026. All are past as of this audit.
+- This confirms official tender notices are published on aw.jo, but the audit did not identify a reliable, complete, paginated live tender index. Treat the corporate news/document library as a discovery surface until a stable listing endpoint is mapped.
+- Keep notice PDF, dates, issuer and contact details exactly; do not infer that a current listing exists from third-party aggregators.
+
+### Miyahuna (Jordan Water Company) — first-party feed endpoint still unresolved
+- Official domain: https://www.miyahuna.com.jo/
+- Search surfaced a third-party listing for tender C-T-26-0098-A/2026, with a claimed bid deadline 22 Dec 2026 and document purchase window ending 17 Dec 2026. This is a lead only; no matching first-party detail/PDF was independently verified in this pass.
+- The third-party page's “official buyer portal” label is not proof of a first-party feed. Do not ingest its count, deadline or open status as authoritative until matched against Miyahuna's own domain or JONEPS/official donor platform.
+- Status: buyer identity known; first-party live tender feed and stable endpoint not verified.
+
+### Arab Potash Company — first-party active-tender listing verified
+- Official active tenders page: https://arabpotash.com/en/modules/tenders
+- The page is titled “Active Tenders” and provides tender references, descriptions, purchase dates, closing dates, document prices, bid-bond values and vendor qualifications; it also links to awarded tenders and paginates the listing.
+- Example shown in the captured page: IFB 202603994/NA, package substations for township, purchase date 13 Dec 2026 and closing date 27 Dec 2026. Recheck the live page and any detail/addendum before presenting it as open.
+- This is a company-issued procurement channel, not a government JONEPS invitation. Classify issuer as Arab Potash Company and preserve its native reference and source URL. Do not conflate the company with public-sector buyer records or duplicate any separately cross-posted notice without reference matching.
+
+### Al-Balqa Applied University — official procurement entry point found; destination needs endpoint verification
+- Official university homepage: https://www.bau.edu.jo/index.aspx
+- The homepage exposes a dedicated “Tenders and Awards” e-services tile. The actual destination endpoint and whether it provides a complete current tender index were not resolved in this pass.
+- JONEPS independently lists Al-Balqa-related procurement notices/plans; an annual procurement plan is a plan, not an invitation. Preserve the notice type and do not convert planned procurement into an open tender.
+- Status: official entry point identified; detailed tender feed endpoint pending.
+
+### University of Jordan — current notice confirmed through JONEPS; institutional list endpoint pending
+- Official university tender document route previously identified: https://tenders.ju.edu.jo/Tenders/21-2026.pdf
+- JONEPS currently shows notice 2026005120-00, supply/installation/operation/maintenance of medical equipment for the Department of Anesthesia and Resuscitation at Jordan University Hospital, closing 4 Jan 2027 in the captured listing.
+- The central JONEPS record is the verified current notice in this pass. A complete first-party University of Jordan tender listing/index endpoint was not confirmed. Do not use third-party “open tender” counts as source coverage evidence.
+- Distinguish University of Jordan as buyer where JONEPS says so, and Jordan University Hospital as beneficiary/site when applicable; preserve the platform's exact purchaser field.
+
+### Ingestion and status controls reinforced
+- A first-party PDF proves an issuer publishes at least that notice, not that a complete live feed exists.
+- A homepage tile proves an official navigation entry point, not the destination's completeness.
+- A third-party aggregator may be used to discover candidate references only; verify every record against the issuer domain, JONEPS, or the named official financier platform before ingestion.
+- Plans, invitations, amendments, opening records, preliminary referrals, final awards and cancellations must remain distinct notice/event types.
+- Research only: no source activated in production, no merge and no deployment.
