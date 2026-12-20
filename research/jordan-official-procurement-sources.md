@@ -4292,3 +4292,36 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Newly refreshed/confirmed direct sources: NEPCO Arabic/English tender listings; Yarmouk Water official notice PDF; Aqaba Water official tender notice page; NEPCO official sector ownership description.
 - Not established by this update: complete feed coverage for all distribution companies, full Aqaba Water attachment extraction, complete Yarmouk Water pagination/history, amendment polling, parser tests, scheduled refresh, attachment reuse rights, technical integration or production activation.
 - Aggregator-only claims about open tenders are not accepted as official source evidence unless resolved to a dated first-party notice or canonical JONEPS record.
+
+
+## Research update — 20 December 2026: JEPCO tender-page freshness, Ministry of Water pagination and EDCO/IDECO follow-up
+
+### JEPCO — first-party tender page exists, but retrieved content is stale
+- Official tender invitation page: https://www.jepco.com.jo/ar/Home/Tender-Invitation
+- The page is explicitly presented by JEPCO as its tender invitation page and says amendments/clarifications will be published at the same link.
+- The retrieved content is a legacy notice for tender JEP 70/2021, with clarifications/addenda dated 2021–2022 and a bid due date of 19 January 2022. This confirms the first-party channel and its amendment pattern, but does not establish a current 2026 tender feed.
+- JEPCO's official homepage links to “عرض المناقصات الحالية” (view current tenders), while the crawl of the tender invitation URL returned only the older notice. Treat this as a source freshness/access issue: monitor the current-tenders link and test whether it resolves to a separate dynamic page; do not count the old tender as current.
+- Company website: https://www.jepco.com.jo/ar. JEPCO is a distribution utility; its ownership classification should follow the official electricity-sector ownership evidence already recorded, not be inferred from its public-service role.
+
+### Ministry of Water and Irrigation — direct paginated tender archive/current list
+- Official current tenders page: https://www.mwi.gov.jo/ar/modules/tenders
+- The page snapshot exposes 40 pages of tender records and a separate route for ended tenders. It includes a mixture of invitations, preliminary referrals and other procurement notices, so record type and lifecycle stage must be parsed separately.
+- Examples visible in the retrieved snapshot include fuel supply to the Water Authority (tender 37-supplies-2026; displayed date 25 October 2026), consultancy for dam-safety archiving and information management (JO-JVA-064-CS-QCBS; displayed date 16 September 2026), and well drilling/maintenance notices. Several older records have September dates and referral notices; do not label them open based only on their presence in the “current tenders” table.
+- This page is a stronger first-party discovery source than isolated PDFs. Implementation should test pagination across all 40 pages, detail links, ended-tenders route, and cross-links to JONEPS/Water Authority/Valley Jordan Authority; do not assume every record is issued by the Ministry itself, because the page can surface notices for affiliated water entities.
+
+### EDCO and IDECO — direct tender-source status
+- EDCO official bids route surfaced: https://edco.jo/BidsPages/BidsAndTenders
+- The URL is cited in a published tender notice as the company's website for additional information. This supports the existence of a first-party bids/tenders route, but the retrieved evidence in this pass did not expose the current page contents, pagination, tender references or live deadlines. Mark as “official route identified; feed content not yet verified”, not as a validated live feed.
+- IDECO official tender listing was already identified in the inventory; this pass did not establish new current records or full pagination. Keep its status as “first-party listing identified; current feed and lifecycle behavior require direct recheck”.
+- Distribution utilities should remain distinct from government-owned NEPCO. The official NEPCO sector-structure page states the three distribution companies (JEPCO, IDECO and EDCO) are privately owned; retain ownership and regulatory/public-service role as separate fields.
+
+### Follow-up test priorities
+1. JEPCO: resolve homepage “current tenders” control to its actual live endpoint and test if 2026 content is accessible.
+2. EDCO: fetch the BidsAndTenders page and inspect whether it is an index, PDF archive, or dynamic route.
+3. IDECO: enumerate listing pages and verify current entries against their original tender documents.
+4. Ministry of Water: sample page 1, middle and last pages, then follow the ended-tenders route and distinguish Ministry, WAJ and JVA issuers.
+5. For all three distribution companies, deduplicate any cross-posted JONEPS notices by buyer and exact reference while preserving their first-party pages as additional source URLs.
+
+### Verification boundary
+- First-party route confirmed: JEPCO tender invitation page and EDCO bids URL; direct paginated Ministry of Water list confirmed.
+- Current JEPCO/EDCO/IDECO feed completeness, all Ministry of Water pages, parser reliability, attachment permissions, amendment polling, integration tests, scheduled refresh and production activation remain unverified.
