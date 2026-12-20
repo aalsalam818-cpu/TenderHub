@@ -4325,3 +4325,37 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 ### Verification boundary
 - First-party route confirmed: JEPCO tender invitation page and EDCO bids URL; direct paginated Ministry of Water list confirmed.
 - Current JEPCO/EDCO/IDECO feed completeness, all Ministry of Water pages, parser reliability, attachment permissions, amendment polling, integration tests, scheduled refresh and production activation remain unverified.
+
+
+## Research update — 20 December 2026: Petra Authority solar re-tender, JONEPS prequalification and donor-funded opportunities
+
+### Petra Development and Tourism Region Authority (PDTRA) — re-issued 1 MW solar tender, secondary confirmation
+- Jordan News Agency (Petra), official national news agency, published a report on 17 December 2026 confirming that PDTRA re-issued for a second time a tender for studies, design and implementation of a fixed photovoltaic renewable-energy plant with 1 MW capacity, using a wheeling arrangement for the Authority.
+- Petra reports a bid deadline of 6 January 2027. The same report says the visitor-centre design/documentation tender had reached its submission deadline without an award announcement at the time of reporting.
+- Petra article: https://petra.gov.jo/news/index.php/ar/news/البترا-مشاريع-للطاقة-والخدمات-والبنية-التحتية-واستثمارات-في-طريقها-للتنفيذ
+- This is a credible official-news confirmation of the re-tender and deadline, but it is not the issuing authority's tender notice. Keep it as a secondary evidence URL only. The primary PDTRA tender page/document and official procurement reference must be resolved before creating or updating the canonical tender record.
+- A third-party tender index currently displays candidate reference PDTRA-2026-17787 and a 6 January 2027 deadline, but this is not accepted as canonical evidence. Use it only as a discovery lead; do not publish its reference/fee/status as verified until matched to a PDTRA/JONEPS first-party record.
+- PDTRA official tender and archive routes are already recorded elsewhere in this inventory; revisit the primary route and retrieve the actual notice and attachments before marking the parser-ready state.
+
+### JONEPS — prequalification is a separate procurement stage
+- Official prequalification invitation list: https://www.joneps.gov.jo/ep/invt/selectListPQAL.do?menuId=EP03000000
+- Snapshot retrieved 20 December 2026 lists eight records across one page, including:
+  - 2026001574-04 — SANAD AI interactive-chat platform development, buyer Ministry of Digital Economy and Entrepreneurship, published 9 June 2026.
+  - 2026001336-01 — electronic systems and equipment for Customs control/operations centre, buyer Jordan Customs Department, published 28 April 2026.
+  - 2024003084-03 — operation and maintenance of Wadi Al-Arab (2), buyer Government Tenders Department, published 28 November 2024.
+  - 2024002444-01 — contractors' prequalification for the Transforming Schools Program, buyer Government Tenders Department, published 12 September 2024.
+  - 2024001909-01 — prequalification for Ramtha and Sahil Houran networks, buyer Government Tenders Department, published 1 August 2024.
+- These are prequalification invitations, not ordinary open bid invitations. Store them as their own record type and link subsequent tender invitations by project/reference where evidence supports the relationship. Do not merge a prequalification stage into a later bid notice or show it as an open contract bid.
+- The official JONEPS homepage snapshot displays six notices published 7 December 2026 across works, supplies and services, including municipal roadworks, health supplies, heritage signage and multi-year backup-power maintenance. This supports the homepage as a discovery surface, but canonical record details and deadline/lifecycle still require individual invitation retrieval.
+
+### Donor-funded procurement — include as a separate source class
+- A third-party daily Jordan tender page lists World Bank-funded RFQs for the Ministry of Social Development with deadlines of 21 December 2026, and an EBRD prequalification for Water Authority of Jordan's Shallala wastewater treatment plant with a deadline of 12 January 2027. These are discovery leads only in this pass; the original World Bank/EBRD notice pages were not verified here.
+- Donor-funded opportunities can be relevant to Jordanian suppliers, but must be classified separately from Jordan-government-issued tenders. Capture financier, implementing agency, buyer, project, source portal and governing procurement rules independently.
+- Do not ingest aggregator-derived dates or IDs as official records. Resolve each notice to the World Bank, EBRD, UNGM, TED or the named implementing agency's primary document before creating a record. Distinguish tenders from grants/calls for proposals, consultant vacancies, expressions of interest and prequalification.
+
+### Data-quality rules reinforced by this update
+- Evidence hierarchy: issuing authority's original notice/document or canonical JONEPS record > official national news agency confirmation > other media > third-party aggregator.
+- A media report can corroborate a tender's existence/deadline but cannot substitute for the issuing authority's official document or prove attachment availability and bidding instructions.
+- A third-party tender ID is a discovery key only until matched to an issuer/JONEPS reference.
+- JONEPS prequalification, EOI, tender invitation, amendment, opening, preliminary award and final award are distinct event/record types.
+- No parser, source polling, attachment permissions, integration tests or production activation were established by this research update.
