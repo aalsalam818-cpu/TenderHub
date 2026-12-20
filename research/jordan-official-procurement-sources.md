@@ -6826,3 +6826,52 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 - Solar notices with past deadlines: closed.
 - NEPCO list entries: official_portal_listed; inspect original dossier/addenda before marking fully verified.
 - No source activated, integrated, merged or deployed.
+
+
+## 2026-12-20 — Jordan gas infrastructure and IPP8 status correction
+
+### IPP8 — official NEPCO RFQ inspected; prequalification is closed
+- Official NEPCO RFQ PDF: https://www.nepco.com.jo/assets/doc/2025Nov_IPP8%20Pre_Qualification%20Document.pdf
+- The document is dated November 2025 and invites qualification submissions for an approximately 700 MW CCGT power project in Jordan on a Build-Own-Operate (BOO) basis, with an initial 25-year PPA to NEPCO.
+- Official deadline was 22 December 2025 at 14:00 Amman time. Therefore, as of 20 December 2026, this RFQ is closed and must not be described as a current open opportunity.
+- Only prequalified sponsors were to be invited to the subsequent RFP stage. No public evidence of an open RFP for unrestricted bidders was confirmed in this check.
+- Qualification thresholds are substantial: sponsor net worth at least USD100m over the prior three years and demonstrated large-project development, financing and operating experience. This is not a small-supplier tender.
+- Preserve as closed prequalification / restricted follow-on expected, not open.
+- NEPCO official PDF source: https://www.nepco.com.jo/assets/doc/2025Nov_IPP8%20Pre_Qualification%20Document.pdf
+
+### Natural gas distribution network — Amman and Zarqa
+- Ministry of Energy investment announcement dated 19 November 2026 describes a BOO project to develop natural-gas distribution networks in Amman and Zarqa, estimated investment USD500–600m, with staged implementation over six years.
+- The ministry says the project remains in investment structuring and that the tender is expected after the necessary arrangements; the Petra announcement itself does not provide an application deadline or confirm an open RFQ.
+- A secondary report dated 27 November 2026 says a prequalification/EOI was issued with a 21 December 2026 deadline and a 1 December inquiry deadline. As the primary EOI document was not retrieved in this check, treat the deadline as a secondary lead requiring primary-document confirmation before alerting users as verified.
+- Applicants reportedly need relevant gas-distribution/pipeline infrastructure experience and may apply individually or in consortium; this is a large BOO infrastructure concession, not a routine supply tender.
+- Primary investment announcement: https://petra.gov.jo/service/index.php/ar/news/وزارة-الطاقة-تطرح-حزمة-من-الفرص-الاستثمارية-في-قطاع-الطاقة-خلال-مؤتمر-الاستثمار-الأردني-الأوروبي
+- Secondary lead only: https://www.jordannews.jo/Section-113/All/Jordan-Opens-Prequalification-for-Natural-Gas-Network-Project-59425
+
+### Risha–Khansari gas pipeline and processing facility
+- Ministry of Energy 2025 REOI document describes a roughly 300 km gas pipeline from Risha field to Valve Station 15 at Al-Khansari, plus gas-processing facilities, under a BOOT framework. This older REOI is a prior stage, not proof of a currently open call.
+- Ministry of Energy's 19 November 2026 investment announcement provides a more current status: an RFP for the design-build-operate contract was issued to prequalified competitors on 25 October 2026; award is targeted in Q1 2027. This is restricted competition among prequalified bidders, not open to all vendors.
+- The same announcement describes a 277 km, 36-inch pipeline, design capacity 1,100 MMSCFD, and a processing plant up to 500 MMSCFD. Keep these as project design figures, not actual current gas throughput.
+- Ministry of Energy 2025 REOI PDF: https://memr.gov.jo/EBV4.0/Root_Storage/EN/EB_Tenders/EOI_Risha_14-10-2025.pdf
+- Ministry of Energy/Petra investment update: https://petra.gov.jo/service/index.php/ar/news/وزارة-الطاقة-تطرح-حزمة-من-الفرص-الاستثمارية-في-قطاع-الطاقة-خلال-مؤتمر-الاستثمار-الأردني-الأوروبي
+
+### Risha field development — separate from pipeline procurement
+- Petra reported on 27 July 2026 that the National Petroleum Company was preparing Risha field development with estimated investment USD550–750m; the report does not announce an open tender or provide a bidder deadline.
+- Ministry of Energy confirmed a gas-sale/supply agreement on 6 January 2026 involving NPC, JOTC, NEPCO, Jordan LNG, SEPCO and National Advanced Natural Gas Company. This is an executed sector supply arrangement, not a new tender.
+- Classify field development as investment/project pipeline and the gas-sale agreement as signed/operational arrangement, not open procurement.
+- Petra report: https://petra.gov.jo/grades/index.php/en/news/npc-signs-agreement-for-central-gas-terminal-advances-al-risha-development-plans
+- MEMR agreement announcement: https://www.memr.gov.jo/EN//NewsDetails/2026010601
+
+### Upcoming energy project pipeline — official Ministry of Energy announcement
+- 200 MW solar PV BOO project: prequalification expected February 2027.
+- 100 MW wind BOO project: prequalification expected March 2028 (not March 2027).
+- 100 MW / 400 MWh battery storage BOO project: prequalification expected March 2027.
+- Al-Mujib 450 MW / 3,150 MWh pumped-storage project: PPP/BOOT, 30-year proposed operating term; RFQ is already open with deadline 18 January 2027 at 12:00 Jordan time (see the preceding Al-Mujib entry in this research file).
+- Hydrogen/ammonia shared infrastructure, estimated USD4.5bn through 2030, is in investment structuring; not an open tender.
+- Amman/Zarqa gas distribution network is in investment structuring; tender expected after arrangements.
+- Source: Petra / Ministry of Energy announcement, 19 November 2026: https://petra.gov.jo/service/index.php/ar/news/وزارة-الطاقة-تطرح-حزمة-من-الفرص-الاستثمارية-في-قطاع-الطاقة-خلال-مؤتمر-الاستثمار-الأردني-الأوروبي
+
+### Classification and monitoring rules
+- Distinguish public RFQ/EOI from restricted RFP invitations to prequalified firms.
+- Keep expected future prequalification dates as pipeline milestones, not active tenders.
+- Keep signed gas-supply agreements and field-development investment plans separate from procurement notices.
+- When a secondary source gives a closing date but the primary EOI is unavailable, show primary-document-unverified and do not promote to verified-open.
