@@ -7450,3 +7450,33 @@ The JONEPS public tender list snapshot confirms these record IDs, buyers, catego
 - JONEPS list results show the medicines above as category “أدوية” and laboratory/clinical supplies as “اللوازم”; retain these separate classifications. Do not infer the detailed dosage pack size, manufacturer, shelf life, registration, quantities or delivery terms from item title alone.
 - Treat all 13–14 December records as closed by date unless an official JONEPS extension, cancellation/reissue, or revised record is verified. Do not present them as currently open.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — Jordan clinical reagents and near-deadline medical opportunities: follow-up scan
+
+### Diagnostic reagents RFQ `2026005033-00`
+- Secondary FreeTender record gives deadline 23 December 2026 at 10:59 Amman and opening at 11:00; clarification cutoff 3 December; bid validity 180 days. It explicitly says bids go through JONEPS and that its own page is not the submission channel.
+- Secondary MunaqasatAI record describes diagnostic reagents/laboratory consumables under original tender `2026002374`, JFDA registration/authorized-agent eligibility, free booklet and no bid bond. Treat these details as secondary until matched to the official attachments.
+- Official primary invitation and listed attachments were not opened in this pass; exact line items, quantities, expiry rules and registration documents remain unverified.
+- Secondary sources: https://freetender.net/tender/2026002374-jo-2026005033-00 ; https://munaqasatai.com/en/tender/2026005033-00
+
+### Other medical leads from secondary category index
+All entries below are discovery leads only; they have not been independently matched to official JONEPS records or original documents in this pass. Deadlines are reported by the aggregator as 20–21 December 2026 and must be treated as urgent status checks, not verified open opportunities:
+- `2026004478-03` — free 64-slice CT scanner offered against a five-year comprehensive maintenance service contract for Zarqa Government Hospital, GPD; listed 20 December.
+- `2026005022-00` — CBC analyser for a University of Jordan scientific research project; listed 20 December.
+- `2026004893-03` — replacement of HEPA filters at New Zarqa Government Hospital; listed 21 December.
+- `2026004819-03` — paediatric video rhino-laryngoscope system for Al-Bashir Hospitals; listed 21 December.
+- `2026005200-00` — general surgery consumable, bone wax; listed 21 December.
+- `2026005198-00` — transobturator tape (TOT) sets for Prince Hamzah Hospital; listed 21 December.
+- `2026005195-00` — decentralized laboratory tube shaker; listed 21 December.
+- `2026005105-01` — mammography units funded by an MDA grant; listed 21 December.
+- `2026005117-00` — serology/viral diagnostic reagents and ELISA kits for Prince Hamzah Hospital; listed 21 December.
+- `2026005179-00` — ultrasonic knife for spinal-curvature surgery, on-sale basis; listed 21 December. Secondary MunaqasatAI page claims 3% bid security and 10% performance security, but the original notice was not inspected.
+- `2026005132-00` — intermittent pneumatic compression device; listed 21 December.
+- `2026005134-00` — anaesthesia tools and medical masks; listed 21 December.
+- Category index: https://munaqasatai.com/tenders/medical-devices-hospitals-jordan
+
+### Primary source hierarchy
+- Government Procurement Department's official site explicitly says its bids information is previous/archived and directs users to JONEPS for current bid information: https://www.gpd.gov.jo/Default/EN/
+- Do not promote secondary index entries to “officially verified” without the matching JONEPS record and original invitation/corrigendum.
+- No source activated, integrated, merged or deployed. Research documentation only.
