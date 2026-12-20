@@ -822,3 +822,30 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 ### Implementation checkpoint
 - All findings above are research documentation only on feature/jordan-joneps-source.
 - No source adapter was enabled, no live production tender data was imported, no pull request was merged and no GitHub Pages deployment was triggered.
+
+
+## Institutional successor and buyer-registry corrections (2026-12-20)
+
+### General Supplies Department (GSD) — successor mapping
+- Official GPD welcome note: https://www.gpd.gov.jo/En/Pages/Welcome_Note
+- The Government Procurement Department states it was established on 28 October 2019 as the administrative and legal successor to both the General Supplies Department and the Unified Procurement Department.
+- Data rule: do not create a separate current publisher/feed identity for the former General Supplies Department. Preserve historical source aliases and map legacy records to the successor with an explicit predecessor/successor relationship; do not rewrite the original issuer on old notices.
+- Current general bid information on GPD's website is explicitly archived; current public invitations should be checked in JONEPS. Medicines and supplies pages may contain lifecycle/archival information and must be typed by event, not assumed open.
+
+### Jordan Standards and Metrology Organization (JSMO)
+- Official organization page: https://www.jsmo.gov.jo/EN/Pages/About_the_Organization
+- Official financial/administrative organizational-unit page: https://www.jsmo.gov.jo/EN/ListDetails/Organizational_Units/1235/7
+- JSMO is a public organization with financial and administrative autonomy. Its official Bidding and Procurement Division implements purchases, follows up bids with relevant authorities, manages guarantees and prepares annual purchasing plans.
+- Classification: confirmed public buyer / procurement function. The pages reviewed establish the internal procurement role but do not establish a public recurring tender listing or automated feed.
+- Implementation: search JONEPS by buying entity and retain JSMO as its own buyer. Do not create a scraper for an unverified endpoint; use the organization's official procurement contact only for clarification if needed.
+
+### Civil Service Consumer Corporation (CSCC) — legal transition
+- Petra report on Official Gazette publication: https://petra.gov.jo/evolution/manager/index.php/en/news/official-gazette-publishes-law-repealing-civil-service-consumer-corporation%C2%A0
+- Law No. 15 of 2026 repeals the Civil Service Consumer Corporation law and provides for dissolution after 120 days from publication, with the Military Consumer Establishment assuming legal status, operations, rights, obligations and assets. The report is dated 10 September 2026; the transition period had not yet elapsed as of this research checkpoint (20 December 2026).
+- Data rule: retain CSCC as a distinct historical buyer through the legal transition; model the Military Consumer Establishment as successor only when the effective date and official legal record are verified. Do not merge historical CSCC notices into the successor's current feed.
+- Status: legal transition documented; no official public tender feed for either entity established in this research.
+
+### Buyer discovery vs tender-feed status
+- JSMO is confirmed as a public procuring entity but no standalone public tender listing was verified in this pass.
+- GPD's general tender list is archived and directs users to JONEPS for current invitations. Its medicines/supplies sections expose historic notices and procurement lifecycle information; they are not to be treated as current open tenders without a current dated notice.
+- These are registry and classification corrections only. No new scraper, source adapter, production import, merge or Pages deployment was performed.
