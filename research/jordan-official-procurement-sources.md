@@ -7124,3 +7124,44 @@ A third-party water-sector tracker refreshed 19 December 2026 lists the followin
 - Yarmouk Water official register and the June 2026 publication-channel notice qualify as primary-source evidence for listing and monitoring policy.
 - Individual technical requirements, bid securities, eligibility, and amendments remain unverified until linked tender notices and complete dossiers are inspected.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — Official Ministry of Water portal and Miyahuna cross-check
+
+### Ministry of Water and Irrigation — current-list page is stale for operational status
+- Official MWI page titled “العطاءات المطروحة حاليا” was checked on 20 December 2026. Its first page still displays entries dated 9–16 September 2026 and a fuel tender dated 25 October 2026, alongside a pagination indicator of 40 pages.
+- The label “currently offered” is therefore not sufficient evidence that an individual item remains open. Each notice must be opened and its purchase/submission dates checked; archive page must also be checked for closure/award.
+- The same page lists:
+  - JO-JVA-064-CS-QCBS — consultancy for Dam Safety Archiving, Information Management and Decision Support System (listing date 16 September 2026).
+  - FARA-10-2026 — Engineering Services for the Master Plan for Water Systems in the Jordan Valley Including an Investment Roadmap (listing date 14 September 2026).
+  - FARA-8-2026 — drilling a new deep well in Al-Mukhayba (listing date 14 September 2026).
+  - WAJ Tender 37-Supplies-2026 — fuel supply (listing date 25 October 2026).
+- These are historical list entries until their detailed notice confirms otherwise; do not classify as currently open based on the page heading.
+- Official live-list page: https://www.mwi.gov.jo/AR/Modules/tenders
+- Official archived-tenders page: https://mwi.gov.jo/Ar/Modules/ArchivedTenders
+
+### WAJ exploratory Hakama well 12 — Tender M/60/2026
+- Original official invitation PDF confirms drilling of exploratory water well Hakama 12, Irbid Governorate.
+- Eligibility restricted to contractors classified in well-drilling category 1 or 2; tender-document fee JOD 200.
+- Document purchase window was 13–16 September 2026; clarification cutoff 17 September; bid submission deadline 28 September 2026 at 12:00 noon.
+- Status: closed by 20 December 2026. This illustrates why a current-list page must not override dates in the original invitation.
+- Original official PDF: https://mwi.gov.jo/EBV4.0/Root_Storage/AR/حكما.pdf
+
+### Miyahuna — C-T-26-0098-A/2026, new home water connections
+- Secondary tender index reports extension of water mains and new household connections across Amman.
+- Reported document-sale window: 6–17 December 2026; inquiry cutoff 13 December; bid-submission deadline 22 December 2026; document fee JOD 200.
+- As of 20 December, document sale is already closed. Do not present as an accessible opportunity for a new bidder absent a formal extension/reopening.
+- Evidence level: secondary listing only; official Miyahuna notice and any addendum not retrieved.
+- Secondary record: https://munaqasatai.com/ar/tender/MIYAH-2026-85489
+
+### Miyahuna monitoring note
+- Secondary aggregator pages identify additional references (including O-T-26-0081-A and O-T-26-0082-A) but these have not been matched to official Miyahuna tender detail pages or full documents.
+- Keep them as leads only; do not infer their exact scope or status from truncated references.
+- Official corporate portal to use for subsequent primary-source checks: https://www.miyahuna.com.jo/
+
+### Source-quality and status decision
+- Official MWI list and archive are authoritative discovery/monitoring pages, but the first-page snapshot contains old entries; detailed original invitation controls deadline and eligibility.
+- M/60/2026 is verified at original-PDF level and closed.
+- C-T-26-0098-A/2026 is a secondary lead with a reported closed document-sale window; do not mark fully verified.
+- No new Miyahuna/WAJ item in this pass qualifies as a confirmed, safely accessible open opportunity.
+- No source activated, integrated, merged or deployed. Research documentation only.
