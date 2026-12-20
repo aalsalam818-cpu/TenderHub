@@ -2278,3 +2278,43 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - MPWH directorate pages are distinct collection endpoints and should not be assumed covered by the central tender list.
 - Preserve each source's own reference; do not merge an MPWH local reference or GTD central reference with a JONEPS ID unless a document explicitly links them.
 - These are research findings only. No crawler, production integration, status update, or deployment was performed.
+
+
+## Health, medicines, and higher-education procurement source checks (2026-12-20)
+
+### Ministry of Health and centralized medicine procurement
+- The official GPD English homepage states that current bids should be viewed on JONEPS; its own medicine and supplies tender sections are described as previous/archived bids. GPD's mandate includes unified procurement of medicines and medical supplies for the public health sector, including the Ministry of Health and Royal Medical Services.
+  - GPD: https://www.gpd.gov.jo/Default/EN/
+  - Current central tender list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- JONEPS public-list snapshot on 20 December 2026 includes Ministry of Health works (e.g. dental-specialty-centre construction at Al-Tawal Al-Janoubi health centre) and Ministry of Health medicine notices. It also includes GPD-issued medical supplies for government hospitals. These must be separated by buyer/issuer and category rather than grouped under a generic “hospital tender”.
+- A Petra report dated 13 August 2026 says the Ministry of Health was preparing medicine procurement tenders for the following year and coordinating procurement, supply, storage and distribution. This is context, not a tender notice or a feed.
+  - Petra: https://petra.gov.jo/www/index.php/en/news/health-ministry-adopts-new-mechanism-to-ensure-medicine-availability
+
+### Royal Medical Services (RMS)
+- The official RMS site exposes a “Tenders” entry and an electronic-services tender route, but this review did not verify a complete, current public tender list or stable downloadable notice index.
+  - Official home: https://jrms.jaf.mil.jo/Default.aspx
+- Treat RMS as a candidate first-party source to investigate, not as a confirmed automated feed. Do not assume that GPD/JONEPS covers every RMS purchase or that every RMS tender is publicly accessible.
+
+### University of Jordan and Jordan University Hospital
+- JONEPS public tender list includes a University of Jordan purchase for supply, installation, operation and maintenance of medical equipment for the Department of Anesthesiology and Resuscitation at Jordan University Hospital, with closing date shown as 4 January 2027 in the retrieved snapshot. This is a direct example of a university/hospital buyer appearing in the central platform.
+- The University of Jordan also maintains a dedicated tenders domain with downloadable tender PDFs:
+  https://tenders.ju.edu.jo/
+- Jordan University Hospital publishes tender/supply documents and award decisions on its official hospital subdomain; one indexed 2026 PDF is an initial award decision with a stated objection period. This is lifecycle/award evidence, not an invitation:
+  https://hospital.ju.edu.jo/tender_sub/11-0001-2026.pdf
+- Architecture: use JONEPS as the central notice source where present, university/hospital official domains as supplementary document and lifecycle sources. Preserve the distinct buyer, issuing department, reference, notice stage, and original PDF.
+
+### Higher education institutions
+- The Ministry of Higher Education official directory lists public universities including University of Jordan, Yarmouk, Mutah, Jordan University of Science and Technology, Hashemite, Al al-Bayt, Balqa Applied, Al-Hussein Bin Talal, Tafila Technical and German Jordanian University.
+  - Directory: https://mohe.gov.jo/EN/List/Official_Jordanian__Universities_
+- JUST official quick-links page exposes separate “Tenders” and “Purchases” entries. This confirms an official procurement navigation point, but not a verified current machine-readable feed:
+  https://www.just.edu.jo/Pages/QuickLinks.aspx
+- The Ministry of Higher Education tender page returned “There are no current tenders” in the indexed English view and showed a last-update date of 29 July 2026. Treat the ministry page as a separate source, not a substitute for each university's procurement page:
+  https://www.mohe.gov.jo/EN/Modules/Tenders
+- Discovery rule: build an institution-by-institution directory from the ministry's official university list; then verify each institution's own tender/purchases page, language variants, archive and notice PDFs. Do not claim that the ministry directory itself publishes all university tenders.
+
+### Data-quality and classification rules
+- Classify notices into medicines, medical devices, hospital supplies, health-facility works, consulting/services, university goods/services/works, preliminary award, final award, and cancellation.
+- Do not infer that a GPD archive entry is current. Use JONEPS for current public bid invitations where its official page directs users there.
+- Keep university and hospital standalone tender PDFs as supplementary official evidence; do not duplicate a JONEPS record when references or documents show they describe the same procurement.
+- RMS and individual university portals remain “candidate / needs endpoint verification” until a current list, pagination, document access and reuse conditions are checked.
+- No automated feed, production ingestion, status update, or deployment was implemented.
