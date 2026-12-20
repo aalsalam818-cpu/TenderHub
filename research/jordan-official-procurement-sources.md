@@ -6875,3 +6875,60 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 - Keep expected future prequalification dates as pipeline milestones, not active tenders.
 - Keep signed gas-supply agreements and field-development investment plans separate from procurement notices.
 - When a secondary source gives a closing date but the primary EOI is unavailable, show primary-document-unverified and do not promote to verified-open.
+
+
+## 2026-12-20 — Generation-company portals and NEPCO deadline verification
+
+### NEPCO — 72/2026: Ishtafina 132 kV busbar isolators
+- Official NEPCO listing: replace and add 132 kV busbar isolators at Ishtafina substation; tender 72/2026; listing closing date 20 December 2026; document price JOD125.
+- Official tender detail page says notice dated 8 October 2026; physical submission deadline 20 December 2026 at 14:00; bid security JOD6,300; purchase/submission at NEPCO procurement department, Zahran Street, Sweifieh.
+- As of 20 December 2026, this is a same-day deadline, not a future alert. Current live status after 14:00 was not independently verified.
+- Official listing: https://www.nepco.com.jo/Tenders.aspx
+- Official detail: https://www.nepco.com.jo/TenderPage.aspx?q=Uq5RvX%2FN%2BhnEBllAO1rfe3FHskZ7c8U66GKDjwE2puujSmZx2TKMH%2FttwU%2Fq0LGIurz2p%2BlhQuqs2AhfXToc8w%3D%3D&sig=1miBmr3AgccbjjgJm8iLWv2HY0uZK%2FJjl4VJAC9dclE%3D
+
+### NEPCO — 87/2026 computer consumables (printer toner)
+- Official listing shows closing date 20 December 2026 and document price JOD25. It states bidding is through JONEPS, with bid security delivered at NEPCO premises.
+- Detail page was not inspected in this pass; deadline time, security value and any amendments remain unverified. Treat as official listed tender, not a fully inspected dossier.
+- Official listing: https://www.nepco.com.jo/Tenders.aspx
+
+### NEPCO — 84/2026 OHTL rerouting for phosphate railway / Ma'an dry port
+- Current NEPCO listing displays 13 January 2027 as closing date and JOD1,080 document price.
+- Earlier inspection of the original invitation PDF found clause 17.1 stating 23 December 2026 at 14:00. No signed addendum confirming the later date was retrieved in this pass.
+- Keep both raw values, flag deadline_conflict, and do not mark extension verified.
+- Official listing: https://www.nepco.com.jo/Tenders.aspx
+- Original invitation PDF: https://nepco.jo/store/DOCS/finance/Tender%2084-2026%20.pdf#page=30
+
+### NEPCO — current Risha gas-line milestone update
+- NEPCO's current official website ticker states that the Prime Minister announced selection of the implementing companies for the Risha gas pipeline project will take place during April 2027.
+- This is a newer official milestone than the earlier Q1 2027 award target recorded in the Ministry/Petra announcement. Preserve both with source dates and treat April 2027 as the newer NEPCO/Prime Minister update; do not infer that a new public tender is open.
+- NEPCO official site: https://www.nepco.com.jo/Tenders.aspx
+
+### SEPCO — Samra official open-tender page is stale relative to its tender-news register
+- Official Open Tenders page currently renders only 71/2026 (PH 3&4 system parts) and 49/2026 (electrical control/monitoring components), both with publication 19 July 2026, purchase deadline 6 August and closing 9 August 2026. Both are closed.
+- Official tender-news register shows newer notices including 77/2026 atomizing-air cooler, 76/2026 local maintenance labor, 75/2026 heat/fire detector, 74/2026 VFD, 73/2026 industrial gases, 60/2026 centralized data storage and other notices. The register is not a deadline/status table; its “Tender has been published” wording does not establish that a notice remains open.
+- Sampled detail link for 77/2026 returned an inaccessible page in this check. No deadline or current status should be inferred from the news register alone.
+- Open Tenders: https://www.sepco.com.jo/en/tenders/1
+- Tender News: https://sepco.com.jo/ar/tenders-news
+- Supplier registration is a separate official menu workflow; do not treat registration as tender publication.
+
+### CEGCO — advertised tenders portal currently exposes only old records
+- Official Advertised Tenders page exposes four entries in its first accessible page, with latest visible record a sale tender dated 22 May 2023; other visible records date 2021. The Arabic view's visible first page shows 2024 and 2023 sale notices. No currently open 2026 procurement was visible on the official advertised-tenders page in this check.
+- A secondary aggregator reported a CEGCO sale notice published 28 October 2026 and closed 9 November 2026; this is a historical secondary lead and not a current opportunity.
+- Store CEGCO portal as official source but mark its accessible listing freshness as poor; crawl pagination and date filters carefully, and do not infer there are no tenders solely from a stale first page.
+- Official page: https://cegco.com.jo/View_Article.aspx?type=1&ID=287&ttype=0&Ic=0&name=Advertised%20Tenders
+- Secondary historical lead: https://www.tendersontime.com/tenders-details/invitation-tender-sale-equipment-including-computers-and-machines-photography-and-printers-908cd5a/
+
+### Natural-gas distribution network — notice number and deadline are not fully primary-verified
+- Secondary procurement listings identify MEMR notice 22/m/woks/2026, EOI/prequalification for Amman and Zarqa natural-gas distribution network, published 22 November 2026, deadline 21 December 2026. A Jordan News report reproduces project requirements and says the shortlist proceeds to a later technical/financial proposal stage.
+- MEMR's official investment-opportunity PDF confirms the project is BOO (design, build, finance, operate and maintain), but it is an investment-opportunity brochure, not the 2026 EOI notice itself.
+- A separate secondary listing (EGTenders) shows a later-looking notice for the same broad project with deadline 17 January 2027. It may represent a different phase or an inconsistent repost; no official primary notice was retrieved to reconcile it.
+- Therefore keep 21 December 2026 as a secondary-reported EOI deadline, primary_notice_document_not_retrieved; do not treat 17 January as a verified extension or new official deadline.
+- Official MEMR investment PDF: https://www.memr.gov.jo/EBV4.0/Root_Storage/AR/EB_Tenders/NGDN2025.pdf
+- Secondary 21 December report: https://www.jordannews.jo/Section-113/All/Jordan-Opens-Prequalification-for-Natural-Gas-Network-Project-59425
+- Secondary listing with notice number: https://ar.dgmarket.com/tender/118253734
+- Conflicting secondary listing: https://www.egtenders.com/tender/1438756/development-of-natural-gas-distribution-network-in-amman-and-zarqa-including-city-gate-stations-and
+
+### Generation-sector source registry update
+- NEPCO's official generation-sector structure lists CEGCO, Samra Electric Power Company (SEPCO), East Amman Generating Company, Qatrana Generating Company, Amman Asia Power Company (IPP3), and AES Levant (IPP4). Keep each buyer/operator as a distinct source entity; do not assume all use JONEPS.
+- Official structure: https://nepco.com.jo/en/SectorStructure.aspx
+- For each company, separately track advertised/open tenders, tender-news/awards, supplier registration, and project-finance/PPP procurement. A stale or empty portal is a source-quality finding, not proof that the company has no procurement activity.
