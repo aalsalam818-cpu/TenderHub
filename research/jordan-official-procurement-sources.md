@@ -8404,3 +8404,25 @@ The official available-tenders page displayed three records:
 - Track manufacturer websites and association member lists as company discovery/watchlist records until an original procurement notice or official supplier portal is confirmed.
 - A supplier portal, tender intermediary service, and public tender listing are separate source classes. Do not represent Hikma Ivalua, Jordan Drugstore's tender services, or company contact pages as open tenders.
 - No live pharmaceutical-manufacturer tender was verified in this pass. Research only: no account creation, supplier registration, source activation, integration, merge, or deployment.
+
+
+## 20 Dec 2026 continuation — Jordan food manufacturers: first-party supplier and buyer-channel checks
+
+### Companies reviewed
+- **Abu Odeh Bros.** First-party website confirms it is a food manufacturer and distributor with manufacturing/packaging operations and a factory/warehouse footprint in Sahab, Amman. Official contact details are published. No public procurement/tender register or supplier portal was identified in the reviewed pages. Classify `company_homepage_verified`, `buyer_contact_verified`, `public_tender_feed_not_found_in_review`; not no procurement. Sources: https://www.abuodehbros.com/ and https://www.abuodehbros.com/contact-us/
+- **Kasih Food Production.** First-party contact page publishes the company's Amman postal address, telephone and email. No tender feed or supplier onboarding endpoint was identified from that contact page; classify as buyer contact only pending deeper first-party review. Source: https://www.kasihfood.com/contact/
+- **Defaf Al-Nahrayn Company (DNC Factory).** First-party site describes a Jordanian beverage/snack manufacturer and gives factory contact details at Al-Qastal industrial area, Amman. Its export department contact is also published. No public procurement/tender endpoint identified in the reviewed pages. Source: https://dnc-factory.com/
+- **Zamzam Company / Safwa.** First-party site describes vegetable-oil filling, tin-plate container production and legumes/grains packing factories, with contact details in Amman. This makes it a relevant industrial buyer/watchlist candidate, but the page is a company profile, not a tender register. Source: https://www.safwa.jo/
+- **Durra Food Industries.** Search discovery surfaced a first-party-looking site describing a food-products business in Amman and inviting product/distribution/business enquiries. No supplier/procurement page was verified in this pass; verify the corporate identity and site ownership before treating it as a procurement source. Source: https://www.durrafoodindustries.com/
+- **Sofratuna Foods.** First-party contact page publishes Jordan office details and business contact route. The page reviewed does not establish a public procurement register or supplier portal. Source: https://sofratunafoods.com/contact
+- **Golden Bird Food Industries.** HORECA Jordan 2026 exhibitor catalogue describes it as a Jordanian food manufacturer and publishes business contact details. This is an event catalogue/secondary discovery source, not an official tender feed. Source: https://horeca-jordan.com/HORECA-2026-Catalogue.pdf#page=103
+
+### Existing supplier approval signals
+- Nabil Foods' first-party story says its raw-material suppliers undergo a tailored approval process and that incoming materials are subject to laboratory testing. This confirms a supplier approval process, not a public tender invitation. Source: https://nabilfoods.com/our-story/
+- Siniora's first-party site confirms its Jordan factory in Sahab and publishes the factory contact email and telephone. No public tender feed was identified in the reviewed pages. Source: https://siniorafood.com/about-us/
+
+### TenderHub source-classification guidance
+- Add Abu Odeh Bros., Kasih, DNC, Safwa/Zamzam, Sofratuna and Siniora as company/buyer watchlist records with source class `company_homepage` or `buyer_contact`, not as tender sources.
+- Keep Golden Bird under `event_exhibitor_directory`; keep any unverified corporate website identity such as Durra pending verification.
+- Do not infer that a company has no procurement because no public feed was found. Use `public_tender_feed_not_found_in_review`.
+- No live food-manufacturer tender or public supplier portal was verified in this pass. Research only; no account creation, supplier registration, source activation, integration, merge, or deployment.
