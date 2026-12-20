@@ -3392,3 +3392,32 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Hashemite, Mutah and AABU: retain previously verified first-party routes, but recheck freshness and paging before integration.
 - Yarmouk and Balqa: remain open research gaps.
 - No university source has been activated in production. Preserve source provenance, dates, attachment access, and JONEPS cross-references; do not infer missing fields.
+
+
+## Jordan universities and municipal coverage follow-up — Yarmouk, BAU and JONEPS live snapshot (20 Dec 2026)
+
+### Yarmouk University (YU)
+- The official Yarmouk Computer and Information Center page links directly to a dedicated Tenders portal at https://tendering.yu.edu.jo/ (official page: https://alecso.yu.edu.jo/index.php/en/).
+- The existence of this official portal route is confirmed by the university's own quick-links navigation; the portal was observed under construction in an earlier check. Do not classify it as a functioning live tender feed until the portal itself is accessible and its list/detail pages are tested.
+- An annual procurement plan for 2026/2027 appears in a third-party aggregator, but that is not a first-party tender invitation and is not accepted as source-of-record evidence. Seek the corresponding official JONEPS plan or Yarmouk-hosted publication before importing.
+- University contact identity in the official page: Yarmouk University, Irbid, Jordan. The quick-link evidence establishes route ownership, not feed completeness.
+
+### Al-Balqa Applied University (BAU)
+- Official BAU news item under the site's procurement category titled "إعلان طرح عطاءات صادر عن جامعة البلقاء التطبيقية", dated 30 Aug 2026, confirms a first-party tender-announcement route and one attachment: https://www.bau.edu.jo/News/NewsDetail.aspx?newsSourceType=1&news_id=17976
+- BAU official homepage exposes a "Tenders and Awards" e-service entry: https://www.bau.edu.jo/index.aspx
+- The stable destination behind the homepage service tile and a complete paginated tender index have not yet been verified. Mark BAU as official announcements confirmed / consolidated feed endpoint pending, not fully integrated.
+- Third-party records for BAU notices may be used only as discovery leads. Verify tender number, dates, and attachments against BAU or JONEPS before ingestion.
+
+### JONEPS — current municipal examples and source-of-record rules
+- Official JONEPS homepage and invitation list are live and show dated notices: https://www.joneps.gov.jo/ and https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- Observed invitation list snapshot includes notice 2026005164-00 for Balasliye Municipality street works, published 9 Dec 2026 with deadline 17 Dec 2026 (deadline passed by 20 Dec); do not show it as open.
+- Another JONEPS listing snapshot shows notice 2026005156-00 for Rahab New Municipality, tender 13/2026 for a multi-purpose hall, published 9 Dec 2026 with deadline 30 Dec 2026. This was a second invitation; preserve the "second time" wording and link to the earlier notice if discoverable.
+- JONEPS search fields support purchasing entity, requesting entity, procurement type, stage, publication dates, bid deadline, and tender number. Use these to map municipality and public-entity coverage systematically.
+- The central JONEPS list is a key official source for municipal notices, but it does not eliminate the need to check separate municipal portals where they publish additional local tenders or documents.
+
+### Coverage status and next research
+- Yarmouk: official portal route confirmed; live feed inaccessible/unverified.
+- BAU: official tender announcement and homepage service tile confirmed; stable consolidated endpoint pending.
+- Municipalities: central JONEPS notices confirmed for Balasliye and Rahab; maintain expiry checks and separate municipal source coverage.
+- Third-party portal directories and indexed tender counts are not accepted as proof of national completeness.
+- No new source activated in production; this update is research only.
