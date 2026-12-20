@@ -8383,3 +8383,24 @@ The official available-tenders page displayed three records:
 - Distinguish `supplier_portal` / `supplier_onboarding` from `public_tender_feed`; a vendor portal may be private/login-only and must not be represented as a public tender listing.
 - Distinguish `buyer_contact` from `open_opportunity`; a phone number or email is not a tender.
 - No live manufacturer tender was verified in this pass. Research only; no account creation, supplier registration, source activation, integration, merge, or deployment.
+
+
+## 20 Dec 2026 continuation — Jordan pharmaceutical manufacturers and tender-distribution channel cross-check
+
+### Pharmaceutical company first-party checks
+- **JOSWE Medical:** first-party website confirms Jordanian pharmaceutical manufacturing since 1996 and its medicines portfolio. The reviewed company pages did not expose a public procurement/tender register or supplier onboarding portal. Classify `company_homepage_verified` + `public_tender_feed_not_found_in_review`; this does not mean no procurement. Sources: https://www.joswe.com/en-US/Home/About and https://www.joswe.com/en-US
+- **Hayat Pharmaceutical Industries:** first-party website confirms manufacturing in Amman, more than 150 products and provides general company contact `info@hayatpharma.com`. The inspected pages describe pharmacovigilance and company contact, not procurement; no public tender feed or supplier portal identified in this pass. Classify `official_buyer_contact_verified` + `public_tender_feed_not_found_in_review`. Source: https://hayat-pharma.com/
+- **Jordan Association of Pharmaceutical Manufacturers (JAPM):** its current member directory lists Amman Pharma, Dar Al Dawa, Hayat, Hikma, JOSWE, Misk Pharma, Pharma International, Pella, Sukhtian, Sana, JPM, TQ-Pharma and United. Treat as a company discovery/watchlist source, not a procurement feed. Source: https://japm.com/node/40
+
+### Jordan Drugstore — tender-market intermediary and supplier channel
+- Jordan Drugstore's first-party services page says it serves pharmaceutical and parapharmaceutical suppliers and healthcare providers, and explicitly describes its tender business as one of its services, with experience in tender procedures and historical tender data. Source: https://jdsco.net/service
+- The same page describes supplier services, supply-chain reporting and an Oracle E-Business Suite environment for supplier data/reporting. This is evidence of a supplier/distribution relationship channel, not a public invitation-to-tender list. No publicly accessible open tender register was identified on the reviewed page.
+- Classification: `pharma_tender_intermediary_verified` and `supplier_services_channel_verified`; not `public_tender_feed_verified`.
+
+### Official government tender routing reminder
+- The Government Procurement Department website explicitly states that its displayed bid information is previous/archived and directs users to JONEPS for current bid information. TenderHub should not treat the GPD archive as a current live feed. Source: https://www.gpd.gov.jo/default/en
+
+### TenderHub ingestion rules
+- Track manufacturer websites and association member lists as company discovery/watchlist records until an original procurement notice or official supplier portal is confirmed.
+- A supplier portal, tender intermediary service, and public tender listing are separate source classes. Do not represent Hikma Ivalua, Jordan Drugstore's tender services, or company contact pages as open tenders.
+- No live pharmaceutical-manufacturer tender was verified in this pass. Research only: no account creation, supplier registration, source activation, integration, merge, or deployment.
