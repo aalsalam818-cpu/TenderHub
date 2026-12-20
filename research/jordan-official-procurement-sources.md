@@ -1497,3 +1497,43 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Notice types must preserve General Procurement Notice, Invitation for Prequalification, EOI, RFQ, ITB, RFP, invitation to tender and contract award as distinct lifecycle stages.
 - Do not count a General Procurement Notice or EOI as an open bid invitation. Keep all deadlines with timezone and stage label.
 - No adapter, scheduled fetch, production import, merge or deployment was performed. Research-only; automation, attachment retrieval, live revision checks and reuse permissions remain pending.
+
+
+## Water and electricity utilities — follow-up verification (2026-12-20)
+
+### Jordan Water Company — Miyahuna
+- Official domain: https://www.miyahuna.com.jo/ ; the homepage was not accessible to the web retrieval layer in this pass. Official-domain tender-document evidence is available in archived PDFs, including the company's own invitation for the South Amman WWTP local reuse system: https://www.miyahuna.com.jo/ebv4.0/root_storage/ar/eb_tenders/c-t-24-0034-a.pdf . The document explicitly identifies Jordan Water Company – Miyahuna as Employer and its Procurement Manager as the contact.
+- Official-domain historical tender document for C-T-23-0058-AF also directs bidders to the Miyahuna website and its Tenders & Procurement Directorate: https://www.miyahuna.com.jo/ebv4.0/root_storage/ar/eb_tenders/c-t-23-0058-af.pdf .
+- Jordan government open-data catalogue has a Miyahuna dataset titled “Water Lines and House Connections Tenders”; its last update is 2024-10-15, so it is a stale dataset and not evidence of a current live feed: https://jordan.gov.jo/en/CustomPages/OpenDataItemDetails?hdn=3319&name=Waters+Jordan+Company+Miyahuna .
+- Third-party tender aggregators currently index Miyahuna notices (examples include O-P-26-133-A/2026, C-T-26-0098-A/2026, C-T-26-0101-A/2026 and C-T-26-0102-A/2026), but their displayed data and deadlines have not been independently reconciled against an accessible official Miyahuna notice or official procurement portal in this pass. Do not ingest these aggregator pages as primary source records or mark their notices officially verified. Use them only as discovery leads; confirm each tender number, document, amendments and deadline from Miyahuna/JONEPS before publication.
+- Classification: institution and official tender-document channel confirmed; historical tender PDFs confirmed; a current official machine-readable listing/feed, automation reliability, attachments at scale and reuse permissions remain unverified.
+
+### National Electric Power Company (NEPCO)
+- Official Arabic tender listing: https://nepco.com.jo/tenders.aspx ; official English listing: https://nepco.com.jo/en/Tenders.aspx . Both are direct company pages and show tender numbers, titles, close dates and detail links. NEPCO states it is wholly owned by the Jordanian government: https://www.nepco.com.jo/en/SectorStructure.aspx .
+- Current snapshot on 2026-12-20: Arabic listing includes 88/2026 (general safety materials; JONEPS 2026005116; close date shown 2026-12-28), 87/2026 (computer consumables; close date shown 2026-12-20), 86/2026 (transformer oil testing devices; close date shown 2027-01-31), and 84/2026 (railway/phosphate OHTL crossing modifications; close date shown 2027-01-13). English listing additionally shows 83/2026 (HVAC filters; JONEPS 2026005108; close date 2026-12-28), 82/2026 (power converters; JONEPS 2026005180; close date 2027-01-31), 72/2026 (132 kV busbar disconnectors; close date 2026-12-20), and 60/2026 (New Marka and Abu Nseir substations; close date 2027-02-01).
+- Critical discrepancy: the official PDF for tender 84/2026 states a submission deadline of 2026-12-23 at 2:00 PM Amman local time, while the official English listing snapshot shows 2027-01-13. Treat this as a material source/document conflict; do not display a definitive deadline or “open” status until the latest addendum or official detail page resolves it. Preserve both source observations and flag for human review.
+- Several NEPCO tenders are also published through JONEPS. Deduplicate by buyer + tender number, preserve both the NEPCO notice URL and JONEPS ID/URL, and prefer the latest authoritative amendment for lifecycle status.
+- Classification: official source and multiple actual notices confirmed; historical automated probe exists in earlier research, but this pass does not re-test the production fetcher. Attachment parsing, revision monitoring and reuse permissions still require validation.
+
+### Irbid District Electricity Company (IDECO)
+- Official company website: https://www.ideco.com.jo/ideconewsite/ ; its navigation explicitly includes “Tenders and Bids”. Official tender documents are hosted under https://www.ideco.com.jo/portal/TendersUploades/ .
+- Actual 2026 tender evidence: official PDF “Tender No. 10/2026” contains detailed special requirements: https://www.ideco.com.jo/portal/TendersUploades/tender%20no.%2010%20-%202026%20gsf.pdf . Another official 2026 call-off tender document is hosted on the same domain: https://www.ideco.com.jo/portal/TendersUploades/call%20off%20contract%20no.%202%20-%202026%20gsf.pdf .
+- Ownership context: KEC describes IDECO as a distribution company in which EDCO took over KEC's 55.4% shares in 2009; the company's historic public-sector origin does not make it a wholly government-owned entity today. See https://www.kec.jo/irbid-district-electricity-distribution-company-ideco .
+- Classification: independent official tender-document channel confirmed with actual 2026 documents; a current consolidated listing/feed and current deadlines were not established in this pass. Do not assume all documents found in search are still open.
+
+### Jordan Electric Power Company (JEPCO)
+- Official tender invitation page: https://www.jepco.com.jo/ar/Home/Tender-Invitation . The page states that amendments and clarifications are published on the same page, but the indexed example is the historical JEP 70/2021 smart-meter procurement with 2022 deadline.
+- Official historical clarification documents for JEP 60/2021 and smart-meter procurement are hosted on JEPCO's own domain; these confirm document/clarification handling but do not prove a current 2026 opportunity.
+- Classification: official tender page confirmed, but current 2026 notice activity not verified in this pass. Keep as a monitored/discovery source only; do not infer current open tenders from historic content.
+
+### Electricity Distribution Company (EDCO)
+- KEC's official corporate pages confirm EDCO's ownership and southern/eastern concession area, and describe the privatization history; this is context, not a tender feed: https://www.kec.jo/electricity-distribution-company-edco .
+- No independently verified official EDCO tender-listing URL or current official tender document was established in this pass. Third-party aggregators are discovery leads only and must not be promoted to primary-source status.
+- Classification: buyer identity and ownership context verified; official tender feed and current notice verification pending.
+
+### Electricity sector coverage rules
+- Keep NEPCO (government-owned transmission company) distinct from the privately owned distribution companies JEPCO, IDECO and EDCO. Do not label all electricity-sector buyers as government agencies.
+- Treat generation companies (CEGCO, SEPCO, IPPs and others) as separate buyers; their tenders require their own official-source verification rather than inheriting NEPCO status.
+- Use JONEPS where the buyer explicitly publishes through it, but retain direct company notice pages as parallel evidence and deduplicate by exact buyer/reference.
+- Do not treat third-party tender aggregators as authoritative sources. Discovery only; confirm official source URL, issuer, exact reference, tender type, current stage, amendments and deadline.
+- No new adapter, schedule, production import, merge or deployment was performed. Research-only; automation, attachment retrieval, live revision checks and reuse permissions remain pending.
