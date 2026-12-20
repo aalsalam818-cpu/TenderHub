@@ -2241,3 +2241,40 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Treat third-party portals as alerts/discovery signals only. They can reveal possible amendments or date conflicts but must trigger a check against the latest official JONEPS/GTD document.
 - No automated retrieval, ingestion, or status change was implemented. No deployment or live application changes were made.
 - Next step: review GTD's current official tender pages and public amendment/announcement document patterns, then document a safe source-by-source verification rule.
+
+
+## Ministry-level official-source verification: Public Works, Water, Local Administration (2026-12-20)
+
+### Ministry of Public Works and Housing (MPWH)
+- Official tenders landing page separates local tenders, directorate tenders, and other tenders; it also exposes current offerings, bid-opening results, preliminary awards, live broadcasts and recordings:
+  https://mpwh.gov.jo/AR/Pages/عطاءات_وزارة_الاشغال
+- Official local tender list:
+  https://mpwh.gov.jo/Ar/Modules/Tenders
+  Search-index snapshot returned local notices with publication/closing dates in October-November 2026 (e.g. local references ش/2026/60, 61, 62, 63). As of 20 December those dates are past; do not label them open based on page section title alone.
+- Directorate tender portal lists separate pages for all governorate directorates (Aqaba, Irbid, Zarqa, Ma'an, Ajloun, Balqa, Jerash, Madaba, Karak, Mafraq, Capital, Tafileh):
+  https://www.mpwh.gov.jo/Ar/Pages/gov_tender
+- MPWH ended-tenders archive is paginated and contains dated historical notices:
+  https://www.mpwh.gov.jo/Ar/Modules/ArchivedTenders
+- Ingestion design: crawl/list the central local-tender page and each directorate page separately; capture category (local/directorate/other), tender reference, title, dates, detail URL, attachments, and lifecycle stage. Do not infer that the directorate index contains all directorate notices until each subpage is checked.
+
+### Ministry of Water and Irrigation (MWI)
+- Official current-offerings page:
+  https://www.mwi.gov.jo/ar/modules/tenders
+- The page reports 40 pages and mixes tender invitations with preliminary award notices in its visible records. Example entries include supplies, drilling works, consultancy and water-system engineering; this is a mixed procurement portfolio rather than a clean invitations-only list.
+- The English counterpart returned “There are no current tenders” while the Arabic page returned records. Treat Arabic/English disagreement as a source-quality warning; prefer neither language silently. Keep locale and retrieval time, compare records, and require detail-page confirmation before status decisions.
+- Ingestion design: classify each card by notice type (invitation, preliminary award, etc.), keep the original language/title, and retain page number. Never treat every row as a new open invitation.
+
+### Ministry of Local Administration (MoLA)
+- Official tenders page:
+  https://mola.gov.jo/AR/Modules/Tenders
+- Its indexed snapshot includes an item labelled “currently offered” with a broad date span and older 2025 notices, so the page heading is not a reliable lifecycle signal by itself.
+- A Ministry news item dated 31 May 2026 urges municipalities to activate JONEPS. This supports JONEPS as a central procurement route, but does not prove every municipality is fully onboarded or that MoLA's own tender page is complete:
+  https://www.mola.gov.jo/AR//NewsDetails/وزير_الإدارة_المحلية_يلتقي_رؤساء_لجان_بلديات_البلقاء_والزرقاء_ويؤكد_أهمية_الاستعداد_للصيف
+- Ingestion design: treat MoLA's own page as a supplementary ministry source; municipality-specific opportunities must be cross-checked against JONEPS and the issuing municipality's own official page.
+
+### Cross-source safeguards
+- Official pages can retain expired entries under “currently offered”; deadline and latest amendment/cancellation must be evaluated, not page label.
+- Water page Arabic/English discrepancy and MoLA's stale-looking “current” listing are test cases for TenderHub's source-quality warnings.
+- MPWH directorate pages are distinct collection endpoints and should not be assumed covered by the central tender list.
+- Preserve each source's own reference; do not merge an MPWH local reference or GTD central reference with a JONEPS ID unless a document explicitly links them.
+- These are research findings only. No crawler, production integration, status update, or deployment was performed.
