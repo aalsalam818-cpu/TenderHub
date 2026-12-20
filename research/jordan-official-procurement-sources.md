@@ -6031,3 +6031,22 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 3. YWC-FARA-IV-2.3.1/2026 HDBE pipes: official PDF says 7 Dec; closed unless a newer signed addendum exists.
 4. C-T-W-2026-090, C-T-W-2026-093, C-T-G-2026-151: official dates passed.
 5. C-T-W-2026-095, O-T-S-2026-192, third call C-T-W-2026-083, C-T-G-2026-176/50: secondary leads only; official notices not retrieved.
+
+
+## Miyahuna December 2026 procurement leads — secondary-only watch and deadline controls
+
+### Newly identified Miyahuna records (secondary index; original notice files not retrieved)
+- C-T-26-0093-FARA/2026 — programmed field survey and water-leak detection services in Amman. Secondary listing reports document sale 6–16 Dec, inquiries by 13 Dec, bid deadline 21 Dec 2026, document fee JOD 500. As of 20 Dec, it is a next-day deadline watch, but source documents and any amendments have not been inspected. Do not mark as officially verified/open. Secondary record: https://munaqasatai.com/ar/tender/MIYAH-2026-75939
+- C-T-26-0094-A/2026 — supply and extension of wastewater pipelines for parcel 1381, basin 4, Al-Mustanadat and Umm Za'roura. Secondary listing reports document sale 6–17 Dec, inquiries by 13 Dec, bid deadline 22 Dec 2026, document fee JOD 75. Official Miyahuna tender PDF/addenda not retrieved. Secondary record: https://munaqasatai.com/en/tender/MIYAH-2026-48675
+- C-T-26-0098-A/2026 — extension of water pipelines and new household subscriber connections across Amman. Secondary category index lists deadline 22 Dec 2026 and document sale 6–17 Dec; full notice transcription/official document not retrieved. Treat 22 Dec as unverified lead only. Source: https://munaqasatai.com/entity/miyahuna-water-amman?flt=all&lang=en
+- Additional Miyahuna records in same secondary hub include O-T-26-0085-A/2026 wastewater treatment plant equipment maintenance (28 Dec); C-T-26-0099-A/2026 exploratory well at Shafa Badran (29 Dec); C-T-26-0101-A/2026 electromagnetic flow meters (28 Dec); O-T-26-0086-A/2026 liquid chlorine/fuels/lubricants/chemicals (28 Dec); C-T-26-0102-A/2026 surface pump for Zara-Ma'in station (28 Dec). These are discovery leads only; exact official notice details and attachments not inspected. Source: https://munaqasatai.com/entity/miyahuna-water-amman?flt=all&lang=en
+- C-T-26-0026-Z/2026 — installation, testing and commissioning of pumping unit at Khaw Pumping Station; secondary index lists 22 Dec 2026. No official document retrieved; preserve as lead only.
+- Miyahuna buyer contact shown by secondary index: tenders@miyahuna.com.jo, +962 6 566 6111, Jabal Al-Hussein, Amman. Do not infer email/phone validation from aggregator listing; verify on company official site before contact.
+
+### Cross-source and lifecycle cautions
+- The secondary index labels C-T-26-0093-FARA/2026 as open for bid submission with deadline 21 Dec, while document sale ended 16 Dec. This is not inherently contradictory: purchase-of-documents cutoff and bid-submission deadline are different events.
+- Do not conflate tender reference C-T-26-0093-FARA/2026 with the aggregator's internal ID MIYAH-2026-75939.
+- The aggregator's Miyahuna hub shows “11 open” and late-December deadlines, but this is not a substitute for Miyahuna's original e-procurement notice or signed amendments.
+- Searches for exact references on Miyahuna's public domain and JONEPS did not retrieve matching primary documents in this pass. This is a retrieval gap, not proof that no official notice exists.
+- Recommended ingestion status for these records: “secondary-source lead — official notice pending”; 0093 and 0094 receive urgent date watch only, not verified-open status.
+- No source activated in TenderHub; no production integration, deployment, merge or release performed.
