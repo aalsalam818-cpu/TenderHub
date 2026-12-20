@@ -6603,3 +6603,35 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 - Do not auto-promote a secondary dossier deadline when sources conflict. Store source-specific dates and evidence timestamps; mark conflict_pending.
 - Official JONEPS list fields may establish indexed reference/title/deadline, but do not establish detailed bid security, fees, technical scope, cutoff time or addendum history.
 - No source activated, integrated, merged or deployed.
+
+
+## 2026-12-20 — Amendment evidence for GTD 127/2026 and fresh MPWH feed
+
+### GTD Central Tender 127/2026 — material amendment evidence, official confirmation still required
+- Ref 2026004955-00, amended notice wording appears in FreeTender as “دعوة معدلة”. Its current detail reports two changes: submission deadline moved from 21 Dec 2026 12:00 Amman to 30 Dec 2026 12:00 Amman; bid opening moved from 21 Dec 13:00 to 30 Dec 13:00. It also reports clarification cutoff 16 Dec 15:30 and publication/update on 2 Dec.
+- This is stronger amendment evidence than the older MunaqasatAI and TenderDaleel records that still display 21 Dec, but FreeTender is not the contracting authority. Until the signed JONEPS corrigendum/addendum is inspected, store both deadline versions and set status=amendment_reported_primary_confirmation_pending. Do not state 30 Dec as officially confirmed.
+- FreeTender detail: https://freetender.net/tender/tender-jo-2026004955-00
+- Older conflicting records: https://munaqasatai.com/en/tender/2026004955-00 and https://www.tenderdaleel.com/tender/18223?lang=en
+
+### MPWH / Directorate of Public Works feed — new secondary leads
+- Portal snapshot reports refs 2026004901-02 and 2026004899-02 for purchase of one 11–14-seat minibus each for Ministry headquarters; 2026004898-03 for a similar minibus for permanent technical committees at the National Building Council. Feed displays 20 Dec 2026, which may be publication/index date rather than bid deadline; do not infer a closing date.
+- Ref 2026004407-01: traffic safety works in Mafraq governorate, displayed deadline 29 Dec 2026.
+- Ref 2026005208-00: second call for general maintenance in Ma'an, displayed 28 Dec 2026.
+- Ref 2026005210-00: second call for maintenance, lighting and stormwater drainage in Petra region, displayed 28 Dec 2026.
+- Ref 2026005214-00: reconstruction of Al-Dulaylah / American University road, phase 2 and related works, displayed 30 Dec 2026.
+- These remain secondary discovery leads until each matching JONEPS record and its original notice/attachments are inspected.
+- Portal snapshot: https://munaqasatai.com/ar/portals/mpwh-public-works-housing-jordan-tenders
+
+### JONEPS primary list confirmation — currently indexed records
+- Official JONEPS list confirms 2026005084-00 Ministry of Health dental centre deadline 22 Dec 2026; 2026005156-00 New Rehab Municipality multipurpose hall deadline 30 Dec 2026; 2026005120-00 University of Jordan Hospital anaesthesia/recovery equipment deadline 4 Jan 2027; 2026005146-00 Prince Hamza Hospital cardiac electrophysiology/ablation and related supplies deadline 3 Jan 2027; 2026004729-01 University of Jordan food-service supplies deadline 28 Dec 2026; and 2026004728-02 Companies Control Department file-store maintenance deadline 21 Dec 2026.
+- Official index: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y
+- These are list-level values only. Fees, guarantees, cutoff times, eligibility and addenda require the actual procurement documents.
+
+### Ministry of Health S/2026/88 — document metadata still not primary-verified
+- Secondary dossier lists PDF “وثيقة نهائية 88-signed.pdf” (4,846 KB), scope including specialized dental center fit-out and related electromechanical / dental services, JOD50 booklet fee and JOD600 fixed guarantee valid 90 days; reported GTD building construction or maintenance grade 4/5 eligibility and active JCCA/tax/social-security status.
+- Do not ingest fee, bond, classification or technical scope as verified fields until the signed PDF is fetched from the official portal and checked. Keep source provenance secondary.
+- Dossier page: https://munaqasatai.com/ar/tender/2026005084-00
+
+### Data-quality rule
+- Store original deadline, revised deadline, source, observation time, timezone and amendment evidence as separate immutable events. A portal aggregator's “amended” label is not enough to overwrite the primary record. Promote revised deadline only after a primary signed corrigendum or current official JONEPS dossier confirms it.
+- No source activated, integrated, merged or deployed.
