@@ -1827,3 +1827,31 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - A first-party listing may contain expired items; calculate lifecycle from closing date plus verified amendments, not the page heading “current tenders”.
 - Third-party aggregator records remain discovery leads only. Require matching official notice/document before ingestion.
 - No scraper, adapter, scheduler, production import, merge or deployment was performed. Research/documentation only; automated access and reuse permissions remain unverified.
+
+
+## Further university procurement cross-check — 2026-12-20
+
+### Yarmouk University (YU)
+- First-party tendering portal: https://tendering.yu.edu.jo/tendering/
+- The official page snapshot retrieved 20 Dec 2026 states “لا يوجد عطاءات حاليا” (no tenders currently). It also warns that online specifications are for viewing only and may be amended; the purchased copy from the university procurement department is the authoritative version.
+- JONEPS is independently showing Yarmouk as a buyer for recent procurements. An indexed notice for gypsum board materials identifies JONEPS ref 2026004967-01 and university tender Q.Sh 145-2026, with a 6 Dec 2026 close date; this is historical, not open. The third-party index is discovery only; use the JONEPS record and original university documents for ingestion.
+- Classification: first-party portal confirmed, but currently empty on the snapshot; do not infer there are no Yarmouk procurements overall, because the central JONEPS channel may carry them. Do not activate a separate crawler until page access, update behavior, and permission are checked.
+- The portal's warning about purchased specifications must be preserved: public preview is not necessarily the legally authoritative tender pack.
+
+### University of Jordan (UJ)
+- Official tender document domain: https://tenders.ju.edu.jo/
+- The official domain hosts tender PDFs, including tender 21-2026, confirming a first-party document repository. However, current listings found in the official JONEPS portal identify UJ as buyer and provide the current procurement metadata.
+- JONEPS snapshot retrieved 20 Dec 2026 includes UJ tender 2026005120-00 for medical equipment for the Anesthesia and Resuscitation Department at the University Hospital, deadline 4 Jan 2027; and 2026004729-01 for food/nutrition supplies, deadline 28 Dec 2026. The UJ hospital medical-equipment notice is issued by the University of Jordan, not by the hospital as a separate buyer unless the official notice says otherwise.
+- Classification: official UJ PDF repository + JONEPS current listing confirmed. Treat JONEPS as the primary current feed; use UJ PDFs as authoritative supporting documents and amendments. Avoid creating duplicate records from a PDF and its JONEPS row.
+
+### Jordan University of Science and Technology (JUST)
+- Previously verified first-party tender landing page: https://www.just.edu.jo/ar/News/Pages/Tenders.aspx with separate new and awarded tender sections.
+- Current third-party index reported three JUST notices with 23 Dec 2026 deadlines (leather goods, smart-agriculture laboratory equipment, graduation gowns). These remain discovery leads only in this pass because their exact current JONEPS references and original JUST PDFs were not extracted from first-party pages.
+- Classification unchanged: first-party portal confirmed, but validate each current notice against the official JUST page/JONEPS and its original document before ingestion.
+
+### JONEPS cross-check and integration rule
+- Official JONEPS tender invitation search: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y
+- Its public table exposes buyer, tender reference, title, procurement type, publication date, closing date and lifecycle status; snapshot retrieved 20 Dec 2026 showed UJ and Ministry of Health notices with December 2026 / January 2027 deadlines.
+- For universities that publish through JONEPS, model the university as buyer and JONEPS as publication/transaction platform; attach first-party university PDF as the source document when available. Do not create a second opportunity for the same buyer + exact tender reference.
+- Do not treat annual procurement plans, third-party indexes, or portal “no tenders” banners as equivalent to a current invitation list.
+- No scraper, adapter, schedule, production import, merge or deployment was performed. Research/documentation only; automated access and reuse permissions remain unverified.
