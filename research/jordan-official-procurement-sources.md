@@ -5811,3 +5811,33 @@ Selected notices whose displayed deadlines are still upcoming on the 20 Dec snap
 - Model prequalification (PQQ), EOI, works IFB, consultancy, procurement plan, and award as separate procurement-stage/event types.
 - Do not use newspaper publication date as the bid deadline. Capture document-sale cutoff, clarification cutoff, site visit, PQQ/bid submission deadline, and opening time as separate fields.
 - No source in this section has been integrated into TenderHub or marked production active. Research-only update; no deployment or public activation.
+
+
+## Jordan Water Sector Efficiency Project P176619: extracted JVA procurement-plan references and planned 2027 milestones (20 December 2026)
+
+### Primary-source plan version and executing agency
+- Retrieved the World Bank procurement-plan PDF with revision date 13 October 2026 (the World Bank document page is dated/disclosed 7 October 2026). Project P176619, loan IBRD/95600; the table names Jordan Valley Authority as executing agency for this plan version. Do not confuse the document-page disclosure date with the internal revised-plan date.
+- Official PDF: https://documents1.worldbank.org/curated/en/099101326024536852/pdf/P176619-2a42290e-44a6-41a3-994f-69d79ef4e4da.pdf
+- Official World Bank document page: https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099100726095540606
+- The plan's textual preamble names MWI, WAJ, JVA, Miyahuna, Yarmouk Water, and Aqaba Water as project implementation agencies; the structured plan page identifies JVA as executing agency for this plan table. Store both roles and scope; do not flatten them into one agency field.
+
+### JVA consultant procurement references explicitly listed in the plan
+- JO-JVA-071-CS-QCBS — Consultancy contract for Sediment Management Plans. Status in plan: Pending Implementation. Estimated amount USD 450,000. Planned TOR date 1 November 2026; planned EOI 3 December 2026; planned shortlist/draft RFP 29 January 2027; planned technical proposal opening 8 April 2027; evaluation 21 May 2027; combined evaluation/negotiated contract 20 July 2027; signed contract 10 September 2027; completion 1 March 2029.
+- JO-JVA-112-CS-QCBS — Feasibility study and concept design, environmental/social assessment, detailed design and tender documents for “II Al-Dahab Multipurpose Dam” (title truncated in PDF table). Status: Pending Implementation. Estimated USD 1,000,000. Planned TOR 1 November 2026; planned EOI 3 December 2026; shortlist/draft RFP 11 February 2027; technical proposal opening 8 April 2027; evaluation 6 April 2027; combined evaluation 27 May 2027; signed contract 23 July 2027; completion 28 January 2029. Note the schedule sequence as printed appears to place the technical proposal opening after an evaluation date; preserve source values and flag schedule-order anomaly rather than silently correcting.
+- JO-JVA-113-CS-INDV — Individual technical support for JVA, Dam Safety expert. Status: Pending Implementation; estimated USD 200,000; international market approach. Planned TOR 1 October 2026; invitation to identify/select consultant 7 January 2027; draft negotiated contract 8 February 2027; signed contract 2 April 2027; completion 19 October 2028.
+- JO-JVA-115-CS-INDV — Individual technical support for JVA, Geotechnical Expert. Status: Pending Implementation; estimated USD 150,000; international market approach. Same plan dates as 113: invitation 7 January 2027, draft negotiated contract 8 February 2027, signed contract 2 April 2027, completion 19 October 2028.
+- JO-JVA-114-CS-INDV — Individual technical support for JVA, hydrologist. Status: Pending Implementation; estimated USD 150,000; international market approach. Planned invitation 7 January 2027, draft negotiated contract 8 February 2027, signed contract 2 April 2027, completion 11 January 2028.
+- These are procurement-plan entries, not proof that an EOI/invitation has already been published. In particular, the third-party listing of JO-JVA-113-CS-INDV reports a 11 January 2027 submission deadline, while the World Bank plan shows a planned invitation milestone on 7 January 2027. Keep the two facts separate until the official EOI notice/TOR is retrieved.
+
+### JVA earlier plan items and lifecycle status
+- JO-JVA-085-CS-QCBS — High-priority dam safety assessment/performance improvement: status Signed in the plan; do not display as an open tender.
+- JO-JVA-47940-CS-QCBS — King Talal Dam Safety Assessment & Sediment Management: status Under Implementation; planned/actual milestones show shortlist, technical opening, and evaluation activity through 2026. This is contract implementation, not a fresh opportunity.
+- JO-JVA-064-CS-QCBS — Dam Safety Archiving, Information Management and Decision Support System: status Under Implementation; planned contract completion 7 December 2027. Not a new open tender.
+- JO-JVA-062-CS-INDV — Selection of technical expert for JVA: status Signed; not open.
+- Keep these existing contract lifecycle records distinct from the new planned procurements 071, 112, 113, 114, 115.
+
+### Important limits of this plan snapshot
+- The retrieved PDF text exposes the detailed consultant rows; the works, goods, and non-consulting service tables in the same PDF appear as column headers without readable rows in this extraction. Do not infer that no such packages exist; inspect the PDF page images and STEP records if needed.
+- The plan is a schedule baseline, not a live invitation feed. Planned dates may shift. Actual notice, amendments, cancellation, award and signed-contract records supersede planned milestones when retrieved.
+- Petra's 26 November 2026 report describes an 11-project WAJ infrastructure portfolio for the National Water Carrier distribution network, with designs/tender documents at different completion percentages and tendering expected in 2026–2027. This is a separate project pipeline and must not be mislabelled as P176619 packages without an exact reference match.
+- No plan item in this section has been integrated into TenderHub or marked production active. Research-only update; no deployment or public activation.
