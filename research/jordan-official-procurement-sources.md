@@ -8649,3 +8649,54 @@ Research date: 20 December 2026 (Jordan time). This pass checks Jordan-beneficia
 - Preserve deadline conflicts instead of silently selecting one. UN Women UNW-JOR-2026-00092 has a discrepancy between search-index output and the currently opened notice page; UNICEF LRPS-2026-9207656 has a discrepancy between its header and body.
 - Mark IOM/UNOPS/UNHCR/FAO closed notices as historical demand, not active opportunities. Mark WHO's call as implementing_partner, not ordinary_supplier_tender.
 - No supplier accounts, registrations, EOIs, bids, emails, payments, source activation, code integration, merge, or deployment were performed in this research pass.
+
+
+## 20 Dec 2026 continuation — UNRWA Jordan procurement: pharmaceuticals, construction roster and urgent maintenance
+
+Research date: 20 December 2026 (Jordan time). Primary UNGM notices are used below. A notice's presence on UNGM does not mean the underlying solicitation attachments have been reviewed.
+
+### Open / current opportunities
+
+1. **UNRWA — ITBS-3326000008-(BR), maintenance of photocopiers and multifunction printers**
+   - Official notice: https://www.ungm.org/Public/Notice/324583
+   - Published 3 Dec 2026; submission deadline **21 Dec 2026, 13:00 Amman time**. This is urgent and should be treated as closing tomorrow relative to this research date.
+   - Scope: regular and emergency maintenance, including genuine original spare parts, for Develop, Konica, Olivetti and Sharp photocopier/multifunction printer equipment at UNRWA Headquarters-Amman.
+   - Tender documents are released after expressing interest on UNGM. Clarification deadline was 10 Dec 13:00 Amman and has passed.
+   - Submission through UNRWA In-Tend via UNGM; no registration, expression of interest, bid or email was made.
+   - Status: official open notice verified; full tender package and service-level/parts schedules not inspected.
+
+2. **UNRWA — RFI/UNRWA/CSSD/(SH)/165/2026, pharmaceutical items for Jordan Field**
+   - Official notice: https://www.ungm.org/Public/Notice/325584
+   - Published 13 Dec 2026; deadline **12 Jan 2027, 15:00 Amman time**.
+   - This is a Request for Information seeking to identify qualified local suppliers in Jordan able to supply pharmaceutical items in line with quality requirements and Jordan Food and Drug Administration regulations.
+   - Classification: **RFI / market-sounding and supplier identification**, not a confirmed purchase order or award. Treat as a potential supplier-market registration lead, not an ordinary open price tender.
+   - Contact shown: Intend.Admin@unrwa.org. No email or registration made.
+
+3. **UNRWA — EOIW-26-001, prequalification of construction, maintenance and civil works contractors for Jordan operations**
+   - Official notice: https://www.ungm.org/Public/Notice/325990
+   - Published 17 Dec 2026; deadline **31 Dec 2027, 13:00 Amman time**.
+   - Invites qualified contractors for construction, renovation, maintenance, civil works, infrastructure rehabilitation and emergency works in Jordan. Intended to form a roster for future procurement processes.
+   - Classification: **EOI / prequalification roster**, not a guaranteed contract or a currently priced works tender. Detailed capacity, turnover, experience and document requirements must be checked in the EOI package.
+   - Contact shown: Intend.Admin@unrwa.org. No EOI or registration made.
+
+4. **UNRWA — ITB#PS-(MK)-3126001434, dental products for Jordan and Syria Field Offices**
+   - A third-party listing reports publication 17 Dec 2026 and deadline **4 Jan 2027, 13:00 Amman time**, with submission through In-Tend via UNGM: https://unjobshub.org/jobs/39566
+   - An exact-reference search did not surface the corresponding official UNGM notice in this pass. Beneficiary listing and official tender documents therefore remain unverified.
+   - Classification: **secondary lead only — do not count as an official open notice or publish as verified until the primary UNGM/UNRWA record is located**.
+
+### Closed notices / demand signals only
+
+- UNRWA pharmaceutical EOI RFQ#3126000900, Jordan Field local suppliers: https://www.ungm.org/Public/Notice/315884; deadline 1 Oct 2026, expired. Historical market signal only.
+- UNRWA laboratory items RFQ#3126001038, Jordan Field local suppliers: https://www.ungm.org/Public/Notice/318908; deadline 3 Nov 2026, expired.
+- UNRWA dental chair RFQ/PS/MK/3126001050/26, Jordan local vendors: https://www.ungm.org/Public/Notice/319169; deadline 28 Oct 2026, expired.
+- UNRWA garage tools RFQG 3126001159 (YB), Jordan local suppliers: https://www.ungm.org/Public/Notice/322377; deadline 17 Nov 2026, expired.
+- UNRWA prior dental products ITB# PS/3426000029-(MK), Jordan and Syria offices: https://www.ungm.org/Public/Notice/307557; deadline 3 Aug 2026, expired.
+- UNRWA general procurement policy page states procurement opportunities are published through its procurement/tenders channels; agency-specific e-tendering may use In-Tend integrated with UNGM: https://www.unrwa.org/procurement/tenders
+
+### Classification and product rules
+
+- Separate **ITB/RFQ** (actual bid request), **RFI** (market research / supplier capability information), and **EOI/prequalification roster** (future sourcing pool). Never count all three as equivalent open tenders.
+- Keep local-supplier-only eligibility as an explicit constraint. Do not infer that any foreign or unregistered company qualifies for Jordan Field local supplier notices.
+- For a roster, store its validity period and state “future procurement may follow; no award guaranteed.”
+- For secondary-only notice 3126001434, retain the source URL and flag primary_notice_unverified; do not promote it to verified open status without the official record.
+- No supplier registration, expression of interest, bid submission, email, payment, source activation, code integration, merge or deployment was performed in this research pass.
