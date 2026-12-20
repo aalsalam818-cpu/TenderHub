@@ -7795,3 +7795,28 @@ The official available-tenders page displayed three records:
 - Keep separate states for list-only, official-detail-inspected, attachment-downloaded, and attachment-reviewed.
 - Use official detail date and any official extension as controlling; keep conflicts as explicit warnings. Do not call an item “open” merely because it appears on a current page.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — JRMS treatment deadline conflict and conical-lens re-tender extension
+
+### P28-2026-D-66 — Treatments: official deadline vs secondary mismatch
+- Official JRMS detail page: https://jrms.jaf.mil.jo/TendersView.aspx?Id=62552
+- Official detail fields: start 29 Nov 2026; close 23 Dec 2026; extension date 23 Dec 2026; document fee JOD200; attachments categories “الوصف و القوانين الخاصة” and “الشروط العامة”.
+- Secondary TenderZenith record states submission 22 Dec 2026 at 15:00, conflicting with the official JRMS close/extension date of 23 Dec 2026. Treat 23 Dec as the official portal date, but exact cutoff time and any separate submission instructions remain unverified because attachment bytes were not retrieved. Flag the variance for human review; do not silently shorten or replace the official date.
+- The official detail page confirms attachment labels only; technical treatment list, quantities, conditions and bid security remain uninspected.
+
+### P17-2027-B-10 — Conical-lens agreement: extension field differs from list close
+- Official JRMS detail: https://jrms.jaf.mil.jo/TendersView.aspx?Id=62565
+- Tender title: اتفاقية العدسات المخروطية; start 15 Nov 2026; base close field 13 Dec 2026; extension field 4 Jan 2027; copy fee JOD75; authorized person code 63407; attachment categories for special description/conditions and general conditions.
+- The official list snapshot continues to display 13 Dec 2026, while the official detail page contains a separate extension date 4 Jan 2027. Therefore the record must be treated as an extended opportunity only with an explicit extension flag; display both dates and identify 4 Jan 2027 as the detail-page extension field. Confirm the extension notice/document before treating the deadline as fully verified. Secondary TendersOnTime listing reports a separate re-introduction published 16 Dec 2026 with deadline 1 Apr 2027 and bid security JOD3,000, but that is a distinct secondary lead and is not matched to an official JRMS notice in this pass.
+- Official detail attachment files were not downloaded or inspected. Keep status `official_detail_inspected; attachment_pending; extension_document_pending`.
+
+### Current JRMS listing cross-check
+- Official list: https://jrms.jaf.mil.jo/Tendersar.aspx
+- As retrieved 20 Dec 2026, it shows P28 treatments with 23 Dec 2026 close, and P17 conical lenses with 13 Dec 2026 in the list despite detail-page extension date 4 Jan 2027. This illustrates why list and detail fields must be separately preserved and reconciled.
+
+### TenderHub ingestion rules reinforced
+- Store `close_date`, `extension_date`, `list_close_date`, and `detail_close_date` independently; do not overwrite the original close date with an extension.
+- Store source authority, retrieval timestamp, attachment retrieval state, and unresolved conflict status.
+- Never infer exact time from a date-only official field or accept a secondary time as official without primary evidence.
+- No source activated, integrated, merged or deployed. Research documentation only.
