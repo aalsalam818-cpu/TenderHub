@@ -576,3 +576,52 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Do not assume all water utility procurements appear on the MWI listing. Add a company-specific feed only after a public official listing is verified.
 - Treat login/registration/document-purchase steps as application requirements, not as permission for TenderHub to access private portal data.
 - No new source in this section has been enabled in production. This update is research documentation only on feature/jordan-joneps-source; no merge, tender import or Pages deployment.
+
+
+## Transport, ports and airport procurement-source audit (2026-12-20)
+
+### Aqaba Development Corporation (ADC)
+- Official procurement portal: https://www.adc.jo/procurement-tenders
+- Individual detail pages expose status, reference number, category, publication date, deadline and tender instructions. The portal separates invitations from technical-bid results and other procurement announcements; ingest each notice type distinctly.
+- Example detail pages identified in the current research snapshot:
+  - Tender 100/A/2026, access-road works for the new Aqaba port: https://adc.jo/procurement-tenders/tender-no-100a2026
+  - Tender 90/A/2026, marine works for the new oil terminal: https://adc.jo/procurement-tenders/tender-no-90a2026
+- Snapshot caution: one page's status label says “Open for Bidding” while its deadline may already have passed by the time the user sees it. Derive display status from a fresh source check and deadline, and flag conflicting status/date rather than trusting a stale badge.
+- Status: official listing and detail records confirmed; previous source inventory notes its pagination/listing. Automated runner extraction and legal reuse terms remain unverified.
+
+### Jordan Maritime Commission (JMC)
+- Official website: https://www.jma.gov.jo/en/
+- The homepage provides a direct “Tenders” link but its current official notices panel states that no notices are currently available.
+- JMC is a maritime regulator, not itself the port operator. Keep regulator and operating companies as distinct publisher/buyer entities.
+- Status: official tender navigation confirmed; current notice feed empty in the captured page. The exact tender-list target and automated retrieval are not yet verified.
+
+### Aqaba Company for Ports Operation and Management (ACPO)
+- Official company website: https://www.acpom.com.jo/Default/EN
+- Homepage includes a “Tenders” link. ADC's official partnerships page describes ACPO as the successor entity responsible for managing/operating Aqaba port assets under a management agreement.
+- Status: official tender navigation and operator role confirmed; tender destination, current public notices, pagination and automated retrieval remain unverified. Do not infer tenders from the homepage link alone.
+
+### Jordan Industrial Ports Company (JIPC)
+- Official company domain identified: https://www.jipc-jo.com/
+- A Jordan Maritime Commission compliance document identifies JIPC as the operator of the Industrial Port facility in Aqaba. This confirms an operator role, not a tender feed.
+- Status: no official public tender-list page verified yet. Do not add as an active source until a direct procurement page or notice is found.
+
+### Aqaba Container Terminal (ACT)
+- ADC's official port/partnership material identifies Aqaba Container Terminal Company as the developer, manager and operator of the container terminal.
+- Status: operating role identified, but a direct official public tender listing was not verified in this pass. Keep as a source-discovery lead only.
+
+### Jordan Airports Company (JAC)
+- The company's mandate includes managing/operating airports and airport infrastructure; an official company annual report identifies it as the Government of Jordan's investment arm for airport management.
+- A historical company announcement for tenders 2/2/2/2025 and 2/2/3/2025 was found on its social channel, but no current official tender listing page was verified.
+- Status: historical procurement activity confirmed; social reposts and historical notices are not a reliable current feed. Require an official company-hosted notice or confirmed official procurement page before enabling ingestion.
+
+### Bus Rapid Transit (BRT) — PPPU / Ministry of Investment
+- Official Ministry of Investment announcement confirms a prequalification process for the Bus Rapid Transit Bus Operator Project — Phase One and explicitly states that the prequalification list is not a contract award; shortlisted applicants are to be invited to the RFP stage.
+- Official announcement: https://www.moin.gov.jo/En/NewsDetails/Announcement_of_the_Prequalified_Applicants_List
+- Classification: PPP / bus-operator concession, with RFQ then RFP stages. Keep prequalification result separate from tender invitation and award.
+- Status: official project announcement confirmed; it is not a direct recurring procurement feed for the Ministry of Transport or a bus operator.
+
+### Source identity and implementation rules
+- ADC, JMC, ACPO, JIPC, ACT and JAC are distinct entities; do not collapse the port regulator, asset owner/developer, terminal operators and airport operator into one “Jordan Ports” or “Transport Ministry” publisher.
+- ADC's tender portal can include projects for port infrastructure and oil-terminal works; retain ADC as publisher and separately record the project/beneficiary/operator when explicitly stated.
+- Do not treat social-media announcements as an authoritative recurring feed unless the organization itself confirms that channel as its official publication route and the notice is traceable to an official source.
+- No source in this section has been enabled in production. This update is research documentation only on feature/jordan-joneps-source; no merge, tender import or Pages deployment.
