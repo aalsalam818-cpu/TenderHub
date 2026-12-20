@@ -2759,3 +2759,40 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Capture exact JONEPS reference, buyer, end-user/beneficiary, title, procurement category, publication/deadline dates, notice status, attachments, and amendments. Keep cancelled, awarded, expired, opening-minute, referral, and archived records out of the open-tender feed.
 - A status label such as “open” is not sufficient by itself: compare deadline and latest amendments/cancellation/award evidence.
 - Research only: no crawler, source adapter, polling schedule, production activation, merge, or deployment was performed.
+
+
+## Jordan central authorities and PPP procurement source verification — 20 December 2026
+
+### Public–Private Partnership Unit (PPPU), Ministry of Investment — direct RFQ/RFP notices
+- Official current RFQ announcement: https://www.pppu.gov.jo/En/NewsDetails/Request_for_Qualification_RFQ_Announcement
+- The official notice dated 15 October 2026 invites qualifications for the Al-Mujib 450 MW Pumped Hydro Energy Storage Project under a BOOT / PPP model. The stated qualification-submission deadline is 18 January 2027 at 12:00 noon Jordan time.
+- The notice describes a two-stage process (RFQ followed by RFP for shortlisted applicants) and states that the RFQ package is obtained by email with applicant/company registration details and a non-refundable fee. Preserve the document-acquisition conditions as notice metadata; do not imply the documents are freely downloadable.
+- Official PPPU archived tenders: https://www.moin.gov.jo/En/Modules/ArchivedTenders
+- The archive lists historical PPP procurement, including Jaber Border Crossing RFQ and Amman Bridge prequalification. Treat RFQs, prequalification, RFP and PPP project announcements as a distinct opportunity type, not ordinary supply/works invitations.
+- Example historical record: Jaber Border Crossing RFQ, published 18 June 2026, qualification deadline 3 August 2026. Keep archived/expired and current records separate.
+- Adapter decision: PPPU is a credible direct source for PPP opportunity lifecycle notices. Capture project identifier, stage (RFQ/PQ/RFP), deadline, document-access requirements, issuing authority, partner ministries, and subsequent stage/extension/cancellation/award notices.
+- Evidence: official PPPU and Ministry of Investment pages surfaced 20 December 2026.
+
+### Civil Aviation Regulatory Commission (CARC) — JONEPS buyer example
+- Official JONEPS invitation listing: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000
+- The listing includes CARC as purchasing entity for a works tender to maintain and insulate the Queen Alia International Airport air traffic control tower, reference 2026004658-01, published 9 December 2026, with listed closing date 13 December 2026.
+- This is a confirmed buyer/entity record in JONEPS, but the example deadline has passed by the research date. Do not treat it as open. The listing is evidence of coverage through the central system, not proof of a separate CARC tender portal.
+- Adapter decision: attribute CARC buyer notices from JONEPS to CARC; do not create a duplicate direct source until an official independent listing is verified.
+
+### Energy and Mineral Resources — official-source lead, canonical feed pending
+- Petra's 18 October 2026 report states that the Ministry of Energy and Mineral Resources reissued tender 11/M/WORKS/2026 and directed interested companies to the Ministry's official website under its tenders section.
+- Official ministry domain: https://www.memr.gov.jo/
+- This establishes a ministry tender route as a discovery lead, but the canonical tender-list URL and current notice feed were not independently resolved in this pass. Do not activate a dedicated crawler from the homepage alone.
+- The cited tender inquiry deadline was 20 October 2026; it is historical by the research date. Preserve the tender reference and lifecycle if later discovered in the official archive.
+- Status: official tender-section lead only; exact listing endpoint pending.
+
+### Jordan Enterprise Development Corporation (JEDCO) — SMEHub is not a tender feed
+- Petra reported on 15 December 2026 that JEDCO launched SMEHub with the Ministry of Industry, Trade and Supply and procurement-related partners to connect SMEs with government-contract access, support, financing, and business services.
+- This is a business-support / access platform, not itself evidence of a public tender notice feed. Do not ingest SMEHub pages as tender invitations unless an individual official procurement notice is explicitly published there.
+- Treat SMEHub as a possible future bidder-support resource, separate from tender discovery and notice ingestion.
+
+### Central source governance update
+- JONEPS remains the primary central invitation listing for participating public buyers; its search interface exposes buyer, procurement reference, title, category, publication date, deadline, and stage/status. A buyer record in JONEPS does not prove a separate agency portal exists.
+- GPD explicitly says its general tender information is historical/archived and directs users to JONEPS for current invitations. Its medicine/supplies openings, referrals, archives and procurement plans must be ingested as separate lifecycle/document streams, not mislabeled as current invitations.
+- Keep PPP RFQ/PQ/RFP opportunities distinct from ordinary tenders; preserve stage transitions and document access restrictions.
+- Research only: no source adapter, polling schedule, production activation, merge, or deployment was performed.
