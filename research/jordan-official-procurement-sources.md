@@ -3921,3 +3921,29 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Not confirmed in this update: Jordan Post tender feed, Free Zones Corporation tender feed, independent SSC index, Customs structured pagination, and direct tender pages for all entities in the old GBD directory. Keep these in the unresolved gap register and continue only with official evidence.
 - Do not use third-party portal counts as national totals or as proof of source completeness. Do not mark any source technically integrated until crawl, attachments, amendment tracking, deduplication, and repeat-update tests pass.
 - No production source activation, merge, or deployment was performed.
+
+
+## Jordan Post and Free & Development Zones Group follow-up — official evidence vs discovery leads (20 December 2026)
+
+### Jordan Free and Development Zones Group (JFDZ)
+- The official JFDZ website hosts a formal service card for applying to tenders issued by the Free Zones Company. It identifies service code JFDZ-010, the tender/supplies department, eligible business categories, online application channel, and the official contact email Tenders@jfdz.jo. It also lists tender-document fees by procurement value and electronic payment through e-Fawateercom. This is strong first-party evidence that the group has a formal tender process and a dedicated tenders function. Official service-card PDF: https://www.jfdz.jo/EBV4.0/Root_Storage/AR/1التقديم_على_العطاءات-المناطق_الحرة.pdf . (Web research: turn529141search11.)
+- An older official JFDZ social post also announced an ERP tender, but because it is several years old it is historical evidence only, not a current open notice. (Web research: turn529141search2.)
+- A 2026 General Budget Department chapter identifies the Free and Development Zones Group as a government-owned private shareholding company and describes planned infrastructure works and investment priorities. This is useful for mapping potential buying divisions/projects, but budget plans are not tender invitations. Official chapter: https://gbd.gov.jo/uploads/files/gbd/law-min/2026/en/8183.pdf . (Web research: turn966157search13.)
+- Source classification: official tender-service/procedure verified; a current public tender index, notice pagination, attachment archive, and machine-readable feed were not found in this search. Do not mark JFDZ as a live tender feed or technically integrated. Keep as an official issuer/procurement contact lead and monitor JONEPS plus the group's own announcements.
+
+### Jordan Post Company
+- This pass found several 2026 Jordan Post tender descriptions only on third-party aggregator pages, including a buffet/e-commerce-center operation notice (14 October 2026), surveillance-system supply/modernization (26 October 2026), and postal-box bags (11 November 2026). These are discovery leads only: no official Jordan Post notice URL, original tender reference, attachment, or official current listing was confirmed. Do not ingest the aggregator's reference numbers, values, status badges, or deadlines as authoritative. (Web research: turn966157search4, turn529141search5, turn529141search6.)
+- The official JONEPS tender search interface exposes buyer and requesting-entity filters, making buyer-name searches for “شركة البريد الأردني” / “Jordan Post Company” a practical verification step. The public snapshot retrieved here did not itself establish a matching Jordan Post row. Official search: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do . (Web research: turn966157search1.)
+- Source classification: Jordan Post is a target buyer/entity with unverified direct tender feed; aggregator references remain unverified until matched to an official notice or JONEPS record.
+
+### National discovery and coverage controls
+- JONEPS' public invitation search includes filters for buyer, requesting entity, tender type, category, status, publication date, and bid deadline; this supports systematic entity-by-entity coverage checks rather than relying on the homepage's latest-notices panel. Official invitation search: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do . (Web research: turn966157search1.)
+- JONEPS also exposes a distinct EOI list; keep it separate from invitation notices and do not infer missing deadlines. Official EOI list: https://www.joneps.gov.jo/ep/invt/selectListEOIAL.do . (Web research: turn966157search2.)
+- The current GPD website explicitly says its displayed bids are previous/archived and directs users to JONEPS for current bids. Preserve GPD's medicines/supplies opening, referral and archive pages as lifecycle/history supplements, not the sole current tender source. (Web research: turn966157search3.)
+- The official 2016 Government Websites directory is stale and cannot serve as a complete current entity register; use it only as a seed list. The 2026 budget chapter and recent official institutional material provide more current leads, but a current authoritative all-public-entities directory and a complete buyer-name crosswalk remain outstanding. (Web research: turn966157search12 and turn966157search13.)
+
+### Resulting gap-register updates
+- JFDZ: official tender procedure/contact verified; current listing and machine-readable notice feed not verified.
+- Jordan Post: third-party notice leads found; official notice/listing and JONEPS buyer match not verified.
+- National buyer coverage: JONEPS filter capability verified; exhaustive query of all known buyer aliases and requesting entities still required.
+- No source in this section is technically integrated or production-active. No merge or deployment was performed.
