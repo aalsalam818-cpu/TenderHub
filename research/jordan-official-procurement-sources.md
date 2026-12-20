@@ -2459,3 +2459,57 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Never promote third-party aggregator deadlines/status to official data. Resolve against JONEPS detail and latest amendment/cancellation before display.
 - Keep annual procurement plans, tender invitations, amendments, bid-opening records and awards as separate record types.
 - No crawler, polling schedule, production source activation, merge, or deployment was performed.
+
+
+## 2026-12-20 research update — Southern Jordan: Ma'an, Petra, Shobak and Aqaba
+
+### Greater Ma'an Municipality — verified independent official tender page
+- Official tender list: https://www.maan.gov.jo/ar/tenders
+- Official notice example: https://maan.gov.jo/ar/node/500
+- The list includes a municipal tender announcement dated 28 Apr 2026, tender 2/2026, for purchase and supply of 410 metal waste containers, 1,100 litres each. The notice gives tender-document sale dates and later bid submission/opening dates; these deadlines have passed, so classify as historical, not open.
+- The same official list contains investment/auction announcements as well as procurement notices. Keep opportunity type distinct (tender vs investment opportunity vs auction); do not ingest all list entries as tender invitations.
+- This is a direct municipal source and should be tracked independently from JONEPS, while linking matching records by exact buyer/reference when verified.
+
+### Petra Development and Tourism Region Authority (PDTRA) — verified official authority source
+- Current tenders: https://pdtra.gov.jo/AR/Modules/Tenders
+- Expired tenders archive: https://pdtra.gov.jo/AR/Modules/ArchivedTenders
+- Investment opportunities: https://pdtra.gov.jo/AR/List/الفرص_الاستثمارية
+- The current page showed multiple notices with date ranges, including a five-a-side football pitch in Dalagha (M.A. 9/2026), a parking rehabilitation request, and studies/designs for rehabilitation of the authority directorates complex. Check detail page and latest addenda before determining status.
+- Archive page includes tender records and dates, useful for lifecycle history. Preserve current and archive states separately; do not interpret aggregator badges such as “Open for Bidding” as authoritative where the official date range has expired.
+- Official PDF example: local tender M.A. 4/2026 for first phase rehabilitation of Al-Buq'ah area; deadline 24 Feb 2026, therefore historical. The notice states that official documents and later appendices are on PDTRA website and gives the authority tender email.
+- PDTRA is a regional authority, not Greater Ma'an Municipality or Greater Petra Municipality. Keep buyer identity exact.
+- JONEPS annual plan listing includes PDTRA 2026 annual procurement plan A4202600025-00, published 02 Mar 2026. This is a plan record, not a tender invitation.
+
+### Shobak Municipality / local area
+- No standalone official Shobak Municipality tender portal or direct municipal tender feed was verified in this pass.
+- Petra reporting documents projects in Shobak, including transfer station/recycling facility work, but those are project/news references rather than tender invitations.
+- PDTRA notices for Dalagha and other Petra-region sites must remain attributed to PDTRA, not Shobak Municipality.
+- Keep Shobak as a coverage gap pending direct municipal or JONEPS buyer-level confirmation.
+
+### Aqaba — distinguish three separate public buyers
+1. Aqaba Development Corporation (ADC)
+   - Official procurement and tenders portal: https://www.adc.jo/procurement-tenders
+   - Alternative language route: https://adc.jo/procurement-tenders
+   - Portal exposes tender notices, results/announcements and procurement records. Example tender 93/A/2026 for supervision of Al-Yamaniyah Beach and Commercial Center works was published 21 Oct 2026 with deadline 18 Nov 2026; deadline passed, so it is historical despite a stale page badge reading “Open for Bidding”.
+   - Portal also displayed later notices for pre-audit financial offer results (e.g. 87/A/2026 and 37/A/2026), showing that the feed mixes invitations and lifecycle announcements. Classify by record type and do not treat results as new invitations.
+2. Aqaba Special Economic Zone Authority (ASEZA)
+   - Official tenders page: https://aseza.jo/AR/Modules/Tenders
+   - Separate authority and source from ADC and Greater Aqaba Municipality. Maintain the already documented ASEZA source independently.
+3. Greater Aqaba Municipality
+   - No independent municipal tender page verified in this pass. Search JONEPS by exact buyer name and municipality official channels before adding direct-source coverage.
+- Never merge ADC, ASEZA and Greater Aqaba Municipality because all projects are geographically in Aqaba.
+
+### Ma'an regional / central project examples — attribution safeguard
+- JONEPS detail 2026000136-00 is a Government Tenders Department central tender for supervision of the Ma'an Heritage Market rehabilitation; the beneficiary is the Ministry of Tourism and Antiquities. It is not a Greater Ma'an Municipality-issued tender.
+- JONEPS detail 2026002287-00 is a Government Tenders Department central tender for Petra Stadium structural rehabilitation; the beneficiary is the Ministry of Youth. It is not a Petra Authority or municipal tender.
+- Petra news about projects or signed agreements is useful for discovery/context, not a substitute for the official procurement notice.
+
+### Coverage status and ingestion rules
+- Greater Ma'an Municipality: direct official tender page verified.
+- PDTRA: direct official current and archived tender pages verified; also investment-opportunity page.
+- Shobak Municipality: independent direct source not verified; coverage gap.
+- Aqaba: ADC and ASEZA direct official procurement sources verified; Greater Aqaba Municipality direct source not verified.
+- Store buyer/issuer, beneficiary, site/location and financier as separate fields. Preserve exact reference and original source URL.
+- Distinguish tender invitation, investment opportunity, auction, request for quotation, result/award and archive record.
+- Stale “Open for Bidding” labels must not override explicit expired deadlines or later lifecycle evidence.
+- No crawler, polling schedule, production source activation, merge, or deployment was performed.
