@@ -7031,3 +7031,58 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 - Keep Miyahuna O-P-26-332-B/2026 and JVA JO-JVA-113-CS-INDV as leads pending primary notice/document retrieval.
 - Preserve original buyer, issuer, financing source, notice type, reference, source URL, publication date, document-sale cutoff, inquiry deadline, bid deadline and timezone as separate fields.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — Jordan water-sector and municipal notices: second pass
+
+### Greater Jerash Municipality — stormwater hot spots, JONEPS 2026005149-00
+- Secondary index reproduces official JONEPS notice: “إنشاء خطوط وعبارات وجريلات تصريف مياه أمطار وجدار استنادي” (construction of stormwater drainage lines, culverts, grates and a retaining wall).
+- Tender reference 2026005149-00; tender no. 24/2026; published 9 December 2026.
+- Reported submission deadline 23 December 2026 at 12:30 Amman time; clarification cutoff 14 December 2026 at 14:00; bid validity 90 days.
+- Evidence level: secondary mirror of JONEPS notice; official detail page and BOQ/corrigenda not inspected. Do not mark verified at document level.
+- Discovery page: https://freetender.net/tender/24-2026-jo-2026005149-00
+- Official JONEPS portal: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+
+### Yarmouk Water — near-term opportunities (secondary index snapshot)
+A third-party water-sector tracker refreshed 19 December 2026 lists the following notices. These are leads pending direct confirmation against Yarmouk Water's official tender portal and original documents:
+- C-T-G-2026-176 / C-T-G-2026-50 — supply of chlorine dioxide injectors for Wadi Al Arab 2 and chemicals for laboratory directorate; reported deadline 21 December 2026.
+- YWC-FARA-IV-2.3.1/2026 — polyethylene pipes of various sizes; reported deadline 21 December 2026.
+- O-T-S-2026-179 — maintenance and treatment of Hakama Well 9; reported deadline 21 December 2026.
+- C-T-W-2026-095 — water connection to New Deir Al-Sa'neh School and Jajjin Mixed Basic School, Irbid; reported deadline 23 December 2026.
+- O-T-S-2026-192 — withdrawal and lowering of operating wells; reported deadline 23 December 2026.
+- C-T-W-2026-083 — replacement water well Wadi Al Arab A10, third re-tender; reported deadline 28 December 2026.
+- C-T-W-2026-092 — replacement of three pumps and rehabilitation of Hofa Pump Station; reported deadline 28 December 2026.
+- Tracker page: https://menawaterreview.com/data/tenders/jordan
+
+### UNDP — rainwater harvesting tanks EOI, UNDP-JOR-00765
+- Secondary tracker identifies an Expression of Interest for construction of corrugated galvanized-steel rainwater-harvesting tanks.
+- Reported deadline 23 December 2026; notice source is UNGM.
+- Evidence level: discovery lead only; retrieve the UNGM notice and its EOI documents before recording requirements or calling it open.
+- Tracker: https://menawaterreview.com/data/tenders/jordan
+
+### Water Authority of Jordan — Amman primary water systems consultancy, 6/SW/2026
+- Secondary tracker lists “Provision of Engineering Consultancy Services for the Design of the Water Primary Systems for Amman Governorate”.
+- Reported deadline 23 December 2026; notice attributed to WAJ, published 11 November 2026.
+- Evidence level: secondary index only; original WAJ notice and TOR not retrieved.
+- Tracker: https://menawaterreview.com/data/tenders/jordan
+
+### AFD-funded Irbid water access programme, IFB 49/2026/SW-C1
+- Secondary tracker lists “Improved Access to Water, Water Distribution Performance and Related Sewerage Disposal in Irbid Governorate for Host Communities and Syrian Refugees”.
+- Reported deadline 29 December 2026; financing attributed to AFD.
+- Evidence level: secondary notice attributed to AFD/dgMarket; original invitation, financing agreement and procurement documents not inspected.
+- Tracker: https://menawaterreview.com/data/tenders/jordan
+
+### Miyahuna — additional Amman/Balqa network notices
+- Secondary records published 16 December 2026 report:
+  - O-T-26-0081-A — extension of new home water connections, Amman area 5; reported deadline 29 December 2026.
+  - O-T-26-0082-A — extension of new home water connections, Amman area 4; reported deadline 29 December 2026.
+  - O-T-26-008? (exact reference not independently visible) — replacement of water lines in Allan Downtown, Balqa; reported deadline 29 December 2026.
+- A separate Miyahuna notice O-P-26-332-B/2026 for rental of drinking-water tankers in Salt District is reported with a 27 December 2026 bid deadline; document sale closes 23 December and clarification cutoff was 20 December.
+- Evidence level: all secondary aggregator leads; obtain matching Miyahuna/JONEPS official records and original BOQs before treating details as verified.
+- Sources: https://www.dgmarket.co.za/Notice/119278837 ; https://hr.dgmarketbd.com/Notice/119278836 ; https://munaqasatai.com/en/tender/MIYAH-2026-37723
+
+### Date/status safeguards
+- All dates above are as reported in the cited index snapshots as of 19–20 December 2026. The current date is 20 December 2026; deadlines on 21–23 December are imminent and require immediate primary-source recheck.
+- Do not treat a third-party “open” label as proof that a bidder can still purchase documents or submit. Distinguish document-sale deadline, clarification deadline, and bid-submission deadline.
+- Do not promote secondary leads to verified notices without the official JONEPS/agency/UNGM/AFD source and any addenda.
+- No source activated, integrated, merged or deployed. Research documentation only.
