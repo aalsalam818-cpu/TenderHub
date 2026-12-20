@@ -6010,3 +6010,24 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 - The water-sector aggregator's “open” label is not reliable enough on its own: some Aqaba items it marks open have official bid dates in October/November already passed.
 - Keep separate fields: notice publication date, document-sale end, inquiry deadline, bid submission deadline, opening date, addendum date, and lifecycle status. Never substitute document-sale extension for bid-deadline extension.
 - No Aqaba or Yarmouk source activated in TenderHub. No production integration, deployment, merge or release performed.
+
+
+## Yarmouk Water original PDF cross-check and late-December deadline corrections (20 December 2026)
+
+### Official Yarmouk page and attachments — important date conflicts
+- Official Yarmouk current tender table https://yw.com.jo/Tenders.aspx displays O-T-S-2026-179 “Maintenance and treatment of Hakama Well 9” with sale ending 20 Dec 2026 and bid deposit deadline 21 Dec 2026. However the linked official PDF labelled “amended 1 (10-11-2026)” states last sale 29 Nov and bid submission 30 Nov 2026. This is a direct primary-source conflict between live table and attached official PDF. Do not claim it is open or that the 21 Dec date is valid until a newer signed addendum/revised PDF is retrieved. Keep status “official page/PDF conflict — urgent manual verification.”
+- Official Yarmouk table and English “Tenders Under Assignment” table both show C-T-W-2026-092, “Replacement of Three Pumps and Rehabilitation of Hofa Pump Station”: document sale ends 21 Dec and last deposit/bid submission 28 Dec 2026; document fee JOD 125. This is the strongest current WAJ/YWC candidate in this batch, but inspect linked invitation/addenda for conditions and any change before showing as open. Sources: https://yw.com.jo/Tenders.aspx and https://www.yw.com.jo/en/Tenders.aspx/ContactUs.aspx
+- Official linked PDF for YWC-FARA-IV-2.3.1/2026 “Supply of HDBE Pipes” states document purchase deadline 29 Nov 2026 and bid submission deadline 7 Dec 2026. This contradicts MENA Water Review's 21 Dec listing; classify as deadline passed based on the original official PDF unless a later signed addendum/re-advertisement is found. Official PDF: https://yw.com.jo/ImageUpload/Invitation%20for%20Bid.pdf
+- Official Yarmouk table lists C-T-W-2026-090 (water line extension in Al-Adasiyah, Northern Jordan Valley) with document sale ending 10 Dec and bid deadline 16 Dec 2026. Official invitation PDF confirms those dates; this opportunity is closed as of 20 Dec. PDF: https://yw.com.jo/ImageUpload/C-T-W-2026-090%20%281%29.pdf
+- Official table lists C-T-W-2026-093 (manhole raising and cover replacement in Mafraq) with deadline 16 Dec, and C-T-G-2026-151 (UV treatment lamps for Jerash stations) with deadline 14 Dec; both are past as of 20 Dec. Do not include them in open list.
+- Official Yarmouk page search snapshot does not show C-T-W-2026-095, O-T-S-2026-192, or a third re-tender of C-T-W-2026-083 with 28 Dec deadline. Those appear only in third-party refreshed list at this time. Keep as “secondary lead — original notice missing”; do not publish as confirmed open.
+- MENA Water Review combines “C-T-G-2026-176 / C-T-G-2026-50” for chlorine dioxide injectors / lab chemicals and gives 21 Dec deadline. The official Yarmouk page snapshot does not show either row. Treat as a discovery lead only; retrieve the official notice and determine whether these are one or two procurements before storing as a single tender.
+- The Yarmouk page explicitly exposes document-sale end and last deposit as different fields. Keep both, alongside any inquiry deadline and formal amendment dates. A table refresh alone must not overwrite an attached signed notice where the dates conflict; preserve both versions and flag review.
+- No Yarmouk source activated in TenderHub; no production integration, deployment, merge or release performed.
+
+### Current verified status as of 20 December 2026
+1. C-T-W-2026-092: official buyer table shows 28 Dec 2026 bid deadline; candidate current opportunity, inspect linked documents/addenda.
+2. O-T-S-2026-179: official table says 21 Dec but linked official PDF says 30 Nov; unresolved official conflict, do not label open.
+3. YWC-FARA-IV-2.3.1/2026 HDBE pipes: official PDF says 7 Dec; closed unless a newer signed addendum exists.
+4. C-T-W-2026-090, C-T-W-2026-093, C-T-G-2026-151: official dates passed.
+5. C-T-W-2026-095, O-T-S-2026-192, third call C-T-W-2026-083, C-T-G-2026-176/50: secondary leads only; official notices not retrieved.
