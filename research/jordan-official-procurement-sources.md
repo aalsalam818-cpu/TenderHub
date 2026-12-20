@@ -4408,3 +4408,61 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - MWI: official list route and separate opening-results evidence identified; full pagination and lifecycle reconciliation remain untested.
 - EDCO: current first-party feed still unverified.
 - No parser implementation, automated polling, integration tests, production activation or deployment were performed by this research update.
+
+
+## Research update — 20 December 2026: NEPCO deadline conflict, current IDECO records, EDCO evidence boundary
+
+### NEPCO — tender 84/2026 deadline conflict (high-priority lifecycle test)
+- NEPCO official tender index currently lists tender 84/2026 (OHTL route modifications for the new phosphate railway and Ma'an dry port) with a closing date of 13 January 2027.
+- The official tender-document PDF indexed on NEPCO's own domain states in clause 17.1 that offers must be received no later than 23 December 2026 at 14:00 Amman local time, and says a later deadline is only effective if NEPCO issues an amendment under clause 8.
+- Official index: https://nepco.com.jo/tenders.aspx
+- Official document: https://nepco.com.jo/store/DOCS/finance/Tender%2084-2026%20.pdf
+- This is a material source conflict, not a harmless formatting difference. Store both raw values with their source timestamps and document versions; do not silently choose the later index date. Search for an official extension/addendum or contact the issuer before publishing an effective deadline. Mark as “deadline conflict — verify amendment”.
+- The same NEPCO index links JONEPS references for some records (e.g. 88/2026 → 2026005116, 83/2026 → 2026005108, 82/2026 → 2026005180). Preserve the NEPCO tender number and JONEPS number as cross-source identifiers of one procurement where the subject/buyer matches.
+
+### NEPCO — snapshot records requiring state calculation
+- Official index snapshot shows:
+  - 88/2026 general safety materials, close 28 December 2026, JONEPS 2026005116.
+  - 87/2026 computer consumables, close 20 December 2026.
+  - 86/2026 transformer-oil test devices, close 31 January 2027.
+  - 84/2026 OHTL modifications, conflicting index/document dates noted above.
+  - 83/2026 HVAC filters, close 28 December 2026, JONEPS 2026005108.
+  - 82/2026 power-conversion devices, close 31 January 2027, JONEPS 2026005180.
+  - 60/2026 Markaa Al-Jadida and Abu Nsair 132/33 kV substations, close 1 February 2027.
+- Listing snapshot: https://www.nepco.com.jo/Tenders.aspx
+- A closing date equal to the snapshot date (87/2026) must not be represented as open without checking the exact closing time and local timezone.
+
+### IDECO — refreshed first-party listing and participation conditions
+- Official current listing: https://ideco.com.jo/ideconewsite/Tenders?type=1
+- Search-indexed snapshot retrieved 20 December 2026 shows 10 available results and confirms:
+  - 104-2026 automatic sectionlizer, close 13 January 2027.
+  - 105-2026 outdoor voltage transformers, close 13 January 2027.
+  - Call-off 94-2026 low-voltage copper cables, close 30 December 2026.
+  - Call-off 90-2026 low-voltage aluminium cables, close 30 December 2026.
+  - 103-2026 overhead-line air-break switch, close 6 January 2027.
+  - Call-off 97-2026 automatic circuit reclosers, close 6 January 2027.
+- IDECO's own participation instructions require vendors to purchase the non-refundable tender copy, provide current commercial registration, submit sealed envelopes, and include the stated bank guarantee or certified cheque. Do not describe these as free online bids.
+- A second indexed page shows RFI 107-2026 (sovereign enterprise AI platform, close 7 January 2027), plus call-off 88-2026, tender 96-2026 and tender 110-2026 (the latter three close 23 December 2026). Keep RFI as a request for information, not an invitation to bid.
+- Official list: https://ideco.com.jo/ideconewsite/Tenders?type=1
+- Secondary page query: https://ideco.com.jo/ideconewsite/Tenders?page=4&sort=latest&status=all&type=1
+- IDECO says “10 results” while indexed pagination parameters and page contents can vary. Treat the live first-party pagination as dynamic and discover page count/records at crawl time; never hardcode a count or assume page=2 based on stale snapshots.
+
+### EDCO — official portal path and supplier access
+- EDCO's official Bids and Tenders route is https://edco.jo/BidsPages/BidsAndTender (singular “Tender” in the URL).
+- A published newspaper tender notice hosted in a newspaper archive explicitly directs bidders to this exact EDCO domain route and to supplier registration before obtaining specifications and payment instructions. This corroborates the route as an issuer-designated portal, but it is not evidence that the route currently exposes a public unauthenticated tender index.
+- The newspaper notice is historical (June 2026) and cannot validate any December 2026 EDCO tender or deadline.
+- Third-party indexes currently show EDCO records, including candidate 124/2026 (automation of main distribution stations; reported deadline 30 December 2026) and a separate synthetic-looking identifier EDCO-2026-856216. Neither was matched to a current first-party EDCO notice/document in this pass. Do not ingest these IDs/deadlines as verified official records.
+- Classification: official portal route corroborated; current live feed and present tender records not verified; supplier-document access may be registration-gated.
+
+### JONEPS — live list snapshot
+- Official invitation list: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+- Snapshot indexed 20 December 2026 reports 776 results across 78 pages (volatile; do not hardcode). The first page mixes open, cancelled and deadline-passed records, including records with inconsistent/stale status labels. One row has an end date earlier than its publication date, and a separate cancelled record is explicitly labelled “ملغي”.
+- This reinforces that the crawler must retain raw portal status but compute a separate derived lifecycle from publication, deadline, amendments, cancellation and award events. A row's presence in the invitation list is not proof that it remains open.
+- Sample page also includes a Jordan University procurement notice with a 4 January 2027 deadline, and GPD medical supplies with a 3 January 2027 deadline; retrieve individual details before treating them as current or extracting attachments.
+
+### Implementation readiness and explicit limits
+- NEPCO: first-party index and official PDF can be cross-checked; deadline-conflict handling is a required test case.
+- IDECO: first-party list is readable and gives tender metadata; bidder instructions and gated document access must be reflected in source capability metadata.
+- EDCO: first-party route is corroborated but current records remain unverified.
+- JONEPS: large paginated list is discoverable; status labels are not sufficient for lifecycle.
+- No parser code, scheduled polling, integration tests, production activation or deployment were performed in this research update.
