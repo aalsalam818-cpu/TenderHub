@@ -129,3 +129,34 @@ The Prime Ministry directory lists many subordinate and independent bodies. Next
 - Public universities, municipalities, public utilities and state-owned companies
 
 Do not assume a parent ministry's tender page covers its affiliated bodies. Verify their own pages and whether notices are centrally published on JONEPS.
+
+
+## Additional ministry and affiliated-entity sources verified (2026-12-20)
+
+| Entity | Official tender page / feed | What was verified | Status / caution |
+|---|---|---|---|
+| Ministry of Agriculture | https://www.moa.gov.jo/ar/modules/tenders | Official current-tenders page with notices; Ministry separately documents RSS for current tenders. | High-priority candidate. RSS endpoint advertised by ministry: https://www.moa.gov.jo/RSSFeeds/RSSTendersAR.aspx . RSS URL was identified from the ministry's own link, but automated retrieval has not yet been validated. |
+| National Center for Agricultural Research (NARC) | https://narc.gov.jo/Ar/Modules/Tenders | Separate official tender listing and a distinct archived-tenders page. | Confirmed affiliated entity with its own tender channel; examples captured had deadlines in November 2026 and must be treated as expired now. |
+| Ministry of Health | https://moh.gov.jo/ar/modules/tenders | Official current-tenders page; indexed result at review time showed no current tenders. Official tender PDFs also point to this same page. | Confirmed page, no current entries in captured result; JONEPS also shows Ministry of Health buyer records, so cross-check to avoid duplicates. |
+| Ministry of Labour | https://www.mol.gov.jo/Ar/Modules/Tenders | Official current, expired, awarded and cancelled tender sections. Ministry also advertises an RSS feed for current tenders. | High-priority candidate. RSS endpoint advertised by ministry: https://www.mol.gov.jo/RSSFeeds/RSSTendersAR.aspx . RSS retrieval not yet validated. |
+| Vocational Training Corporation | https://vtc.gov.jo/Ar/Modules/Tenders | Official current-tenders module exists; indexed result showed no content available at capture time. | Page confirmed, but no live records verified. |
+| Civil Aviation Regulatory Commission | https://carc.gov.jo/index.php/en/node/1547 | Official "Current Tenders" item pages include start/end dates, tender number, price and tender text. | Confirmed distinct entity page; example found was already closed in Jan 2026. JONEPS also lists this body as buyer. |
+| Jordan Valley Authority / Water Authority | https://www.mwi.gov.jo/ar/modules/tenders | Ministry of Water and Irrigation's listing includes Water Authority and Jordan Valley Authority tender notices. | Do not assume these are independent feeds until their own sites/paths are confirmed; central ministry page is verified. |
+
+### Useful confirmed feed detail
+
+The Ministry of Agriculture's RSS page explicitly says its RSS provides titles/summaries with links and offers a separate feed for "current tenders". The tender feed URL exposed by its own page is:
+https://www.moa.gov.jo/RSSFeeds/RSSTendersAR.aspx
+
+The Ministry of Labour's RSS page likewise offers a separate "current tenders" feed:
+https://www.mol.gov.jo/RSSFeeds/RSSTendersAR.aspx
+
+The RSS endpoints could not be opened by the research browser during this review, so their contents, update frequency and machine-readability remain unverified. The endpoints are leads, not yet validated ingestion sources.
+
+### Ministry tender page empty-state handling
+
+An official page that currently reports "no current tenders" is still a valid source page. The source connector should record a successful empty result distinctly from network failure, parser failure, or a genuinely unavailable page. Do not create placeholder tender records.
+
+### JONEPS cross-check evidence
+
+The public JONEPS list includes Ministry of Health, Civil Aviation Regulatory Commission, municipalities and University of Jordan as buying entities. This confirms that central JONEPS coverage includes a broader set of public bodies than ministries alone; each ministry/agency's own page may be a duplicate announcement channel.
