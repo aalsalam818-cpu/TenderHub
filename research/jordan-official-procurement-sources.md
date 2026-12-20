@@ -3604,3 +3604,26 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - LTRC: official contact identity verified through its hosted RFP PDF; consolidated tender feed not verified.
 - General Budget Department entity list: official coverage checklist only, not an opportunity source.
 - None of these sources has been activated in production; no deployment or merge performed.
+
+
+## Jordan public electricity generation and procurement notice families — 20 December 2026
+
+### Samra Electric Power Company (SEPCO)
+- Official open-tenders list: https://www.sepco.com.jo/en/tenders/1
+- Official tender-news / lifecycle list: https://www.sepco.com.jo/ar/tenders-news
+- The open-tenders page exposes tender number, title, guarantee value, document price, publication date, last date to purchase documents, closing date, status, extensions, details, and attachments. The Arabic tender-news page separately records publication and referral events. Treat these as distinct notice/lifecycle events and reconcile by exact tender reference; do not infer current availability from an old page snapshot.
+- Snapshot checked 20 Dec 2026: visible entries include 108/2026 and 107/2026 with closing dates in November 2026 (already elapsed), and lifecycle records such as referral for 75/2026, 90/2026 and 89/2026. Do not show these as currently open without a fresh detail/amendment check.
+- Source suitability: first-party source verified; public listing structure is suitable for a source adapter after pagination, detail pages, attachment links, date parsing, and update behavior are technically tested. No production activation.
+
+### JONEPS prequalification invitation feed
+- Official route: https://www.joneps.gov.jo/ep/invt/selectListPQAL.do?menuId=EP03000000
+- Separate feed for prequalification invitations; observed 8 records in the 20 Dec 2026 snapshot. Examples include Customs Department prequalification for electronic systems and equipment (2026001336-01) and Ministry of Digital Economy SANAD AI interactive-chat platform prequalification (2026001574-04).
+- Keep prequalification distinct from ordinary tender invitations, RFQs, EOI, annual procurement plans, and awards. Capture buyer, exact invitation number, title, publication date, deadline if present, source URL, and attachments; blank deadlines remain unknown rather than guessed.
+
+### Social Security Corporation (SSC) — discovery evidence, not a verified independent source
+- A Ministry of Digital Economy and Entrepreneurship official tender detail page records procurement 25/eGovt/2026 for business-process reengineering of SSC, with documents and a JONEPS participation route. The listed submission date was 22 July 2026 and has passed by this snapshot: https://www.modee.gov.jo/En/TendersAdvancedDetails/Business_Process_Reengineering_Social_Security_Corporation_SSC
+- This confirms SSC can be the beneficiary / subject of procurement issued through another purchasing entity; it does not establish an independent SSC tender feed. Do not create a standalone SSC source until its own official procurement page is found and verified.
+
+### Central procurement source boundaries
+- GPD official homepage explicitly says its displayed bids are previous/archived and current bid information is on JONEPS: https://www.gpd.gov.jo/Default/EN/
+- JONEPS remains the central current invitation source; preserve its separate invitation, prequalification, EOI, and annual-plan families rather than collapsing them into one undifferentiated tender stream.
