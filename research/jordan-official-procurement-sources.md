@@ -8426,3 +8426,24 @@ The official available-tenders page displayed three records:
 - Keep Golden Bird under `event_exhibitor_directory`; keep any unverified corporate website identity such as Durra pending verification.
 - Do not infer that a company has no procurement because no public feed was found. Use `public_tender_feed_not_found_in_review`.
 - No live food-manufacturer tender or public supplier portal was verified in this pass. Research only; no account creation, supplier registration, source activation, integration, merge, or deployment.
+
+
+## 20 Dec 2026 continuation — Jordan packaging, paper, carton and plastics manufacturers
+
+### Sector-level official source
+- Jordan Chamber of Industry's official Packaging, Paper, Carton and Office Supplies sector page reports 812 establishments, 11,000 workers, JOD1.14 billion annual production and JOD142 million exports in 2025. It describes the sector as a key input supplier to food, pharmaceutical, chemical and engineering industries. This is sector context and a company-discovery route, not a tender feed. Source: https://jci.org.jo/en/sector-services-department/packaging-paper-carton-and-office-supplies-industries-sector/
+
+### First-party manufacturer/company checks
+- **Zalatimo Industries:** first-party company page describes four manufacturing facilities and products spanning corrugated/folded carton, plastic packaging, agricultural packaging and printing. Company watchlist candidate; no public procurement/tender feed verified from the reviewed page. Source: https://www.zalatimoindustries.com/about-us
+- **Modern Plastic Industries Co. (MPI):** first-party site confirms Amman-based manufacturer of plastic containers and caps for food, paint, detergents, medical, cosmetic and chemical sectors; publishes sales contact. No public procurement/tender register identified in the reviewed page. Source: https://www.modern-plast.com/
+- **Zeidan Plastic Packaging & Containers:** first-party page describes plastic and paper packaging products including paper rolls, paper bags, BOPP bags and rolls; publishes Amman contact details. No public tender register identified in the reviewed page. Source: https://zeidanpackaging.com/about-us/
+- **Jordanian Company for Carton Industry (JCCI):** first-party site describes corrugated cardboard, carton production and paper recycling; publishes company contacts and factory location. No public tender feed identified in reviewed pages. Sources: https://jefci.com/ and https://jefci.com/contact-us/
+- **Perfect Printing Press (PPP), Nuqul Group / Fine Hygienic Holding:** first-party site describes printed packaging and cartons for food, pharmaceuticals, tissue, detergents and cosmetics, and publishes a sales contact. This is a company/buyer watchlist entry, not a public procurement source. Source: https://pppjordan.com/
+- **Asia Plastic Industries:** first-party site describes a Zarqa manufacturer of plastic containers and lids for food, paints and detergents, with custom packaging. No public tender endpoint identified in the reviewed page. Source: https://asiaplastjo.com/
+- **Nour Al Arab for Plastic Industry:** first-party site describes manufacture of HDPE, LDPE, OPP and CPP films and bags for retail and industrial markets, and publishes Amman contact details. No public tender register identified in the reviewed page. Source: https://nouralarab.com/
+
+### TenderHub classification
+- Add these companies as industrial buyer/watchlist entities, with source type `company_homepage` and `buyer_contact` only where a first-party contact is actually published.
+- The JCI sector page is `industry_association_sector_profile`; it should support discovery and sector mapping, not be ingested as tender notices.
+- No live packaging/plastics/carton tender and no public supplier onboarding portal was verified in this pass. A missing public feed is not proof of no procurement.
+- Research documentation only; no source activation, integration, merge or deployment.
