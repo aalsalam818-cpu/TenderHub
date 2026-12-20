@@ -362,3 +362,36 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Store sale of assets/auctions separately from procurement opportunities unless the product explicitly supports both.
 - Recheck deadline and status at ingestion time; old indexed snapshots are not proof of an open opportunity.
 - All four sources remain research-only. No production import, no PR merge, and no Pages deployment.
+
+
+### Additional Jordan university sources — official evidence (2026-12-20)
+
+#### University of Jordan (UJ)
+- Official Central Tenders portal: https://tenders.ju.edu.jo/Home.aspx
+- The university itself references this portal for following central tender announcements; its procurement notices also appear in JONEPS.
+- JONEPS official current-list snapshot shows University of Jordan buyer notices, e.g. medical equipment for the university hospital, JONEPS reference 2026005120-00, with a stated closing date 04/01/2027 in the indexed snapshot.
+- Treat the university portal and JONEPS as two source representations of potentially the same procurement. Preserve both source URLs and cross-reference only when exact identifiers match; deduplicate only on verified JONEPS reference.
+- Portal machine access and terms remain untested.
+
+#### Al al-Bayt University
+- Official procurement department documents are hosted on the university domain under https://aabu.edu.jo/EN/Departments/tenders/
+- Official tender document example: https://aabu.edu.jo/EN/Departments/tenders/Documents/doc02772520260610124654.pdf
+- The indexed PDF identifies tender 2026/13, describes supply/installation/operation of laboratory equipment and gives an offer deadline of 2026/06/30. This is historical now and must not be surfaced as open.
+- Another official procurement document says tender-document copies are sold electronically through eFAWATEERcom and emailed to the bidder; this confirms document acquisition can involve payment and that public PDF access does not mean free participation.
+- Source has official PDF evidence; live listing, pagination, and automated retrieval are untested.
+
+#### Ministry of Higher Education and Scientific Research
+- Official currently-offered tenders page: https://www.mohe.gov.jo/EN/Modules/Tenders
+- The indexed official page says “There are no current tenders” and shows last update 2026/07/29.
+- Record this as a zero-result page snapshot, not a failed source. The page includes a loading placeholder; dynamic result retrieval is unverified.
+- Do not invent empty-state tender records.
+
+#### Additional official JONEPS buyer evidence
+- Official JONEPS listing snapshot shows active records from the University of Jordan and many municipalities, with procurement ID, buyer, category, publication and closing dates, and status flags.
+- Example listing URL: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=0000000000&subMenuId=EP03020000&upperMenuId=EP03000000
+- JONEPS is the primary cross-agency reference for records explicitly published there. A ministry/university/municipality's own notice may be a companion source, not a separate tender.
+
+#### Data-quality notes
+- Current status must be evaluated against the deadline and status shown at the time of retrieval; historical search-index snapshots must not be labelled open.
+- Keep tender package price/payment requirements as bidder-facing metadata only; never imply documents are free.
+- Treat source-page availability, parser success, current tender status, and permission to republish as four separate checks.
