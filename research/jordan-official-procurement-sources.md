@@ -1179,3 +1179,50 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Calculate open/closed status from the most recent official notice and amendments, not page headings, badges or aggregate counters.
 - Store procurement invitations, pre-announcements, clarifications, opening records, awards/results, auctions and concession/PPP opportunities as distinct event types.
 - No company-sector adapter, production import, merge or Pages deployment was performed in this pass. All new findings remain research-only pending parser, access and reuse review.
+
+
+## Funds, cooperative bodies and social-security procurement — verification pass (2026-12-20)
+
+### Agricultural Credit Corporation (ACC)
+- Official tenders and announcements page: https://www.acc.gov.jo/en/ads
+- The official page exposes a long list of procurement notices, amendments/extensions, cancellations, preliminary/final referrals and public auctions. It is a genuine direct-publisher channel, not merely an institutional homepage.
+- Fresh indexed page snapshot includes tender 5/2026 for laptops, colour laser printers, scanners, toner and drums, plus a notice extending the document-purchase and bid-submission periods. The actual revised closing date must be read from the extension detail; do not infer it from the listing title.
+- The same page contains explicit cancellation notices for 3/2026 (laptops/printers) and 1/2026 (roof insulation). These must be represented as cancellation events and must suppress the original opportunity from open status.
+- Older entries include auctions and awards; keep them separate from procurement invitations.
+- Status: official listing and lifecycle examples confirmed; full detail-page date extraction, pagination, automated retrieval and reuse permission not tested.
+
+### Development and Employment Fund (DEF)
+- Official current-tenders page: https://www.def.gov.jo/Ar/Modules/Tenders
+- Official archived tender detail examples:
+  - https://def.gov.jo/Ar/ArchivedTendersDetails/دعوة_العطاء_رقم_22026فرعي
+  - https://def.gov.jo/Ar/ArchivedTendersDetails/دعوة_العطاء_رقم_32026فرعي
+- The fund's official profile identifies it as a government institution with financial and administrative independence.
+- The current-tenders page snapshot dated 11 October–15 December 2026 displayed a referral notice for sub-tender 3/2026, not a fresh invitation. Therefore the page heading “current tenders” does not mean every row is an open bid.
+- Archived detail pages expose exact tender name, number, document-sale deadline and submission deadline. The examples 2-2026 and 3-2026 had submission deadlines in June and September 2026 respectively and are expired by this review checkpoint.
+- Status: official listing and detailed historical tender pages confirmed; lifecycle classification essential. Current open invitation not established in this snapshot. Automated retrieval and reuse permission not tested.
+
+### Jordan Cooperative Corporation (JCC)
+- Official current-tenders page: https://www.jcc.gov.jo/Ar/Modules/Tenders
+- Official archive: https://jcc.gov.jo/Ar/Modules/ArchivedTenders
+- Official institutional profile: https://jcc.gov.jo/En/Pages/About_the_Foundation
+- The corporation is a statutory public institution with legal personality and financial/administrative independence. The current page snapshot showed an empty state, while the archive exposes five pages of older records.
+- Archive examples include extension of a supply tender for plastic bags for seed multiplication stations, purchase of desktop/laptop computers (2026), and sale of damaged screening products. The latter is a sale/disposal, not a procurement invitation.
+- Status: official current and archive endpoints confirmed; current page empty at capture time, historical archive useful for lifecycle testing. Do not ingest archived items as open. Automated retrieval and reuse permission not tested.
+
+### Social Security Corporation (SSC) — notice hosted by Ministry of Digital Economy
+- Official detailed tender notice hosted on Ministry of Digital Economy and Entrepreneurship website: https://www.modee.gov.jo/En/TendersAdvancedDetails/Business_Process_Reengineering_Social_Security_Corporation_SSC
+- The page documents tender 25/eGovt/2026 for business-process reengineering at the Social Security Corporation. It lists status “Bids Evaluation”, purchasing-document dates 22 June–22 July 2026, submission/opening on 22 July 2026, document cost JOD 75 and bid bond JOD 1,800, plus attachments and a notice that participation is through JONEPS.
+- Buyer/beneficiary = Social Security Corporation; publishing page = Ministry of Digital Economy; procurement platform = JONEPS. Keep these as separate fields and link the official source page to the central tender record.
+- Status: one detailed historic notice verified; no independent SSC tender-list/feed verified. This page is not evidence of an SSC-owned recurring tender feed and the tender is closed/in evaluation at the captured state.
+
+### Other public bodies — no feed claim yet
+- Jordan Cooperative Corporation and Development and Employment Fund have direct official tender pages as above.
+- The Jordan government entity directory identifies Development and Employment Fund as a government-established institution. Its legal identity is confirmed, but directory presence alone is not a tender source.
+- No recurring official tender feed for Social Security Corporation itself was established in this pass. Search current JONEPS buyer records and cross-linked ministry pages per notice; do not create a separate SSC adapter from a single historic project page.
+
+### Source and event handling
+- For ACC, DEF and JCC, retain notice lifecycle events: invitation, extension, amendment, cancellation, referral/award, archive and auction/sale.
+- A row appearing under “current tenders” may be a referral/award notice. Inspect the detail record before assigning opportunity status.
+- Preserve original Arabic titles and exact official deadlines; do not rely on machine-translated third-party listings.
+- For SSC, distinguish contracting authority, beneficiary, publisher website and electronic procurement platform.
+- No funds/cooperative/social-security adapter, production import, merge or Pages deployment was performed in this pass. Findings remain research-only pending parser, access and reuse review.
