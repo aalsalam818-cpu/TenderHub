@@ -7597,3 +7597,30 @@ The official available-tenders page displayed three records:
 - Create a separate source adapter candidate for JAF-DPD/JAF-MEPS. Preserve tender number, book reference, notice type (purchase vs disposal/sale), attachments, payment flow, and official source URL.
 - Portal states electronic purchase/payment is part of the workflow. Do not attempt payment, create supplier accounts, or purchase any tender documents.
 - No source activated, integrated, merged or deployed. Research documentation only.
+
+
+## 2026-12-20 — JAFDOP Tender 1265: official invitation inspected; deadline and identifier discrepancies recorded
+
+### Official portal record
+- Official available-tenders page (retrieved 2026-12-20): https://jafdop.jaf.mil.jo/Home/Bidding
+- The live list labels item 1265 as “إعلان إعادة طرح عطاء رقم م ش 5 /50 /2026 (شراء مواد شبكات)” and displays book reference `م ش 5 /50 /2026`.
+- Official invitation PDF: https://jafdop.jaf.mil.jo/Home/DownloadPdf/1265
+- The PDF identifies the purchase as network materials for the Communications and Electronic Systems Branch, Jordan Armed Forces. It specifies a non-refundable copy fee of JOD125 and requires an electronic purchase/payment process.
+- The PDF states that purchase of the invitation closes at 13:00 on Sunday 2026-12-20 and submission closes at 13:00 on Monday 2026-12-21. Bid security is 3% of the highest submitted offer; technical and financial proposals must be separated in sealed envelopes.
+- The PDF says suppliers must be registered in the national e-invoicing system to buy the invitation. No purchase or payment was attempted.
+
+### Identifier discrepancy — do not normalize automatically
+- Portal list book reference: `م ش 5 /50 /2026`.
+- PDF page 1 heading OCR appears as `ش/م قسم ٢٠٢٦/٥/٥`; page 2 invitation table reads `م ش/٥/٥/٢٠٢٦`.
+- This does not match the portal's displayed `م ش 5 /50 /2026`. Preserve all variants verbatim as observed and flag for manual review; do not infer that 5/5 and 5/50 are equivalent.
+- Third-party index description suggests network/IT supplies, but detailed technical line items, quantities, and specifications were not extracted from the official annexes in this pass. Do not publish the aggregator's “>500k JOD” estimate as an official value.
+
+### Current-status handling
+- As of the 2026-12-20 research date, the invitation-purchase cutoff printed in the PDF is 13:00 on 2026-12-20; whether that cutoff has passed depends on the actual local time and portal state. The submission deadline printed in the PDF is 2026-12-21 at 13:00.
+- Treat the dates as the document's stated schedule, not confirmation that the tender remains purchasable or open. Recheck the official portal before presenting it as currently actionable.
+
+### TenderHub ingestion decisions
+- Capture separate fields for portal tender ID, portal book reference, PDF internal reference variants, issue date, invitation-purchase cutoff, submission deadline, fee, security, and national e-invoicing eligibility.
+- Keep the original PDF and official listing URL as source evidence; flag identifier conflicts and avoid silently harmonizing.
+- Do not infer budget, scope quantities, or technical specifications from aggregator snippets.
+- No source activated, integrated, merged or deployed. Research documentation only.
