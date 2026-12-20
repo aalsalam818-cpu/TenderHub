@@ -6403,3 +6403,43 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 ### Procurement classification and status
 - NEPCO's current official tender page lists NEPCO tenders including 84/2026 (current listed close date 13 Jan 2027), 83/2026, 82/2026 and others. These belong to NEPCO, not automatically to East Amman/Nebras, Amman Asia, or Qatrana. Source: https://www.nepco.com.jo/en/Tenders.aspx
 - This pass verified company identities, ownership/portfolio context, and sector classification only. It did not verify a current open tender issued by East Amman/Nebras, Amman Asia, or Qatrana. No source is activated or integrated by this research note.
+
+
+## 2026-12-20 — Jordan renewable energy, storage and petroleum procurement checks
+
+### Al-Mujib pumped hydro energy storage PPP — official RFQ
+- Issuer / procuring authority: Ministry of Investment / Public-Private Partnership Unit, Hashemite Kingdom of Jordan.
+- Official RFQ announcement dated 15 Oct 2026 for Al-Mujib Pumped Hydro Energy Storage Project, 450 MW, adjacent to Al-Mujib Dam; BOOT / PPP model; planned seven hours of full-load storage.
+- Process: stage 1 RFQ for shortlisting; stage 2 RFP restricted to shortlisted applicants. Classify as a PPP qualification opportunity, not a conventional goods tender and not a construction contract award.
+- Qualification application deadline: 18 Jan 2027 at 12:00 PM Jordan local time.
+- RFQ documents requested by email to PHES.PPP@moin.gov.jo; announcement states a non-refundable fee of JOD 1,000 (or USD 1,410 equivalent), with company registration certificate and bank transfer receipt. Preserve this cost prominently; do not imply free documents.
+- Official announcement: https://www.pppu.gov.jo/En/NewsDetails/Request_for_Qualification_RFQ_Announcement
+- Ministry of Investment mirror: https://www.moin.gov.jo/EN//NewsDetails/Request_for_Qualification_RFQ_Announcement__AlMujib_Pumped_Hydro_Energy_Storage_Project_%E2%80%93_PPP_Project
+- The announcement is verified from the official PPPU search result; the page could not be opened in the web reader during this pass. RFQ package/addenda not downloaded or inspected.
+
+### Jordan Petroleum Refinery Company (JPRC / JoPetrol) — official tender portal status
+- Official page “Currently Offered Tenders” was opened and explicitly displays “There are no current tenders” at the time of this check.
+- Portal: https://www.jopetrol.jo/En/Modules/Tenders
+- Supplier portal is separately linked from the company e-services; do not treat supplier registration as a tender notice.
+- Company purchasing contact shown on official contact page: Purchasing department, purchasing@jopetrol.com.jo, phone +962 6 4630151 ext. 3206 / 3354. Contact details are for verification only, not a published procurement opportunity.
+- Contact page: https://www.jopetrol.jo/En/Pages/Contact_Information
+- Historical press coverage of August/September 2026 bids is not evidence of current availability; current official portal takes precedence for present status.
+
+### NEPCO Northern Green Substation — EBRD general procurement notice (pipeline only)
+- EBRD ECEPP notice identifies NEPCO as client and the Northern Green Substation project in Jordan; general procurement notice published 12 Feb 2025.
+- Scope forecast includes a 400/132/33 kV substation, civil works/switchgear, transformers/reactors, construction supervision and environmental/social support consultancy.
+- Financing indicated in notice: USD 28.25m EBRD loan plus USD 6.75m EU NIP grant; estimated project value USD 38m. Keep estimated project value separate from any contract or lot value.
+- The notice explicitly says it is for information only and cannot be responded to directly; procurement was to be conducted through ECEPP. This is a pipeline/monitoring record, not an open tender.
+- Official ECEPP notice: https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=33129793
+
+### Renewable-energy tender pipeline — not yet a live tender confirmation
+- Official Ministry of Energy and Mineral Resources announcement confirms an agreement signed 11 Dec 2025 between NEPCO and Al-Shams Specialized Company for a 100 MW industrial solar project and grid connection works. This is a signed project agreement, not an open procurement notice.
+- Official MEMR source: https://www.memr.gov.jo/En/NewsDetails/En2025121101
+- A separate EBRD-supported pipeline has been described for 200 MW solar PV, 100 MW wind and 100 MW / four-hour battery storage projects, using two-stage BOO procurement. The available search result is not an official live solicitation; do not classify these as open until MEMR's official REOI/RFQ and deadlines are retrieved.
+
+### Status and ingestion rules
+- Current verified open qualification opportunity in this pass: Al-Mujib PHES RFQ (deadline 18 Jan 2027; paid RFQ documents).
+- JPRC current tender portal: no current tenders displayed.
+- Northern Green Substation: general procurement notice / pipeline only, not directly actionable.
+- Al-Shams 100 MW: signed project agreement, not an open tender.
+- No renewable developer/company source is activated or integrated by this research note. Continue monitoring MEMR, PPPU, JPRC and ECEPP for original solicitations and addenda.
