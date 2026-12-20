@@ -6717,3 +6717,34 @@ MENA Water Review's Jordan list states it was refreshed 19 December 2026 and lin
 - The page reports “10 results” while only four records are rendered in the accessible page-2 text. Do not claim the ten records were all individually inspected.
 - Detail page inspected for Call-off 94/2026: https://ideco.com.jo/ideconewsite/Tenders/Details/3762?type=1 . It confirms reference/title, status “open”, and closing date 30/12/2026, but requires supplier registration and a verification code to retrieve the tender file. Therefore PDF specifications, fees and guarantees remain uninspected.
 - Official portal general bidder notice states deadline submission before 14:00, physical sealed technical and financial envelopes, purchase of non-refundable tender copy, valid commercial registration, and bank guarantee/certified cheque as specified in the tender copy.
+
+
+## 2026-12-20 — JEPCO and EDCO distributor procurement follow-up
+
+### JEPCO — buyer portal leads found; official notice details not yet verified
+- Secondary buyer profile identifies JEPCO's corporate “Current Tenders & Electronic Specifications” portal and reports two records with 30/12/2026 dates:
+  - aggregator ID JEPCO-2026-35206 — portal notice / current tenders and electronic specifications page; no specific tender number/title verified.
+  - aggregator ID JEPCO-2026-36347 — “Executive Senior Management Corporate Supplies and Support Requirements”; no original notice or tender dossier inspected.
+- The same profile lists contact lead tenders@jepco.com.jo and Mecca Street, Amman; verify contact details against JEPCO's own site before operational use.
+- Do not ingest either as a confirmed tender. These may include portal notices or broad corporate headings, not necessarily individual procurement notices.
+- Secondary references: https://munaqasatai.com/ar/entity/jepco-jordan-electric-power and https://munaqasatai.com/entity/jepco-jordan-electric-power?flt=all&lang=en
+
+### EDCO — conflicting feeds demonstrate need for source-state reconciliation
+- Secondary DGMarket notice for 124/2026 says automation of main distribution stations (supply and installation), publication 08/12/2026, deadline 30/12/2026, document cost JOD100, buyer EDCO. Treat as a lead only until official EDCO/JONEPS original dossier is inspected.
+- Another secondary platform's detailed page for a similarly titled automation notice reports reference 124/2026 but deadline 06/12/2026 and stage “technical and financial evaluation”, which conflicts with the 30/12 record. It may be a separate record, an amendment issue, or a bad aggregator mapping; do not combine these records or assume 30/12 is valid.
+- EDCO buyer profile currently says “Open Now 0” on one snapshot, while another language version shows one open notice; it indexes multiple historic notices. This is a status conflict, not evidence of a confirmed open opportunity.
+- Additional EDCO secondary leads:
+  - 123/2026 — annular cutters, secondary deadline 13/01/2027; primary source pending.
+  - 119/2026 — overhead network / trench excavation / underground MV/LV cables at Al-Thaniyah and Al-Qasr, secondary deadline 16/12/2026 (past on snapshot date).
+- References: https://www.hr.dgmarketbd.com/Notice/118938503 ; https://munaqasatai.com/tender/EDCO-2026-6E998C5?lang=ar ; https://munaqasatai.com/entity/edco-electricity-distribution?lang=en ; https://munaqasatai.com/entity/edco-electricity-distribution
+
+### Official NEPCO cross-check — transmission company, not a distributor
+- NEPCO's own current tender page still lists 84/2026 with closing date 13/01/2027 and price JOD1080; however its original 277-page invitation PDF page 30 states 23/12/2026 at 14:00 Amman. The current page and original invitation conflict; no signed extension/addendum was retrieved in this check. Preserve both values and flag primary-document conflict.
+- Official list: https://nepco.com.jo/en/Tenders.aspx
+- Original invitation PDF: https://nepco.com.jo/store/DOCS/finance/Tender%2084-2026%20.pdf#page=30
+- NEPCO is a transmission/system procurement entity and must remain separate from JEPCO, EDCO and IDECO distribution-company records.
+
+### Platform decision
+- Current evidence is sufficient to register JEPCO and EDCO as monitored buyer/source candidates, but not to mark their listed opportunities as officially verified or active.
+- For any date conflict, store each source's raw deadline and observed timestamp; do not overwrite official dates without a signed amendment or official portal detail.
+- No source activated, integrated, merged or deployed.
