@@ -5202,3 +5202,27 @@ Scope: re-check of the two previously unresolved Government Tenders Department (
 - FreeTender 127/2026: `https://freetender.net/tender/tender-jo-2026004955-00` (reports two amendments and 30 Dec deadline).
 - TenderDaleel GTD buyer list: `https://tenderdaleel.com/app?buyer=%D8%AF%D8%A7%D8%A6%D8%B1%D8%A9+%D8%A7%D9%84%D8%B9%D8%B7%D8%A7%D8%A1%D8%A7%D8%AA+%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D9%8A%D8%A9` (lists 116 on 23 Dec and 127 on 30 Dec).
 - MunaqasatAI details for 116 and 127 continue to show 21 Dec, retained as conflicting secondary observations rather than accepted deadline data.
+
+
+## Jordan source recheck: JONEPS amendment retrieval and NEPCO 84/2026 deadline conflict (20 December 2026)
+
+### GTD 116/2026 and 127/2026 — JONEPS retrieval attempt
+- Exact JONEPS references remain `2026004886-00` (GTD 116/2026) and `2026004955-00` (GTD 127/2026).
+- The JONEPS invitation-list search page was indexed, but the returned rendered snapshot contained only the search form and empty result table. The generic JONEPS tender-detail comparison page exposes fields for amendment-related dates, submission method, buyer, tender security, and attached documents, but the search result did not resolve either exact tender record.
+- No first-party JONEPS addendum file for either reference was retrieved in this pass. Therefore the previously recorded secondary-source dates (23 Dec for 116; 30 Dec for 127) remain **probable, not first-party-confirmed**.
+- Keep both notices out of any “officially verified live deadline” count until the exact JONEPS record or issuer-signed addendum is obtained.
+
+### NEPCO 84/2026 — new first-party listing vs tender-document conflict
+- Current NEPCO Arabic and English tender-detail pages state the submission deadline is **13 Jan 2027 at 14:00 Amman time**, with tender security JOD 158,000 and document price JOD 1,080. The current NEPCO tender index also lists 13 Jan 2027.
+- The downloadable 277-page tender document still states **23 Dec 2026 at 14:00 Amman time** in its original instructions (PDF page 9 and page 30); page 51 repeats 23 Dec in the tender-document text. The document permits NEPCO to extend the deadline by issuing addenda, but the actual addendum that changes 23 Dec to 13 Jan was not located in this pass.
+- This is stronger evidence than the prior aggregator-only comparison because the 13 Jan date is now visible on NEPCO's own current tender-detail/index pages. However, the discrepancy between the issuer's current listing and the downloadable document remains unresolved at the document level.
+- Safe record state: `issuer_listing_deadline=2027-01-13T14:00+03:00`; `document_deadline=2026-12-23T14:00+03:00`; `deadline_conflict=true`; `official_addendum_retrieved=false`. Do not collapse the two values or claim the PDF itself confirms the extension.
+- Tender channel in the current NEPCO detail page is physical delivery to the secretary of the purchasing committee at NEPCO's Zahran Street address, with a JOD 158,000 bank guarantee. This differs from the JONEPS/electronic pattern on some other NEPCO tenders and must remain tender-specific.
+
+### First-party evidence and source URLs checked
+- JONEPS invitation search: `https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=0000000000` (indexed form, no tender rows in rendered snapshot).
+- JONEPS tender-detail comparison form: `https://www.joneps.gov.jo/ep/invt/compareTendInvitPopup.do` (field schema visible; exact record not resolved).
+- NEPCO 84/2026 Arabic current detail: `https://www.nepco.com.jo/TenderPage.aspx` (current page states 13 Jan 2027).
+- NEPCO current tender index: `https://nepco.com.jo/tenders.aspx` (84/2026 listed with close date 2027-01-13).
+- NEPCO 84/2026 PDF: `https://www.nepco.com.jo/store/DOCS/finance/Tender%2084-2026%20.pdf` (PDF pp. 9, 30, and 51 state 23 Dec 2026).
+- Conclusion: do not mark the 84/2026 discrepancy resolved until the formal addendum itself is retrieved and archived.
