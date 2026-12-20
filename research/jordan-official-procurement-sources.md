@@ -1,0 +1,92 @@
+# Jordan official procurement source inventory
+
+Research ledger only. This file is not an importer configuration and does not authorize scraping, redistribution, or production ingestion.
+
+Last reviewed: 2026-12-20
+
+## Official government directory
+
+The Prime Ministry's official directory is the authoritative starting index for ministries and attached government entities:
+- https://www.pm.gov.jo/AR/Pages/دليل_الوزارات_والدوائر_الحكومية
+
+Ministries listed in that directory (names transcribed from the directory; verify the current portfolio/official domain before implementation):
+- Ministry of Defence
+- Ministry of Interior
+- Ministry of Justice
+- Ministry of Foreign Affairs and Expatriates
+- Ministry of Finance
+- Ministry of Industry, Trade and Supply
+- Ministry of Government Communication
+- Ministry of Youth
+- Ministry of Health
+- Ministry of Transport
+- Ministry of Public Works and Housing
+- Ministry of Education
+- Ministry of Water and Irrigation
+- Ministry of Energy and Mineral Resources
+- Ministry of Environment
+- Ministry of Agriculture
+- Ministry of Higher Education and Scientific Research
+- Ministry of Labour
+- Ministry of Political and Parliamentary Affairs
+- Ministry of Social Development
+- Ministry of Planning and International Cooperation
+- Ministry of Awqaf, Islamic Affairs and Holy Places
+- Ministry of Culture
+- Ministry of Local Administration
+- Ministry of Tourism and Antiquities
+- Ministry of Digital Economy and Entrepreneurship
+
+The directory also lists the Prime Ministry and many affiliated authorities, departments, funds, regulators, public institutions and universities. These must be inventoried as separate potential buyers/publishers, not assumed to publish on their parent ministry's website.
+
+## Confirmed official procurement/tender pages discovered
+
+| Entity | Official page | Evidence/status | Implementation note |
+|---|---|---|---|
+| Jordan Online E-Procurement System (JONEPS) | https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do | Central invitation listing exists; search results include buyer, tender type, publish date and closing date. | Primary central source candidate. GitHub runner HTTPS connection timed out in prior probes; do not claim live ingestion works. |
+| Government Tenders Department (GTD) | https://www.gtd.gov.jo/Default/EN | Official site exists; current site news/results are not the same as a complete open-tender feed. | Check specific tender-list pages and cross-link to JONEPS. |
+| Government Procurement Department (GPD) | https://www.gpd.gov.jo/AR/Pages/العطاءات__المؤرشفة | Official page explicitly says displayed bids are previous/archived and current information is on JONEPS. | Do not ingest archive as open opportunities. |
+| Ministry of Planning and International Cooperation | https://www.mop.gov.jo/AR/Modules/Tenders | Official current-tenders page found; page showed notices dated 2026-12-07 to 2026-12-22. | Strong separate ministry-page candidate; verify detail pages, status and reuse terms. |
+| Ministry of Public Works and Housing | https://www.mpwh.gov.jo/ar/modules/tenders | Official tenders page found with local tenders and attachments. | Some listed examples had November 2026 deadlines and were expired by review date; still useful as a distinct publishing channel. |
+| Ministry of Transport | https://www.mot.gov.jo/ar/modules/tenders | Official current-tenders page found. | Examples shown had November 2026 deadlines; verify each live record before display. |
+| Ministry of Industry, Trade and Supply | https://www.mit.gov.jo/AR/Modules/tenders | Official current-tenders page found with tender notices and amendments. | Verify deadline/status and reuse permission for each item. |
+| Ministry of Finance | https://www.mof.gov.jo/AR/Pages/العطاءات_المحلية_والخاصة | Official local/private tender information page exists. | It describes process and contact details; confirm whether it exposes a structured current tender list. |
+| Ministry of Social Development | https://www.mosd.gov.jo/AR/ListDetails/الاعلانات/27/17157 | Official announcement page includes a tender invitation. | Announcement example was dated February–March 2026; verify current list/feed separately. |
+| Ministry of Justice | https://www.moj.gov.jo/AR/ListDetails/الاعلانات/2299/258 | Official announcement page includes a local tender and refers bidders to JONEPS. | Likely an announcement mirror/notice channel; avoid duplicate ingestion without canonical ID. |
+
+## Other official/sector channels to investigate separately
+
+The Prime Ministry directory identifies many potential procuring entities, including:
+- Ministry of Finance: Government Procurement Department, Customs, Budget Department, Income and Sales Tax Department, Lands and Survey.
+- Ministry of Health: Jordan Food and Drug Administration, Medical Council, hospitals and health bodies.
+- Ministry of Public Works and Housing: Government Tenders Department and Housing & Urban Development Corporation.
+- Ministry of Water and Irrigation: Water Authority and Jordan Valley Authority.
+- Ministry of Transport: Land Transport Regulatory Commission, Civil Aviation Regulatory Commission, Jordan Maritime Commission, Meteorological Department, Hejaz Railway.
+- Ministry of Agriculture: National Agricultural Research Center, Agricultural Credit Corporation, Cooperative Corporation.
+- Ministry of Labour: Social Security Corporation, Vocational Training Corporation, Development and Employment Fund, Skills Development bodies.
+- Ministry of Tourism and Antiquities: Department of Antiquities, Jordan Museum, Jordan Tourism Board.
+- Ministry of Digital Economy and Entrepreneurship: National Information Technology Center, Telecommunications Regulatory Commission.
+- Other independent authorities, public universities, municipalities, utilities and state-owned companies listed in the official directory.
+
+These are discovery targets, not yet verified tender sources.
+
+## Network probe result (2026-12-20)
+
+Read-only GitHub Actions probe run:
+https://github.com/aalsalam818-cpu/TenderHub/actions/runs/50634251466
+
+- Python syntax validation passed.
+- CKAN metadata/resource requests to three official Open Data Portal dataset IDs each timed out from the GitHub runner.
+- The diagnostic artifact was saved as `jordan-opendata-probe`.
+- This establishes timeout from that runner in this test, not that the portal is down or that all access routes fail.
+
+## Rules before any source is enabled
+
+1. Verify the domain belongs to the named public body using the Prime Ministry directory or the body's own official cross-link.
+2. Inspect a real listing and detail page; capture exact source URL, buyer, reference number, publication date, deadline and attachment links.
+3. Distinguish open tenders, archived tenders, awards/results, procurement plans, auctions and general announcements.
+4. Check the page's terms, open-data classification and written permissions before automated collection or republication. Public visibility alone is not permission to republish.
+5. Preserve original title/text and official URL; do not infer missing dates, buyer names, values or statuses.
+6. Deduplicate central JONEPS notices and ministry mirrors using the tender reference and canonical source.
+7. Do not move any source to production until its parser, dates, pagination, attachments, rate limits and legal basis pass tests.
+
