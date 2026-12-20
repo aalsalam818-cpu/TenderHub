@@ -1537,3 +1537,32 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Use JONEPS where the buyer explicitly publishes through it, but retain direct company notice pages as parallel evidence and deduplicate by exact buyer/reference.
 - Do not treat third-party tender aggregators as authoritative sources. Discovery only; confirm official source URL, issuer, exact reference, tender type, current stage, amendments and deadline.
 - No new adapter, schedule, production import, merge or deployment was performed. Research-only; automation, attachment retrieval, live revision checks and reuse permissions remain pending.
+
+
+## Electricity generation companies — verification pass (2026-12-20)
+
+### Samra Electric Power Company (SEPCO)
+- Official open-tenders page: https://www.sepco.com.jo/en/tenders/1 ; official tender-news lifecycle page: https://sepco.com.jo/ar/tenders-news ; company profile: https://sepco.com.jo/en/about-us .
+- The official open-tenders snapshot lists multiple 2026 notices including 108/2026, 107/2026, 104/2026, 103/2026, 102/2026, 106/2026, 105/2026 and others. The displayed deadlines for the first group are in November 2026 and are already past as of 2026-12-20; do not label them open solely because they remain in the “Open Tenders” page.
+- The tender-news page supplies lifecycle clues, including “Tender has been published” and explicit “تم الاحالة للعطاء” (awarded/referral) statuses for some references such as 90/2026, 89/2026, 82/2026, 85/2026 and 80/2026. The page is not a reliable substitute for checking each detail and addendum; retain status as source-reported and timestamped.
+- Ownership inconsistency: SEPCO's own About Us page says the company is wholly owned by the Jordanian government, while its English Tenders and Contact pages describe it as a private shareholding company. NEPCO's sector-structure page lists SEPCO among generation companies but does not resolve ownership. Record this conflict; do not assign a definitive ownership class until official shareholder records are checked.
+- Official supplier registration and tender submission forms are available, but these are workflow pages, not tender listings: https://sepco.com.jo/en/suppliersreg1 and https://www.sepco.com.jo/en/node/add/tender_submission?cid=1447 .
+- Classification: official tender listing and separate lifecycle/news listing confirmed, with actual 2026 notices. Listing contains stale past-deadline records in its “Open” category. A production adapter must independently reconcile close date, extension, cancellation, award/referral and detail-page status. Automated fetch, attachment integrity, and reuse permissions remain untested.
+
+### Central Electricity Generating Company (CEGCO)
+- Official advertised-tenders page: https://www.cegco.com.jo/View_Article.aspx?ID=287&Ic=0&name=Advertised+Tenders&ttype=0&type=1 ; official awarded-tenders page: https://www.cegco.com.jo/View_Article.aspx?ID=287&Ic=0&name=Awarded+Tenders&ttype=2&type=1 ; official company homepage: https://cegco.com.jo/ .
+- The advertised-tenders page currently indexed shows historical records with latest visible examples from 2023 and earlier, including sales/disposals. The awarded-tenders page shows historical award records. No live 2026 procurement invitation was verified in this pass.
+- CEGCO's homepage identifies the company as an electricity generator and links to Tenders; Amman Stock Exchange company profile provides corporate identity. NEPCO's sector structure lists CEGCO as one of Jordan's generation-sector companies.
+- Classification: official advertised and awarded tender pages confirmed, but current 2026 invitation activity not verified. Keep as a monitored source, do not show historical notices as open. Distinguish procurement from asset sale/disposal notices.
+
+### Other generation companies / IPPs
+- NEPCO's official sector-structure page lists East Amman Generating Company, Qatraneh Generating Company, Amman Asia Power Company (IPP3) and AES Levant Holding B.V. Jordan (IPP4) as generation-sector participants: https://www.nepco.com.jo/en/SectorStructure.aspx .
+- This establishes sector identity only. No official tender listing or 2026 notice for these entities was verified in this pass. Do not inherit SEPCO/CEGCO sources or enable adapters based only on sector membership.
+- Classification: named buyers/market participants confirmed; tender-source status unknown/pending verification.
+
+### Generation-sector integration rules
+- Preserve the generation company as buyer/issuer; preserve NEPCO as transmission purchaser/offtaker only when the notice explicitly identifies it in that role. Do not merge distinct companies into a generic “Jordan Electricity” buyer.
+- SEPCO status needs special handling: a page category named “Open Tenders” does not override a past closing date or later award notice. Calculate status from notice deadline plus verified extensions and lifecycle events, with conflict flags.
+- Keep “tender invitation”, “clarification/addendum”, “bid opening”, “referral/award”, “sale/disposal” and “supplier registration” as separate event types.
+- Ownership is not inferred from historical establishment by government. Record the contradictory official SEPCO descriptions pending shareholder verification.
+- No adapter, scheduler, production import, merge or deployment was performed. Research-only; automated retrieval, revision monitoring, attachment parsing and reuse permissions remain pending.
