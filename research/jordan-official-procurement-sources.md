@@ -1129,3 +1129,53 @@ A separate page-open inspection of the official Arabic URL returned a snapshot w
 - Keep municipal notices, public works directorate notices, municipal auctions/sales/leasing, and municipal procurement plans as separate event classes.
 - Do not assume every municipality has a public tender page or that all municipality procurement is published on a municipality website.
 - No municipal adapter, production import, merge or Pages deployment was performed in this pass.
+
+
+## State-owned and independent public-sector companies — verification pass (2026-12-20)
+
+### National Electric Power Company (NEPCO)
+- Official English tender listing: https://nepco.com.jo/en/Tenders.aspx
+- Official Arabic tender listing: https://www.nepco.com.jo/Tenders.aspx
+- NEPCO's official sector-structure page states that the national transmission company is wholly owned by the Jordanian government; it is the sole transmission company in the sector. The same page says distribution companies are currently privately owned, so do not classify JEPCO, IDECO or EDCO as state-owned buyers.
+- Fresh official listing snapshot on 20 December 2026 showed:
+  - 83/2026, supply of filters for central HVAC/ventilation, close date 28 December 2026; notice identifies JONEPS reference 2026005108.
+  - 82/2026, power converters, close date 31 January 2027; notice identifies JONEPS reference 2026005180.
+  - 72/2026, 132 kV busbar disconnectors at Ishtafina substation, displayed close date 20 December 2026.
+  - 60/2026, design/supply/installation/commissioning of New Marka and Abu Nseir substations, displayed close date 1 February 2027.
+- Status: official listing and current snapshot confirmed. The 72/2026 deadline is the current calendar date; do not claim it remains open without checking exact closing time and any extension. The other dates are listing values and must be refreshed at detail page before publication.
+- Implementation: treat NEPCO as direct publisher and link its own reference to the JONEPS reference where exact match is stated. Deduplicate by issuer + exact reference, but preserve each official source URL and notice copy. Automated collection and reuse permission remain untested.
+
+### Samra Electric Power Company (SEPCO)
+- Official open-tenders page: https://sepco.com.jo/en/tenders/1
+- Official tenders landing page: https://sepco.com.jo/en/tenders
+- Official tender-news page: https://www.sepco.com.jo/en/tenders-news
+- The company describes itself as a private shareholding company established by the Government of Jordan. Do not label it wholly government-owned based only on this wording; ownership structure requires separate authoritative evidence.
+- The open-tenders page is a structured table exposing tender number, title, guarantee, document price, publication date, copy-purchase deadline, closing date, status, extensions and detail/attachment links. However, the captured rows were largely October/November 2026 and already past by 20 December 2026, despite appearing under an “Open Tenders” heading.
+- Tender-news is a separate lifecycle/clarification/results channel; an example row 11/2026 “Supply of Filters” records publication news, not proof of current availability.
+- Status: official direct-publisher pages and table fields confirmed; the current snapshot demonstrates that the heading/status label can be stale. Recompute status from the latest notice, amendments and exact deadline; never trust “Open Tenders” label alone. Automated fetch, pagination completeness and reuse terms not tested.
+
+### Aqaba Development Corporation (ADC)
+- Official procurement portal: https://www.adc.jo/procurement-tenders?lang=en
+- The portal is a searchable direct procurement channel and displays categories, reference numbers, publication dates, deadlines, status filters and tender detail links. It also mixes procurement invitations with pre-announcements, opening/financial results and other announcements.
+- Snapshot captured on 20 December 2026 displayed 53 results and a headline count of 20 open procurement opportunities. Yet featured records included deadlines 30 September, 19 October, 9 December and 16 December 2026. This indicates the headline/status presentation may not reliably establish that an individual tender is still open.
+- A previously documented EPC marine-works notice 90/A/2026 had a 16 December 2026 deadline and is expired at this checkpoint unless a formal extension or re-tender is found.
+- Status: dedicated official portal and structured listing confirmed; detail links and mixed lifecycle types visible. Do not import the aggregate “open” count as an opportunity status. Inspect each detail notice and amendments. Automated retrieval, pagination/API and reuse permission not tested.
+
+### Aqaba Company for Ports Operation and Management (ACPO)
+- Official company homepage: https://www.acpom.com.jo/Default/EN
+- The official homepage exposes a “Tenders” navigation link, but the destination and tender records could not be independently opened/validated during this pass.
+- The Ministry of Transport's sector strategy identifies ACPO as the operator of Aqaba's new port, oil/LPG terminal, passenger terminal, general-cargo berths and dry-bulk berths. This identifies its operational role, not proof of a current tender feed or state ownership.
+- Status: official company identity and Tenders navigation lead confirmed; destination, records, buyer identity on notices, pagination and automated access remain unverified. Keep as a discovery lead only, not an enabled source.
+
+### Electricity-sector buyer boundaries
+- NEPCO's official sector-structure page distinguishes generation, transmission and distribution. It states NEPCO is wholly government-owned and that distribution companies are privately owned.
+- The generation-sector list includes Central Electricity Generating Company, Samra Electric Power Company and independent power producers. Inclusion in a sector list is not proof of public ownership.
+- Keep NEPCO, SEPCO, CEGCO, private distribution utilities and independent power producers as distinct legal buyers/publishers. Do not infer ownership or issuer from a company name or sector role.
+- Official sector structure: https://www.nepco.com.jo/en/SectorStructure.aspx
+
+### Public-company source handling rules
+- Separate legal ownership classification from operational/public-service role and from actual tender publisher identity.
+- Treat direct company pages as supplementary publisher channels; JONEPS remains the cross-check where the notice explicitly carries a JONEPS reference.
+- Calculate open/closed status from the most recent official notice and amendments, not page headings, badges or aggregate counters.
+- Store procurement invitations, pre-announcements, clarifications, opening records, awards/results, auctions and concession/PPP opportunities as distinct event types.
+- No company-sector adapter, production import, merge or Pages deployment was performed in this pass. All new findings remain research-only pending parser, access and reuse review.
