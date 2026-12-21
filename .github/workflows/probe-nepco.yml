@@ -1,0 +1,14 @@
+name: Probe NEPCO official tender page
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/probe_nepco.py", ".github/workflows/probe-nepco.yml"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/probe_nepco.py
