@@ -585,6 +585,11 @@ def main():
         items += got
 
     joneps_numbers = {x.get("n") for x in items if x.get("s") == "joneps-index" and x.get("n")}
+    # If NEPCO itself says a notice is on JONEPS and that reference is already
+    # imported from JONEPS, keep the JONEPS copy only.
+    items = [x for x in items if not (x.get("s") == "nepco" and x.get("j") in joneps_numbers)]
+    nepco_ids = {x.get("id") for x in items if x.get("s") == "nepco"}
+    nepco_numbers = {x.get("n") for x in items if x.get("s") == "nepco" and x.get("n")}
 
     # Load the maintained Jordan source pack independently of generated data.json.
     try:
@@ -595,7 +600,9 @@ def main():
         raise RuntimeError("jordan-data.json must contain an items list")
     # Replace manually maintained JONEPS snapshots with the automatically refreshed
     # index records when the same tender reference is available.
-    curated_jordan = [x for x in curated_jordan if (not x.get("e") or str(x.get("e")) >= today) and not (x.get("s") == "jo" and x.get("n") in joneps_numbers)]
+    curated_jordan = [x for x in curated_jordan if (not x.get("e") or str(x.get("e")) >= today)
+                      and not (x.get("s") == "jo" and x.get("n") in joneps_numbers)
+                      and not (x.get("s") == "nepco" and (x.get("id") in nepco_ids or x.get("n") in nepco_numbers))]
     status["jordan_curated"] = len(curated_jordan)
     items += curated_jordan
 
