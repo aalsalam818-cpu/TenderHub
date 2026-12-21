@@ -1,0 +1,15 @@
+name: Probe Royal Medical Services tender source
+on:
+  push:
+    paths:
+      - "scripts/probe_jrms.py"
+      - ".github/workflows/probe-jrms.yml"
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+        env:
+          TOKEN: ${{ github.token }}
+      - run: python3 scripts/probe_jrms.py
