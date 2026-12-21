@@ -1,0 +1,34 @@
+import re, urllib.request
+from html.parser import HTMLParser
+BASE="https://www.arabpotash.com"
+URL=BASE+"/EN/Modules/Tenders"
+class P(HTMLParser):
+ def __init__(self): super().__init__(); self.links=[]; self.a=None
+ def handle_starttag(self,t,attrs):
+  if t=="a":
+   d=dict(attrs); self.a={"href":d.get("href",""),"text":""}
+ def handle_data(self,d):
+  if self.a is not None: self.a["text"]+=" "+ " ".join(d.split())
+ def handle_endtag(self,t):
+  if t=="a" and self.a is not None: self.links.append(self.a); self.a=None
+def get(url):
+ req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 TenderHub/1.0"})
+ with urllib.request.urlopen(req,timeout=35) as r:
+  if r.status!=200: raise RuntimeError("HTTP "+str(r.status))
+  return r.read().decode("utf-8","replace")
+html=get(URL)
+print("LIST_BYTES",len(html),"TITLE",re.findall(r"<title[^>]*>(.*?)</title>",html,re.I|re.S)[:1])
+p=P();p.feed(html)
+items=[x for x in p.links if "TendersDetails" in x["href"]]
+print("DETAIL_LINKS",len(items))
+for x in items[:20]:
+ print("CARD",x["href"],re.sub(r"\\s+"," ",x["text"])[:700])
+for x in items[:3]:
+ from urllib.parse import urljoin
+ url=urljoin(URL,x["href"]); detail=get(url)
+ print("DETAIL",url,"BYTES",len(detail))
+ text=re.sub(r"\\s+"," ",re.sub(r"<[^>]+>"," ",detail))
+ print("DETAIL_TEXT",text[text.find("Tender title"):text.find("Tender title")+1100])
+ q=P();q.feed(detail)
+ for y in q.links:
+  if "sharepoint" in y["href"].lower() or "pdf" in y["href"].lower(): print("DOC",y["text"],y["href"])
