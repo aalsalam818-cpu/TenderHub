@@ -2,7 +2,7 @@ name: Validate mobile app shell
 
 on:
   push:
-    branches: [android-installable-pwa]
+    branches: [android-installable-pwa, main]
     paths:
       - "index.html"
       - "manifest.webmanifest"
