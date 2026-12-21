@@ -498,13 +498,7 @@ def aseza_index():
         detail_body = td_get(detail_url)
         detail = TenderDaleelDetail()
         detail.feed(detail_body)
-        official = next((x["href"] for x in detail.links
-                         if "aseza.jo/Ar/TendersDetails/" in x.get("href", "")
-                         and "View on ASEZA" in x.get("text", "")), "")
-        if not official.startswith("https://www.aseza.jo/Ar/TendersDetails/"):
-            raise RuntimeError("Original ASEZA detail link missing for " + detail_url)
-
-        combined = " ".join(detail.text)
+        combined = " ".join(detail.text).replace("ـ", "")
         number_match = re.search(r"\b(\d{1,3})\s*/\s*(?:(?:ه|هـ|H)\s*/\s*)?2026\b", combined, re.I)
         if not number_match:
             raise RuntimeError("ASEZA tender number missing in " + detail_url)
@@ -522,10 +516,15 @@ def aseza_index():
                 return ""
         published = td_date(after("Published"))
         deadline = td_date(after("Deadline"))
-        if not deadline:
-            raise RuntimeError("ASEZA deadline missing for " + number)
-        if deadline < today:
+        # Secondary index also lists result notices and incomplete archived entries.
+        # Exclude them rather than guessing a closing date.
+        if not deadline or deadline < today:
             continue
+        official = next((x["href"] for x in detail.links
+                         if "aseza.jo/Ar/TendersDetails/" in x.get("href", "")
+                         and "View on ASEZA" in x.get("text", "")), "")
+        if not official.startswith("https://www.aseza.jo/Ar/TendersDetails/"):
+            raise RuntimeError("Original ASEZA detail link missing for " + detail_url)
 
         title = next((x["text"] for x in detail.headings if x["tag"] == "h2"), "")
         arabic = next((x["text"] for x in detail.headings if x["tag"] == "h1"), "")
