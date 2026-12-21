@@ -60,23 +60,31 @@ print("POSTBACK_PAGE2_BYTES",len(page2),"DETAIL_LINKS_PAGE2",len(items2))
 for x in items2[:3]: print("PAGE2_CARD",x["href"],re.sub(r"\\s+"," ",x["text"])[:400])
 print("PAGE2_TEXT", "Page 2 of" in re.sub(r"\\s+"," ",re.sub(r"<[^>]+>"," ",page2)))
 
-for pg in range(3,15):
+for step in range(3,18):
  p=P();p.feed(page2)
  plain=re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",page2))
- print("PAGE_MARK",pg,"DETAILS",sum(1 for x in p.links if "TendersDetails" in x["href"]))
- print("PAGE_CONTROL",[(x["text"].strip(),x["href"]) for x in p.links if "__doPostBack" in x["href"]])
+ mark=re.search(r"Page\s+(\d+)\s+of\s+(\d+)",plain,re.I)
+ print("PAGE_STATE",mark.groups() if mark else "missing","DETAILS",sum(1 for x in p.links if "TendersDetails" in x["href"]))
+ controls=[x for x in p.links if "__doPostBack" in x["href"]]
+ print("PAGE_CONTROL",[(x["text"].strip(),x["href"]) for x in controls])
  target=None
- for x in p.links:
-  if x["text"].strip()==str(pg):
-   m=re.search(r"__doPostBack\('([^']+)','([^']*)'\)",x["href"])
-   if m: target=m.groups(); break
- if not target: break
+ if mark:
+  current=int(mark.group(1)); wanted=current+1
+  for x in controls:
+   if x["text"].strip()==str(wanted):
+    target=x;break
+  if target is None:
+   for x in controls:
+    if x["text"].strip()=="...":
+     target=x;break
+ if target is None: break
+ m=re.search(r"__doPostBack\('([^']+)','([^']*)'\)",target["href"])
+ if not m: break
  hidden={}
  for tag in re.findall(r'<input\b[^>]*>',page2,re.I):
   if not re.search(r'type=["\']hidden["\']',tag,re.I): continue
   n=re.search(r'name=["\']([^"\']+)["\']',tag,re.I);v=re.search(r'value=["\']([^"\']*)["\']',tag,re.I)
   if n:hidden[n.group(1)]=v.group(1) if v else ""
- hidden["__EVENTTARGET"],hidden["__EVENTARGUMENT"]=target
+ hidden["__EVENTTARGET"],hidden["__EVENTARGUMENT"]=m.groups()
  req=urllib.request.Request(URL,data=urlencode(hidden).encode(),headers={"User-Agent":"Mozilla/5.0","Content-Type":"application/x-www-form-urlencoded","Referer":URL})
  with opener.open(req,timeout=40) as r: page2=r.read().decode("utf-8","replace")
-
