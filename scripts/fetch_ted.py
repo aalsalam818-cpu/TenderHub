@@ -626,6 +626,7 @@ def arab_potash():
             # The pager can render both backward and forward ellipses; use the last one.
             ellipses=[x for x in links if x['text'].strip() == '...']
             candidates=ellipses[-1:]
+            # Forward ellipsis advances the visible page-number window before page 13 is selected.
         for link in candidates:
             m=re.search(r"__doPostBack\('([^']+)','([^']*)'\)",link['href'])
             if m:
