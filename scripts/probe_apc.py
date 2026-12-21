@@ -88,3 +88,5 @@ for step in range(3,18):
  hidden["__EVENTTARGET"],hidden["__EVENTARGUMENT"]=m.groups()
  req=urllib.request.Request(URL,data=urlencode(hidden).encode(),headers={"User-Agent":"Mozilla/5.0","Content-Type":"application/x-www-form-urlencoded","Referer":URL})
  with opener.open(req,timeout=40) as r: page2=r.read().decode("utf-8","replace")
+
+print('APC_PAGER_PROBE_COMPLETE')
