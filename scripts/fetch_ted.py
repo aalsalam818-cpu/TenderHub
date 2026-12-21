@@ -491,7 +491,7 @@ def aseza_index():
     seen = set()
     for card in cards:
         href = next((x["href"] for x in card["links"]
-                     if re.fullmatch(r"/tender/[0-9]+\\?lang=en", x.get("href", ""))), "")
+                     if re.fullmatch(r"/tender/[0-9]+\?lang=en", x.get("href", ""))), "")
         if not href:
             raise RuntimeError("ASEZA index card has no detail page: " + str(card.get("id", "")))
         detail_url = urljoin(TD_BASE, href)
@@ -505,11 +505,11 @@ def aseza_index():
             raise RuntimeError("Original ASEZA detail link missing for " + detail_url)
 
         combined = " ".join(detail.text)
-        number_match = re.search(r"\\b(\\d{1,3})\\s*/\\s*(?:(?:ه|هـ|H)\\s*/\\s*)?2026\\b", combined, re.I)
+        number_match = re.search(r"\b(\d{1,3})\s*/\s*(?:(?:ه|هـ|H)\s*/\s*)?2026\b", combined, re.I)
         if not number_match:
             raise RuntimeError("ASEZA tender number missing in " + detail_url)
         number = number_match.group(1) + "/2026"
-        if re.search(r"/\\s*(?:ه|هـ|H)\\s*/\\s*2026\\b", combined, re.I):
+        if re.search(r"/\s*(?:ه|هـ|H)\s*/\s*2026\b", combined, re.I):
             number = number_match.group(1) + "/H/2026"
         if number in seen:
             raise RuntimeError("Duplicate ASEZA tender number: " + number)
