@@ -56,7 +56,7 @@ def main():
     candidates=["https://gtd.gov.jo/EN/modules/tendersunderoffering", URL, URL.replace("www.","")]
     for candidate in candidates:
         try:
-            command=["curl","-4","-L","--max-time","30","-sS","-A","Mozilla/5.0 TenderHub public listing","-H","Accept: text/html,application/xhtml+xml","-w","\\n__STATUS__:%{http_code}\\n__FINAL__:%{url_effective}",candidate]
+            command=["curl","-L","--max-time","30","-sS","-A","Mozilla/5.0 TenderHub public listing","-H","Accept: text/html,application/xhtml+xml","-w","\\n__STATUS__:%{http_code}\\n__FINAL__:%{url_effective}",candidate]
             proc=subprocess.run(command,capture_output=True,text=True,timeout=35)
             raw=proc.stdout
             marker=re.search(r"\n__STATUS__:(\d+)\n__FINAL__:(.*)$",raw)
