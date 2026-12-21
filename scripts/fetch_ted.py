@@ -644,14 +644,19 @@ def arab_potash():
             raise RuntimeError("Unexpected APC card count on page " + str(page_no) + ": " + str(len(cards)))
         for card in cards:
             text=plain(card["text"])
-            number_match=re.search(r"\b(\d{9}(?:/[A-Z]{2})?)\b",text)
             purchase_match=re.search(r"Purchase Date:\s*(\d{2}/\d{2}/\d{4})",text,re.I)
             close_match=re.search(r"Closing date:\s*(\d{2}/\d{2}/\d{4})",text,re.I)
-            if not (number_match and purchase_match and close_match):
-                raise RuntimeError("Incomplete APC listing card: " + text[:180])
-            number=number_match.group(1)
+            if not (purchase_match and close_match):
+                raise RuntimeError("APC listing dates missing: " + text[:180])
             purchase=apc_date(purchase_match.group(1))
             deadline=apc_date(close_match.group(1))
+            # Skip old closed notices before validating current tender fields.
+            if datetime.date.fromisoformat(deadline) < today:
+                continue
+            number_match=re.search(r"\b(\d{6,12}(?:/[A-Z]{2,4})?)\b",text)
+            if not number_match:
+                raise RuntimeError("APC current tender reference missing: " + text[:180])
+            number=number_match.group(1)
             title=text.split("Purchase Date:",1)[0].strip()
             title=re.sub(r"^IFB\.?\s*(?:No\.?)?\s*:?\s*"+re.escape(number)+r"\s*[-:]?\s*","",title,flags=re.I).strip()
             if not title:
@@ -659,9 +664,6 @@ def arab_potash():
             detail_url=urljoin(APC_LIST,card["href"])
             if not detail_url.startswith(APC_BASE + "/En/TendersDetails?PID="):
                 raise RuntimeError("Unexpected APC detail URL")
-            if datetime.date.fromisoformat(deadline) < today:
-                continue
-
             detail_body=get(detail_url)
             detail_text=plain(detail_body)
             detail_match=re.search(
@@ -670,7 +672,7 @@ def arab_potash():
             if not detail_match:
                 raise RuntimeError("APC detail fields missing for " + number)
             detail_title,detail_purchase,detail_deadline=detail_match.groups()
-            detail_number=re.search(r"\b(\d{9}(?:/[A-Z]{2})?)\b",detail_title)
+            detail_number=re.search(r"\b(\d{6,12}(?:/[A-Z]{2,4})?)\b",detail_title)
             if not detail_number or detail_number.group(1) != number:
                 raise RuntimeError("APC listing/detail tender number mismatch for " + number)
             if apc_date(detail_purchase) != purchase or apc_date(detail_deadline) != deadline:
