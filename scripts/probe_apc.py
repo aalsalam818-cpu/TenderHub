@@ -11,9 +11,9 @@ class P(HTMLParser):
   if self.a is not None: self.a["text"]+=" "+ " ".join(d.split())
  def handle_endtag(self,t):
   if t=="a" and self.a is not None: self.links.append(self.a); self.a=None
-def get(url):
+opener=build_opener(HTTPCookieProcessor(CookieJar()))\ndef get(url):
  req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 TenderHub/1.0"})
- with urllib.request.urlopen(req,timeout=35) as r:
+ with opener.open(req,timeout=35) as r:
   if r.status!=200: raise RuntimeError("HTTP "+str(r.status))
   return r.read().decode("utf-8","replace")
 html=get(URL)
