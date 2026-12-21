@@ -620,11 +620,14 @@ def arab_potash():
 
     def next_page(body, target_page):
         _, links=page_cards(body)
-        for link in links:
-            if link["text"].strip() == str(target_page):
-                m=re.search(r"__doPostBack\('([^']+)','([^']*)'\)",link["href"])
-                if m:
-                    return m.group(1),m.group(2)
+        candidates=[x for x in links if x['text'].strip() == str(target_page)]
+        # ASP.NET hides the next page behind an ellipsis at pager-window boundaries.
+        if not candidates:
+            candidates=[x for x in links if x['text'].strip() == '...']
+        for link in candidates:
+            m=re.search(r"__doPostBack\\('([^']+)','([^']*)'\\)",link['href'])
+            if m:
+                return m.group(1),m.group(2)
         return None
 
     body=get(APC_LIST)
