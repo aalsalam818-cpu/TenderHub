@@ -2,7 +2,7 @@ import re
 import urllib.request
 from html.parser import HTMLParser
 
-URL = "https://jrms.jaf.mil.jo/Tendersar.aspx"
+URLS = ["https://www.jrms.jaf.mil.jo/Tendersar.aspx", "https://jrms.jaf.mil.jo/Tendersar.aspx"]
 req = urllib.request.Request(URL, headers={"User-Agent":"TenderHub/1.0"})
 with urllib.request.urlopen(req, timeout=45) as response:
     html = response.read().decode("utf-8", "replace")
