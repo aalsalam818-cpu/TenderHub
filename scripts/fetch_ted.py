@@ -433,7 +433,7 @@ def joneps_index():
         if len(parser.cards)<25:break
     if not all_cards:raise RuntimeError("Jordan JONEPS index returned zero records")
     seen_cards=set();out={}
-    today=datetime.date.today().isoformat()
+    today=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=3)).date().isoformat()
     for card in all_cards:
         detail_href=next((x["href"] for x in card["links"] if re.fullmatch(r"/tender/[0-9]+\?lang=en",x.get("href",""))), "")
         if not detail_href:raise RuntimeError("JONEPS index card has no detail page: "+card.get("id",""))
@@ -505,7 +505,7 @@ def main():
         raise RuntimeError("jordan-data.json must contain an items list")
     # Replace manually maintained JONEPS snapshots with the automatically refreshed
     # index records when the same tender reference is available.
-    curated_jordan = [x for x in curated_jordan if not (x.get("s") == "jo" and x.get("n") in joneps_numbers)]
+    curated_jordan = [x for x in curated_jordan if (not x.get("e") or str(x.get("e")) >= today) and not (x.get("s") == "jo" and x.get("n") in joneps_numbers)]
     status["jordan_curated"] = len(curated_jordan)
     items += curated_jordan
 
