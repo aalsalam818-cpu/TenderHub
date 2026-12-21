@@ -23,5 +23,5 @@ for url in URLS:
  for x in p.links:
   if any(k in (x["href"]+" "+x["text"]).lower() for k in ("tender","عطاء","pdf","archived")):
    print("LINK",x["text"][:150],x["href"][:350])
- print("SCRIPTS",re.findall(r'<script[^>]+src=["\\']([^"\\']+)',html,re.I)[:30])
+ print("SCRIPTS",re.findall(r"<script[^>]+src=['\\"]([^'\\"]+)",html,re.I)[:30])
  print("SNIP",re.sub(r"\\s+"," ",re.sub(r"<[^>]+>"," ",html))[:1700])
