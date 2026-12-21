@@ -435,7 +435,7 @@ def joneps_index():
     seen_cards=set();out={}
     today=datetime.date.today().isoformat()
     for card in all_cards:
-        detail_href=next((x["href"] for x in card["links"] if re.fullmatch(r"/tender/[0-9]+\\?lang=en",x.get("href",""))), "")
+        detail_href=next((x["href"] for x in card["links"] if re.fullmatch(r"/tender/[0-9]+\?lang=en",x.get("href",""))), "")
         if not detail_href:raise RuntimeError("JONEPS index card has no detail page: "+card.get("id",""))
         detail_url=urljoin(TD_BASE,detail_href)
         detail_body=td_get(detail_url)
