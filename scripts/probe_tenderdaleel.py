@@ -41,7 +41,15 @@ def main():
         body=r.read().decode("utf-8","replace")
         status=r.status; final=r.geturl()
     p=P();p.feed(body)
-    result={"url":url,"final_url":final,"status":status,"bytes":len(body.encode()),"title":re.findall(r"<title[^>]*>(.*?)</title>",body,re.I|re.S)[:1],"joneps_refs":re.findall(r"JONEPS\\s+([0-9]{10}-[0-9]{2})",body)[:30],"page_markers":re.findall(r"page=([0-9]+)",body)[:20],"links":p.links[:100],"cards":p.cards[:25],"data_attrs":p.attrs[:100],"text_sample":p.text[:180]}
+    details=[]
+    for card in p.cards[:3]:
+        if not card["links"]: continue
+        detail_url="https://tenderdaleel.com"+card["links"][0]["href"]
+        req=Request(detail_url,headers={"User-Agent":"TenderHub public index diagnostic/1.0","Accept":"text/html"})
+        with urlopen(req,timeout=30) as r: detail_body=r.read().decode("utf-8","replace")
+        q=P();q.feed(detail_body)
+        details.append({"detail_url":detail_url,"status":200,"title":re.findall(r"<title[^>]*>(.*?)</title>",detail_body,re.I|re.S)[:1],"text":q.text[:120],"links":q.links[:40]})
+    result={"url":url,"final_url":final,"status":status,"bytes":len(body.encode()),"title":re.findall(r"<title[^>]*>(.*?)</title>",body,re.I|re.S)[:1],"joneps_refs":re.findall(r"JONEPS\\s+([0-9]{10}-[0-9]{2})",body)[:30],"page_markers":re.findall(r"page=([0-9]+)",body)[:20],"links":p.links[:100],"cards":p.cards[:25],"data_attrs":p.attrs[:100],"text_sample":p.text[:180],"details":details}
     print(json.dumps(result,ensure_ascii=False,indent=2))
     if status!=200 or not p.cards: raise SystemExit("Index page did not expose tender cards")
 
