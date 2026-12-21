@@ -602,7 +602,7 @@ def main():
     # Replace manually maintained JONEPS snapshots with the automatically refreshed
     # index records when the same tender reference is available.
     curated_jordan = [x for x in curated_jordan if (not x.get("e") or str(x.get("e")) >= today)
-                      and not (x.get("s") == "jo" and x.get("n") in joneps_numbers)
+                      and not (x.get("s") == "jo" and str(x.get("n", "")).split("-")[0] in joneps_numbers)
                       and not (x.get("s") == "nepco" and (x.get("id") in nepco_ids or x.get("n") in nepco_numbers))]
     status["jordan_curated"] = len(curated_jordan)
     items += curated_jordan
