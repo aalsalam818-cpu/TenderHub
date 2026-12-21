@@ -480,16 +480,21 @@ def main():
     except Exception:
         old = []
     items, status = [], {"at": now}
-    managed = {"ted", "wb", "bh", "ae"}
-    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae)):
+    managed = {"ted", "wb", "bh", "ae", "joneps-index"}
+    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("joneps-index", joneps_index)):
         try:
             got = fetch()
             status[source] = len(got)
         except Exception as e:
             detail = e.read().decode(errors="replace")[:500] if isinstance(e, urllib.error.HTTPError) else ""
             status[source] = f"{e} {detail}"
-            got = [x for x in old if x.get("s", "ted") == source and x.get("id") not in EXPIRED_WB_IDS]  # keep last good data, excluding known expired Jordan notices
+            today = datetime.date.today().isoformat()
+            got = [x for x in old if x.get("s", "ted") == source
+                   and (not x.get("e") or str(x.get("e")) >= today)
+                   and x.get("id") not in EXPIRED_WB_IDS]  # keep last good, non-expired data
         items += got
+
+    joneps_numbers = {x.get("n") for x in items if x.get("s") == "joneps-index" and x.get("n")}
 
     # Load the maintained Jordan source pack independently of generated data.json.
     try:
@@ -498,15 +503,19 @@ def main():
         curated_jordan = []
     if not isinstance(curated_jordan, list):
         raise RuntimeError("jordan-data.json must contain an items list")
+    # Replace manually maintained JONEPS snapshots with the automatically refreshed
+    # index records when the same tender reference is available.
+    curated_jordan = [x for x in curated_jordan if not (x.get("s") == "jo" and x.get("n") in joneps_numbers)]
     status["jordan_curated"] = len(curated_jordan)
     items += curated_jordan
 
-    # Preserve curated Jordan and other manually sourced records when automated
-    # TED / World Bank / Bahrain / UAE refreshes run.
+    # Preserve other manually sourced Jordan records, but not stale manual copies
+    # of JONEPS notices now supplied by the automatic index.
     today = datetime.date.today().isoformat()
     preserved = [
         x for x in old
         if x.get("s", "ted") not in managed
+        and not (x.get("s") == "jo" and x.get("n") in joneps_numbers)
         and (not x.get("e") or str(x.get("e")) >= today)
     ]
     items += preserved
