@@ -1,5 +1,5 @@
 """Fetch recent EU contract notices from the official TED Search API into data.json."""
-import json, re, sys, datetime, urllib.request, urllib.error, urllib.parse
+import json, re, sys, time, datetime, urllib.request, urllib.error, urllib.parse
 from html.parser import HTMLParser
 
 URL = "https://api.ted.europa.eu/v3/notices/search"
@@ -46,9 +46,25 @@ def sector(cpv):
 
 def search(page):
     body = json.dumps({"query": QUERY, "fields": FIELDS, "limit": 250, "page": page}).encode()
-    req = urllib.request.Request(URL, body, {"Content-Type": "application/json", "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=90) as r:
-        return json.load(r).get("notices", [])
+    headers = {"Content-Type": "application/json", "Accept": "application/json",
+               "User-Agent": "TenderHub/1.0 public tender index"}
+    for attempt in range(4):
+        req = urllib.request.Request(URL, body, headers)
+        try:
+            with urllib.request.urlopen(req, timeout=90) as r:
+                return json.load(r).get("notices", [])
+        except urllib.error.HTTPError as exc:
+            # Retry only temporary rate-limit/server responses; never bypass TLS or other errors.
+            if exc.code != 429 and exc.code not in (500, 502, 503, 504):
+                raise
+            if attempt == 3:
+                raise
+            retry_after = exc.headers.get("Retry-After", "")
+            try:
+                delay = min(30, max(1, int(retry_after)))
+            except (TypeError, ValueError):
+                delay = (2, 5, 10)[attempt]
+            time.sleep(delay)
 
 def convert(n):
     number = first(n.get("publication-number"))
@@ -118,6 +134,8 @@ def worldbank():
 def ted():
     notices = []
     for page in range(1, 9):
+        if page > 1:
+            time.sleep(1.2)
         batch = search(page)
         notices += batch
         if len(batch) < 250:
