@@ -60,14 +60,14 @@ print("POSTBACK_PAGE2_BYTES",len(page2),"DETAIL_LINKS_PAGE2",len(items2))
 for x in items2[:3]: print("PAGE2_CARD",x["href"],re.sub(r"\\s+"," ",x["text"])[:400])
 print("PAGE2_TEXT", "Page 2 of" in re.sub(r"\\s+"," ",re.sub(r"<[^>]+>"," ",page2)))
 
-for pg in range(3,9):
+for pg in range(3,15):
  p=P();p.feed(page2)
  plain=re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",page2))
  print("PAGE_MARK",pg,"DETAILS",sum(1 for x in p.links if "TendersDetails" in x["href"]))
  print("PAGE_CONTROL",[(x["text"].strip(),x["href"]) for x in p.links if "__doPostBack" in x["href"]])
  target=None
  for x in p.links:
-  if x["text"].strip()==str(pg) or (pg==7 and x["text"].strip()=="..."):
+  if x["text"].strip()==str(pg):
    m=re.search(r"__doPostBack\('([^']+)','([^']*)'\)",x["href"])
    if m: target=m.groups(); break
  if not target: break
