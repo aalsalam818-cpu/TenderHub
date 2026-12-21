@@ -62,6 +62,8 @@ def convert(n):
             "e": first(n.get("deadline-receipt-tender-date-lot"))[:10]}
 
 WB_URL = "https://search.worldbank.org/api/v2/procnotices?format=json&rows=500&srt=noticedate&order=desc&os="
+# These two Jordan notices closed at 11:00 Amman on 21 Dec 2026; the API exposes only the date.
+EXPIRED_WB_IDS = {"OP00486196", "OP00486232"}
 WB_COUNTRIES = {"Egypt": "مصر", "Yemen": "اليمن", "Syria": "سوريا", "West Bank": "فلسطين", "Iraq": "العراق",
                 "Jordan": "الأردن", "Lebanon": "لبنان", "Morocco": "المغرب", "Tunisia": "تونس", "Algeria": "الجزائر",
                 "Libya": "ليبيا", "Sudan": "السودان", "Somalia": "الصومال", "Djibouti": "جيبوتي",
@@ -98,6 +100,8 @@ def worldbank():
         published, ends = wb_date(n.get("noticedate")), wb_date(n.get("submission_deadline_date") or n.get("submission_date"))
         title = str(n.get("bid_description") or n.get("project_name") or "").strip()
         if not (country and title and re.fullmatch(r"[A-Za-z0-9-]+", number)):
+            continue
+        if number in EXPIRED_WB_IDS:
             continue
         if "Award" in kind or "General Procurement" in kind:
             continue
@@ -341,7 +345,7 @@ def main():
         except Exception as e:
             detail = e.read().decode(errors="replace")[:500] if isinstance(e, urllib.error.HTTPError) else ""
             status[source] = f"{e} {detail}"
-            got = [x for x in old if x.get("s", "ted") == source]  # keep last good data
+            got = [x for x in old if x.get("s", "ted") == source and x.get("id") not in EXPIRED_WB_IDS]  # keep last good data, excluding known expired Jordan notices
         items += got
 
     # Load the maintained Jordan source pack independently of generated data.json.
