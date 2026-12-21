@@ -479,7 +479,14 @@ def aseza_index():
     from urllib.parse import urlencode, urljoin
     buyer = "سلطة منطقة العقبة الاقتصادية الخاصة"
     params = urlencode({"buyer": buyer, "lang": "en"})
-    body = td_get(TD_PAGE + "?" + params)
+    def aseza_get(url):
+        request = urllib.request.Request(url, headers={"User-Agent": "TenderHub/1.0 public tender index"})
+        with urllib.request.urlopen(request, timeout=15) as response:
+            if response.status != 200:
+                raise RuntimeError("ASEZA index HTTP " + str(response.status))
+            return response.read(1500000).decode("utf-8", errors="replace")
+
+    body = aseza_get(TD_PAGE + "?" + params)
     cards_parser = TenderDaleelCards()
     cards_parser.feed(body)
     cards = cards_parser.cards
@@ -495,7 +502,7 @@ def aseza_index():
         if not href:
             raise RuntimeError("ASEZA index card has no detail page: " + str(card.get("id", "")))
         detail_url = urljoin(TD_BASE, href)
-        detail_body = td_get(detail_url)
+        detail_body = aseza_get(detail_url)
         detail = TenderDaleelDetail()
         detail.feed(detail_body)
         combined = " ".join(detail.text).replace("ـ", "")
