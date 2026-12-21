@@ -10033,3 +10033,22 @@ This pass checked public discovery results and the official JONEPS / Ministry of
 - ASEZA, NEPCO and JPMC items link to official tender registers where the public index is the verified source; not every attachment or full specification was reviewed.
 - UNGM, EBRD, JRMS, APC and Mutah records link to their official notice/detail pages. Some are RFI/prequalification/consultancy opportunities rather than standard goods tenders; the original notice type is retained in the Arabic title/notes where applicable.
 - The official source must be checked for amendments, eligibility, document-purchase cutoffs, submission hour and timezone before any bid decision.
+
+
+## 21 Dec 2026 — Jordan feed durability and automation audit
+
+### Durable curated-data source and refresh preservation
+- Created main-branch `jordan-data.json` as the persistent source-of-truth pack for 36 curated Jordan records that are not supplied by TED/World Bank/Bahrain/UAE automated fetchers.
+- Updated `scripts/fetch_ted.py` to load `jordan-data.json` on each refresh, preserve manually sourced records, sort safely when publication dates are absent, and collapse exact duplicate IDs while rejecting conflicting duplicates.
+- The first legacy refresh after the site update did overwrite the 36 manual Jordan records. The separate curated file protected the records; the subsequent corrected refresh completed successfully and restored them.
+- Verified after the corrected refresh: `data.json` contained 2,217 records with 2,217 unique IDs; Jordan contained 41 records (36 curated + 5 World Bank records); `status.json` reported `jordan_curated: 36`.
+- Two World Bank Jordan records, `OP00486196` and `OP00486232`, had submission cutoff 21 Dec 2026 at 11:00 Amman and should not remain active later that evening. The World Bank feed API exposes date-only values, so `scripts/fetch_ted.py` now explicitly excludes these two known expired IDs from both fresh results and fallback data. This exclusion commit was `a343c54dac63ee23437e568bfbe2d84b832fa137cc5d0653238323ded36a6274`; its subsequent refresh was queued at the time of this audit.
+- The 36 curated Jordan records are independently stored in `jordan-data.json`; they are not an automated JONEPS import.
+
+### Validation and current automation limitations
+- The mobile-app validation workflow passed on commit `9bacac9bb40f6302491b44cfc2157d7bfa4b85d376a3e12de0b81e4180bb413e`, including manifest/icon checks, JSON feed validation and inline JavaScript syntax validation.
+- The website no longer fabricates tender cards while `data.json` is loading or unavailable. It shows a loading/error message instead; only source-backed records are rendered.
+- The JONEPS diagnostic workflow was repaired to avoid Git checkout incompatibility with this repository's SHA-256 Git object format by downloading its probe script through the GitHub API. However, the runner still could not reach the official GTD/JONEPS hosts: all three HTTP attempts returned status 0 and zero bytes. The probe is diagnostic only and does not import data.
+- JONEPS entries in the feed therefore remain manually curated records linked to the official public search page; no automatic JONEPS scraping/import is active.
+- The latest Pages build for the curated-data commit was still being processed/cancelled by subsequent main-branch updates; do not mark final deployment complete until the final Pages build succeeds.
+- UAE source probe tests also reported an SSL certificate verification error in the automated runner. Existing last-good UAE data is retained by the fetcher; this does not affect the curated Jordan records.
