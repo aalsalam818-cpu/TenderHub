@@ -10001,3 +10001,35 @@ This pass checked public discovery results and the official JONEPS / Ministry of
 - Keep the four opportunity classes distinct: veterinary medicines/vaccines; livestock feed; slaughterhouse refrigeration equipment; regulatory import approvals.
 - Preserve source provenance, original Arabic title, exact notice number as printed, publication date, deadline with timezone, buyer identity, and the evidence level. Never infer a buyer from a sector category or convert a regulatory procedure into a tender.
 - No source was activated or integrated; no merge or deployment occurred.
+
+
+## 21 Dec 2026 — Jordan country pack published to TenderHub live feed
+
+### Publication to the website — verified repository changes
+- The published website is served from the repository's `main` branch, root files `index.html` and `data.json`; the Jordan research branch remains separate.
+- Added 36 individually curated Jordan opportunity records to the main `data.json`, each with a source label and an official portal/notice URL. Together with 3 existing World Bank individual-consultant notices, the Jordan feed now contains 39 records.
+- Added source families: JONEPS (6), Royal Medical Services (6), NEPCO (5), ASEZA (6), Arab Potash Company (2), Jordan Phosphate Mines Company (2), EBRD ECEPP (1), UNGM agencies (7), and Mutah University (1), plus 3 existing World Bank notices.
+- Added category options for equipment, industry, mining, services and other; preserved existing user-selected categories by merging saved categories with current defaults.
+- Updated the Jordan portal helper text to explain that selected Jordan opportunities are displayed with official source links; updated the homepage disclaimer to say opportunities link to their sources and users must check the original notice before bidding.
+- Cards now use direct official URLs when supplied and show source-specific labels for JONEPS, UNGM, Royal Medical Services, NEPCO, ASEZA, APC, JPMC, EBRD and Mutah University.
+- Removed two World Bank records whose deadline was 21 Dec 2026 (OP00486196 and OP00486232), since their submission window had elapsed at the time of the update.
+- Audited the full feed: it contained 339 duplicate-ID groups, all exact repeated records with no conflicting fields. Removed the exact repeats; the feed now has 2,224 records with 2,224 unique IDs. The Jordan subset has 39 records and 39 unique IDs.
+- Main-branch commits:
+  - Data additions: `516be670f2814c33d4707e3228d3b4a6fdc08b805ab5cb144f71478c053e4802`
+  - Card rendering / source links: `efe149c1ba3b2725e440e3db06bf06b6f3824d41fb86d12d6d1e84519f784b53`
+  - Sector list and saved-settings compatibility: `455c8c75ec5b48f3ac4ca5df81c7ce7e6c55c46608d6c659aad54cbda92f92c6`
+  - English sector labels: `abfbc982f7585de047501d2e88d0330a4e306d83225eade55733f32ab8e28f57`
+  - Exact duplicate removal: `7ad55f7037da9f5b659a52cce51decb38757f5b93105bd7041f90aec7fdd9728`
+  - JONEPS probe checkout correction: `3c7253919655095846689bd28fef0bf64263511622385fda98fa7a854ebc5339`
+
+### Deployment and automation status
+- GitHub Pages deployment was triggered for the latest main-branch data commit; at the time of this audit, its Actions run was queued. Do not mark the live website deployment as completed until the run succeeds and the published site is checked.
+- The scheduled JONEPS probe had previously failed before running its Python script because checkout tried to fetch a commit SHA no longer reachable from the branch (`fatal: couldn't find remote ref e6038ec744cf58567736cd2707ad220b6d5cf0430a804ff26d1041808878c0a7`). The workflow now checks out `${{ github.ref_name }}` instead of the event SHA. A new probe run was in progress; its result had not yet been verified.
+- The JONEPS probe is read-only and produces a diagnostic artifact; it does not automatically import or update tenders in `data.json`. The 36 additions above are curated static records, not a fully automated JONEPS integration.
+- No registration, supplier login, document purchase, bid submission, email, paid service, source activation, backend integration, merge from the research branch, or manual deployment was performed.
+
+### Remaining verification boundary
+- JONEPS items link to the official public search/list page; the corresponding individual detail dossiers were not all retrieved. Tender IDs and listing dates are shown so a visitor can locate each record on JONEPS.
+- ASEZA, NEPCO and JPMC items link to official tender registers where the public index is the verified source; not every attachment or full specification was reviewed.
+- UNGM, EBRD, JRMS, APC and Mutah records link to their official notice/detail pages. Some are RFI/prequalification/consultancy opportunities rather than standard goods tenders; the original notice type is retained in the Arabic title/notes where applicable.
+- The official source must be checked for amendments, eligibility, document-purchase cutoffs, submission hour and timezone before any bid decision.
