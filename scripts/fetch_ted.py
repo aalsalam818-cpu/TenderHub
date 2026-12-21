@@ -510,7 +510,7 @@ def aseza_index():
         if not number_match:
             # The secondary index also exposes archived award notices such as 2024/79.
             # They are not current tenders; skip them without failing the entire source.
-            if re.search(r"\\b20\\d{2}\\s*/\\s*\\d{1,3}\\b", combined):
+            if re.search(r"\b20\d{2}\s*/\s*\d{1,3}\b", combined):
                 continue
             raise RuntimeError("ASEZA tender number missing in " + detail_url)
         number = number_match.group(1) + "/2026"
