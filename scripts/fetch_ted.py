@@ -330,6 +330,149 @@ def uae():
     if len(output)+skipped_unverifiable!=sum(x['records'] for x in page_counts): raise RuntimeError('UAE tender IDs are duplicated or unaccounted for across pages')
     return list(output.values())
 
+# Jordan JONEPS discovery feed. TenderDaleel is a secondary public index;
+# each imported record is required to carry the original JONEPS detail URL.
+TD_BASE = "https://tenderdaleel.com"
+TD_PAGE = TD_BASE + "/app"
+
+class TenderDaleelCards(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.cards=[]; self.card=None; self.anchor=None
+    def handle_starttag(self, tag, attrs):
+        a=dict(attrs)
+        if tag=="article" and "mc-row" in (a.get("class") or "").split():
+            self.card={"id":a.get("data-tender-id",""),"text":"","links":[]}
+        elif tag=="a" and self.card is not None:
+            self.anchor={"href":a.get("href",""),"text":""}
+    def handle_data(self, data):
+        value=" ".join(data.split())
+        if not value:return
+        if self.card is not None:self.card["text"]=(self.card["text"]+" "+value).strip()
+        if self.anchor is not None:self.anchor["text"]=(self.anchor["text"]+" "+value).strip()
+    def handle_endtag(self, tag):
+        if tag=="a" and self.anchor is not None:
+            if self.card is not None:self.card["links"].append(self.anchor)
+            self.anchor=None
+        elif tag=="article" and self.card is not None:
+            self.cards.append(self.card);self.card=None
+
+class TenderDaleelDetail(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links=[];self.text=[];self.headings=[];self.heading=None
+        self.jsonld=[];self.in_jsonld=False;self.skip=0
+    def handle_starttag(self, tag, attrs):
+        a=dict(attrs)
+        if tag in ("script","style"):
+            if tag=="script" and a.get("type","").lower()=="application/ld+json":self.in_jsonld=True
+            else:self.skip+=1
+        if tag in ("h1","h2"):self.heading={"tag":tag,"text":""}
+        if tag=="a":self._anchor={"href":a.get("href",""),"text":""}
+    def handle_data(self, data):
+        value=" ".join(data.split())
+        if self.in_jsonld:
+            self._jsonld_current=getattr(self,"_jsonld_current","")+data
+            return
+        if self.skip or not value:return
+        self.text.append(value)
+        if self.heading is not None:self.heading["text"]=(self.heading["text"]+" "+value).strip()
+        if getattr(self,"_anchor",None) is not None:self._anchor["text"]=(self._anchor["text"]+" "+value).strip()
+    def handle_endtag(self, tag):
+        if tag=="script" and self.in_jsonld:
+            self.jsonld.append(getattr(self,"_jsonld_current",""));self._jsonld_current="";self.in_jsonld=False
+        elif tag in ("script","style") and self.skip:self.skip=max(0,self.skip-1)
+        if tag in ("h1","h2") and self.heading is not None:
+            if self.heading["text"]:self.headings.append(self.heading)
+            self.heading=None
+        if tag=="a" and getattr(self,"_anchor",None) is not None:
+            self.links.append(self._anchor);self._anchor=None
+
+def td_get(url):
+    req=urllib.request.Request(url,headers={"User-Agent":"TenderHub public tender index/1.0","Accept":"text/html"})
+    with urllib.request.urlopen(req,timeout=45) as response:
+        if response.status!=200:raise RuntimeError("TenderDaleel HTTP "+str(response.status))
+        return response.read().decode("utf-8","replace")
+
+def td_date(value):
+    value=" ".join(str(value or "").split())
+    for fmt in ("%d %b %Y","%d %B %Y","%Y-%m-%d"):
+        try:return datetime.datetime.strptime(value,fmt).date().isoformat()
+        except ValueError:pass
+    return ""
+
+def joneps_sector(title):
+    value=(title or "").lower()
+    groups=[
+        (("construction","building","civil works","road","maintenance","إنشاء","بناء","طرق","صيانة","أعمال"),"البناء"),
+        (("medical","hospital","medicine","pharma","health","مستشفى","طبي","أدوية","صحي","مختبر","مختبرات"),"الصحة"),
+        (("software","computer","server","digital","it ","system","برمجيات","حواسيب","حاسوب","نظام","تقنية","خوادم"),"التقنية"),
+        (("vehicle","bus","transport","truck","سيارة","مركبة","باص","حافلة","نقل","شاحنة"),"النقل"),
+        (("agric","farm","livestock","feed","seed","زراعة","زراعي","أعلاف","بذور","مواشي"),"الزراعة"),
+        (("water","sewer","wastewater","irrigation","مياه","صرف صحي","ري","مضخات"),"المياه"),
+        (("electric","energy","power","كهرباء","طاقة","محول"),"الطاقة"),
+        (("furniture","office","school","equipment","supply","supplies","توريد","أثاث","مكتبي","تجهيزات","لوازم"),"التجهيزات"),
+        (("consult","service","خدمات","استشارات","تدريب","تأمين"),"الخدمات")
+    ]
+    return next((name for words,name in groups if any(word in value for word in words)),"أخرى")
+
+def joneps_index():
+    """Fetch active JONEPS records from a public secondary index and retain original links."""
+    from urllib.parse import urlencode, urljoin
+    all_cards=[]; page_stats=[]
+    for page in range(1,21):
+        query=urlencode({"active":"1","country":"JO","lang":"en","page":str(page),"sort":"deadline_asc","source":"joneps"})
+        page_url=TD_PAGE+"?"+query
+        body=td_get(page_url)
+        parser=TenderDaleelCards();parser.feed(body)
+        if not parser.cards:
+            if page==1:raise RuntimeError("Jordan JONEPS index returned no active tender cards")
+            break
+        page_stats.append({"page":page,"records":len(parser.cards)})
+        all_cards.extend(parser.cards)
+        if len(parser.cards)<25:break
+    if not all_cards:raise RuntimeError("Jordan JONEPS index returned zero records")
+    seen_cards=set();out={}
+    today=datetime.date.today().isoformat()
+    for card in all_cards:
+        detail_href=next((x["href"] for x in card["links"] if re.fullmatch(r"/tender/[0-9]+\\?lang=en",x.get("href",""))), "")
+        if not detail_href:raise RuntimeError("JONEPS index card has no detail page: "+card.get("id",""))
+        detail_url=urljoin(TD_BASE,detail_href)
+        detail_body=td_get(detail_url)
+        detail=TenderDaleelDetail();detail.feed(detail_body)
+        schema=next((json.loads(x) for x in detail.jsonld if x.strip().startswith("{")),None)
+        if not isinstance(schema,dict):raise RuntimeError("JONEPS detail has no structured identity: "+detail_url)
+        number=str(schema.get("identifier") or "").strip()
+        if not re.fullmatch(r"[0-9]{10}-[0-9]{2}",number):raise RuntimeError("Invalid JONEPS number: "+number)
+        official=next((x["href"] for x in detail.links if "joneps.gov.jo/" in x.get("href","") and "View on JONEPS" in x.get("text","")), "")
+        if not official.startswith("https://www.joneps.gov.jo/"):raise RuntimeError("Original JONEPS link missing for "+number)
+        if number in seen_cards:raise RuntimeError("Duplicate JONEPS tender number across index pages: "+number)
+        seen_cards.add(number)
+        text=detail.text
+        def after(label):
+            try:return text[text.index(label)+1]
+            except (ValueError,IndexError):return ""
+        deadline=td_date(after("Deadline"))
+        published=td_date(after("Published")) or str(schema.get("datePublished",""))[:10]
+        if not deadline:raise RuntimeError("Missing JONEPS deadline for "+number)
+        if deadline<today:continue
+        headings=detail.headings
+        arabic=next((x["text"] for x in headings if x["tag"]=="h1"),str(schema.get("name") or "")).strip()
+        english=next((x["text"] for x in headings if x["tag"]=="h2"),"").strip()
+        title=english or arabic
+        buyer=str((schema.get("provider") or {}).get("name") or "").strip()
+        if not title or not buyer:raise RuntimeError("Missing title or buyer for "+number)
+        category=after("Sector / category")
+        record={"id":"JONEPS-"+number,"s":"joneps-index","c":"الأردن","k":joneps_sector(title+" "+arabic),
+                "t":title[:220],"a":arabic[:220],"b":buyer[:140],"p":published,"e":deadline,
+                "u":official,"n":number,
+                "z":"اكتشاف آلي عبر فهرس ثانوي؛ راجع رابط JONEPS الأصلي للتأكد من الشروط والتعديلات والوثائق.",
+                "ze":"Discovered automatically via a secondary index; verify terms, amendments and documents on the original JONEPS notice."}
+        if record["id"] in out and out[record["id"]]!=record:raise RuntimeError("Conflicting JONEPS record "+number)
+        out[record["id"]]=record
+    if not out:raise RuntimeError("No current JONEPS records with verifiable original links")
+    return list(out.values())
+
 def main():
     now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes")
     try:
