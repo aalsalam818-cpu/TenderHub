@@ -344,6 +344,16 @@ def main():
             got = [x for x in old if x.get("s", "ted") == source]  # keep last good data
         items += got
 
+    # Load the maintained Jordan source pack independently of generated data.json.
+    try:
+        curated_jordan = json.load(open("jordan-data.json", encoding="utf-8")).get("items", [])
+    except FileNotFoundError:
+        curated_jordan = []
+    if not isinstance(curated_jordan, list):
+        raise RuntimeError("jordan-data.json must contain an items list")
+    status["jordan_curated"] = len(curated_jordan)
+    items += curated_jordan
+
     # Preserve curated Jordan and other manually sourced records when automated
     # TED / World Bank / Bahrain / UAE refreshes run.
     today = datetime.date.today().isoformat()
