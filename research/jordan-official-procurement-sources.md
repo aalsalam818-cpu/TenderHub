@@ -10052,3 +10052,14 @@ This pass checked public discovery results and the official JONEPS / Ministry of
 - JONEPS entries in the feed therefore remain manually curated records linked to the official public search page; no automatic JONEPS scraping/import is active.
 - The latest Pages build for the curated-data commit was still being processed/cancelled by subsequent main-branch updates; do not mark final deployment complete until the final Pages build succeeds.
 - UAE source probe tests also reported an SSL certificate verification error in the automated runner. Existing last-good UAE data is retained by the fetcher; this does not affect the curated Jordan records.
+
+
+## 21 Dec 2026 — Final Jordan live-feed snapshot
+
+- Latest verified main-branch feed snapshot after the corrected refresh: `data.json` has 2,210 records and 2,210 unique IDs.
+- Jordan has 39 records and 39 unique IDs: 36 curated records from `jordan-data.json` plus 3 current World Bank opportunities.
+- Confirmed absent from the final feed: expired World Bank records `OP00486196` and `OP00486232`.
+- Source counts in Jordan: JRMS 6; NEPCO 5; ASEZA 6; APC 2; JPMC 2; EBRD 1; UNGM 7; JONEPS 6; Mutah 1; World Bank 3.
+- Latest automated refresh status: TED 1,999; World Bank 27; Bahrain 460; Jordan curated 36. UAE probe returned an SSL certificate verification error, so the fetcher retained the last-good UAE data.
+- The mobile-app validation passed on the updated front-end; the Pages deployment for the final `data.json` commit was still running at the time of this snapshot.
+- The JONEPS runner diagnostic failed because the GitHub Actions runner could not establish an HTTP response from the official JONEPS/GTD hosts (status 0, zero bytes). The six JONEPS records remain manually curated and link to the official JONEPS search page; automatic JONEPS ingestion is not active.
