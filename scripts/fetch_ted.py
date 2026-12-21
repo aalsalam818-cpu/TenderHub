@@ -473,6 +473,96 @@ def joneps_index():
     if not out:raise RuntimeError("No current JONEPS records with verifiable original links")
     return list(out.values())
 
+
+# NEPCO official tender listing and detail pages.
+NEPCO_BASE = "https://nepco.com.jo"
+NEPCO_LIST = NEPCO_BASE + "/Tenders.aspx"
+
+def nepco_date(value):
+    value = str(value or "").strip()
+    for fmt in ("%d/%m/%Y", "%Y-%m-%d"):
+        try:
+            return datetime.datetime.strptime(value, fmt).date().isoformat()
+        except ValueError:
+            pass
+    raise RuntimeError("Unrecognized NEPCO date: " + value)
+
+def nepco():
+    from urllib.parse import urljoin
+    headers = {"User-Agent": "TenderHub/1.0 public tender index", "Accept": "text/html"}
+    def get(url):
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=45) as response:
+            if response.status != 200:
+                raise RuntimeError("NEPCO HTTP " + str(response.status))
+            return response.read().decode("utf-8", "replace")
+
+    html = get(NEPCO_LIST)
+    # The official ASP.NET listing exposes stable field IDs per card.
+    numbers = {int(x) for x in re.findall(r'id="ContentPlaceHolder1_tenders_tenderNo_(\d+)"', html)}
+    if not numbers or len(numbers) > 100:
+        raise RuntimeError("Unexpected NEPCO tender card count: " + str(len(numbers)))
+
+    class DetailLinks(HTMLParser):
+        def __init__(self):
+            super().__init__(); self.links=[]; self.anchor=None
+        def handle_starttag(self, tag, attrs):
+            if tag == "a":
+                a = dict(attrs); self.anchor = {"href": a.get("href", ""), "text": ""}
+        def handle_data(self, data):
+            if self.anchor is not None:
+                self.anchor["text"] += " " + " ".join(data.split())
+        def handle_endtag(self, tag):
+            if tag == "a" and self.anchor is not None:
+                if "TenderPage.aspx" in self.anchor["href"] and "تفاصيل" in self.anchor["text"]:
+                    self.links.append(self.anchor["href"])
+                self.anchor = None
+
+    parser = DetailLinks(); parser.feed(html)
+    links = parser.links
+    if len(links) != len(numbers):
+        raise RuntimeError("NEPCO card/link mismatch: " + str(len(numbers)) + "/" + str(len(links)))
+
+    today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3)).date().isoformat()
+    out = {}
+    for index, href in zip(sorted(numbers), links):
+        def field(name):
+            pattern = r'<span id="ContentPlaceHolder1_tenders_' + re.escape(name) + "_" + str(index) + r'">([\s\S]*?)</span>'
+            m = re.search(pattern, html, re.I)
+            return re.sub(r"<[^>]+>", " ", m.group(1)).strip() if m else ""
+        number = field("tenderNo")
+        listing_title = field("tenderDesc")
+        listing_deadline = nepco_date(field("closeDate"))
+        if not (re.fullmatch(r"\d{1,4}/\d{4}", number) and listing_title and listing_deadline):
+            raise RuntimeError("Incomplete NEPCO listing card " + str(index))
+        detail_url = urljoin(NEPCO_LIST, href)
+        detail_html = get(detail_url)
+        def detail_field(name):
+            m = re.search(r'<span id="ContentPlaceHolder1_' + re.escape(name) + r'">([\s\S]*?)</span>', detail_html, re.I)
+            return re.sub(r"<[^>]+>", " ", m.group(1)).strip() if m else ""
+        title = detail_field("tenderTitle")
+        published = nepco_date(detail_field("drawDate"))
+        deadline = nepco_date(detail_field("closingDate"))
+        if not title or deadline != listing_deadline:
+            raise RuntimeError("NEPCO detail/listing mismatch for " + number)
+        if deadline < today:
+            continue
+        joneps_ref = re.search(r"\b(?:رقم\s*)?(20\d{8})\b", title)
+        key = "NEPCO-" + number.replace("/", "-")
+        record = {"id": key, "s": "nepco", "c": "الأردن", "k": joneps_sector(title),
+                  "t": title[:220], "a": "", "b": "شركة الكهرباء الوطنية (NEPCO)",
+                  "p": published, "e": deadline, "u": detail_url, "n": number,
+                  "z": "المصدر: الموقع الرسمي لشركة الكهرباء الوطنية؛ راجع صفحة العطاء الأصلية للشروط والوثائق والتعديلات.",
+                  "ze": "Source: official NEPCO website; check the original tender page for terms, documents and amendments."}
+        if joneps_ref:
+            record["j"] = joneps_ref.group(1)
+        if key in out and out[key] != record:
+            raise RuntimeError("Conflicting NEPCO tender " + number)
+        out[key] = record
+    if not out:
+        raise RuntimeError("NEPCO returned no current, verified tenders")
+    return list(out.values())
+
 def main():
     now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes")
     try:
@@ -480,8 +570,8 @@ def main():
     except Exception:
         old = []
     items, status = [], {"at": now}
-    managed = {"ted", "wb", "bh", "ae", "joneps-index"}
-    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("joneps-index", joneps_index)):
+    managed = {"ted", "wb", "bh", "ae", "joneps-index", "nepco"}
+    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("joneps-index", joneps_index), ("nepco", nepco)):
         try:
             got = fetch()
             status[source] = len(got)
