@@ -1,6 +1,6 @@
 import re, urllib.request
 from html.parser import HTMLParser
-URLS=["https://aseza.jo/EN/Modules/Tenders","https://aseza.jo/En/Modules/ArchivedTenders"]
+URLS=["https://www.aseza.jo/AR/Modules/Tenders","https://www.aseza.jo/EN/Modules/Tenders","https://aseza.jo/AR/Modules/Tenders","https://www.aseza.jo/AR/Modules/ArchivedTenders"]
 class P(HTMLParser):
  def __init__(self): super().__init__(); self.links=[]; self.a=None
  def handle_starttag(self,t,attrs):
@@ -13,9 +13,12 @@ class P(HTMLParser):
    self.links.append(self.a); self.a=None
 for url in URLS:
  print("\\nPAGE",url)
- req=urllib.request.Request(url,headers={"User-Agent":"TenderHub/1.0"})
- with urllib.request.urlopen(req,timeout=45) as r:
-  html=r.read().decode("utf-8","replace")
+ try:
+  req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 TenderHub/1.0","Accept-Language":"ar,en;q=0.8"})
+  with urllib.request.urlopen(req,timeout=18) as r:
+   html=r.read().decode("utf-8","replace")
+ except Exception as exc:
+  print("FETCH_FAILED",repr(exc)); continue
  print("HTTP_OK","bytes",len(html),"title",re.findall(r"<title[^>]*>(.*?)</title>",html,re.I|re.S)[:1])
  for marker in ("api/","ajax","Tender","عطاء","EB_Tenders","ArchivedTenders","Tenders"):
   print("MARK",marker,html.lower().count(marker.lower()))
