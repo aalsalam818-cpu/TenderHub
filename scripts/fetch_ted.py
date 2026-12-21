@@ -333,6 +333,7 @@ def main():
     except Exception:
         old = []
     items, status = [], {"at": now}
+    managed = {"ted", "wb", "bh", "ae"}
     for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae)):
         try:
             got = fetch()
@@ -342,7 +343,31 @@ def main():
             status[source] = f"{e} {detail}"
             got = [x for x in old if x.get("s", "ted") == source]  # keep last good data
         items += got
-    items.sort(key=lambda x: x["p"], reverse=True)
+
+    # Preserve curated Jordan and other manually sourced records when automated
+    # TED / World Bank / Bahrain / UAE refreshes run.
+    today = datetime.date.today().isoformat()
+    preserved = [
+        x for x in old
+        if x.get("s", "ted") not in managed
+        and (not x.get("e") or str(x.get("e")) >= today)
+    ]
+    items += preserved
+
+    # Collapse exact repeated records, but stop rather than silently choose
+    # between two records that reuse an ID with conflicting details.
+    unique = {}
+    for item in items:
+        key = item.get("id")
+        if not key:
+            raise RuntimeError("Tender record missing ID; refusing to publish feed")
+        if key in unique:
+            if unique[key] != item:
+                raise RuntimeError("Conflicting duplicate tender ID: " + str(key))
+            continue
+        unique[key] = item
+    items = list(unique.values())
+    items.sort(key=lambda x: x.get("p", ""), reverse=True)
     if items:
         json.dump({"updated": now, "items": items}, open("data.json", "w"), ensure_ascii=False, separators=(",", ":"))
     json.dump(status, open("status.json", "w"), ensure_ascii=False)
