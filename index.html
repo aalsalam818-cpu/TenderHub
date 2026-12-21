@@ -122,7 +122,7 @@ const D=()=>({R:[
 K:"البناء,الصحة,التقنية,التعليم,الطاقة,المياه,النقل,الزراعة,التجهيزات,الصناعة,التعدين,الخدمات,أخرى".split(",")});
 const titles={"البناء":"إنشاء مبنى خدمي","الصحة":"توريد أجهزة طبية","التقنية":"توريد وتركيب شبكة حاسوب","التعليم":"تجهيز مدارس بالأثاث","الطاقة":"تركيب ألواح طاقة شمسية","المياه":"تأهيل شبكة مياه","النقل":"صيانة طرق","الزراعة":"توريد معدات ري","التجهيزات":"توريد معدات وتجهيزات","الصناعة":"خدمات صناعية","التعدين":"خدمات ومعدات تعدين","الخدمات":"خدمات متنوعة","أخرى":"فرص متنوعة"};
 let S=D(),F=[],A=[],T=[],shown=12;
-try{const s=JSON.parse(localStorage.getItem("mn2")||"null");if(s){S=s.S;F=s.F;A=s.A}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("mn2")||"null");if(s){S=s.S||D();S.K=[...new Set([...D().K,...(S.K||[])])];F=s.F||[];A=s.A||[]}}catch(e){}
 const save=()=>{try{localStorage.setItem("mn2",JSON.stringify({S,F,A}))}catch(e){}};
 const el=(tag,txt,cls)=>{const e=document.createElement(tag);e.textContent=txt||"";if(cls)e.className=cls;return e};
 const title=k=>titles[k]?L(titles[k])+(lang==="en"?" (example)":" (مثال)"):lang==="en"?L(k)+" project (example)":"مشروع في قطاع "+k+" (مثال)";
