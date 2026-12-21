@@ -13,4 +13,12 @@ jobs:
       - run: git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
         env:
           TOKEN: ${{ github.token }}
-      - run: python3 scripts/probe_aseza.py
+      - run: python3 scripts/probe_aseza.py | tee aseza-probe-report.txt
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add aseza-probe-report.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Record ASEZA endpoint diagnostic results"
+            git push
+          fi
