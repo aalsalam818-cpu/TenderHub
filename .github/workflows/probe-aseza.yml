@@ -5,6 +5,8 @@ on:
       - "scripts/probe_aseza.py"
       - ".github/workflows/probe-aseza.yml"
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
