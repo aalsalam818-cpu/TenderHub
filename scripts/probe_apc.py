@@ -1,5 +1,5 @@
 import re, urllib.request
-from html.parser import HTMLParser
+from html.parser import HTMLParser\nfrom http.cookiejar import CookieJar\nfrom urllib.request import build_opener, HTTPCookieProcessor
 BASE="https://www.arabpotash.com"
 URL=BASE+"/EN/Modules/Tenders"
 class P(HTMLParser):
@@ -49,7 +49,7 @@ hidden["__EVENTTARGET"]="ctl00$ctl00$MainContent$ContentDetails$TendersDataPage$
 hidden["__EVENTARGUMENT"]=""
 data=urlencode(hidden).encode()
 req=urllib.request.Request(URL,data=data,headers={"User-Agent":"Mozilla/5.0 TenderHub/1.0","Content-Type":"application/x-www-form-urlencoded","Referer":URL})
-with urllib.request.urlopen(req,timeout=40) as r:
+with opener.open(req,timeout=40) as r:
  page2=r.read().decode("utf-8","replace")
 p2=P();p2.feed(page2)
 items2=[x for x in p2.links if "TendersDetails" in x["href"]]
