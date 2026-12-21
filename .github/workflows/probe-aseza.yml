@@ -22,5 +22,16 @@ jobs:
           git add aseza-probe-report.txt
           if ! git diff --cached --quiet; then
             git commit -m "Record ASEZA endpoint diagnostic results"
-            git push
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase FETCH_HEAD
+              if git push; then
+                echo "ASEZA diagnostic report saved."
+                exit 0
+              fi
+              echo "Push race on attempt $attempt; retrying after refresh."
+              sleep 3
+            done
+            echo "Could not save ASEZA diagnostic report after five safe retries."
+            exit 1
           fi
