@@ -474,6 +474,78 @@ def joneps_index():
     return list(out.values())
 
 
+# ASEZA opportunities discovered through TenderDaleel, with mandatory original ASEZA links.
+def aseza_index():
+    from urllib.parse import urlencode, urljoin
+    buyer = "سلطة منطقة العقبة الاقتصادية الخاصة"
+    params = urlencode({"buyer": buyer, "lang": "en"})
+    body = td_get(TD_PAGE + "?" + params)
+    cards_parser = TenderDaleelCards()
+    cards_parser.feed(body)
+    cards = cards_parser.cards
+    if not cards or len(cards) > 100:
+        raise RuntimeError("ASEZA secondary index returned unexpected card count: " + str(len(cards)))
+
+    today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3)).date().isoformat()
+    out = {}
+    seen = set()
+    for card in cards:
+        href = next((x["href"] for x in card["links"]
+                     if re.fullmatch(r"/tender/[0-9]+\\?lang=en", x.get("href", ""))), "")
+        if not href:
+            raise RuntimeError("ASEZA index card has no detail page: " + str(card.get("id", "")))
+        detail_url = urljoin(TD_BASE, href)
+        detail_body = td_get(detail_url)
+        detail = TenderDaleelDetail()
+        detail.feed(detail_body)
+        official = next((x["href"] for x in detail.links
+                         if "aseza.jo/Ar/TendersDetails/" in x.get("href", "")
+                         and "View on ASEZA" in x.get("text", "")), "")
+        if not official.startswith("https://www.aseza.jo/Ar/TendersDetails/"):
+            raise RuntimeError("Original ASEZA detail link missing for " + detail_url)
+
+        combined = " ".join(detail.text)
+        number_match = re.search(r"\\b(\\d{1,3})\\s*/\\s*(?:(?:ه|هـ|H)\\s*/\\s*)?2026\\b", combined, re.I)
+        if not number_match:
+            raise RuntimeError("ASEZA tender number missing in " + detail_url)
+        number = number_match.group(1) + "/2026"
+        if re.search(r"/\\s*(?:ه|هـ|H)\\s*/\\s*2026\\b", combined, re.I):
+            number = number_match.group(1) + "/H/2026"
+        if number in seen:
+            raise RuntimeError("Duplicate ASEZA tender number: " + number)
+        seen.add(number)
+
+        def after(label):
+            try:
+                return detail.text[detail.text.index(label) + 1]
+            except (ValueError, IndexError):
+                return ""
+        published = td_date(after("Published"))
+        deadline = td_date(after("Deadline"))
+        if not deadline:
+            raise RuntimeError("ASEZA deadline missing for " + number)
+        if deadline < today:
+            continue
+
+        title = next((x["text"] for x in detail.headings if x["tag"] == "h2"), "")
+        arabic = next((x["text"] for x in detail.headings if x["tag"] == "h1"), "")
+        title = (title or arabic).strip()
+        if not title:
+            raise RuntimeError("ASEZA title missing for " + number)
+        key = "ASEZA-" + number.replace("/", "-")
+        record = {"id": key, "s": "aseza-index", "c": "الأردن",
+                  "k": joneps_sector(title + " " + arabic), "t": title[:220],
+                  "a": arabic[:220], "b": "سلطة منطقة العقبة الاقتصادية الخاصة",
+                  "p": published, "e": deadline, "u": official, "n": number,
+                  "z": "اكتشاف آلي عبر فهرس ثانوي؛ رابط الإعلان الأصلي من موقع سلطة العقبة. تحقق من الملاحق والتعديلات على الموقع الرسمي.",
+                  "ze": "Discovered via a secondary index; original ASEZA notice link retained. Verify amendments and documents on the official site."}
+        out[key] = record
+
+    if not out:
+        raise RuntimeError("ASEZA index returned no current notices with original official links")
+    return list(out.values())
+
+
 # NEPCO official tender listing and detail pages.
 NEPCO_BASE = "https://nepco.com.jo"
 NEPCO_LIST = NEPCO_BASE + "/Tenders.aspx"
@@ -731,8 +803,8 @@ def main():
     except Exception:
         old = []
     items, status = [], {"at": now}
-    managed = {"ted", "wb", "bh", "ae", "joneps-index", "nepco", "apc"}
-    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("joneps-index", joneps_index), ("nepco", nepco), ("apc", arab_potash)):
+    managed = {"ted", "wb", "bh", "ae", "joneps-index", "aseza-index", "aseza", "nepco", "apc"}
+    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("joneps-index", joneps_index), ("aseza-index", aseza_index), ("nepco", nepco), ("apc", arab_potash)):
         try:
             got = fetch()
             status[source] = len(got)
@@ -746,6 +818,8 @@ def main():
         items += got
 
     joneps_numbers = {str(x.get("n")).split("-")[0] for x in items if x.get("s") == "joneps-index" and x.get("n")}
+    aseza_numbers = {str(x.get("n")) for x in items if x.get("s") == "aseza-index" and x.get("n")}
+    status["aseza-index"] = sum(1 for x in items if x.get("s") == "aseza-index")
     # Capture every current NEPCO identity before removing notices already
     # represented by JONEPS, so curated snapshots are replaced as well.
     nepco_all_ids = {x.get("id") for x in items if x.get("s") == "nepco"}
@@ -771,7 +845,8 @@ def main():
     curated_jordan = [x for x in curated_jordan if (not x.get("e") or str(x.get("e")) >= today)
                       and not (x.get("s") == "jo" and str(x.get("n", "")).split("-")[0] in joneps_numbers)
                       and not (x.get("s") == "nepco" and (x.get("id") in nepco_ids or x.get("n") in nepco_numbers))
-                      and not (x.get("s") == "apc" and (x.get("id") in apc_ids or str(x.get("n", "")).replace("IFB ", "") in apc_numbers))]
+                      and not (x.get("s") == "apc" and (x.get("id") in apc_ids or str(x.get("n", "")).replace("IFB ", "") in apc_numbers))
+                      and not (x.get("s") == "aseza" and str(x.get("n", "")) in aseza_numbers)]
     status["jordan_curated"] = len(curated_jordan)
     items += curated_jordan
 
