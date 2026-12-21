@@ -717,7 +717,7 @@ def arab_potash():
                 if target is None:
                     break
             if not advanced:
-                raise RuntimeError('APC pagination did not advance to page ' + str(page_no+1))
+                raise RuntimeError('APC pagination did not advance to page ' + str(page_no+1) + '; page marker: ' + plain(body)[-320:])
 
     if not records:
         raise RuntimeError("APC returned no current, verified tenders")
