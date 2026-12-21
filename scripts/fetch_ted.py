@@ -695,19 +695,27 @@ def arab_potash():
         if page_no < total_pages:
             target=next_page(body,page_no+1)
             if target is None:
-                raise RuntimeError("APC next-page control missing after page " + str(page_no))
-            fields=hidden_fields(body)
-            fields["__EVENTTARGET"],fields["__EVENTARGUMENT"]=target
-            req=urllib.request.Request(APC_LIST,data=urlencode(fields).encode("utf-8"),
-                headers={**headers,"Content-Type":"application/x-www-form-urlencoded","Referer":APC_LIST})
-            with opener.open(req,timeout=45) as response:
-                if response.status != 200:
-                    raise RuntimeError("APC page " + str(page_no+1) + " HTTP " + str(response.status))
-                body=response.read().decode("utf-8","replace")
-            next_text=plain(body)
-            expected=re.search(r"Page\s+"+str(page_no+1)+r"\s+of\s+(\d+)",next_text,re.I)
-            if not expected:
-                raise RuntimeError("APC pagination did not advance to page " + str(page_no+1))
+                raise RuntimeError('APC next-page control missing after page ' + str(page_no))
+            advanced=False
+            for attempt in range(2):
+                fields=hidden_fields(body)
+                fields['__EVENTTARGET'],fields['__EVENTARGUMENT']=target
+                req=urllib.request.Request(APC_LIST,data=urlencode(fields).encode('utf-8'),
+                    headers={**headers,'Content-Type':'application/x-www-form-urlencoded','Referer':APC_LIST})
+                with opener.open(req,timeout=45) as response:
+                    if response.status != 200:
+                        raise RuntimeError('APC page ' + str(page_no+1) + ' HTTP ' + str(response.status))
+                    body=response.read().decode('utf-8','replace')
+                next_text=plain(body)
+                expected=re.search(r'Page\s+'+str(page_no+1)+r'\s+of\s+(\d+)',next_text,re.I)
+                if expected:
+                    advanced=True
+                    break
+                target=next_page(body,page_no+1)
+                if target is None:
+                    break
+            if not advanced:
+                raise RuntimeError('APC pagination did not advance to page ' + str(page_no+1))
 
     if not records:
         raise RuntimeError("APC returned no current, verified tenders")
