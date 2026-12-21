@@ -25,3 +25,5 @@ for x in p.items:
         print("DETAIL_LINK", repr(x))
 for m in list(re.finditer("عطاء رقم", html))[:4]:
     print("CARD_HTML", re.sub(r"\\s+"," ",html[max(0,m.start()-500):m.start()+1800])[:1800])
+
+# Trigger probe with the repository-compatible workflow runner.
