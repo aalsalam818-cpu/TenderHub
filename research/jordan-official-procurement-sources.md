@@ -10074,3 +10074,17 @@ This pass checked public discovery results and the official JONEPS / Ministry of
 - Jordan cards include source-specific official links, bilingual category filters and the Jordan portal explanation. JONEPS records are manually curated and link to the official public search page; automated JONEPS ingestion remains blocked because the GitHub Actions runner cannot reach the official host.
 - Research file is retained on `feature/jordan-joneps-source`; the live website data is on `main`. No full research-branch merge was made.
 - No tender submissions, registrations, document purchases, emails, payments, supplier activation or backend source integration were performed.
+
+
+## 21 Dec 2026 — JONEPS automatic feed enabled
+
+- Added `joneps_index()` to `scripts/fetch_ted.py`. It reads the public TenderDaleel JONEPS active index, follows each index detail page, extracts the JONEPS tender reference, buyer, Arabic/English title, publication date and closing date, and requires a direct original JONEPS detail URL before accepting the record.
+- Imported 61 active JONEPS records on the first successful run. Validation: 61 unique JONEPS references; 0 missing original JONEPS URLs; 0 missing closing dates; 0 missing titles.
+- The live feed after the refresh contains 2,293 records total, all 2,293 IDs unique; Jordan has 97 records: 61 automatically refreshed JONEPS index records, 33 manually curated records from other Jordan sources / remaining manual JONEPS snapshots, and 3 World Bank records.
+- Automated JONEPS cards use source key `joneps-index` and display a clear secondary-index label. Their card links point directly to the original JONEPS detail URL. Each carries an explicit note that it was discovered through a secondary index and that terms, amendments and documents must be checked on the original notice.
+- The official JONEPS host still cannot be reached directly from the GitHub Actions runner. This is not direct government API ingestion; TenderDaleel is a public secondary discovery index. If that index is unavailable, the fetcher retains the last good JONEPS-index records instead of deleting them.
+- Updated `.github/workflows/tenders.yml` to refresh at 00:17, 06:17, 12:17 and 18:17 UTC (03:17, 09:17, 15:17 and 21:17 Amman time).
+- Added a source label and Arabic/English explanation in `index.html`. Mobile/PWA validation passed on commit `38a6e12d8ef336bcaad955df29e3cb91ae379539d6dcc319f5b0cebc71c24ca5`.
+- First automated import run: https://github.com/aalsalam818-cpu/TenderHub/actions/runs/50879369052 (success). It produced main feed commit `6a02b61eedc155729530bb022faa493eef85462990bc20635a4e44e21fc01da0`.
+- GitHub Pages build/deploy for the refreshed feed succeeded: https://github.com/aalsalam818-cpu/TenderHub/actions/runs/50879750274.
+- Other Jordan source families currently represented by the 33 curated records are not yet automatically refreshed by this JONEPS connector. They require their own official-source adapters or separately verified update channels.
