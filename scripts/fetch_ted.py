@@ -817,6 +817,8 @@ def main():
         except Exception as e:
             detail = e.read().decode(errors="replace")[:500] if isinstance(e, urllib.error.HTTPError) else ""
             status[source] = f"{e} {detail}"
+            if source == "aseza-index":
+                status["aseza-index-error"] = str(e)[:500]
             today = datetime.date.today().isoformat()
             got = [x for x in old if x.get("s", "ted") == source
                    and (not x.get("e") or str(x.get("e")) >= today)
