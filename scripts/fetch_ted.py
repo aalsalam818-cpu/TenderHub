@@ -585,12 +585,16 @@ def main():
         items += got
 
     joneps_numbers = {str(x.get("n")).split("-")[0] for x in items if x.get("s") == "joneps-index" and x.get("n")}
+    # Capture every current NEPCO identity before removing notices already
+    # represented by JONEPS, so curated snapshots are replaced as well.
+    nepco_all_ids = {x.get("id") for x in items if x.get("s") == "nepco"}
+    nepco_all_numbers = {x.get("n") for x in items if x.get("s") == "nepco" and x.get("n")}
     # If NEPCO itself says a notice is on JONEPS and that reference is already
     # imported from JONEPS, keep the JONEPS copy only.
     items = [x for x in items if not (x.get("s") == "nepco" and x.get("j") in joneps_numbers)]
     status["nepco"] = sum(1 for x in items if x.get("s") == "nepco")
-    nepco_ids = {x.get("id") for x in items if x.get("s") == "nepco"}
-    nepco_numbers = {x.get("n") for x in items if x.get("s") == "nepco" and x.get("n")}
+    nepco_ids = nepco_all_ids
+    nepco_numbers = nepco_all_numbers
 
     # Load the maintained Jordan source pack independently of generated data.json.
     try:
