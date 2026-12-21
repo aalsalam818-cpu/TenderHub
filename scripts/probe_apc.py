@@ -67,7 +67,7 @@ for pg in range(3,9):
  print("PAGE_CONTROL",[(x["text"].strip(),x["href"]) for x in p.links if "__doPostBack" in x["href"]])
  target=None
  for x in p.links:
-  if x["text"].strip()==str(pg):
+  if x["text"].strip()==str(pg) or (pg==7 and x["text"].strip()=="..."):
    m=re.search(r"__doPostBack\('([^']+)','([^']*)'\)",x["href"])
    if m: target=m.groups(); break
  if not target: break
