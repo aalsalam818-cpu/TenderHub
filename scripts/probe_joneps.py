@@ -70,7 +70,7 @@ def main():
             attempts.append({"url":candidate,"error":type(exc).__name__,"message":str(exc)[:250]})
     if not body:
         print(json.dumps({"source":"Jordan JONEPS","attempts":attempts},ensure_ascii=False,indent=2))
-        raise SystemExit("JONEPS unreachable from GitHub runner via IPv4 HTTP client")
+        raise SystemExit("JONEPS unreachable from the GitHub Actions runner HTTP client")
     p=Probe(); p.feed(body)
     rows=[x for x in p.rows if any(c["text"] for c in x["cells"])]
     samples=[]
