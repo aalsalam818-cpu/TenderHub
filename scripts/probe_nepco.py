@@ -27,3 +27,17 @@ for m in list(re.finditer("عطاء رقم", html))[:4]:
     print("CARD_HTML", re.sub(r"\\s+"," ",html[max(0,m.start()-500):m.start()+1800])[:1800])
 
 # Trigger probe with the repository-compatible workflow runner.
+
+print("LISTING_SNIPPETS")
+for m in list(re.finditer("تاريخ الإغلاق", html))[:3]:
+    print(re.sub(r"\\s+"," ",html[max(0,m.start()-1100):m.start()+700])[:1800])
+if p.items:
+    from urllib.parse import urljoin
+    detail_url=urljoin(URL,p.items[0]["href"])
+    print("DETAIL_URL",detail_url)
+    with urllib.request.urlopen(urllib.request.Request(detail_url,headers={"User-Agent":"TenderHub/1.0"}),timeout=45) as r:
+        detail_html=r.read().decode("utf-8","replace")
+    print("DETAIL_BYTES",len(detail_html))
+    for marker in ("تعلن شركة الكهرباء الوطنية","آخر موعد","موعد أقصاه","عطاء رقم","2026/"):
+        print("DETAIL_MARKER",marker,detail_html.count(marker))
+    print("DETAIL_TEXT_SNIPPET",re.sub(r"<[^>]+>"," ",detail_html)[:3500])
