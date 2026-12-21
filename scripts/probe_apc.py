@@ -1,5 +1,7 @@
 import re, urllib.request
-from html.parser import HTMLParser\nfrom http.cookiejar import CookieJar\nfrom urllib.request import build_opener, HTTPCookieProcessor
+from html.parser import HTMLParser
+from http.cookiejar import CookieJar
+from urllib.request import build_opener, HTTPCookieProcessor
 BASE="https://www.arabpotash.com"
 URL=BASE+"/EN/Modules/Tenders"
 class P(HTMLParser):
