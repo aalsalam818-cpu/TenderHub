@@ -42,3 +42,8 @@ if p.items:
     for marker in ("تعلن شركة الكهرباء الوطنية","آخر موعد","موعد أقصاه","عطاء رقم","2026/"):
         print("DETAIL_MARKER",marker,detail_html.count(marker))
     print("DETAIL_TEXT_SNIPPET",re.sub(r"<[^>]+>"," ",detail_html)[:3500])
+
+m=re.search(r'<span id="ContentPlaceHolder1_tenders_tenderNo_0".*?</div>\\s*</div>\\s*</div>',html,re.S)
+if m: print("FIRST_CARD_FULL",re.sub(r"\\s+"," ",m.group(0))[:5000])
+m=re.search("موعد أقصاه",detail_html)
+if m: print("DETAIL_DEADLINE_HTML",re.sub(r"\\s+"," ",detail_html[max(0,m.start()-1500):m.start()+1200])[:3000])
