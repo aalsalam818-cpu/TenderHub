@@ -563,6 +563,151 @@ def nepco():
         raise RuntimeError("NEPCO returned no current, verified tenders")
     return list(out.values())
 
+
+# Arab Potash Company official active-tenders portal (ASP.NET WebForms).
+APC_BASE = "https://www.arabpotash.com"
+APC_LIST = APC_BASE + "/EN/Modules/Tenders"
+
+class APCLinks(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.links=[]; self.anchor=None
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            a=dict(attrs); self.anchor={"href":a.get("href",""),"text":""}
+    def handle_data(self, data):
+        if self.anchor is not None:
+            self.anchor["text"] += " " + " ".join(data.split())
+    def handle_endtag(self, tag):
+        if tag == "a" and self.anchor is not None:
+            self.links.append(self.anchor); self.anchor=None
+
+def apc_date(value):
+    return datetime.datetime.strptime(value.strip(), "%d/%m/%Y").date().isoformat()
+
+def arab_potash():
+    from http.cookiejar import CookieJar
+    from urllib.request import build_opener, HTTPCookieProcessor
+    from urllib.parse import urlencode, urljoin
+    import html as html_module
+
+    opener=build_opener(HTTPCookieProcessor(CookieJar()))
+    headers={"User-Agent":"Mozilla/5.0 TenderHub/1.0","Accept-Language":"en,ar;q=0.8"}
+
+    def get(url):
+        req=urllib.request.Request(url,headers=headers)
+        with opener.open(req,timeout=45) as response:
+            if response.status != 200:
+                raise RuntimeError("APC HTTP " + str(response.status))
+            return response.read().decode("utf-8","replace")
+
+    def hidden_fields(body):
+        fields={}
+        for tag in re.findall(r'<input\b[^>]*>',body,re.I):
+            if not re.search(r'type=["\']hidden["\']',tag,re.I):
+                continue
+            name=re.search(r'name=["\']([^"\']+)["\']',tag,re.I)
+            value=re.search(r'value=["\']([^"\']*)["\']',tag,re.I)
+            if name:
+                fields[name.group(1)] = html_module.unescape(value.group(1)) if value else ""
+        return fields
+
+    def plain(body):
+        return re.sub(r"\s+"," ",html_module.unescape(re.sub(r"<[^>]+>"," ",body))).strip()
+
+    def page_cards(body):
+        parser=APCLinks(); parser.feed(body)
+        return [x for x in parser.links if "TendersDetails?PID=" in x["href"]], parser.links
+
+    def next_page(body, target_page):
+        _, links=page_cards(body)
+        for link in links:
+            if link["text"].strip() == str(target_page):
+                m=re.search(r"__doPostBack\('([^']+)','([^']*)'\)",link["href"])
+                if m:
+                    return m.group(1),m.group(2)
+        return None
+
+    body=get(APC_LIST)
+    page_text=plain(body)
+    total_match=re.search(r"Page\s+1\s+of\s+(\d+)",page_text,re.I)
+    if not total_match:
+        raise RuntimeError("APC pagination total missing")
+    total_pages=int(total_match.group(1))
+    if total_pages < 1 or total_pages > 100:
+        raise RuntimeError("Unexpected APC page count " + str(total_pages))
+
+    today=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=3)).date()
+    records={}
+    for page_no in range(1,total_pages+1):
+        cards,_=page_cards(body)
+        if not cards or len(cards)>30:
+            raise RuntimeError("Unexpected APC card count on page " + str(page_no) + ": " + str(len(cards)))
+        for card in cards:
+            text=plain(card["text"])
+            number_match=re.search(r"\b(\d{9}/[A-Z]{2})\b",text)
+            purchase_match=re.search(r"Purchase Date:\s*(\d{2}/\d{2}/\d{4})",text,re.I)
+            close_match=re.search(r"Closing date:\s*(\d{2}/\d{2}/\d{4})",text,re.I)
+            if not (number_match and purchase_match and close_match):
+                raise RuntimeError("Incomplete APC listing card: " + text[:180])
+            number=number_match.group(1)
+            purchase=apc_date(purchase_match.group(1))
+            deadline=apc_date(close_match.group(1))
+            title=text.split("Purchase Date:",1)[0].strip()
+            title=re.sub(r"^IFB\.?\s*(?:No\.?)?\s*:?\s*"+re.escape(number)+r"\s*[-:]?\s*","",title,flags=re.I).strip()
+            if not title:
+                raise RuntimeError("APC tender title missing for " + number)
+            detail_url=urljoin(APC_LIST,card["href"])
+            if not detail_url.startswith(APC_BASE + "/En/TendersDetails?PID="):
+                raise RuntimeError("Unexpected APC detail URL")
+            if datetime.date.fromisoformat(deadline) < today:
+                continue
+
+            detail_body=get(detail_url)
+            detail_text=plain(detail_body)
+            detail_match=re.search(
+                r"Tender title and number:\s*(.*?)\s*Purchase Date:\s*(\d{2}/\d{2}/\d{4})\s*Closing date:\s*(\d{2}/\d{2}/\d{4})",
+                detail_text,re.I)
+            if not detail_match:
+                raise RuntimeError("APC detail fields missing for " + number)
+            detail_title,detail_purchase,detail_deadline=detail_match.groups()
+            detail_number=re.search(r"\b(\d{9}/[A-Z]{2})\b",detail_title)
+            if not detail_number or detail_number.group(1) != number:
+                raise RuntimeError("APC listing/detail tender number mismatch for " + number)
+            if apc_date(detail_purchase) != purchase or apc_date(detail_deadline) != deadline:
+                raise RuntimeError("APC listing/detail date mismatch for " + number)
+
+            key="APC-" + number.replace("/","-")
+            record={"id":key,"s":"apc","c":"الأردن","k":joneps_sector(title),
+                    "t":title[:220],"a":"","b":"شركة البوتاس العربية (Arab Potash Company)",
+                    "p":purchase,"e":deadline,"u":detail_url,
+                    "n":number,
+                    "z":"المصدر: الموقع الرسمي لشركة البوتاس العربية؛ راجع صفحة العطاء الأصلية للإعلان والوثائق وأي تعديلات.",
+                    "ze":"Source: official Arab Potash Company website; check the original tender page for the invitation, documents and amendments."}
+            if key in records and records[key] != record:
+                raise RuntimeError("Conflicting APC tender " + number)
+            records[key]=record
+
+        if page_no < total_pages:
+            target=next_page(body,page_no+1)
+            if target is None:
+                raise RuntimeError("APC next-page control missing after page " + str(page_no))
+            fields=hidden_fields(body)
+            fields["__EVENTTARGET"],fields["__EVENTARGUMENT"]=target
+            req=urllib.request.Request(APC_LIST,data=urlencode(fields).encode("utf-8"),
+                headers={**headers,"Content-Type":"application/x-www-form-urlencoded","Referer":APC_LIST})
+            with opener.open(req,timeout=45) as response:
+                if response.status != 200:
+                    raise RuntimeError("APC page " + str(page_no+1) + " HTTP " + str(response.status))
+                body=response.read().decode("utf-8","replace")
+            next_text=plain(body)
+            expected=re.search(r"Page\s+"+str(page_no+1)+r"\s+of\s+(\d+)",next_text,re.I)
+            if not expected:
+                raise RuntimeError("APC pagination did not advance to page " + str(page_no+1))
+
+    if not records:
+        raise RuntimeError("APC returned no current, verified tenders")
+    return list(records.values())
+
 def main():
     now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes")
     try:
@@ -570,8 +715,8 @@ def main():
     except Exception:
         old = []
     items, status = [], {"at": now}
-    managed = {"ted", "wb", "bh", "ae", "joneps-index", "nepco"}
-    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("joneps-index", joneps_index), ("nepco", nepco)):
+    managed = {"ted", "wb", "bh", "ae", "joneps-index", "nepco", "apc"}
+    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("joneps-index", joneps_index), ("nepco", nepco), ("apc", arab_potash)):
         try:
             got = fetch()
             status[source] = len(got)
