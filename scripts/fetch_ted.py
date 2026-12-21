@@ -584,10 +584,11 @@ def main():
                    and x.get("id") not in EXPIRED_WB_IDS]  # keep last good, non-expired data
         items += got
 
-    joneps_numbers = {x.get("n") for x in items if x.get("s") == "joneps-index" and x.get("n")}
+    joneps_numbers = {str(x.get("n")).split("-")[0] for x in items if x.get("s") == "joneps-index" and x.get("n")}
     # If NEPCO itself says a notice is on JONEPS and that reference is already
     # imported from JONEPS, keep the JONEPS copy only.
     items = [x for x in items if not (x.get("s") == "nepco" and x.get("j") in joneps_numbers)]
+    status["nepco"] = sum(1 for x in items if x.get("s") == "nepco")
     nepco_ids = {x.get("id") for x in items if x.get("s") == "nepco"}
     nepco_numbers = {x.get("n") for x in items if x.get("s") == "nepco" and x.get("n")}
 
