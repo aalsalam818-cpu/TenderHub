@@ -625,7 +625,7 @@ def arab_potash():
         if not candidates:
             candidates=[x for x in links if x['text'].strip() == '...']
         for link in candidates:
-            m=re.search(r"__doPostBack\\('([^']+)','([^']*)'\\)",link['href'])
+            m=re.search(r"__doPostBack\('([^']+)','([^']*)'\)",link['href'])
             if m:
                 return m.group(1),m.group(2)
         return None
