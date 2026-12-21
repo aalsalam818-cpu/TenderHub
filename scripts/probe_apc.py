@@ -39,3 +39,20 @@ for x in items[:3]:
  q=P();q.feed(detail)
  for y in q.links:
   if "sharepoint" in y["href"].lower() or "pdf" in y["href"].lower(): print("DOC",y["text"],y["href"])
+
+from urllib.parse import urlencode
+hidden={}
+for tag in re.findall(r'<input[^>]+type="hidden"[^>]*>',html,re.I):
+ n=re.search(r'name="([^"]+)"',tag,re.I); v=re.search(r'value="([^"]*)"',tag,re.I)
+ if n: hidden[n.group(1)]=v.group(1) if v else ""
+hidden["__EVENTTARGET"]="ctl00$ctl00$MainContent$ContentDetails$TendersDataPage$ctl01$ctl01"
+hidden["__EVENTARGUMENT"]=""
+data=urlencode(hidden).encode()
+req=urllib.request.Request(URL,data=data,headers={"User-Agent":"Mozilla/5.0 TenderHub/1.0","Content-Type":"application/x-www-form-urlencoded","Referer":URL})
+with urllib.request.urlopen(req,timeout=40) as r:
+ page2=r.read().decode("utf-8","replace")
+p2=P();p2.feed(page2)
+items2=[x for x in p2.links if "TendersDetails" in x["href"]]
+print("POSTBACK_PAGE2_BYTES",len(page2),"DETAIL_LINKS_PAGE2",len(items2))
+for x in items2[:3]: print("PAGE2_CARD",x["href"],re.sub(r"\\s+"," ",x["text"])[:400])
+print("PAGE2_TEXT", "Page 2 of" in re.sub(r"\\s+"," ",re.sub(r"<[^>]+>"," ",page2)))
