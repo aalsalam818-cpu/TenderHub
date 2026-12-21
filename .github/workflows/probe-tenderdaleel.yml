@@ -1,0 +1,16 @@
+name: Probe Jordan public tender index
+on:
+  push:
+    branches: [main]
+    paths: ["scripts/probe_tenderdaleel.py", ".github/workflows/probe-tenderdaleel.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+        env:
+          TOKEN: ${{ github.token }}
+      - run: python3 scripts/probe_tenderdaleel.py
