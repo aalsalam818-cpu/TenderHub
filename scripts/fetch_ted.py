@@ -623,7 +623,9 @@ def arab_potash():
         candidates=[x for x in links if x['text'].strip() == str(target_page)]
         # ASP.NET hides the next page behind an ellipsis at pager-window boundaries.
         if not candidates:
-            candidates=[x for x in links if x['text'].strip() == '...']
+            # The pager can render both backward and forward ellipses; use the last one.
+            ellipses=[x for x in links if x['text'].strip() == '...']
+            candidates=ellipses[-1:]
         for link in candidates:
             m=re.search(r"__doPostBack\('([^']+)','([^']*)'\)",link['href'])
             if m:
