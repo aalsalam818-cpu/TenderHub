@@ -3,10 +3,18 @@ import urllib.request
 from html.parser import HTMLParser
 
 URLS = ["https://www.jrms.jaf.mil.jo/Tendersar.aspx", "https://jrms.jaf.mil.jo/Tendersar.aspx"]
-req = urllib.request.Request(URL, headers={"User-Agent":"TenderHub/1.0"})
-with urllib.request.urlopen(req, timeout=45) as response:
-    html = response.read().decode("utf-8", "replace")
-    print("HTTP", response.status, "URL", response.geturl(), "BYTES", len(html))
+html = None
+for URL in URLS:
+    try:
+        req = urllib.request.Request(URL, headers={"User-Agent":"TenderHub/1.0"})
+        with urllib.request.urlopen(req, timeout=45) as response:
+            html = response.read().decode("utf-8", "replace")
+            print("HTTP", response.status, "URL", response.geturl(), "BYTES", len(html))
+            break
+    except Exception as exc:
+        print("HOST_FAILED", URL, repr(exc))
+if html is None:
+    raise RuntimeError("All official JRMS hostnames failed TLS/HTTP validation")
 print("TITLE", re.findall(r"<title[^>]*>(.*?)</title>", html, re.I|re.S)[:1])
 for marker in ("عطاء", "Tender", "إغلاق", "موعد", ".pdf", "Tenders/"):
     print("MARKER", marker, html.count(marker))
