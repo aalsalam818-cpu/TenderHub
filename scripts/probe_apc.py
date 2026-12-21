@@ -20,6 +20,13 @@ html=get(URL)
 print("LIST_BYTES",len(html),"TITLE",re.findall(r"<title[^>]*>(.*?)</title>",html,re.I|re.S)[:1])
 p=P();p.feed(html)
 items=[x for x in p.links if "TendersDetails" in x["href"]]
+print("PAGINATION_LINKS")
+for x in p.links:
+ if any(k in x["href"].lower() for k in ("page=","pageindex","tenders")) and "TendersDetails" not in x["href"]:
+  print("PAGE_LINK",x["text"],x["href"])
+print("SCRIPT_SOURCES",re.findall(r'<script[^>]+src="([^"]+)',html,re.I)[:40])
+print("HIDDEN_INPUTS",re.findall(r'<input[^>]+type="hidden"[^>]*>',html,re.I)[:30])
+
 print("DETAIL_LINKS",len(items))
 for x in items[:20]:
  print("CARD",x["href"],re.sub(r"\\s+"," ",x["text"])[:700])
