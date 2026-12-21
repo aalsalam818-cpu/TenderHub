@@ -171,7 +171,9 @@
       "b": "New Rehab Municipality",
       "p": "2026-12-09",
       "e": "2026-12-30",
-      "u": "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do"
+      "u": "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y",
+      "z": "الرابط يفتح قائمة دعوات العطاءات الرسمية في JONEPS؛ ابحث برقم العطاء الظاهر في العنوان للوصول إلى الإعلان. لم يتم التحقق من رابط تفاصيل فردي.",
+      "ze": "Opens the official JONEPS tender list; search using the tender number in the title. An individual notice URL has not been verified."
     },
     {
       "id": "JONEPS-2026005120-00",
@@ -184,7 +186,9 @@
       "b": "University of Jordan Hospital",
       "p": "2026-12-09",
       "e": "2027-01-04",
-      "u": "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do"
+      "u": "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y",
+      "z": "الرابط يفتح قائمة دعوات العطاءات الرسمية في JONEPS؛ ابحث برقم العطاء الظاهر في العنوان للوصول إلى الإعلان. لم يتم التحقق من رابط تفاصيل فردي.",
+      "ze": "Opens the official JONEPS tender list; search using the tender number in the title. An individual notice URL has not been verified."
     },
     {
       "id": "JONEPS-2026005146-00",
@@ -197,7 +201,9 @@
       "b": "Government Procurement Department / Prince Hamzah Hospital",
       "p": "2026-12-09",
       "e": "2027-01-03",
-      "u": "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do"
+      "u": "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y",
+      "z": "الرابط يفتح قائمة دعوات العطاءات الرسمية في JONEPS؛ ابحث برقم العطاء الظاهر في العنوان للوصول إلى الإعلان. لم يتم التحقق من رابط تفاصيل فردي.",
+      "ze": "Opens the official JONEPS tender list; search using the tender number in the title. An individual notice URL has not been verified."
     },
     {
       "id": "JONEPS-2026005137-00",
