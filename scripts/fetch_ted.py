@@ -644,7 +644,7 @@ def arab_potash():
             raise RuntimeError("Unexpected APC card count on page " + str(page_no) + ": " + str(len(cards)))
         for card in cards:
             text=plain(card["text"])
-            number_match=re.search(r"\b(\d{9}/[A-Z]{2})\b",text)
+            number_match=re.search(r"\b(\d{9}(?:/[A-Z]{2})?)\b",text)
             purchase_match=re.search(r"Purchase Date:\s*(\d{2}/\d{2}/\d{4})",text,re.I)
             close_match=re.search(r"Closing date:\s*(\d{2}/\d{2}/\d{4})",text,re.I)
             if not (number_match and purchase_match and close_match):
@@ -670,7 +670,7 @@ def arab_potash():
             if not detail_match:
                 raise RuntimeError("APC detail fields missing for " + number)
             detail_title,detail_purchase,detail_deadline=detail_match.groups()
-            detail_number=re.search(r"\b(\d{9}/[A-Z]{2})\b",detail_title)
+            detail_number=re.search(r"\b(\d{9}(?:/[A-Z]{2})?)\b",detail_title)
             if not detail_number or detail_number.group(1) != number:
                 raise RuntimeError("APC listing/detail tender number mismatch for " + number)
             if apc_date(detail_purchase) != purchase or apc_date(detail_deadline) != deadline:
@@ -738,6 +738,8 @@ def main():
     # imported from JONEPS, keep the JONEPS copy only.
     items = [x for x in items if not (x.get("s") == "nepco" and x.get("j") in joneps_numbers)]
     status["nepco"] = sum(1 for x in items if x.get("s") == "nepco")
+    apc_ids = {x.get("id") for x in items if x.get("s") == "apc"}
+    apc_numbers = {str(x.get("n", "")).replace("IFB ", "") for x in items if x.get("s") == "apc"}
     nepco_ids = nepco_all_ids
     nepco_numbers = nepco_all_numbers
 
@@ -752,7 +754,8 @@ def main():
     # index records when the same tender reference is available.
     curated_jordan = [x for x in curated_jordan if (not x.get("e") or str(x.get("e")) >= today)
                       and not (x.get("s") == "jo" and str(x.get("n", "")).split("-")[0] in joneps_numbers)
-                      and not (x.get("s") == "nepco" and (x.get("id") in nepco_ids or x.get("n") in nepco_numbers))]
+                      and not (x.get("s") == "nepco" and (x.get("id") in nepco_ids or x.get("n") in nepco_numbers))
+                      and not (x.get("s") == "apc" and (x.get("id") in apc_ids or str(x.get("n", "")).replace("IFB ", "") in apc_numbers))]
     status["jordan_curated"] = len(curated_jordan)
     items += curated_jordan
 
