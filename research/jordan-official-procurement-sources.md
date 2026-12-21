@@ -10061,5 +10061,16 @@ This pass checked public discovery results and the official JONEPS / Ministry of
 - Confirmed absent from the final feed: expired World Bank records `OP00486196` and `OP00486232`.
 - Source counts in Jordan: JRMS 6; NEPCO 5; ASEZA 6; APC 2; JPMC 2; EBRD 1; UNGM 7; JONEPS 6; Mutah 1; World Bank 3.
 - Latest automated refresh status: TED 1,999; World Bank 27; Bahrain 460; Jordan curated 36. UAE probe returned an SSL certificate verification error, so the fetcher retained the last-good UAE data.
-- The mobile-app validation passed on the updated front-end; the Pages deployment for the final `data.json` commit was still running at the time of this snapshot.
+- The mobile-app validation passed on the updated front-end. Follow-up verification: GitHub Pages deployment completed successfully for main commit `2be83471541948d1ec06612b9c6e4f9166005764e8c24587aa4e1ad928240ce6` (Actions run `50877370269`).
 - The JONEPS runner diagnostic failed because the GitHub Actions runner could not establish an HTTP response from the official JONEPS/GTD hosts (status 0, zero bytes). The six JONEPS records remain manually curated and link to the official JONEPS search page; automatic JONEPS ingestion is not active.
+
+
+## 21 Dec 2026 — Jordan publication closure
+
+- Live site: https://aalsalam818-cpu.github.io/TenderHub/
+- GitHub Pages build and deploy both succeeded on main commit `2be83471541948d1ec06612b9c6e4f9166005764e8c24587aa4e1ad928240ce6`; Actions run: https://github.com/aalsalam818-cpu/TenderHub/actions/runs/50877370269.
+- Final feed verification: 2,210 records; 2,210 unique IDs; 39 Jordan records; 39 unique Jordan IDs; 36 maintained in `jordan-data.json` and 3 World Bank records; expired `OP00486196` and `OP00486232` absent.
+- The site now shows source-backed records only; fabricated fallback tender cards were removed. When data cannot load, the site shows a loading/error message instead of invented examples.
+- Jordan cards include source-specific official links, bilingual category filters and the Jordan portal explanation. JONEPS records are manually curated and link to the official public search page; automated JONEPS ingestion remains blocked because the GitHub Actions runner cannot reach the official host.
+- Research file is retained on `feature/jordan-joneps-source`; the live website data is on `main`. No full research-branch merge was made.
+- No tender submissions, registrations, document purchases, emails, payments, supplier activation or backend source integration were performed.
