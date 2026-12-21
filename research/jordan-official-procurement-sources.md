@@ -9944,3 +9944,60 @@ Research date: 20 December 2026 (Jordan time). This pass found a historical IsDB
 - For every lead, store exact buyer, reference, source URL, publication date, deadline with raw timezone, bid-opening time, document-sale window, clarification cutoff, quantities/specification, security, submission channel and whether primary notice/attachments were inspected.
 - Primary official source retrieved in this pass: Ministry of Agriculture tender landing page only; its details were not fully accessible. No current agriculture-sector opportunity above was primary-verified as open. The remaining current opportunities are secondary-only leads.
 - No registration, document purchase, bid, inquiry, email, payment, portal response, source activation, code integration, merge or deployment was performed.
+
+
+## 21 Dec 2026 continuation — Jordan veterinary medicines, vaccines, livestock feed and slaughterhouse equipment audit
+
+### Scope and verification rule
+This pass checked public discovery results and the official JONEPS / Ministry of Agriculture channels for veterinary medicines, animal vaccines, livestock feed, slaughterhouse equipment and animal-health suppliers. A secondary listing is not treated as a verified official invitation. No supplier registration, bid, payment, email, portal activation, source activation, code integration, merge or deployment was performed.
+
+### 1. Slaughterhouse refrigeration equipment — secondary-only current lead
+- Secondary notice title: “Supply of machinery, mechanical parts, and spare parts for refrigeration units for poultry and livestock slaughterhouses”.
+- Notice/contract reference reported by DGMarket: `1292/2/2026`.
+- Reported original publication: 9 Dec 2026; reported deadline: 30 Dec 2026.
+- DGMarket status says Published, but the full notice body is subscription-gated and the record does not expose a verifiable procuring entity or official invitation document.
+- Classification: `secondary_lead_only`; buyer, exact specifications, bid time, fee, bond, eligibility, submission channel and current live status remain unverified.
+- Secondary record: https://650eb5d9-b24c-4859-b116-f0ea5314af09.dgmarketbd.com/Notice/118982088
+
+### 2. Livestock feed — Public Security Directorate rye and straw lead
+- GlobalTenders identifies the buyer as Public Security Directorate and lists purchase of 540 tonnes of rye and 30 tonnes of straw.
+- Notice number reported by the aggregator: `76454545`; GT reference `152690254`.
+- Reported publication: 15 Dec 2026; reported deadline: 29 Dec 2026.
+- A second listing dated 14 Dec 2026 reports the same quantities but a 5 Jan 2027 deadline, with a different GT reference `152623177` and a different displayed notice number `76454545`. It may be a separate notice, correction or duplicate; do not merge until primary records establish identity.
+- No official Public Security Directorate or JONEPS invitation dossier was retrieved in this pass. Treat both records as secondary leads; preserve the date discrepancy and distinct aggregator references.
+- Secondary records: https://www.globaltenders.com/tender-detail/purchase-of-rye-540-tons-and-straw-30-to-SpbFBClot5dy2Z7p and https://www.globaltenders.com/tender-detail/purchase-of-rye-material-in-the-quantity-of-FJjNpiFZBN18NEoT
+
+### 3. Veterinary sera and vaccines — secondary discovery lead, not primary-verified
+- BidsFactory lists “Tender invitation for serums and vaccines for the year 2026 - Invitation 1” (Arabic title: دعوة عطاء الامصال و المطاعيم لعام 2026- استدراج 1).
+- It attributes the opportunity to the Government Procurement Department and says the source is JONEPS; publication date reported as 5 Nov 2026, update 6 Nov 2026.
+- The search result did not expose the official JONEPS tender number, closing date, detailed vaccine/serum schedule, buyer beneficiaries, or official invitation PDF.
+- Classification: `secondary_discovery_only`; do not display as an open tender until the corresponding JONEPS record and deadline are independently checked.
+- Secondary record: https://bidsfactory.com/en/tenders/2026-1-joneps_jo-2abe657fa34e0252
+- Official JONEPS tender-list search page: https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+
+### 4. Official animal-health and feed regulatory channel (not a tender)
+- Jordan Trade Portal procedure for importing animal products/feed describes Ministry of Agriculture approval, including Veterinary and Animal Health Directorate approval for first-time imports, feed licensing and feed-additive requirements.
+- The portal identifies the responsible unit as Ministry of Agriculture / Livestock Sector, Directorate of Feed and Numbering, Jawa; the procedure is regulatory/import guidance, not a procurement notice.
+- Official procedure: https://tradeportal.customs.gov.jo/procedure/1775/step/329?l=en
+- Ministry of Agriculture contact directory lists the Livestock Licensing Department and official Ministry contact details; use only as a buyer/regulatory directory, not proof of a tender: https://tradeportal.customs.gov.jo/Contacts/30?l=en
+- Ministry official tender page remains a primary channel to monitor: https://www.moa.gov.jo/ar/modules/tenders
+
+### 5. Jordan animal-health manufacturers — supplier/watchlist only
+- JOVAC (Jordan Bio-Industries Centre) states that it manufactures veterinary vaccines and biological diagnostic reagents for poultry and farm animals, and provides serological/technical services. This is a manufacturer/company profile, not a procurement or tender portal.
+  - Official company profile: https://www.jovaccenter.com/about/
+- JOVET (Jordan Veterinary and Agriculture Medicinal Industrial Company) states that it develops, manufactures and markets veterinary pharmaceuticals for livestock and companion animals. This is a company profile, not a procurement notice.
+  - Official company profile: https://jovet.com.jo/about/
+- Add JOVAC and JOVET to a future animal-health supplier/buyer ecosystem watchlist only. Do not infer that either company has published an open tender or is a public-sector buyer.
+
+### 6. Feed-barley context — distinguish closed awards from live invitations
+- Petra's 12 Sep 2026 report describes an earlier Ministry of Industry, Trade and Supply international tender for 100,000–120,000 tonnes of feed barley with a 16 Sep 2026 deadline; this is historical/closed.
+  - https://www.petra.gov.jo/en/news/ministry-floats-tender-for-up-to-120000-metric-tons-of-feed-barley
+- Reuters reported on 10 Dec 2026 that Jordan's state grain buyer purchased about 60,000 tonnes in a feed-barley tender. This is a reported purchase/award outcome, not an invitation to bid.
+  - https://www.reuters.com/business/energy/jordan-buys-about-60000-tons-feed-barley-tender-traders-say-2026-12-10/
+- Reuters reported on 16 Dec that traders expected another 120,000-tonne tender, but an expectation is not a published invitation. Do not add it as live without an official notice.
+
+### 7. Current-pass conclusion and data-quality rules
+- No primary official invitation was verified in this pass for veterinary medicines, animal vaccines, the slaughterhouse refrigeration parts notice, or the 540-tonne rye/30-tonne straw purchase.
+- Keep the four opportunity classes distinct: veterinary medicines/vaccines; livestock feed; slaughterhouse refrigeration equipment; regulatory import approvals.
+- Preserve source provenance, original Arabic title, exact notice number as printed, publication date, deadline with timezone, buyer identity, and the evidence level. Never infer a buyer from a sector category or convert a regulatory procedure into a tender.
+- No source was activated or integrated; no merge or deployment occurred.
