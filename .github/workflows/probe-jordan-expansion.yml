@@ -1,0 +1,22 @@
+name: Probe additional Jordan tender portals
+on:
+  schedule:
+    - cron: "41 4 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "probes/probe_jordan_expansion.py"
+      - ".github/workflows/probe-jordan-expansion.yml"
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download repository
+        run: git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+        env:
+          TOKEN: ${{ github.token }}
+      - name: Probe additional official Jordan portals (read-only)
+        run: python3 probes/probe_jordan_expansion.py
