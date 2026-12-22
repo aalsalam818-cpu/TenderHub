@@ -332,7 +332,7 @@ def uae():
             number=card['number'].strip(); title=card['title'].strip(); entity=card['entity'].strip()
             opened=uae_date(card['open']); closed=uae_date(card['close'])
             url=card['url'].strip()
-            if not (re.fullmatch(r'\\d{4,8}',number) and title and entity and opened and url.startswith(UAE_DETAIL_PREFIX) and url.rstrip('/').endswith(number)):
+            if not (re.fullmatch(r'\\d{4,8}',number) and title and entity and opened and url.startswith(UAE_DETAIL_PREFIX.rstrip('/')) and url.rstrip('/').endswith(number)):
                 raise RuntimeError('Incomplete UAE tender card on page '+str(page)+': '+json.dumps(card,ensure_ascii=False)[:900])
             open_day=datetime.date.fromisoformat(opened)
             close_day=datetime.date.fromisoformat(closed) if closed else None
