@@ -16,6 +16,7 @@ SOURCES = {
         "https://www.mwi.gov.jo/AR/Modules/tenders",
     ],
     "Greater Amman Municipality tenders": [
+        "https://www.gamtenders.gov.jo/internationaltenders.aspx",
         "https://www.gamtenders.gov.jo/",
     ],
     "Aqaba Development Corporation procurement": [
