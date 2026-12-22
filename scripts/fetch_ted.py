@@ -248,7 +248,7 @@ def bahrain():
 # UAE Ministry of Finance public federal tender listing (official AJAX service).
 UAE_PAGE = 'https://mof.gov.ae/en/public-finance/government-procurement/current-business-opportunities/'
 UAE_AJAX = 'https://mof.gov.ae/wp-admin/admin-ajax.php'
-UAE_DETAIL_PREFIX = 'https://procurement.gov.ae/page.aspx/en/bpm/process_manage_extranet/'
+UAE_DETAIL_PREFIX = 'https://procurement.gov.ae/page.aspx/en/bpm/process_manage_extranet'
 
 class UAEListCards(HTMLParser):
     def __init__(self):
