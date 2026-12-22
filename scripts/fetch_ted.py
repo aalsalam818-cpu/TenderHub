@@ -308,23 +308,23 @@ def uae_sector(title):
     return next((name for words,name in groups if any(word in value for word in words)),'أخرى')
 
 def uae():
-    headers={'User-Agent':'Mozilla/5.0 TenderHub public tender index/1.0','Accept':'text/html,application/xhtml+xml','Content-Type':'application/x-www-form-urlencoded','Referer':UAE_PAGE,'Origin':'https://mof.gov.ae','X-Requested-With':'XMLHttpRequest'}
-    def post(page):
-        payload=urllib.parse.urlencode({'action':'mof_dpp_fetch','page':page,'search':'','ministry':'','order':'','order_by':'','language':'en'}).encode()
-        req=urllib.request.Request(UAE_AJAX,data=payload,headers=headers,method='POST')
-        with urllib.request.urlopen(req,timeout=45) as response:
-            if response.status!=200: raise RuntimeError('UAE tender AJAX HTTP '+str(response.status))
+    headers={'User-Agent':'Mozilla/5.0 TenderHub public tender index/1.0','Accept':'text/html,application/xhtml+xml'}
+    def get_page(page):
+        url=UAE_PAGE if page==1 else UAE_PAGE+'?'+urllib.parse.urlencode({'mof-dpp-page':page})
+        request=urllib.request.Request(url,headers=headers)
+        with urllib.request.urlopen(request,timeout=45) as response:
+            if response.status!=200: raise RuntimeError('UAE official listing HTTP '+str(response.status)+' on page '+str(page))
             return response.read().decode('utf-8','replace')
-    page_request=urllib.request.Request(UAE_PAGE,headers={'User-Agent':headers['User-Agent'],'Accept':'text/html'})
-    with urllib.request.urlopen(page_request,timeout=30) as response:
-        if response.status!=200: raise RuntimeError('UAE official listing HTTP '+str(response.status))
-    first=post(1)
-    page_numbers=[int(value) for value in re.findall(r'data-page="(\d+)"',first)]
+    # Use the Ministry's public, server-rendered opportunities pages. This avoids
+    # relying on the separate admin-ajax endpoint, whose later-page TLS requests
+    # have been failing in GitHub Actions.
+    first=get_page(1)
+    page_numbers=[int(value) for value in re.findall(r'mof-dpp-page=(\\d+)',first)]
     last_page=max(page_numbers or [1])
     if last_page<1 or last_page>20: raise RuntimeError('Unexpected UAE tender page count: '+str(last_page))
     output={}; page_counts=[]; skipped_unverifiable=0
     for page in range(1,last_page+1):
-        fragment=first if page==1 else post(page)
+        fragment=first if page==1 else get_page(page)
         parser=UAEListCards(); parser.feed(fragment)
         if not parser.cards: raise RuntimeError('UAE tender page '+str(page)+' returned no tender cards')
         page_counts.append({'page':page,'records':len(parser.cards)})
@@ -332,7 +332,7 @@ def uae():
             number=card['number'].strip(); title=card['title'].strip(); entity=card['entity'].strip()
             opened=uae_date(card['open']); closed=uae_date(card['close'])
             url=card['url'].strip()
-            if not (re.fullmatch(r'\d{4,8}',number) and title and entity and opened and url.startswith(UAE_DETAIL_PREFIX) and url.rstrip('/').endswith(number)):
+            if not (re.fullmatch(r'\\d{4,8}',number) and title and entity and opened and url.startswith(UAE_DETAIL_PREFIX) and url.rstrip('/').endswith(number)):
                 raise RuntimeError('Incomplete UAE tender card on page '+str(page)+': '+json.dumps(card,ensure_ascii=False)[:900])
             open_day=datetime.date.fromisoformat(opened)
             close_day=datetime.date.fromisoformat(closed) if closed else None
