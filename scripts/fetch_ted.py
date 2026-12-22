@@ -738,7 +738,8 @@ def arab_potash():
     page_text=plain(body)
     total_match=re.search(r"Page\s+1\s+of\s+(\d+)",page_text,re.I)
     if not total_match:
-        raise RuntimeError("APC pagination total missing")
+        excerpt=(page_text[:220] + " ... " + page_text[-220:]) if page_text else "<empty response>"
+        raise RuntimeError("APC pagination total missing; response text: " + excerpt)
     total_pages=int(total_match.group(1))
     if total_pages < 1 or total_pages > 100:
         raise RuntimeError("Unexpected APC page count " + str(total_pages))
