@@ -10,9 +10,13 @@ on:
       - ".github/workflows/probe-jordan-expansion.yml"
 permissions:
   contents: read
+concurrency:
+  group: jordan-expansion-probe
+  cancel-in-progress: true
 jobs:
   probe:
     runs-on: ubuntu-latest
+    timeout-minutes: 3
     steps:
       - name: Download repository
         run: git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
