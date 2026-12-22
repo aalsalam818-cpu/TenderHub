@@ -878,14 +878,17 @@ def main():
                       and not (x.get("s") == "apc" and (x.get("id") in apc_ids or str(x.get("n", "")).replace("IFB ", "") in apc_numbers))
                       and not (x.get("s") == "aseza" and str(x.get("n", "")) in aseza_numbers)]
     status["jordan_curated"] = len(curated_jordan)
+    curated_ids = {x.get("id") for x in curated_jordan}
     items += curated_jordan
 
-    # Preserve other manually sourced Jordan records, but not stale manual copies
-    # of JONEPS notices now supplied by the automatic index.
+    # Preserve other manually sourced records only when the maintained Jordan
+    # pack does not already contain the same ID. This prevents stale copies
+    # from conflicting with the curated record when an automatic source fails.
     today = datetime.date.today().isoformat()
     preserved = [
         x for x in old
         if x.get("s", "ted") not in managed
+        and x.get("id") not in curated_ids
         and not (x.get("s") == "jo" and str(x.get("n", "")).split("-")[0] in joneps_numbers)
         and (not x.get("e") or str(x.get("e")) >= today)
     ]
