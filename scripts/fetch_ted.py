@@ -126,7 +126,8 @@ def worldbank():
         text = " " + title.lower() + " "
         items[number] = {"id": number, "s": "wb", "c": country,
                          "k": next((k for k, words in WB_WORDS if re.search(words, text)), "أخرى"),
-                         "t": title[:220], "b": str(n.get("project_name") or "")[:120], "p": published, "e": ends}
+                         "t": title[:220], "b": str(n.get("project_name") or "")[:120], "p": published, "e": ends,
+                         "u": f"https://projects.worldbank.org/en/projects-operations/procurement-detail/{number}"}
     if not items:
         raise RuntimeError(f"0 Arab notices from {len(raw)}; sample: " + json.dumps(raw[:2])[:1800])
     return list(items.values())
