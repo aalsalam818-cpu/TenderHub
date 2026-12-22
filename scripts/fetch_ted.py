@@ -886,7 +886,7 @@ def main():
     preserved = [
         x for x in old
         if x.get("s", "ted") not in managed
-        and not (x.get("s") == "jo" and x.get("n") in joneps_numbers)
+        and not (x.get("s") == "jo" and str(x.get("n", "")).split("-")[0] in joneps_numbers)
         and (not x.get("e") or str(x.get("e")) >= today)
     ]
     items += preserved
