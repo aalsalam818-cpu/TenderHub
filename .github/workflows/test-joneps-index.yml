@@ -1,0 +1,22 @@
+name: Test Jordan JONEPS index source
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/fetch_ted.py"
+      - "scripts/test_joneps_index.py"
+      - ".github/workflows/test-joneps-index.yml"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate Python syntax
+        run: python3 -m py_compile scripts/fetch_ted.py scripts/test_joneps_index.py
+      - name: Run JONEPS source acceptance test
+        run: python3 scripts/test_joneps_index.py
