@@ -33,7 +33,7 @@ def get(url, data=None):
  body=urlencode(data).encode() if data is not None else None
  if body is not None:headers["Content-Type"]="application/x-www-form-urlencoded"
  req=Request(url,data=body,headers=headers)
- with urlopen(req,timeout=25) as r:return r.geturl(),r.status,r.read(5_000_000).decode("utf-8","replace")
+ with urlopen(req,timeout=12) as r:return r.geturl(),r.status,r.read(5_000_000).decode("utf-8","replace")
 
 def main():
  final,status,html=get(URL)
@@ -44,7 +44,7 @@ def main():
   if m and ("localtender" in m.group(1).lower() or "lnkdetails" in m.group(1).lower()):
    candidates.append({"target":m.group(1),"argument":m.group(2),"title":a["text"]})
  results=[]
- for c in candidates[:12]:
+ for c in candidates[:2]:
   form=dict(p.hidden)
   form.update({"__EVENTTARGET":c["target"],"__EVENTARGUMENT":c["argument"]})
   try:
