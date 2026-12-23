@@ -10,10 +10,11 @@ permissions:
   contents: write
 concurrency:
   group: tender-data-update
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       # This repository uses SHA-256 objects, which actions/checkout cannot fetch.
       - run: git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
