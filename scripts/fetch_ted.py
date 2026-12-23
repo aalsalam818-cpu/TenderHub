@@ -969,6 +969,72 @@ def arab_potash():
     return list(records.values())
 
 
+
+
+# Jordan Phosphate Mines Company: currently offered tenders on its official Arabic register.
+JPMC_LIST = "https://www.jpmc.com.jo/ar/tender"
+
+def jpmc_date(value):
+    return datetime.datetime.strptime(value.strip(), "%d-%m-%Y").date().isoformat()
+
+def jordan_phosphate():
+    headers={"User-Agent":"Mozilla/5.0 TenderHub/1.0","Accept-Language":"ar,en;q=0.8"}
+    req=urllib.request.Request(JPMC_LIST,headers=headers)
+    with urllib.request.urlopen(req,timeout=40) as response:
+        if response.status != 200:
+            raise RuntimeError("JPMC HTTP " + str(response.status))
+        body=response.read().decode("utf-8","replace")
+    parser=APCLinks(); parser.feed(body)
+    links=[x for x in parser.links if re.search(r"/(?:ar/)?tender/[^?#]+",x.get("href",""),re.I)]
+    if not links:
+        raise RuntimeError("JPMC official current-tenders page exposed no detail links")
+    today=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=3)).date()
+    records={}
+    for link in links:
+        href=link["href"]
+        pos=body.find(href)
+        if pos < 0:
+            continue
+        snippet=body[max(0,pos-5000):pos+len(href)+500]
+        plain=re.sub(r"\\s+"," ",re.sub(r"<[^>]+>"," ",snippet))
+        dates=re.findall(r"تاريخ بدء العطاء\\s*:\\s*(\\d{2}-\\d{2}-\\d{4})\\s*تاريخ انتهاء العطاء\\s*:\\s*(\\d{2}-\\d{2}-\\d{4})",plain)
+        if not dates:
+            # English mirror markup can occur on the Arabic register; accept only its explicit labels.
+            dates=re.findall(r"Starting Date\\s*:\\s*(\\d{2}-\\d{2}-\\d{4})\\s*End Date\\s*:\\s*(\\d{2}-\\d{2}-\\d{4})",plain,re.I)
+        if not dates:
+            raise RuntimeError("JPMC dates missing around official detail link " + href[:180])
+        start_raw,end_raw=dates[-1]
+        start,end=jpmc_date(start_raw),jpmc_date(end_raw)
+        heading_matches=re.findall(r"<h[1-4]\\b[^>]*>(.*?)</h[1-4]>",snippet,re.I|re.S)
+        title=re.sub(r"\\s+"," ",re.sub(r"<[^>]+>"," ",heading_matches[-1])).strip() if heading_matches else ""
+        title=__import__("html").unescape(title)
+        number_match=re.search(r"\\bT\\d{4}/\\d+\\s*[A-Z]{1,5}\\b",title+" "+plain,re.I)
+        if not number_match:
+            raise RuntimeError("JPMC tender number missing for " + href[:180])
+        number=re.sub(r"\\s+"," ",number_match.group(0)).upper()
+        if re.search(r"مزاد|مزايدة|auction|sale of used|بيع سيارات",title+" "+plain,re.I):
+            continue
+        if datetime.date.fromisoformat(end) < today:
+            continue
+        if not title:
+            raise RuntimeError("JPMC title missing for " + number)
+        url=urllib.parse.urljoin(JPMC_LIST,href)
+        if not url.startswith("https://www.jpmc.com.jo/ar/tender/"):
+            raise RuntimeError("Unexpected JPMC detail URL " + url)
+        key="JPMC-"+number.replace("/","-").replace(" ","-")
+        record={"id":key,"s":"jpmc","c":"الأردن","k":joneps_sector(title),
+                "t":title[:220],"a":"","b":"شركة مناجم الفوسفات الأردنية",
+                "p":start,"e":end,"u":url,"n":number,
+                "z":"المصدر: سجل العطاءات المطروحة حالياً على الموقع الرسمي لشركة مناجم الفوسفات الأردنية.",
+                "ze":"Source: currently offered tenders on the official Jordan Phosphate Mines Company register."}
+        if key in records and records[key] != record:
+            raise RuntimeError("Conflicting JPMC tender " + number)
+        records[key]=record
+    if not records:
+        raise RuntimeError("JPMC returned no current verified tender notices")
+    return list(records.values())
+
+
 # Greater Amman Municipality local tenders. Detail deadlines are read through
 # the portal's ASP.NET postback; never confuse document-sale dates with bid deadlines.
 GAM_URL = "https://www.gamtenders.gov.jo/default.aspx"
@@ -1121,8 +1187,8 @@ def main():
         old = []
     items, status = [], {"at": now}
     today = datetime.date.today().isoformat()
-    managed = {"ted", "wb", "bh", "ae", "joneps-index", "aseza-index", "aseza", "nepco", "apc", "gam", "jopetrol"}
-    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("joneps-index", joneps_index), ("aseza-index", aseza_index), ("nepco", nepco), ("apc", arab_potash), ("gam", greater_ammam), ("jopetrol", jopetrol)):
+    managed = {"ted", "wb", "bh", "ae", "joneps-index", "aseza-index", "aseza", "nepco", "apc", "gam", "jopetrol", "jpmc"}
+    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("joneps-index", joneps_index), ("aseza-index", aseza_index), ("nepco", nepco), ("apc", arab_potash), ("gam", greater_ammam), ("jopetrol", jopetrol), ("jpmc", jordan_phosphate)):
         try:
             got = fetch()
             status[source] = len(got)
@@ -1153,7 +1219,7 @@ def main():
     nepco_ids = nepco_all_ids
     nepco_numbers = nepco_all_numbers
     jopetrol_ids = {x.get("id") for x in items if x.get("s") == "jopetrol"}
-    jopetrol_numbers = {x.get("n") for x in items if x.get("s") == "jopetrol" and x.get("n")}
+    jopetrol_numbers = {x.get("n") for x in items if x.get("s") == "jopetrol" and x.get("n")}\n    jpmc_ids = {x.get("id") for x in items if x.get("s") == "jpmc"}\n    jpmc_numbers = {x.get("n") for x in items if x.get("s") == "jpmc" and x.get("n")}
 
     # Load the maintained Jordan source pack independently of generated data.json.
     # Verified GAM international notices are kept here when their closing date is
@@ -1171,7 +1237,7 @@ def main():
                       and not (x.get("s") == "nepco" and (x.get("id") in nepco_ids or x.get("n") in nepco_numbers))
                       and not (x.get("s") == "apc" and (x.get("id") in apc_ids or str(x.get("n", "")).replace("IFB ", "") in apc_numbers))
                       and not (x.get("s") == "aseza" and str(x.get("n", "")) in aseza_numbers)
-                      and not (x.get("s") == "jopetrol" and (x.get("id") in jopetrol_ids or x.get("n") in jopetrol_numbers))]
+                      and not (x.get("s") == "jopetrol" and (x.get("id") in jopetrol_ids or x.get("n") in jopetrol_numbers))\n                      and not (x.get("s") == "jpmc" and (x.get("id") in jpmc_ids or x.get("n") in jpmc_numbers))]
     status["jordan_curated"] = len(curated_jordan)
     curated_ids = {x.get("id") for x in curated_jordan}
     items += curated_jordan
