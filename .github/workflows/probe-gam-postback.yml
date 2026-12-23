@@ -1,10 +1,11 @@
-name: Probe GAM tender details
+name: Validate GAM production adapter
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - "probes/probe_gam_postback.py"
+      - "scripts/fetch_ted.py"
+      - "probes/test_gam_integration.py"
       - ".github/workflows/probe-gam-postback.yml"
 permissions:
   contents: read
@@ -20,5 +21,5 @@ jobs:
         run: git clone --depth 1 "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - name: Probe official GAM detail pages (read-only)
-        run: python3 probes/probe_gam_postback.py
+      - name: Validate production GAM adapter (read-only)
+        run: python3 probes/test_gam_integration.py
