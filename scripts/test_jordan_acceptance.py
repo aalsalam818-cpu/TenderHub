@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Acceptance checks for the published Jordan tender dataset."""
+# This script is intentionally read-only; it never changes tender records.
 import json
 import re
 from collections import Counter
