@@ -1001,6 +1001,8 @@ def main():
     nepco_numbers = nepco_all_numbers
 
     # Load the maintained Jordan source pack independently of generated data.json.
+    # Verified GAM international notices are kept here when their closing date is
+    # published in the invitation but not exposed in the local-card postback feed.
     try:
         curated_jordan = json.load(open("jordan-data.json", encoding="utf-8")).get("items", [])
     except FileNotFoundError:
