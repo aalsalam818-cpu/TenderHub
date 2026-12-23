@@ -942,22 +942,14 @@ def greater_ammam():
         deadline_note = ("آخر موعد لإيداع العروض الساعة " + deadline_time +
                          " ظهراً بتوقيت عمّان.") if deadline_time else (
                          "تاريخ آخر موعد لإيداع العروض مثبت، لكن وقت الإيداع غير ظاهر في صفحة المصدر.")
-        purchase_match = re.search(
-            r"آخر موعد لبيع النسخ\s*[:：]?\s*(\d{1,2}/\d{1,2}/\d{4})",
-            detail_text,
-        )
-        purchase_date = ""
-        if purchase_match:
-            try:
-                purchase_date = datetime.datetime.strptime(purchase_match.group(1), "%d/%m/%Y").date().isoformat()
-            except ValueError:
-                raise RuntimeError("GAM invalid document-sale deadline for " + number)
+        # Do not infer document-sale deadlines from the detail-page footer.
+        # The current-tenders listing publishes these separately and must be parsed per notice.
         record = {
             "id": key, "s": "gam", "c": "الأردن",
             "k": gam_sector(title), "t": title[:220], "a": "",
             "b": "أمانة عمّان الكبرى", "p": "", "e": closing.isoformat(),
             "u": "https://www.gamtenders.gov.jo/adlocaltenders.aspx",
-            "n": number, "q": purchase_date,
+            "n": number,
             "z": deadline_note + " تاريخ النشر غير ظاهر في صفحة المصدر.",
         }
         if key in output and output[key] != record:
