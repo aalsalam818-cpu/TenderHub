@@ -857,6 +857,18 @@ class GAMPage(HTMLParser):
                 self.links.append(self.anchor)
             self.anchor = None
 
+def gam_sector(title):
+    value = (title or "").lower()
+    if any(word in value for word in ("ذرة", "حبوب", "بذور", "أعلاف")):
+        return "الزراعة"
+    if any(word in value for word in ("كوابل", "كهرباء", "طاقة")):
+        return "الطاقة"
+    if any(word in value for word in ("طرق", "إنارة", "انارة", "إنشاء", "انشاء", "بنية تحتية", "حديد", "مظلات")):
+        return "البناء"
+    if any(word in value for word in ("كاميرات", "مراقبة", "برامج", "plotter", "gis", "شاشة", "خوادم", "مكيفات")):
+        return "التقنية"
+    return "التجهيزات"
+
 def greater_ammam():
     from urllib.request import build_opener, HTTPCookieProcessor
     from http.cookiejar import CookieJar
@@ -928,7 +940,7 @@ def greater_ammam():
                          "تاريخ آخر موعد لإيداع العروض مثبت، لكن وقت الإيداع غير ظاهر في صفحة المصدر.")
         record = {
             "id": key, "s": "gam", "c": "الأردن",
-            "k": joneps_sector(title), "t": title[:220], "a": "",
+            "k": gam_sector(title), "t": title[:220], "a": "",
             "b": "أمانة عمّان الكبرى", "p": "", "e": closing.isoformat(),
             "u": "https://www.gamtenders.gov.jo/adlocaltenders.aspx",
             "n": number,
