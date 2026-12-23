@@ -6,7 +6,7 @@ from html.parser import HTMLParser
 from datetime import datetime, timezone
 import json, re
 
-URL="https://www.gamtenders.gov.jo/default.aspx"
+URL="https://www.gamtenders.gov.jo/adlocaltenders.aspx"
 OPENER=build_opener(HTTPCookieProcessor(CookieJar()))
 class P(HTMLParser):
  def __init__(self):
@@ -47,7 +47,7 @@ def main():
   if m and ("localtender" in m.group(1).lower() or "lnkdetails" in m.group(1).lower()):
    candidates.append({"target":m.group(1),"argument":m.group(2),"title":a["text"]})
  results=[]
- for c in candidates[:14]:
+ for c in candidates[:30]:
   form=dict(p.fields)
   form.update({"__EVENTTARGET":c["target"],"__EVENTARGUMENT":c["argument"]})
   try:
