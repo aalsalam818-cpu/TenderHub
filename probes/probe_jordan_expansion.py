@@ -29,6 +29,12 @@ PAGES = {
         "https://gpd.gov.jo/Default/En",
         "https://www.gpd.gov.jo/Default/En",
     ],
+    "Jordan Petroleum Refinery": [
+        "https://www.jopetrol.com.jo/AR/Modules/Tenders",
+    ],
+    "National Electric Power Company (NEPCO)": [
+        "https://nepco.com.jo/Tenders.aspx",
+    ],
 }
 
 class PageParser(HTMLParser):
@@ -86,6 +92,6 @@ def main():
         for future in as_completed(futures): results.append(future.result())
     results.sort(key=lambda x:(x["source"],x["url"]))
     print(json.dumps({"checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                      "read_only":True,"parallel":True,"timeout_seconds_per_page":12,
+                      "read_only":True,"parallel":True,"timeout_seconds_per_page":25,
                       "pages":results},ensure_ascii=False,indent=2))
 if __name__=="__main__": main()
