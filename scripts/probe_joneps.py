@@ -53,11 +53,11 @@ class Probe(HTMLParser):
 
 def main():
     body=None; status=0; final=""; attempts=[]
-    candidates=[URL+"?menuId=EP03000000&noneMn=Y&subMenuId=EP03010100&upperMenuId=EP03010000", URL+"?searchTendStatusCd=Opened", URL, URL.replace("www.",""), "https://gtd.gov.jo/EN/modules/tendersunderoffering"]
+    candidates=[URL+"?menuId=EP03000000&noneMn=Y&subMenuId=EP03010100&upperMenuId=EP03010000", URL, URL.replace("www.","")]
     for candidate in candidates:
         try:
-            command=["curl","-L","--max-time","30","-sS","-A","Mozilla/5.0 TenderHub public listing","-H","Accept: text/html,application/xhtml+xml","-w","\\n__STATUS__:%{http_code}\\n__FINAL__:%{url_effective}",candidate]
-            proc=subprocess.run(command,capture_output=True,text=True,timeout=35)
+            command=["curl","-L","--connect-timeout","6","--max-time","15","-sS","-A","Mozilla/5.0 TenderHub public listing","-H","Accept: text/html,application/xhtml+xml","-w","\\n__STATUS__:%{http_code}\\n__FINAL__:%{url_effective}",candidate]
+            proc=subprocess.run(command,capture_output=True,text=True,timeout=18)
             raw=proc.stdout
             marker=re.search(r"\n__STATUS__:(\d+)\n__FINAL__:(.*)$",raw)
             if marker:
