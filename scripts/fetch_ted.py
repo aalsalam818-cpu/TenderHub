@@ -449,7 +449,7 @@ def joneps_index():
             break
         page_stats.append({"page":page,"records":len(parser.cards)})
         all_cards.extend(parser.cards)
-        if len(parser.cards)<25:break
+        # A short page is not necessarily the last page; continue until an empty page.
     if not all_cards:raise RuntimeError("Jordan JONEPS index returned zero records")
     seen_cards=set();out={}
     today=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=3)).date().isoformat()
