@@ -54,7 +54,7 @@ def probe(item):
     source, url = item
     try:
         req=Request(url,headers={"User-Agent":"Mozilla/5.0 TenderHub official-source-check","Accept":"text/html,application/xhtml+xml","Accept-Language":"ar,en;q=0.8"})
-        with urlopen(req,timeout=12) as response:
+        with urlopen(req,timeout=25) as response:
             raw=response.read(2_500_000); final=response.geturl(); status=response.status
             ctype=response.headers.get("Content-Type","")
         html=raw.decode("utf-8","replace"); p=PageParser(); p.feed(html)
