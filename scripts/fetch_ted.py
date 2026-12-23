@@ -1239,7 +1239,8 @@ def main():
                       and not (x.get("s") == "nepco" and (x.get("id") in nepco_ids or x.get("n") in nepco_numbers))
                       and not (x.get("s") == "apc" and (x.get("id") in apc_ids or str(x.get("n", "")).replace("IFB ", "") in apc_numbers))
                       and not (x.get("s") == "aseza" and str(x.get("n", "")) in aseza_numbers)
-                      and not (x.get("s") == "jopetrol" and (x.get("id") in jopetrol_ids or x.get("n") in jopetrol_numbers))\n                      and not (x.get("s") == "jpmc" and (x.get("id") in jpmc_ids or x.get("n") in jpmc_numbers))]
+                      and not (x.get("s") == "jopetrol" and (x.get("id") in jopetrol_ids or x.get("n") in jopetrol_numbers))
+                      and not (x.get("s") == "jpmc" and (x.get("id") in jpmc_ids or x.get("n") in jpmc_numbers))]
     status["jordan_curated"] = len(curated_jordan)
     curated_ids = {x.get("id") for x in curated_jordan}
     items += curated_jordan
