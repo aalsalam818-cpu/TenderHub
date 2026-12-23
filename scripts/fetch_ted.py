@@ -922,14 +922,17 @@ def greater_ammam():
         if not title or len(title) < 5:
             raise RuntimeError("GAM tender title missing for " + number)
         key = "GAM-" + number.replace("/", "-")
+        deadline_time = deadline_match.group(2)
+        deadline_note = ("آخر موعد لإيداع العروض الساعة " + deadline_time +
+                         " ظهراً بتوقيت عمّان.") if deadline_time else (
+                         "تاريخ آخر موعد لإيداع العروض مثبت، لكن وقت الإيداع غير ظاهر في صفحة المصدر.")
         record = {
             "id": key, "s": "gam", "c": "الأردن",
             "k": joneps_sector(title), "t": title[:220], "a": "",
             "b": "أمانة عمّان الكبرى", "p": "", "e": closing.isoformat(),
             "u": "https://www.gamtenders.gov.jo/adlocaltenders.aspx",
             "n": number,
-            "z": "آخر موعد لإيداع العروض: " + (deadline_match.group(2) or "12:00:00") +
-                 " ظهراً بتوقيت عمّان. تاريخ النشر غير ظاهر في صفحة المصدر.",
+            "z": deadline_note + " تاريخ النشر غير ظاهر في صفحة المصدر.",
         }
         if key in output and output[key] != record:
             raise RuntimeError("Conflicting GAM tender " + number)
