@@ -978,7 +978,7 @@ def jpmc_date(value):
     return datetime.datetime.strptime(value.strip(), "%d-%m-%Y").date().isoformat()
 
 def jordan_phosphate():
-    headers={"User-Agent":"Mozilla/5.0 TenderHub/1.0","Accept-Language":"ar,en;q=0.8"}
+    headers={"User-Agent":"Mozilla/5.0 TenderHub/1.0","Accept-Language":"en,ar;q=0.8"}
     req=urllib.request.Request(JPMC_LIST,headers=headers)
     with urllib.request.urlopen(req,timeout=40) as response:
         if response.status != 200:
@@ -1008,21 +1008,26 @@ def jordan_phosphate():
             if response.status != 200:
                 raise RuntimeError("JPMC detail HTTP " + str(response.status) + " for " + url[:160])
             detail=response.read().decode("utf-8","replace")
-        plain_text=__import__("html").unescape(re.sub(r"\\s+"," ",re.sub(r"<[^>]+>"," ",detail)))
-        start_match=re.search(r"تاريخ بدء العطاء\\s*:\\s*(\\d{2}-\\d{2}-\\d{4})",plain_text)
-        end_match=re.search(r"تاريخ انتهاء العطاء\\s*:\\s*(\\d{2}-\\d{2}-\\d{4})",plain_text)
+        plain_text=__import__("html").unescape(re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",detail)))
+        start_match=re.search(r"تاريخ بدء العطاء\s*:\s*(\d{2}-\d{2}-\d{4})",plain_text)
+        end_match=re.search(r"تاريخ انتهاء العطاء\s*:\s*(\d{2}-\d{2}-\d{4})",plain_text)
         if not (start_match and end_match):
-            start_match=re.search(r"Starting Date\\s*:\\s*(\\d{2}-\\d{2}-\\d{4})",plain_text,re.I)
-            end_match=re.search(r"End Date\\s*:\\s*(\\d{2}-\\d{2}-\\d{4})",plain_text,re.I)
+            start_match=re.search(r"Starting Date\s*:\s*(\d{2}-\d{2}-\d{4})",plain_text,re.I)
+            end_match=re.search(r"End Date\s*:\s*(\d{2}-\d{2}-\d{4})",plain_text,re.I)
         if not (start_match and end_match):
-            raise RuntimeError("JPMC dates missing on official detail page " + url[:180])
+            # Extension announcements may use the original tender page for its
+            # current deadline. Do not fail the entire source on an archive/notice card.
+            number_hint=re.search(r"\bT\d{4}/\d+\s*[A-Z]{1,5}\b",plain_text,re.I)
+            if not number_hint:
+                continue
+            raise RuntimeError("JPMC dates missing for tender " + number_hint.group(0) + " at " + url[:160])
         start=jpmc_date(start_match.group(1)); end=jpmc_date(end_match.group(1))
-        headings=re.findall(r"<h[1-4]\\b[^>]*>(.*?)</h[1-4]>",detail,re.I|re.S)
-        title=__import__("html").unescape(re.sub(r"\\s+"," ",re.sub(r"<[^>]+>"," ",headings[0])).strip()) if headings else ""
-        number_match=re.search(r"\\bT\\d{4}/\\d+\\s*[A-Z]{1,5}\\b",title+" "+plain_text,re.I)
+        headings=re.findall(r"<h[1-4]\b[^>]*>(.*?)</h[1-4]>",detail,re.I|re.S)
+        title=__import__("html").unescape(re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",headings[0])).strip()) if headings else ""
+        number_match=re.search(r"\bT\d{4}/\d+\s*[A-Z]{1,5}\b",title+" "+plain_text,re.I)
         if not number_match:
             raise RuntimeError("JPMC tender number missing on official detail page " + url[:180])
-        number=re.sub(r"\\s+"," ",number_match.group(0)).upper()
+        number=re.sub(r"\s+"," ",number_match.group(0)).upper()
         if re.search(r"مزاد|مزايدة|auction|sale of used|بيع سيارات",title+" "+plain_text,re.I):
             continue
         if datetime.date.fromisoformat(end) < today:
@@ -1041,6 +1046,7 @@ def jordan_phosphate():
     if not records:
         raise RuntimeError("JPMC returned no current verified tender notices")
     return list(records.values())
+
 
 # Greater Amman Municipality local tenders. Detail deadlines are read through
 # the portal's ASP.NET postback; never confuse document-sale dates with bid deadlines.
