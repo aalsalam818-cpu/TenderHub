@@ -474,7 +474,7 @@ def joneps_index():
         deadline=td_date(after("Deadline"))
         published=td_date(after("Published")) or str(schema.get("datePublished",""))[:10]
         if not deadline:raise RuntimeError("Missing JONEPS deadline for "+number)
-        if deadline<=today:continue  # same-day closing times are not verified by this source
+        if deadline<today:continue  # retain notices closing today, but flag the unverified cutoff time
         headings=detail.headings
         arabic=next((x["text"] for x in headings if x["tag"]=="h1"),str(schema.get("name") or "")).strip()
         english=next((x["text"] for x in headings if x["tag"]=="h2"),"").strip()
@@ -485,8 +485,8 @@ def joneps_index():
         record={"id":"JONEPS-"+number,"s":"joneps-index","c":"الأردن","k":joneps_sector(title+" "+arabic),
                 "t":title[:220],"a":arabic[:220],"b":buyer[:140],"p":published,"e":deadline,
                 "u":official,"n":number,
-                "z":"اكتشاف آلي عبر فهرس ثانوي؛ راجع رابط JONEPS الأصلي للتأكد من الشروط والتعديلات والوثائق.",
-                "ze":"Discovered automatically via a secondary index; verify terms, amendments and documents on the original JONEPS notice."}
+                "z":("تاريخ الإغلاق اليوم؛ ساعة الإغلاق غير متحققة. راجع إعلان JONEPS الأصلي فوراً." if deadline==today else "اكتشاف آلي عبر فهرس ثانوي؛ راجع رابط JONEPS الأصلي للتأكد من الشروط والتعديلات والوثائق."),
+                "ze":("Closing date is today; cutoff time is unverified. Check the original JONEPS notice immediately." if deadline==today else "Discovered automatically via a secondary index; verify terms, amendments and documents on the original JONEPS notice.")}
         if record["id"] in out and out[record["id"]]!=record:raise RuntimeError("Conflicting JONEPS record "+number)
         out[record["id"]]=record
     if not out:raise RuntimeError("No current JONEPS records with verifiable original links")
