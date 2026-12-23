@@ -474,7 +474,7 @@ def joneps_index():
         deadline=td_date(after("Deadline"))
         published=td_date(after("Published")) or str(schema.get("datePublished",""))[:10]
         if not deadline:raise RuntimeError("Missing JONEPS deadline for "+number)
-        if deadline<today:continue
+        if deadline<=today:continue  # same-day closing times are not verified by this source
         headings=detail.headings
         arabic=next((x["text"] for x in headings if x["tag"]=="h1"),str(schema.get("name") or "")).strip()
         english=next((x["text"] for x in headings if x["tag"]=="h2"),"").strip()
