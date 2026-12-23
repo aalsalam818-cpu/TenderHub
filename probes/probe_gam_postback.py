@@ -1,18 +1,21 @@
 """Read-only ASP.NET postback probe for Greater Amman Municipality tenders."""
-from urllib.request import Request, urlopen
+from urllib.request import Request, build_opener, HTTPCookieProcessor
+from http.cookiejar import CookieJar
 from urllib.parse import urlencode, urljoin
 from html.parser import HTMLParser
 from datetime import datetime, timezone
 import json, re
 
-URL="https://www.gamtenders.gov.jo/adlocaltenders.aspx"
+URL="https://www.gamtenders.gov.jo/default.aspx"
+OPENER=build_opener(HTTPCookieProcessor(CookieJar()))
 class P(HTMLParser):
  def __init__(self):
-  super().__init__(); self.hidden={}; self.links=[]; self.text=[]; self.a=None
+  super().__init__(); self.hidden={}; self.fields={}; self.links=[]; self.text=[]; self.a=None
  def handle_starttag(self,t,attrs):
   a=dict(attrs)
-  if t=="input" and a.get("type","").lower()=="hidden" and a.get("name"):
-   self.hidden[a["name"]]=a.get("value","")
+  if t=="input" and a.get("name"):
+   self.fields[a["name"]]=a.get("value","")
+   if a.get("type","").lower()=="hidden": self.hidden[a["name"]]=a.get("value","")
   if t=="a":
    self.a={"href":a.get("href",""),"text":""}
  def handle_data(self,d):
@@ -33,7 +36,7 @@ def get(url, data=None):
  body=urlencode(data).encode() if data is not None else None
  if body is not None:headers["Content-Type"]="application/x-www-form-urlencoded"
  req=Request(url,data=body,headers=headers)
- with urlopen(req,timeout=12) as r:return r.geturl(),r.status,r.read(5_000_000).decode("utf-8","replace")
+ with OPENER.open(req,timeout=12) as r:return r.geturl(),r.status,r.read(5_000_000).decode("utf-8","replace")
 
 def main():
  final,status,html=get(URL)
@@ -45,7 +48,7 @@ def main():
    candidates.append({"target":m.group(1),"argument":m.group(2),"title":a["text"]})
  results=[]
  for c in candidates[:2]:
-  form=dict(p.hidden)
+  form=dict(p.fields)
   form.update({"__EVENTTARGET":c["target"],"__EVENTARGUMENT":c["argument"]})
   try:
    f,s,h=get(final,form); q=P();q.feed(h)
@@ -55,6 +58,6 @@ def main():
     "hidden_fields":list(q.hidden.keys())[:30]})
   except Exception as e:results.append({"tender":c,"error":type(e).__name__+": "+str(e)[:240]})
  print(json.dumps({"checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),"read_only":True,
-  "initial_status":status,"initial_hidden_fields":list(p.hidden.keys())[:40],
+  "initial_status":status,"initial_hidden_fields":list(p.hidden.keys())[:40],"initial_form_fields":list(p.fields.keys())[:60],
   "candidate_count":len(candidates),"results":results},ensure_ascii=False,indent=2))
 if __name__=="__main__":main()
