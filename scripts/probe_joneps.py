@@ -53,7 +53,13 @@ class Probe(HTMLParser):
 
 def main():
     body=None; status=0; final=""; attempts=[]
-    candidates=[URL+"?menuId=EP03000000&noneMn=Y&subMenuId=EP03010100&upperMenuId=EP03010000", URL, URL.replace("www.","")]
+    candidates=[
+      URL+"?searchTendStatusCd=Opened",
+      URL+"?menuId=EP03000000&noneMn=Y",
+      URL+"?menuId=EP03000000&noneMn=Y&subMenuId=EP03010100&upperMenuId=EP03010000",
+      URL,
+      URL.replace("www.","")
+    ]
     for candidate in candidates:
         try:
             command=["curl","-L","--connect-timeout","6","--max-time","15","-sS","-A","Mozilla/5.0 TenderHub public listing","-H","Accept: text/html,application/xhtml+xml","-w","\\n__STATUS__:%{http_code}\\n__FINAL__:%{url_effective}",candidate]
@@ -62,10 +68,10 @@ def main():
             marker=re.search(r"\n__STATUS__:(\d+)\n__FINAL__:(.*)$",raw)
             if marker:
                 status=int(marker.group(1)); final=marker.group(2).strip(); body=raw[:marker.start()]
-                attempts.append({"url":candidate,"status":status,"bytes":len(body.encode("utf-8"))})
+                attempts.append({"url":candidate,"curl_exit":proc.returncode,"status":status,"bytes":len(body.encode("utf-8")),"stderr":proc.stderr[:350]})
                 if status==200 and body: break
             else:
-                attempts.append({"url":candidate,"error":proc.stderr[:250] or "No HTTP status"})
+                attempts.append({"url":candidate,"curl_exit":proc.returncode,"error":proc.stderr[:350] or "No HTTP status"})
         except Exception as exc:
             attempts.append({"url":candidate,"error":type(exc).__name__,"message":str(exc)[:250]})
     if not body:
