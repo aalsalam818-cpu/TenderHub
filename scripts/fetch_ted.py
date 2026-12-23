@@ -826,6 +826,119 @@ def arab_potash():
         raise RuntimeError("APC returned no current, verified tenders")
     return list(records.values())
 
+
+# Greater Amman Municipality local tenders. Detail deadlines are read through
+# the portal's ASP.NET postback; never confuse document-sale dates with bid deadlines.
+GAM_URL = "https://www.gamtenders.gov.jo/default.aspx"
+
+class GAMPage(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.fields = {}
+        self.links = []
+        self.anchor = None
+        self.text = []
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "input" and a.get("name"):
+            self.fields[a["name"]] = a.get("value", "")
+        if tag == "a":
+            self.anchor = {"href": a.get("href", ""), "text": ""}
+    def handle_data(self, data):
+        value = " ".join(data.split())
+        if not value:
+            return
+        self.text.append(value)
+        if self.anchor is not None:
+            self.anchor["text"] = (self.anchor["text"] + " " + value).strip()
+    def handle_endtag(self, tag):
+        if tag == "a" and self.anchor is not None:
+            if self.anchor["href"]:
+                self.links.append(self.anchor)
+            self.anchor = None
+
+def greater_ammam():
+    from urllib.request import build_opener, HTTPCookieProcessor
+    from http.cookiejar import CookieJar
+    opener = build_opener(HTTPCookieProcessor(CookieJar()))
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "ar,en-US;q=0.8,en;q=0.7",
+        "Referer": GAM_URL,
+    }
+    def request(url, fields=None):
+        body = urllib.parse.urlencode(fields).encode("utf-8") if fields is not None else None
+        h = dict(headers)
+        if body is not None:
+            h["Content-Type"] = "application/x-www-form-urlencoded"
+        req = urllib.request.Request(url, data=body, headers=h)
+        with opener.open(req, timeout=18) as response:
+            if response.status != 200:
+                raise RuntimeError("GAM HTTP " + str(response.status))
+            return response.geturl(), response.read(5_000_000).decode("utf-8", "replace")
+    final_url, html = request(GAM_URL)
+    page = GAMPage()
+    page.feed(html)
+    candidates = []
+    for link in page.links:
+        match = re.search(r"__doPostBack\('([^']+)','([^']*)'\)", link["href"])
+        if match and "localtender" in match.group(1).lower():
+            candidates.append({
+                "target": match.group(1),
+                "argument": match.group(2),
+                "title": link["text"].strip(),
+            })
+    if not candidates:
+        raise RuntimeError("GAM local tender detail links missing")
+    if len(candidates) > 30:
+        raise RuntimeError("Unexpected GAM local tender card count: " + str(len(candidates)))
+    today = datetime.date.today()
+    output = {}
+    for card in candidates:
+        fields = dict(page.fields)
+        fields.update({"__EVENTTARGET": card["target"], "__EVENTARGUMENT": card["argument"]})
+        _, detail_html = request(final_url, fields)
+        detail = GAMPage()
+        detail.feed(detail_html)
+        body_text = " ".join(detail.text)
+        number_match = re.search(r"رقم المناقصة\s*[:：]\s*(\d{1,4}/\d{1,4}/\d{4})", body_text)
+        if not number_match:
+            raise RuntimeError("GAM tender number missing from detail: " + card["title"][:120])
+        number = number_match.group(1)
+        deadline_match = re.search(
+            r"آخر موعد لإيداع العروض\s*[:：]?\s*(\d{1,2}/\d{1,2}/\d{4})(?:\s*الساعة\s*(\d{1,2}:\d{2}:\d{2}))?",
+            body_text,
+        )
+        if not deadline_match:
+            raise RuntimeError("GAM submission deadline missing for " + number)
+        try:
+            closing = datetime.datetime.strptime(deadline_match.group(1), "%d/%m/%Y").date()
+        except ValueError:
+            raise RuntimeError("GAM invalid submission deadline for " + number)
+        if closing < today:
+            continue
+        title = card["title"]
+        if not title or len(title) < 5:
+            raise RuntimeError("GAM tender title missing for " + number)
+        key = "GAM-" + number.replace("/", "-")
+        record = {
+            "id": key, "s": "gam", "c": "الأردن",
+            "k": joneps_sector(title), "t": title[:220], "a": "",
+            "b": "أمانة عمّان الكبرى", "p": "", "e": closing.isoformat(),
+            "u": "https://www.gamtenders.gov.jo/adlocaltenders.aspx",
+            "n": number,
+            "z": "آخر موعد لإيداع العروض: " + (deadline_match.group(2) or "12:00:00") +
+                 " ظهراً بتوقيت عمّان. تاريخ النشر غير ظاهر في صفحة المصدر.",
+        }
+        if key in output and output[key] != record:
+            raise RuntimeError("Conflicting GAM tender " + number)
+        output[key] = record
+    if not output:
+        raise RuntimeError("GAM returned no current local tenders with verified submission deadlines")
+    return list(output.values())
+
+
 def main():
     now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes")
     try:
@@ -833,8 +946,8 @@ def main():
     except Exception:
         old = []
     items, status = [], {"at": now}
-    managed = {"ted", "wb", "bh", "ae", "joneps-index", "aseza-index", "aseza", "nepco", "apc"}
-    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("joneps-index", joneps_index), ("aseza-index", aseza_index), ("nepco", nepco), ("apc", arab_potash)):
+    managed = {"ted", "wb", "bh", "ae", "joneps-index", "aseza-index", "aseza", "nepco", "apc", "gam"}
+    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("joneps-index", joneps_index), ("aseza-index", aseza_index), ("nepco", nepco), ("apc", arab_potash), ("gam", greater_ammam)):
         try:
             got = fetch()
             status[source] = len(got)
