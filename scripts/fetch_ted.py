@@ -1202,12 +1202,16 @@ def main():
     today = datetime.date.today().isoformat()
     managed = {"ted", "wb", "bh", "ae", "joneps-index", "aseza-index", "aseza", "nepco", "apc", "gam", "jopetrol", "jpmc"}
     for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("joneps-index", joneps_index), ("aseza-index", aseza_index), ("nepco", nepco), ("apc", arab_potash), ("gam", greater_ammam), ("jopetrol", jopetrol), ("jpmc", jordan_phosphate)):
+        source_started = time.monotonic()
+        print(f"[source] START {source}", flush=True)
         try:
             got = fetch()
             status[source] = len(got)
+            print(f"[source] DONE {source}: {len(got)} records in {time.monotonic() - source_started:.1f}s", flush=True)
         except Exception as e:
             detail = e.read().decode(errors="replace")[:500] if isinstance(e, urllib.error.HTTPError) else ""
             status[source] = f"{e} {detail}"
+            print(f"[source] ERROR {source}: {e} after {time.monotonic() - source_started:.1f}s", flush=True)
             if source == "aseza-index":
                 status["aseza-index-error"] = str(e)[:500]
             today = datetime.date.today().isoformat()
