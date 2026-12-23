@@ -1,0 +1,24 @@
+name: Probe additional Jordan sources v2
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "29 5 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "probes/probe_jordan_sources_v2.py"
+      - ".github/workflows/probe-jordan-sources-v2.yml"
+permissions:
+  contents: read
+concurrency:
+  group: jordan-sources-v2
+  cancel-in-progress: true
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Download repository
+        run: git clone --depth 1 "https://x-access-token:\${{ github.token }}@github.com/\${{ github.repository }}.git" .
+      - name: Probe official Jordan portals (read-only)
+        run: python3 probes/probe_jordan_sources_v2.py
