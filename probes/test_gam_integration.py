@@ -1,0 +1,22 @@
+"""Run the production GAM adapter alone; read-only, no data-file writes."""
+import importlib.util
+import json
+import datetime
+
+spec = importlib.util.spec_from_file_location("tender_feed", "scripts/fetch_ted.py")
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+records = module.greater_ammam()
+today = datetime.date.today().isoformat()
+ids = [x.get("id") for x in records]
+assert len(ids) == len(set(ids)), "duplicate GAM IDs"
+for item in records:
+    assert item.get("s") == "gam" and item.get("c") == "الأردن"
+    assert item.get("n") and item.get("u", "").startswith("https://www.gamtenders.gov.jo/")
+    assert item.get("e") and item["e"] >= today, "missing or expired submission deadline"
+print(json.dumps({
+    "checked_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+    "count": len(records),
+    "unique_ids": len(set(ids)),
+    "records": records,
+}, ensure_ascii=False, indent=2))
