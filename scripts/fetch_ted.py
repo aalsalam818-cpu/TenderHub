@@ -1002,7 +1002,8 @@ def jordan_phosphate():
     today=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=3)).date()
     records={}
     for url in links:
-        detail_req=urllib.request.Request(url,headers=headers)
+        detail_url=url.replace("https://www.jpmc.com.jo/ar/tender/","https://www.jpmc.com.jo/en/tender/")
+        detail_req=urllib.request.Request(detail_url,headers=headers)
         with urllib.request.urlopen(detail_req,timeout=40) as response:
             if response.status != 200:
                 raise RuntimeError("JPMC detail HTTP " + str(response.status) + " for " + url[:160])
