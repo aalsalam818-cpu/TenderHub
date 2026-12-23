@@ -578,12 +578,23 @@ def aseza_index():
 # Jordan Petroleum Refinery official active-tenders portal.
 JOPETROL_LIST = "https://www.jopetrol.com.jo/AR/Modules/Tenders"
 
-class JOPetrolText(HTMLParser):
+class JOPetrolPage(HTMLParser):
     def __init__(self):
-        super().__init__(convert_charrefs=True); self.parts=[]
+        super().__init__(convert_charrefs=True); self.parts=[]; self.links=[]; self.anchor=None
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            a=dict(attrs); self.anchor={"href":a.get("href",""),"text":""}
     def handle_data(self, data):
         value=" ".join(data.split())
-        if value: self.parts.append(value)
+        if value:
+            self.parts.append(value)
+            if self.anchor is not None:
+                self.anchor["text"] += (" " if self.anchor["text"] else "")+value
+    def handle_endtag(self, tag):
+        if tag == "a" and self.anchor is not None:
+            if self.anchor["href"]:
+                self.links.append(self.anchor)
+            self.anchor=None
 
 def jopetrol_date(value):
     value=str(value or "").strip()
@@ -595,15 +606,66 @@ def jopetrol_date(value):
     raise RuntimeError("Unrecognized Jordan Petroleum Refinery date: "+value)
 
 def jopetrol():
-    req=urllib.request.Request(JOPETROL_LIST,headers={
-        "User-Agent":"Mozilla/5.0 TenderHub/1.0 official-source-index",
-        "Accept":"text/html,application/xhtml+xml","Accept-Language":"ar,en;q=0.8"})
-    with urllib.request.urlopen(req,timeout=45) as response:
-        if response.status != 200:
-            raise RuntimeError("Jordan Petroleum Refinery HTTP "+str(response.status))
-        body=response.read(3_000_000).decode("utf-8","replace")
-    parser=JOPetrolText(); parser.feed(body)
-    page_text=re.sub(r"\s+"," "," ".join(parser.parts)).strip()
+    from http.cookiejar import CookieJar
+    from urllib.request import build_opener, HTTPCookieProcessor
+    from urllib.parse import urlencode
+    import html as html_module
+
+    opener=build_opener(HTTPCookieProcessor(CookieJar()))
+    headers={
+        "User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36",
+        "Accept":"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language":"ar,en-US;q=0.8,en;q=0.7",
+        "Referer":JOPETROL_LIST,
+    }
+
+    def request(fields=None):
+        body=urlencode(fields).encode("utf-8") if fields is not None else None
+        request_headers=dict(headers)
+        if body is not None:
+            request_headers["Content-Type"]="application/x-www-form-urlencoded"
+        req=urllib.request.Request(JOPETROL_LIST,data=body,headers=request_headers)
+        with opener.open(req,timeout=30) as response:
+            if response.status != 200:
+                raise RuntimeError("Jordan Petroleum Refinery HTTP "+str(response.status))
+            return response.read(5_000_000).decode("utf-8","replace")
+
+    def hidden_fields(body):
+        fields={}
+        for tag in re.findall(r'<input\b[^>]*>',body,re.I):
+            if not re.search(r'type=["\']hidden["\']',tag,re.I):
+                continue
+            name=re.search(r'name=["\']([^"\']+)["\']',tag,re.I)
+            value=re.search(r'value=["\']([^"\']*)["\']',tag,re.I)
+            if name:
+                fields[name.group(1)]=html_module.unescape(value.group(1)) if value else ""
+        return fields
+
+    def plain(body):
+        parser=JOPetrolPage(); parser.feed(body)
+        return re.sub(r"\s+"," "," ".join(parser.parts)).strip(),parser
+
+    def next_page(parser,target_page):
+        candidates=[x for x in parser.links if x["text"].strip()==str(target_page)]
+        if not candidates:
+            # ASP.NET renders a forward ellipsis when the next page number is hidden.
+            ellipses=[x for x in parser.links if x["text"].strip() in ("...","…")]
+            candidates=ellipses[-1:]
+        for link in candidates:
+            match=re.search(r"__doPostBack\('([^']+)','([^']*)'\)",link["href"])
+            if match:
+                return match.group(1),match.group(2)
+        return None
+
+    body=request()
+    page_text,parser=plain(body)
+    total_match=re.search(r"صفحة\s*1\s*من\s*(\d+)",page_text)
+    if not total_match:
+        raise RuntimeError("Jordan Petroleum Refinery pagination total missing: "+page_text[-500:])
+    total_pages=int(total_match.group(1))
+    if total_pages<1 or total_pages>30:
+        raise RuntimeError("Unexpected Jordan Petroleum Refinery page count: "+str(total_pages))
+
     today=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=3)).date().isoformat()
     card_re=re.compile(
         r"رقم العطاء\s*:\s*(\d{1,4}\s*/\s*\d{4})\s*"
@@ -611,31 +673,45 @@ def jopetrol():
         r"تاريخ طرح العطاء\s*:\s*(\d{4}/\d{2}/\d{2})\s*"
         r"تاريخ الاغلاق\s*:\s*(\d{4}/\d{2}/\d{2})",
         re.I)
-    matches=list(card_re.finditer(page_text))
-    if not matches:
-        raise RuntimeError("Jordan Petroleum Refinery: no tender cards matched the official page layout")
     out={}
-    for match in matches:
-        number=re.sub(r"\s+","",match.group(1))
-        title=match.group(2).strip()
-        # Auctions/disposals are not procurement tenders for this feed.
-        if any(word in title for word in ("مزاودة","مزايده","مزاد")):
-            continue
-        published=jopetrol_date(match.group(3))
-        deadline=jopetrol_date(match.group(4))
-        if deadline <= today:
-            continue
-        if published > deadline:
-            raise RuntimeError("Jordan Petroleum Refinery publication date follows closing date: "+number)
-        key="JOPETROL-"+number.replace("/","-")
-        record={"id":key,"s":"jopetrol","c":"الأردن","k":joneps_sector(title),
-                "t":title[:220],"a":"","b":"شركة مصفاة البترول الأردنية",
-                "p":published,"e":deadline,"u":JOPETROL_LIST,"n":number,
-                "z":"المصدر: قائمة العطاءات المطروحة حالياً على الموقع الرسمي لشركة مصفاة البترول الأردنية. الرابط يفتح القائمة الرسمية؛ راجع المرفقات وأي تحديثات قبل التقديم.",
-                "ze":"Source: current tenders listing on the official Jordan Petroleum Refinery website. Link opens the official listing; check attachments and amendments before bidding."}
-        if key in out and out[key] != record:
-            raise RuntimeError("Conflicting Jordan Petroleum Refinery tender "+number)
-        out[key]=record
+    for page_no in range(1,total_pages+1):
+        page_text,parser=plain(body)
+        page_marker=re.search(r"صفحة\s*"+str(page_no)+r"\s*من\s*"+str(total_pages),page_text)
+        if not page_marker:
+            raise RuntimeError("Jordan Petroleum Refinery did not reach page "+str(page_no))
+        matches=list(card_re.finditer(page_text))
+        if not matches or len(matches)>50:
+            raise RuntimeError("Unexpected Jordan Petroleum Refinery card count on page "+str(page_no)+": "+str(len(matches)))
+        for match in matches:
+            number=re.sub(r"\s+","",match.group(1))
+            title=match.group(2).strip()
+            # Auctions/disposals are not procurement tenders for this feed.
+            if any(word in title for word in ("مزاودة","مزايده","مزاد")):
+                continue
+            published=jopetrol_date(match.group(3))
+            deadline=jopetrol_date(match.group(4))
+            if deadline<=today:
+                continue
+            if published>deadline:
+                raise RuntimeError("Jordan Petroleum Refinery publication date follows closing date: "+number)
+            key="JOPETROL-"+number.replace("/","-")
+            record={"id":key,"s":"jopetrol","c":"الأردن","k":joneps_sector(title),
+                    "t":title[:220],"a":"","b":"شركة مصفاة البترول الأردنية",
+                    "p":published,"e":deadline,"u":JOPETROL_LIST,"n":number,
+                    "z":"المصدر: قائمة العطاءات المطروحة حالياً على الموقع الرسمي لشركة مصفاة البترول الأردنية. الرابط يفتح القائمة الرسمية؛ راجع المرفقات وأي تحديثات قبل التقديم.",
+                    "ze":"Source: current tenders listing on the official Jordan Petroleum Refinery website. Link opens the official listing; check attachments and amendments before bidding."}
+            if key in out and out[key]!=record:
+                raise RuntimeError("Conflicting Jordan Petroleum Refinery tender "+number)
+            out[key]=record
+
+        if page_no<total_pages:
+            target=next_page(parser,page_no+1)
+            if target is None:
+                raise RuntimeError("Jordan Petroleum Refinery next-page control missing after page "+str(page_no))
+            fields=hidden_fields(body)
+            fields["__EVENTTARGET"],fields["__EVENTARGUMENT"]=target
+            body=request(fields)
+
     if not out:
         raise RuntimeError("Jordan Petroleum Refinery returned no current, verified procurement tenders")
     return list(out.values())
