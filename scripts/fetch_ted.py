@@ -575,6 +575,81 @@ def aseza_index():
     return list(out.values())
 
 
+# Jordan Petroleum Refinery official active-tenders portal.
+JOPETROL_LIST = "https://www.jopetrol.com.jo/AR/Modules/Tenders"
+
+class JOPetrolLinks(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.links=[]; self.anchor=None
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            a=dict(attrs); self.anchor={"href":a.get("href",""),"text":""}
+    def handle_data(self, data):
+        if self.anchor is not None:
+            self.anchor["text"] += " " + " ".join(data.split())
+    def handle_endtag(self, tag):
+        if tag == "a" and self.anchor is not None:
+            self.links.append(self.anchor); self.anchor=None
+
+def jopetrol_date(value):
+    value=str(value or "").strip()
+    for fmt in ("%Y/%m/%d", "%d/%m/%Y", "%Y-%m-%d"):
+        try:
+            return datetime.datetime.strptime(value,fmt).date().isoformat()
+        except ValueError:
+            pass
+    raise RuntimeError("Unrecognized Jordan Petroleum Refinery date: "+value)
+
+def jopetrol():
+    from urllib.parse import urljoin
+    req=urllib.request.Request(JOPETROL_LIST,headers={
+        "User-Agent":"Mozilla/5.0 TenderHub/1.0 official-source-index",
+        "Accept":"text/html,application/xhtml+xml","Accept-Language":"ar,en;q=0.8"})
+    with urllib.request.urlopen(req,timeout=45) as response:
+        if response.status != 200:
+            raise RuntimeError("Jordan Petroleum Refinery HTTP "+str(response.status))
+        body=response.read(3_000_000).decode("utf-8","replace")
+    parser=JOPetrolLinks(); parser.feed(body)
+    today=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=3)).date().isoformat()
+    out={}
+    for link in parser.links:
+        if "/TendersDetails/" not in link["href"]:
+            continue
+        text=re.sub(r"\s+"," ",link["text"]).strip()
+        if not re.search(r"رقم العطاء\s*:",text):
+            continue
+        number_match=re.search(r"رقم العطاء\s*:\s*(\d{1,4}\s*/\s*\d{4})",text)
+        title_match=re.search(r"موضوع العطاء\s*:\s*(.*?)\s*تاريخ طرح العطاء\s*:",text)
+        published_match=re.search(r"تاريخ طرح العطاء\s*:\s*(\d{4}/\d{2}/\d{2})",text)
+        closing_match=re.search(r"تاريخ الاغلاق\s*:\s*(\d{4}/\d{2}/\d{2})",text)
+        if not all((number_match,title_match,published_match,closing_match)):
+            raise RuntimeError("Incomplete official Jordan Petroleum Refinery card: "+text[:240])
+        number=re.sub(r"\s+","",number_match.group(1))
+        title=title_match.group(1).strip()
+        # Auctions/disposals are not procurement tenders for this feed.
+        if any(word in title for word in ("مزاودة","مزايده","مزاد")):
+            continue
+        published=jopetrol_date(published_match.group(1))
+        deadline=jopetrol_date(closing_match.group(1))
+        if deadline <= today:
+            continue
+        if published > deadline:
+            raise RuntimeError("Jordan Petroleum Refinery publication date follows closing date: "+number)
+        detail_url=urljoin(JOPETROL_LIST,link["href"])
+        key="JOPETROL-"+number.replace("/","-")
+        record={"id":key,"s":"jopetrol","c":"الأردن","k":joneps_sector(title),
+                "t":title[:220],"a":"","b":"شركة مصفاة البترول الأردنية",
+                "p":published,"e":deadline,"u":detail_url,"n":number,
+                "z":"المصدر: الموقع الرسمي لشركة مصفاة البترول الأردنية؛ راجع صفحة العطاء الأصلية والمرفقات لأي تعديلات.",
+                "ze":"Source: official Jordan Petroleum Refinery website; check the original notice and attachments for amendments."}
+        if key in out and out[key] != record:
+            raise RuntimeError("Conflicting Jordan Petroleum Refinery tender "+number)
+        out[key]=record
+    if not out:
+        raise RuntimeError("Jordan Petroleum Refinery returned no current, verified procurement tenders")
+    return list(out.values())
+
+
 # NEPCO official tender listing and detail pages.
 NEPCO_BASE = "https://nepco.com.jo"
 NEPCO_LIST = NEPCO_BASE + "/Tenders.aspx"
@@ -979,8 +1054,8 @@ def main():
         old = []
     items, status = [], {"at": now}
     today = datetime.date.today().isoformat()
-    managed = {"ted", "wb", "bh", "ae", "joneps-index", "aseza-index", "aseza", "nepco", "apc", "gam"}
-    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("joneps-index", joneps_index), ("aseza-index", aseza_index), ("nepco", nepco), ("apc", arab_potash), ("gam", greater_ammam)):
+    managed = {"ted", "wb", "bh", "ae", "joneps-index", "aseza-index", "aseza", "nepco", "apc", "gam", "jopetrol"}
+    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("joneps-index", joneps_index), ("aseza-index", aseza_index), ("nepco", nepco), ("apc", arab_potash), ("gam", greater_ammam), ("jopetrol", jopetrol)):
         try:
             got = fetch()
             status[source] = len(got)
@@ -1010,6 +1085,8 @@ def main():
     apc_numbers = {str(x.get("n", "")).replace("IFB ", "") for x in items if x.get("s") == "apc"}
     nepco_ids = nepco_all_ids
     nepco_numbers = nepco_all_numbers
+    jopetrol_ids = {x.get("id") for x in items if x.get("s") == "jopetrol"}
+    jopetrol_numbers = {x.get("n") for x in items if x.get("s") == "jopetrol" and x.get("n")}
 
     # Load the maintained Jordan source pack independently of generated data.json.
     # Verified GAM international notices are kept here when their closing date is
@@ -1026,7 +1103,8 @@ def main():
                       and not (x.get("s") == "jo" and str(x.get("n", "")).split("-")[0] in joneps_numbers)
                       and not (x.get("s") == "nepco" and (x.get("id") in nepco_ids or x.get("n") in nepco_numbers))
                       and not (x.get("s") == "apc" and (x.get("id") in apc_ids or str(x.get("n", "")).replace("IFB ", "") in apc_numbers))
-                      and not (x.get("s") == "aseza" and str(x.get("n", "")) in aseza_numbers)]
+                      and not (x.get("s") == "aseza" and str(x.get("n", "")) in aseza_numbers)
+                      and not (x.get("s") == "jopetrol" and (x.get("id") in jopetrol_ids or x.get("n") in jopetrol_numbers))]
     status["jordan_curated"] = len(curated_jordan)
     curated_ids = {x.get("id") for x in curated_jordan}
     items += curated_jordan
