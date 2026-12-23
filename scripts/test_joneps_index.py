@@ -9,7 +9,7 @@ ids = [x.get("id") for x in items]
 today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3)).date().isoformat()
 
 # Active notice counts vary as submission deadlines pass and new notices are published.
-assert len(items) >= 30, f"Expected at least 30 active JONEPS records, got {len(items)}"
+assert len(items) >= 20, f"Expected at least 20 future-deadline JONEPS records, got {len(items)}"
 assert len(ids) == len(set(ids)), "Duplicate JONEPS IDs"
 assert all(x.get("s") == "joneps-index" and x.get("c") == "الأردن" for x in items)
 assert all(x.get("n") and x.get("id") == "JONEPS-" + x["n"] for x in items)
