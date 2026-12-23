@@ -918,9 +918,13 @@ def greater_ammam():
         if not number_match:
             raise RuntimeError("GAM tender number missing from detail: " + card["title"][:120])
         number = number_match.group(1)
+        number_pos = body_text.rfind(number)
+        if number_pos < 0:
+            raise RuntimeError("GAM tender number missing from detail text for " + number)
+        detail_text = body_text[number_pos:number_pos + 3000]
         deadline_match = re.search(
             r"آخر موعد لإيداع العروض\s*[:：]?\s*(\d{1,2}/\d{1,2}/\d{4})(?:\s*الساعة\s*(\d{1,2}:\d{2}:\d{2}))?",
-            body_text,
+            detail_text,
         )
         if not deadline_match:
             raise RuntimeError("GAM submission deadline missing for " + number)
@@ -940,7 +944,7 @@ def greater_ammam():
                          "تاريخ آخر موعد لإيداع العروض مثبت، لكن وقت الإيداع غير ظاهر في صفحة المصدر.")
         purchase_match = re.search(
             r"آخر موعد لبيع النسخ\s*[:：]?\s*(\d{1,2}/\d{1,2}/\d{4})",
-            body_text,
+            detail_text,
         )
         purchase_date = ""
         if purchase_match:
