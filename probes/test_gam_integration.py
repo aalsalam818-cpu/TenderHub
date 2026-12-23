@@ -7,6 +7,14 @@ spec = importlib.util.spec_from_file_location("tender_feed", "scripts/fetch_ted.
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 records = module.greater_ammam()
+curated = json.load(open("jordan-data.json", encoding="utf-8"))["items"]
+international = [x for x in curated if x.get("id") == "GAM-1-1-2027"]
+assert len(international) == 1, "missing or duplicate curated GAM international tender"
+notice = international[0]
+assert notice.get("n") == "1/1/2027"
+assert notice.get("e") == "2027-02-01"
+assert notice.get("q") == "2026-12-07"
+assert notice.get("u") == "https://www.gamtenders.gov.jo/internationaltenders.aspx"
 today = datetime.date.today().isoformat()
 ids = [x.get("id") for x in records]
 assert len(ids) == len(set(ids)), "duplicate GAM IDs"
