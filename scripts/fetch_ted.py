@@ -1220,7 +1220,8 @@ def main():
     nepco_numbers = nepco_all_numbers
     jopetrol_ids = {x.get("id") for x in items if x.get("s") == "jopetrol"}
     jopetrol_numbers = {x.get("n") for x in items if x.get("s") == "jopetrol" and x.get("n")}
-    jpmc_ids = {x.get("id") for x in items if x.get("s") == "jpmc"}\n    jpmc_numbers = {x.get("n") for x in items if x.get("s") == "jpmc" and x.get("n")}
+    jpmc_ids = {x.get("id") for x in items if x.get("s") == "jpmc"}
+    jpmc_numbers = {x.get("n") for x in items if x.get("s") == "jpmc" and x.get("n")}
 
     # Load the maintained Jordan source pack independently of generated data.json.
     # Verified GAM international notices are kept here when their closing date is
