@@ -51,7 +51,7 @@ def search(page):
     for attempt in range(4):
         req = urllib.request.Request(URL, body, headers)
         try:
-            with urllib.request.urlopen(req, timeout=90) as r:
+            with urllib.request.urlopen(req, timeout=35) as r:
                 return json.load(r).get("notices", [])
         except urllib.error.HTTPError as exc:
             # Retry only temporary rate-limit/server responses; never bypass TLS or other errors.
@@ -102,7 +102,7 @@ def wb_date(value):
 def worldbank():
     raw = []
     for offset in range(0, 4000, 500):
-        with urllib.request.urlopen(urllib.request.Request(WB_URL + str(offset), headers={"Accept": "application/json"}), timeout=90) as r:
+        with urllib.request.urlopen(urllib.request.Request(WB_URL + str(offset), headers={"Accept": "application/json"}), timeout=25) as r:
             batch = json.load(r).get("procnotices", [])
         raw += list(batch.values()) if isinstance(batch, dict) else batch
     oldest = (datetime.date.today() - datetime.timedelta(days=90)).isoformat()
