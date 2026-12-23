@@ -985,7 +985,7 @@ def jordan_phosphate():
             raise RuntimeError("JPMC HTTP " + str(response.status))
         body=response.read().decode("utf-8","replace")
     parser=APCLinks(); parser.feed(body)
-    links=[x for x in parser.links if re.search(r"/(?:ar/)?tender/[^?#]+",x.get("href",""),re.I)]
+    links=[x for x in parser.links if re.search(r"/(?:ar/)?tender/[^?#]+",x.get("href",""),re.I) and not re.search(r"/(?:completed|ended|expired)/?$",urllib.parse.urlparse(x.get("href","")).path,re.I)]
     if not links:
         raise RuntimeError("JPMC official current-tenders page exposed no detail links")
     today=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=3)).date()
