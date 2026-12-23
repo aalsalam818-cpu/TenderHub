@@ -124,7 +124,7 @@ def worldbank():
         if (ends and ends < today) or (not ends and published < oldest):
             continue
         text = " " + title.lower() + " "
-        items[number] = {"id": number, "s": "wb", "c": country,
+        items[number] = {"id": number, "n": number, "s": "wb", "c": country,
                          "k": next((k for k, words in WB_WORDS if re.search(words, text)), "أخرى"),
                          "t": title[:220], "b": str(n.get("project_name") or "")[:120], "p": published, "e": ends,
                          "u": f"https://projects.worldbank.org/en/projects-operations/procurement-detail/{number}"}
