@@ -996,22 +996,22 @@ def jordan_phosphate():
         if pos < 0:
             continue
         snippet=body[max(0,pos-5000):pos+len(href)+500]
-        plain=re.sub(r"\\s+"," ",re.sub(r"<[^>]+>"," ",snippet))
-        dates=re.findall(r"تاريخ بدء العطاء\\s*:\\s*(\\d{2}-\\d{2}-\\d{4})\\s*تاريخ انتهاء العطاء\\s*:\\s*(\\d{2}-\\d{2}-\\d{4})",plain)
+        plain=re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",snippet))
+        dates=re.findall(r"تاريخ بدء العطاء\s*:\s*(\d{2}-\d{2}-\d{4})\s*تاريخ انتهاء العطاء\s*:\s*(\d{2}-\d{2}-\d{4})",plain)
         if not dates:
             # English mirror markup can occur on the Arabic register; accept only its explicit labels.
-            dates=re.findall(r"Starting Date\\s*:\\s*(\\d{2}-\\d{2}-\\d{4})\\s*End Date\\s*:\\s*(\\d{2}-\\d{2}-\\d{4})",plain,re.I)
+            dates=re.findall(r"Starting Date\s*:\s*(\d{2}-\d{2}-\d{4})\s*End Date\s*:\s*(\d{2}-\d{2}-\d{4})",plain,re.I)
         if not dates:
             raise RuntimeError("JPMC dates missing around official detail link " + href[:180])
         start_raw,end_raw=dates[-1]
         start,end=jpmc_date(start_raw),jpmc_date(end_raw)
-        heading_matches=re.findall(r"<h[1-4]\\b[^>]*>(.*?)</h[1-4]>",snippet,re.I|re.S)
-        title=re.sub(r"\\s+"," ",re.sub(r"<[^>]+>"," ",heading_matches[-1])).strip() if heading_matches else ""
+        heading_matches=re.findall(r"<h[1-4]\b[^>]*>(.*?)</h[1-4]>",snippet,re.I|re.S)
+        title=re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",heading_matches[-1])).strip() if heading_matches else ""
         title=__import__("html").unescape(title)
-        number_match=re.search(r"\\bT\\d{4}/\\d+\\s*[A-Z]{1,5}\\b",title+" "+plain,re.I)
+        number_match=re.search(r"\bT\d{4}/\d+\s*[A-Z]{1,5}\b",title+" "+plain,re.I)
         if not number_match:
             raise RuntimeError("JPMC tender number missing for " + href[:180])
-        number=re.sub(r"\\s+"," ",number_match.group(0)).upper()
+        number=re.sub(r"\s+"," ",number_match.group(0)).upper()
         if re.search(r"مزاد|مزايدة|auction|sale of used|بيع سيارات",title+" "+plain,re.I):
             continue
         if datetime.date.fromisoformat(end) < today:
@@ -1219,7 +1219,8 @@ def main():
     nepco_ids = nepco_all_ids
     nepco_numbers = nepco_all_numbers
     jopetrol_ids = {x.get("id") for x in items if x.get("s") == "jopetrol"}
-    jopetrol_numbers = {x.get("n") for x in items if x.get("s") == "jopetrol" and x.get("n")}\n    jpmc_ids = {x.get("id") for x in items if x.get("s") == "jpmc"}\n    jpmc_numbers = {x.get("n") for x in items if x.get("s") == "jpmc" and x.get("n")}
+    jopetrol_numbers = {x.get("n") for x in items if x.get("s") == "jopetrol" and x.get("n")}
+    jpmc_ids = {x.get("id") for x in items if x.get("s") == "jpmc"}\n    jpmc_numbers = {x.get("n") for x in items if x.get("s") == "jpmc" and x.get("n")}
 
     # Load the maintained Jordan source pack independently of generated data.json.
     # Verified GAM international notices are kept here when their closing date is
