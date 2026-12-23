@@ -20,6 +20,15 @@ PAGES = {
         "https://www.adc.jo/procurement-tenders",
         "https://adc.jo/procurement-tenders",
     ],
+    "Ministry of Public Works and Housing": [
+        "https://mpwh.gov.jo/AR/Modules/Tenders",
+        "https://www.mpwh.gov.jo/Ar/Pages/gov_tender",
+        "https://mpwh.gov.jo/AR/Pages/gov_tender",
+    ],
+    "Government Procurement Department": [
+        "https://gpd.gov.jo/Default/En",
+        "https://www.gpd.gov.jo/Default/En",
+    ],
 }
 
 class PageParser(HTMLParser):
