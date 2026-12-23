@@ -14,7 +14,8 @@ assert len(ids) == len(set(ids)), "Duplicate JONEPS IDs"
 assert all(x.get("s") == "joneps-index" and x.get("c") == "الأردن" for x in items)
 assert all(x.get("n") and x.get("id") == "JONEPS-" + x["n"] for x in items)
 assert all(x.get("t") and x.get("b") and x.get("p") and x.get("e") for x in items)
-assert all(x["e"] > today for x in items), "JONEPS tender closing today is not accepted without a verified submission time"
+assert all(x["e"] >= today for x in items), "Expired JONEPS tender was included"
+assert all(x.get("ze") and (x["e"] != today or "today" in x["ze"].lower()) for x in items), "Same-day closing notice lacks a cutoff-time warning"
 assert all(x.get("u", "").startswith("https://www.joneps.gov.jo/") for x in items), "Missing official JONEPS source link"
 assert all(len(x.get("t", "")) <= 220 for x in items)
 
