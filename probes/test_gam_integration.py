@@ -14,6 +14,7 @@ for item in records:
     assert item.get("s") == "gam" and item.get("c") == "الأردن"
     assert item.get("n") and item.get("u", "").startswith("https://www.gamtenders.gov.jo/")
     assert item.get("e") and item["e"] >= today, "missing or expired submission deadline"
+    assert item.get("q"), "missing document-sale deadline"
 print(json.dumps({
     "checked_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
     "count": len(records),
