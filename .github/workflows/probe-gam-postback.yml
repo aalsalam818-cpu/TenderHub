@@ -1,0 +1,24 @@
+name: Probe GAM tender details
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "probes/probe_gam_postback.py"
+      - ".github/workflows/probe-gam-postback.yml"
+permissions:
+  contents: read
+concurrency:
+  group: gam-postback-probe
+  cancel-in-progress: true
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Download repository
+        run: git clone --depth 1 "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Probe official GAM detail pages (read-only)
+        run: python3 probes/probe_gam_postback.py
