@@ -1,0 +1,23 @@
+name: Jordan tender acceptance
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 0,6,12,18 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "data.json"
+      - "status.json"
+      - "scripts/test_jordan_acceptance.py"
+      - ".github/workflows/test-jordan-acceptance.yml"
+permissions:
+  contents: read
+jobs:
+  jordan-acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Validate published Jordan tenders
+        run: python3 scripts/test_jordan_acceptance.py
