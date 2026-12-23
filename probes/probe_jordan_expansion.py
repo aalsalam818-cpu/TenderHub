@@ -6,7 +6,7 @@ from urllib.request import Request, urlopen
 from urllib.parse import urljoin
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
-import json, re
+import json, re, subprocess
 
 PAGES = {
     "GTD current tenders": ["https://www.gtd.gov.jo/ar/tenders/new", "https://www.gtd.gov.jo/default/ar"],
@@ -53,10 +53,20 @@ class PageParser(HTMLParser):
 def probe(item):
     source, url = item
     try:
-        req=Request(url,headers={"User-Agent":"Mozilla/5.0 TenderHub official-source-check","Accept":"text/html,application/xhtml+xml","Accept-Language":"ar,en;q=0.8"})
-        with urlopen(req,timeout=25) as response:
-            raw=response.read(2_500_000); final=response.geturl(); status=response.status
-            ctype=response.headers.get("Content-Type","")
+        command=["curl","-L","--connect-timeout","12","--max-time","25","-sS",
+                 "-A","Mozilla/5.0 TenderHub official-source-check",
+                 "-H","Accept: text/html,application/xhtml+xml",
+                 "-H","Accept-Language: ar,en;q=0.8",
+                 "-w","\\n__STATUS__:%{http_code}\\n__FINAL__:%{url_effective}\\n__CTYPE__:%{content_type}",url]
+        proc=subprocess.run(command,capture_output=True,text=True,timeout=30)
+        marker=re.search(r"\\n__STATUS__:(\\d+)\\n__FINAL__:(.*?)\\n__CTYPE__:(.*)$",proc.stdout,re.S)
+        if not marker:
+            raise RuntimeError((proc.stderr or "curl returned no HTTP status")[:220])
+        status=int(marker.group(1)); final=marker.group(2).strip(); ctype=marker.group(3).strip()
+        html=proc.stdout[:marker.start()]
+        if status<200 or status>=300:
+            raise RuntimeError("HTTP "+str(status))
+        raw=html.encode("utf-8")[:2_500_000]
         html=raw.decode("utf-8","replace"); p=PageParser(); p.feed(html)
         keywords=("عطاء","مناقصة","tender","procurement","شراء","توريد","إحالة","نتائج","deadline","آخر موعد")
         links=[]; seen=set()
