@@ -985,42 +985,49 @@ def jordan_phosphate():
             raise RuntimeError("JPMC HTTP " + str(response.status))
         body=response.read().decode("utf-8","replace")
     parser=APCLinks(); parser.feed(body)
-    links=[x for x in parser.links if re.search(r"/(?:ar/)?tender/[^?#]+",x.get("href",""),re.I) and not re.search(r"/(?:completed|ended|expired)/?$",urllib.parse.urlparse(x.get("href","")).path,re.I)]
+    links=[]
+    seen_urls=set()
+    for item in parser.links:
+        href=item.get("href","")
+        path=urllib.parse.urlparse(href).path
+        if not re.search(r"/(?:ar/)?tender/[^?#]+",href,re.I):
+            continue
+        if re.search(r"/(?:completed|ended|expired)/?$",path,re.I):
+            continue
+        url=urllib.parse.urljoin(JPMC_LIST,href)
+        if url not in seen_urls:
+            seen_urls.add(url); links.append(url)
     if not links:
         raise RuntimeError("JPMC official current-tenders page exposed no detail links")
     today=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=3)).date()
     records={}
-    for link in links:
-        href=link["href"]
-        pos=body.find(href)
-        if pos < 0:
-            continue
-        snippet=body[max(0,pos-5000):pos+len(href)+500]
-        plain=re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",snippet))
-        dates=re.findall(r"تاريخ بدء العطاء\s*:\s*(\d{2}-\d{2}-\d{4})\s*تاريخ انتهاء العطاء\s*:\s*(\d{2}-\d{2}-\d{4})",plain)
-        if not dates:
-            # English mirror markup can occur on the Arabic register; accept only its explicit labels.
-            dates=re.findall(r"Starting Date\s*:\s*(\d{2}-\d{2}-\d{4})\s*End Date\s*:\s*(\d{2}-\d{2}-\d{4})",plain,re.I)
-        if not dates:
-            raise RuntimeError("JPMC dates missing around official detail link " + href[:180])
-        start_raw,end_raw=dates[-1]
-        start,end=jpmc_date(start_raw),jpmc_date(end_raw)
-        heading_matches=re.findall(r"<h[1-4]\b[^>]*>(.*?)</h[1-4]>",snippet,re.I|re.S)
-        title=re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",heading_matches[-1])).strip() if heading_matches else ""
-        title=__import__("html").unescape(title)
-        number_match=re.search(r"\bT\d{4}/\d+\s*[A-Z]{1,5}\b",title+" "+plain,re.I)
+    for url in links:
+        detail_req=urllib.request.Request(url,headers=headers)
+        with urllib.request.urlopen(detail_req,timeout=40) as response:
+            if response.status != 200:
+                raise RuntimeError("JPMC detail HTTP " + str(response.status) + " for " + url[:160])
+            detail=response.read().decode("utf-8","replace")
+        plain_text=__import__("html").unescape(re.sub(r"\\s+"," ",re.sub(r"<[^>]+>"," ",detail)))
+        start_match=re.search(r"تاريخ بدء العطاء\\s*:\\s*(\\d{2}-\\d{2}-\\d{4})",plain_text)
+        end_match=re.search(r"تاريخ انتهاء العطاء\\s*:\\s*(\\d{2}-\\d{2}-\\d{4})",plain_text)
+        if not (start_match and end_match):
+            start_match=re.search(r"Starting Date\\s*:\\s*(\\d{2}-\\d{2}-\\d{4})",plain_text,re.I)
+            end_match=re.search(r"End Date\\s*:\\s*(\\d{2}-\\d{2}-\\d{4})",plain_text,re.I)
+        if not (start_match and end_match):
+            raise RuntimeError("JPMC dates missing on official detail page " + url[:180])
+        start=jpmc_date(start_match.group(1)); end=jpmc_date(end_match.group(1))
+        headings=re.findall(r"<h[1-4]\\b[^>]*>(.*?)</h[1-4]>",detail,re.I|re.S)
+        title=__import__("html").unescape(re.sub(r"\\s+"," ",re.sub(r"<[^>]+>"," ",headings[0])).strip()) if headings else ""
+        number_match=re.search(r"\\bT\\d{4}/\\d+\\s*[A-Z]{1,5}\\b",title+" "+plain_text,re.I)
         if not number_match:
-            raise RuntimeError("JPMC tender number missing for " + href[:180])
-        number=re.sub(r"\s+"," ",number_match.group(0)).upper()
-        if re.search(r"مزاد|مزايدة|auction|sale of used|بيع سيارات",title+" "+plain,re.I):
+            raise RuntimeError("JPMC tender number missing on official detail page " + url[:180])
+        number=re.sub(r"\\s+"," ",number_match.group(0)).upper()
+        if re.search(r"مزاد|مزايدة|auction|sale of used|بيع سيارات",title+" "+plain_text,re.I):
             continue
         if datetime.date.fromisoformat(end) < today:
             continue
         if not title:
             raise RuntimeError("JPMC title missing for " + number)
-        url=urllib.parse.urljoin(JPMC_LIST,href)
-        if not url.startswith("https://www.jpmc.com.jo/ar/tender/"):
-            raise RuntimeError("Unexpected JPMC detail URL " + url)
         key="JPMC-"+number.replace("/","-").replace(" ","-")
         record={"id":key,"s":"jpmc","c":"الأردن","k":joneps_sector(title),
                 "t":title[:220],"a":"","b":"شركة مناجم الفوسفات الأردنية",
@@ -1033,7 +1040,6 @@ def jordan_phosphate():
     if not records:
         raise RuntimeError("JPMC returned no current verified tender notices")
     return list(records.values())
-
 
 # Greater Amman Municipality local tenders. Detail deadlines are read through
 # the portal's ASP.NET postback; never confuse document-sale dates with bid deadlines.
