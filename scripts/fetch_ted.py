@@ -946,6 +946,7 @@ def main():
     except Exception:
         old = []
     items, status = [], {"at": now}
+    today = datetime.date.today().isoformat()
     managed = {"ted", "wb", "bh", "ae", "joneps-index", "aseza-index", "aseza", "nepco", "apc", "gam"}
     for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("joneps-index", joneps_index), ("aseza-index", aseza_index), ("nepco", nepco), ("apc", arab_potash), ("gam", greater_ammam)):
         try:
