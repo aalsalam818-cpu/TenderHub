@@ -28,7 +28,7 @@ for item in jordan:
     ident = item.get("id", "<missing-id>")
     check(bool(item.get("t") or item.get("a")), f"{ident}: missing title")
     check(bool(item.get("b")), f"{ident}: missing buyer")
-    check(bool(item.get("e")) and bool(re.fullmatch(r"20\\d{2}-\\d{2}-\\d{2}", str(item.get("e", "")))),
+    check(bool(item.get("e")) and bool(re.fullmatch(r"20\d{2}-\d{2}-\d{2}", str(item.get("e", "")))),
           f"{ident}: missing or invalid closing date")
     check(bool(item.get("u")) and str(item.get("u", "")).startswith("https://"),
           f"{ident}: missing or non-HTTPS original URL")
