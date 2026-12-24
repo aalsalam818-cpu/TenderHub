@@ -35,19 +35,22 @@ for item in jordan:
           f"{ident}: missing or non-HTTPS original URL")
     if item.get("e") and str(item["e"]) < TODAY:
         errors.append(f"{ident}: expired closing date {item['e']}")
-    if item.get("s") == "joneps-index":
-        check(bool(re.fullmatch(r"JONEPS-[0-9]{10}-[0-9]{2}", ident)),
-              f"{ident}: invalid JONEPS ID")
+    if item.get("s") in {"joneps-index", "jo"}:
+        number = str(item.get("n", ""))
+        check(bool(re.fullmatch(r"[0-9]{10}-[0-9]{2}", number)),
+              f"{ident}: invalid original JONEPS tender number")
         check(str(item.get("u", "")).startswith("https://www.joneps.gov.jo/"),
               f"{ident}: not an original JONEPS URL")
-        check(bool(re.fullmatch(r"[0-9]{10}-[0-9]{2}", str(item.get("n", "")))),
-              f"{ident}: invalid original tender number")
+        if item.get("s") == "joneps-index":
+            check(ident == "JONEPS-" + number, f"{ident}: ID does not match tender number")
 
 source_counts = Counter(item.get("s", "missing") for item in jordan)
-joneps_count = source_counts.get("joneps-index", 0)
+joneps_index_count = source_counts.get("joneps-index", 0)
+joneps_curated_count = source_counts.get("jo", 0)
+joneps_count = joneps_index_count + joneps_curated_count
 check(joneps_count > 0, "No JONEPS records in Jordan dataset")
-check(STATUS.get("joneps-index") == joneps_count,
-      f"status.json JONEPS count {STATUS.get('joneps-index')} != published {joneps_count}")
+check(STATUS.get("joneps-index") == joneps_index_count,
+      f"status.json JONEPS index count {STATUS.get('joneps-index')} != published {joneps_index_count}")
 
 try:
     updated = datetime.fromisoformat(str(DATA.get("updated", "")).replace("Z", "+00:00"))
@@ -61,6 +64,8 @@ print(json.dumps({
     "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     "jordan_records": len(jordan),
     "joneps_records": joneps_count,
+    "joneps_index_records": joneps_index_count,
+    "joneps_curated_records": joneps_curated_count,
     "source_counts": dict(sorted(source_counts.items())),
     "duplicate_ids": len(ids) - len(set(ids)),
     "missing_urls": sum(not item.get("u") for item in jordan),
