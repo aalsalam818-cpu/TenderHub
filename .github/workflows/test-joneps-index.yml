@@ -33,5 +33,38 @@ jobs:
           PY
       - name: Validate Python syntax
         run: python3 -m py_compile scripts/fetch_ted.py scripts/test_joneps_index.py
+      - name: Probe official public JONEPS listing and pagination
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.error, re, json
+          url = "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do"
+          req = urllib.request.Request(url, headers={
+              "User-Agent": "Mozilla/5.0 (compatible; TenderHub-JONEPS-check/1.0)",
+              "Accept": "text/html,application/xhtml+xml"
+          })
+          try:
+              with urllib.request.urlopen(req, timeout=35) as response:
+                  body = response.read()
+                  text = body.decode("utf-8", "replace")
+                  print(json.dumps({
+                      "probe": "official_joneps_public_listing",
+                      "status": response.status,
+                      "final_url": response.geturl(),
+                      "content_type": response.headers.get("Content-Type"),
+                      "bytes": len(body),
+                      "has_tender_list": ("رقم العطاء" in text or "Tender No" in text),
+                      "has_result_count": ("النتائج" in text or "results" in text.lower()),
+                      "pagination_links": re.findall(r'href=["\\']([^"\\']*(?:selectListTendInvitAL|page)[^"\\']*)["\\']', text, re.I)[:20],
+                      "body_sample": re.sub(r"\\s+", " ", text[:700])
+                  }, ensure_ascii=False, indent=2))
+          except Exception as exc:
+              print(json.dumps({
+                  "probe": "official_joneps_public_listing",
+                  "status": "UNREACHABLE_FROM_RUNNER",
+                  "error_type": type(exc).__name__,
+                  "error": str(exc)
+              }, ensure_ascii=False, indent=2))
+          PY
       - name: Run JONEPS source acceptance test
         run: python3 scripts/test_joneps_index.py
