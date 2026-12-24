@@ -1,4 +1,5 @@
 name: Jordan tender acceptance
+# Runs after source-code changes and every published data refresh that triggers this workflow.
 on:
   workflow_dispatch:
   schedule:
