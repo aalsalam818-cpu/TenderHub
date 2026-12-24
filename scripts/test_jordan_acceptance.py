@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
 STATUS = json.loads((ROOT / "status.json").read_text(encoding="utf-8"))
 ITEMS = DATA.get("items", [])
-TODAY = (datetime.now(timezone.utc) + timedelta(hours=3)).date().isoformat()
+NOW_AMMAN = datetime.now(timezone.utc) + timedelta(hours=3)
+TODAY = NOW_AMMAN.date().isoformat()
 
 jordan = [item for item in ITEMS if item.get("c") == "الأردن"]
 errors = []
@@ -35,6 +36,14 @@ for item in jordan:
           f"{ident}: missing or non-HTTPS original URL")
     if item.get("e") and str(item["e"]) < TODAY:
         errors.append(f"{ident}: expired closing date {item['e']}")
+    cutoff = str(item.get("ct", "")).strip()
+    if cutoff:
+        try:
+            cutoff_time = datetime.strptime(cutoff, "%H:%M").time()
+            if item.get("e") == TODAY and NOW_AMMAN.time() >= cutoff_time:
+                errors.append(f"{ident}: passed closing cutoff {cutoff} Amman time")
+        except ValueError:
+            errors.append(f"{ident}: invalid closing cutoff time {cutoff}")
     if item.get("s") in {"joneps-index", "jo"}:
         number = str(item.get("n", ""))
         check(bool(re.fullmatch(r"[0-9]{10}-[0-9]{2}", number)),
