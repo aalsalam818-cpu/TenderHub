@@ -424,7 +424,7 @@ def joneps_sector(title):
     value=(title or "").lower()
     # Explicit priority rules prevent energy and cybersecurity tenders from
     # being misclassified by broad medical/supplies keywords in long titles.
-    if any(word in value for word in ("cybersecurity","cyber security","الأمن السيبراني","امن المعلومات","أمن المعلومات")):
+    if any(word in value for word in ("cybersecurity","cyber security","الأمن السيبراني","الامن السيبراني","امن سيبراني","امن المعلومات","أمن المعلومات")):
         return "التقنية"
     if any(word in value for word in ("مبدلات طاقة","محولات","محول","كهرباء","طاقة","transformer","electrical","electricity")):
         return "الطاقة"
