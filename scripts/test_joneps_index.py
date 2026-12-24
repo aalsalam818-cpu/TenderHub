@@ -2,7 +2,10 @@ import json
 import sys
 import datetime
 sys.path.insert(0, "scripts")
-from fetch_ted import joneps_index
+from fetch_ted import joneps_index, joneps_sector
+
+assert joneps_sector("مركز عمليات الأمن السيبراني") == "التقنية", "Cybersecurity tender was misclassified"
+assert joneps_sector("أجهزة مبدلات طاقة") == "الطاقة", "Power equipment tender was misclassified"
 
 items = joneps_index()
 ids = [x.get("id") for x in items]
