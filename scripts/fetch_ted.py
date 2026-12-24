@@ -677,6 +677,9 @@ def jopetrol():
         curated_pack=[]
     verified_cutoffs={str(x.get("n","")).strip():str(x.get("ct","")).strip()
                       for x in curated_pack if x.get("s")=="jopetrol" and x.get("n") and x.get("ct")}
+    curated_detail_urls={str(x.get("n","")).strip():str(x.get("u","")).strip()
+                         for x in curated_pack if x.get("s")=="jopetrol" and x.get("n")
+                         and "/TendersDetails/" in str(x.get("u",""))}
     card_re=re.compile(
         r"رقم العطاء\s*:\s*(\d{1,4}\s*/\s*\d{4})\s*"
         r"موضوع العطاء\s*:\s*(.*?)\s*"
@@ -715,7 +718,7 @@ def jopetrol():
             key="JOPETROL-"+number.replace("/","-")
             record={"id":key,"s":"jopetrol","c":"الأردن","k":joneps_sector(title),
                     "t":title[:220],"a":"","b":"شركة مصفاة البترول الأردنية",
-                    "p":published,"e":deadline,"u":JOPETROL_LIST,"n":number,
+                    "p":published,"e":deadline,"u":curated_detail_urls.get(number,JOPETROL_LIST),"n":number,
                     "z":("موعد الإغلاق اليوم؛ ساعة الإغلاق غير متحققة." if deadline==today and not cutoff else "المصدر: قائمة العطاءات المطروحة حالياً على الموقع الرسمي لشركة مصفاة البترول الأردنية. الرابط يفتح القائمة الرسمية؛ راجع المرفقات وأي تحديثات قبل التقديم."),
                     "ze":("Closing date is today; cutoff time is unverified." if deadline==today and not cutoff else "Source: current tenders listing on the official Jordan Petroleum Refinery website. Link opens the official listing; check attachments and amendments before bidding.")}
             if cutoff:
