@@ -47,8 +47,16 @@ for item in jordan:
 source_counts = Counter(item.get("s", "missing") for item in jordan)
 joneps_index_count = source_counts.get("joneps-index", 0)
 joneps_curated_count = source_counts.get("jo", 0)
-joneps_count = joneps_index_count + joneps_curated_count
-check(joneps_count > 0, "No JONEPS records in Jordan dataset")
+joneps_crosslink_items = [item for item in jordan if item.get("j")]
+joneps_crosslink_count = len(joneps_crosslink_items)
+joneps_numbers = {str(item.get("n", "")) for item in jordan if item.get("s") in {"joneps-index", "jo"}}
+for item in joneps_crosslink_items:
+    reference = str(item.get("j", ""))
+    check(bool(re.fullmatch(r"20[0-9]{8}", reference)),
+          f"{item.get('id', '<missing-id>')}: invalid JONEPS cross-reference")
+    joneps_numbers.add(reference)
+joneps_count = len(joneps_numbers)
+check(joneps_count > 0, "No JONEPS records or cross-references in Jordan dataset")
 check(STATUS.get("joneps-index") == joneps_index_count,
       f"status.json JONEPS index count {STATUS.get('joneps-index')} != published {joneps_index_count}")
 
@@ -66,6 +74,8 @@ print(json.dumps({
     "joneps_records": joneps_count,
     "joneps_index_records": joneps_index_count,
     "joneps_curated_records": joneps_curated_count,
+    "joneps_crosslink_records": joneps_crosslink_count,
+    "joneps_unique_references": joneps_count,
     "source_counts": dict(sorted(source_counts.items())),
     "duplicate_ids": len(ids) - len(set(ids)),
     "missing_urls": sum(not item.get("u") for item in jordan),
