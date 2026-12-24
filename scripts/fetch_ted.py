@@ -438,10 +438,13 @@ def joneps_sector(title):
 def joneps_index():
     """Fetch active JONEPS records from a public secondary index and retain original links."""
     from urllib.parse import urlencode, urljoin
+    # Use the canonical www host used by the currently indexed JONEPS listing.
+    joneps_td_base = "https://www.tenderdaleel.com"
+    joneps_td_page = joneps_td_base + "/app"
     all_cards=[]; page_stats=[]
     for page in range(1,21):
         query=urlencode({"active":"1","country":"JO","lang":"en","page":str(page),"sort":"deadline_asc","source":"joneps"})
-        page_url=TD_PAGE+"?"+query
+        page_url=joneps_td_page+"?"+query
         body=td_get(page_url)
         parser=TenderDaleelCards();parser.feed(body)
         if not parser.cards:
@@ -456,7 +459,7 @@ def joneps_index():
     for card in all_cards:
         detail_href=next((x["href"] for x in card["links"] if re.fullmatch(r"/tender/[0-9]+\?lang=en",x.get("href",""))), "")
         if not detail_href:raise RuntimeError("JONEPS index card has no detail page: "+card.get("id",""))
-        detail_url=urljoin(TD_BASE,detail_href)
+        detail_url=urljoin(joneps_td_base,detail_href)
         detail_body=td_get(detail_url)
         detail=TenderDaleelDetail();detail.feed(detail_body)
         schema=next((json.loads(x) for x in detail.jsonld if x.strip().startswith("{")),None)
