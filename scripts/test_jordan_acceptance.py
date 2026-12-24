@@ -10,6 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
 STATUS = json.loads((ROOT / "status.json").read_text(encoding="utf-8"))
+CURATED = json.loads((ROOT / "jordan-data.json").read_text(encoding="utf-8")).get("items", [])
+CURATED_CUTOFFS = {str(item.get("id")): str(item.get("ct")) for item in CURATED if item.get("id") and item.get("ct")}
 ITEMS = DATA.get("items", [])
 NOW_AMMAN = datetime.now(timezone.utc) + timedelta(hours=3)
 TODAY = NOW_AMMAN.date().isoformat()
@@ -36,7 +38,9 @@ for item in jordan:
           f"{ident}: missing or non-HTTPS original URL")
     if item.get("e") and str(item["e"]) < TODAY:
         errors.append(f"{ident}: expired closing date {item['e']}")
-    cutoff = str(item.get("ct", "")).strip()
+    # Apply verified cutoff metadata from the maintained Jordan source pack
+    # even when an automatic source returns the same tender without its time.
+    cutoff = str(item.get("ct") or CURATED_CUTOFFS.get(ident, "")).strip()
     if cutoff:
         try:
             cutoff_time = datetime.strptime(cutoff, "%H:%M").time()
