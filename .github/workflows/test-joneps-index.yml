@@ -42,6 +42,8 @@ jobs:
               "https://joneps.gov.jo/ep/invt/selectListTendInvitAL.do?searchTendStatusCd=Opened",
               "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do",
               "https://joneps.gov.jo/ep/invt/selectListTendInvitAL.do",
+              "https://r.jina.ai/http://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do",
+              "https://r.jina.ai/https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do",
           ]
           results = []
           for url in urls:
