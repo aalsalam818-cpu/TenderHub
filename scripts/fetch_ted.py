@@ -666,7 +666,14 @@ def jopetrol():
     if total_pages<1 or total_pages>30:
         raise RuntimeError("Unexpected Jordan Petroleum Refinery page count: "+str(total_pages))
 
-    today=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=3)).date().isoformat()
+    amman_now=datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=3)
+    today=amman_now.date().isoformat()
+    try:
+        curated_pack=json.load(open("jordan-data.json",encoding="utf-8")).get("items",[])
+    except FileNotFoundError:
+        curated_pack=[]
+    verified_cutoffs={str(x.get("n","")).strip():str(x.get("ct","")).strip()
+                      for x in curated_pack if x.get("s")=="jopetrol" and x.get("n") and x.get("ct")}
     card_re=re.compile(
         r"رقم العطاء\s*:\s*(\d{1,4}\s*/\s*\d{4})\s*"
         r"موضوع العطاء\s*:\s*(.*?)\s*"
@@ -690,16 +697,26 @@ def jopetrol():
                 continue
             published=jopetrol_date(match.group(3))
             deadline=jopetrol_date(match.group(4))
-            if deadline<=today:
+            if deadline<today:
                 continue
+            cutoff=verified_cutoffs.get(number,"")
+            if deadline==today and cutoff:
+                try:
+                    cutoff_time=datetime.datetime.strptime(cutoff,"%H:%M").time()
+                except ValueError:
+                    raise RuntimeError("Invalid verified JOPETROL cutoff for "+number+": "+cutoff)
+                if amman_now.time()>=cutoff_time:
+                    continue
             if published>deadline:
                 raise RuntimeError("Jordan Petroleum Refinery publication date follows closing date: "+number)
             key="JOPETROL-"+number.replace("/","-")
             record={"id":key,"s":"jopetrol","c":"الأردن","k":joneps_sector(title),
                     "t":title[:220],"a":"","b":"شركة مصفاة البترول الأردنية",
                     "p":published,"e":deadline,"u":JOPETROL_LIST,"n":number,
-                    "z":"المصدر: قائمة العطاءات المطروحة حالياً على الموقع الرسمي لشركة مصفاة البترول الأردنية. الرابط يفتح القائمة الرسمية؛ راجع المرفقات وأي تحديثات قبل التقديم.",
-                    "ze":"Source: current tenders listing on the official Jordan Petroleum Refinery website. Link opens the official listing; check attachments and amendments before bidding."}
+                    "z":("موعد الإغلاق اليوم؛ ساعة الإغلاق غير متحققة." if deadline==today and not cutoff else "المصدر: قائمة العطاءات المطروحة حالياً على الموقع الرسمي لشركة مصفاة البترول الأردنية. الرابط يفتح القائمة الرسمية؛ راجع المرفقات وأي تحديثات قبل التقديم."),
+                    "ze":("Closing date is today; cutoff time is unverified." if deadline==today and not cutoff else "Source: current tenders listing on the official Jordan Petroleum Refinery website. Link opens the official listing; check attachments and amendments before bidding.")}
+            if cutoff:
+                record["ct"]=cutoff
             if key in out and out[key]!=record:
                 raise RuntimeError("Conflicting Jordan Petroleum Refinery tender "+number)
             out[key]=record
