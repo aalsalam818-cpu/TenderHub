@@ -1251,7 +1251,22 @@ def main():
         raise RuntimeError("jordan-data.json must contain an items list")
     # Replace manually maintained JONEPS snapshots with the automatically refreshed
     # index records when the same tender reference is available.
-    curated_jordan = [x for x in curated_jordan if (not x.get("e") or str(x.get("e")) >= today)
+    amman_now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3)
+    def curated_is_current(item):
+        deadline = str(item.get("e", ""))
+        if deadline and deadline < today:
+            return False
+        cutoff = str(item.get("ct", "")).strip()
+        if deadline == today and cutoff:
+            try:
+                cutoff_time = datetime.datetime.strptime(cutoff, "%H:%M").time()
+            except ValueError:
+                raise RuntimeError("Invalid curated Jordan cutoff time for " + str(item.get("id", "")))
+            if amman_now.time() >= cutoff_time:
+                return False
+        return True
+
+    curated_jordan = [x for x in curated_jordan if curated_is_current(x)
                       and not (x.get("s") == "jo" and str(x.get("n", "")).split("-")[0] in joneps_numbers)
                       and not (x.get("s") == "nepco" and (x.get("id") in nepco_ids or x.get("n") in nepco_numbers))
                       and not (x.get("s") == "apc" and (x.get("id") in apc_ids or str(x.get("n", "")).replace("IFB ", "") in apc_numbers))
