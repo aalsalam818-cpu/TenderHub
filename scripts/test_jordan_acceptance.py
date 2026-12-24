@@ -48,6 +48,9 @@ for item in jordan:
                 errors.append(f"{ident}: passed closing cutoff {cutoff} Amman time")
         except ValueError:
             errors.append(f"{ident}: invalid closing cutoff time {cutoff}")
+    if item.get("s") == "jopetrol":
+        check("/TendersDetails/" in str(item.get("u", "")),
+              f"{ident}: known refinery tender must link to its official detail page")
     if item.get("s") in {"joneps-index", "jo"}:
         number = str(item.get("n", ""))
         check(bool(re.fullmatch(r"[0-9]{10}-[0-9]{2}", number)),
