@@ -18,7 +18,9 @@ class Page(HTMLParser):
         self.anchor = None
         self.rows = []
         self.row = None
+        self.row_links = None
         self.cell = None
+        self.anchor = None
         self.form_action = ""
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -27,9 +29,11 @@ class Page(HTMLParser):
         if tag == "input" and a.get("name"):
             self.fields[a["name"]] = a.get("value", "")
         if tag == "a":
-            self.anchor = {"href": a.get("href", ""), "text": ""}
+            self.anchor = {"href": a.get("href", ""), "onclick": a.get("onclick", ""),
+                           "id": a.get("id", ""), "text": ""}
         if tag == "tr":
             self.row = []
+            self.row_links = []
         if tag in ("td", "th") and self.row is not None:
             self.cell = ""
     def handle_data(self, data):
@@ -45,14 +49,17 @@ class Page(HTMLParser):
         if tag in ("td", "th") and self.cell is not None and self.row is not None:
             self.row.append(self.cell)
             self.cell = None
+        if tag == "a" and self.anchor is not None:
+            if self.anchor["href"] or self.anchor["onclick"]:
+                self.links.append(self.anchor)
+                if self.row_links is not None:
+                    self.row_links.append(self.anchor)
+            self.anchor = None
         if tag == "tr" and self.row is not None:
             if self.row:
-                self.rows.append(self.row)
+                self.rows.append({"cells": self.row, "links": self.row_links or []})
             self.row = None
-        if tag == "a" and self.anchor is not None:
-            if self.anchor["href"]:
-                self.links.append(self.anchor)
-            self.anchor = None
+            self.row_links = None
 
 def fetch(fields=None, request_url=URL, referer=URL):
     headers = {
@@ -82,8 +89,9 @@ def fetch(fields=None, request_url=URL, referer=URL):
     page.feed(html)
     numbers = []
     for row in page.rows:
-        if row:
-            first_cell = row[0].strip()
+        cells = row["cells"]
+        if cells:
+            first_cell = cells[0].strip()
             if re.fullmatch(r"\d{1,4}/\d{1,4}/20\d{2}", first_cell):
                 numbers.append(first_cell)
     return page, sorted(set(numbers)), html, final_url
@@ -97,16 +105,24 @@ def main():
     if not page_targets:
         raise RuntimeError("GAM local tender pagination controls were not found")
     postback_url = urljoin(first_url, first.form_action) if first.form_action else first_url
-    results = [{"page": 1, "url": first_url, "numbers": first_numbers, "count": len(first_numbers)}]
+    def tender_rows(parsed):
+        out = []
+        for row in parsed.rows:
+            cells = row["cells"]
+            if cells and re.fullmatch(r"\d{1,4}/\d{1,4}/20\d{2}", cells[0].strip()):
+                out.append({"number": cells[0].strip(), "cells": cells, "links": row["links"]})
+        return out
+    results = [{"page": 1, "url": first_url, "numbers": first_numbers, "count": len(first_numbers),
+                "tender_rows": tender_rows(first)}]
     seen = set(first_numbers)
     for page_no in sorted(page_targets):
         target, argument = page_targets[page_no]
         fields = dict(first.fields)
         fields.update({"__EVENTTARGET": target, "__EVENTARGUMENT": "Page$" + argument})
-        _, numbers, _, response_url = fetch(fields, request_url=postback_url, referer=first_url)
+        parsed, numbers, _, response_url = fetch(fields, request_url=postback_url, referer=first_url)
         overlap = sorted(seen.intersection(numbers))
         results.append({"page": page_no, "url": response_url, "numbers": numbers, "count": len(numbers),
-                        "overlap_with_previous_pages": overlap})
+                        "overlap_with_previous_pages": overlap, "tender_rows": tender_rows(parsed)})
         seen.update(numbers)
     later_pages = [x for x in results if x["page"] > 1]
     if not later_pages or not any(x["count"] for x in later_pages):
