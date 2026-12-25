@@ -2,11 +2,12 @@
 """Offline regression tests for the fail-closed tender expiry policy."""
 import sys
 import datetime
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from fetch_ted import tender_expiry_reason, tender_is_current
+from fetch_ted import COUNTRY_TIMEZONES, tender_expiry_reason, tender_is_current
 
 TODAY = datetime.date(2026, 12, 25)
 BEFORE_CUTOFF = datetime.datetime(2026, 12, 25, 11, 59)
@@ -44,6 +45,18 @@ check(tender_is_current({"c": "ألمانيا", "e": "2026-12-25"}, now_utc=utc_
       "German notice must remain visible through the German closing date")
 check(not tender_is_current({"c": "ألمانيا", "e": "2026-12-25"}, now_utc=utc_after_germany_midnight),
       "German notice must disappear after the German closing date ends")
+
+# Every country currently represented in the published or curated feed must
+# have a timezone mapping. Unknown future country labels fail closed.
+for filename in ("data.json", "jordan-data.json"):
+    payload = json.loads((ROOT / filename).read_text(encoding="utf-8"))
+    for record in payload.get("items", []):
+        country = str(record.get("c") or "")
+        check(country in COUNTRY_TIMEZONES,
+              f"Country timezone missing for {country!r} in {filename}")
+check(tender_expiry_reason({"c": "Unknown country", "e": "2026-12-26"},
+                           now_utc=datetime.datetime(2026, 12, 25, 12, tzinfo=datetime.timezone.utc))
+      == "timezone_unavailable", "Unknown country timezone must fail closed")
 
 # Simulate a source outage: stale and undated cached notices are never reusable.
 cached = [
