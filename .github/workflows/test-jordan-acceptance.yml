@@ -6,6 +6,8 @@ on:
     - cron: "30 0,6,12,18 * * *"
   push:
     branches: [main, fix/expire-tenders-after-deadline]
+  pull_request:
+    branches: [main]
     paths:
       - "data.json"
       - "status.json"
@@ -24,7 +26,7 @@ jobs:
     timeout-minutes: 8
     steps:
       - name: Download repository
-        run: git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+        run: git clone --depth 1 --branch "${GITHUB_HEAD_REF:-${GITHUB_REF_NAME}}" "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
         env:
           TOKEN: ${{ github.token }}
       - name: Verify expiry filtering rules (offline)
