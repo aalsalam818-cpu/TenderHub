@@ -68,6 +68,9 @@ if ywc:
     check(item.get("e") == "2026-12-28", "Yarmouk Water submission date changed")
     check(item.get("q") == "2026-12-21", "Yarmouk Water document-sale date changed")
     check("exact submission time is not shown" in item.get("ze", ""), "Yarmouk Water missing unknown-cutoff warning")
+    curated_ywc = next((x for x in CURATED if x.get("id") == "YWC-C-T-W-2026-092"), {})
+    check("document-sale deadline as 21 Dec 2026, now passed" in curated_ywc.get("ze", ""),
+          "Yarmouk Water missing expired document-sale warning")
 source_counts = Counter(item.get("s", "missing") for item in jordan)
 
 # Keep the published counts for independently refreshed Jordan sources aligned
