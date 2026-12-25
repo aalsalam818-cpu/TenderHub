@@ -16,6 +16,8 @@ PAGES = [
  ("MWI tenders","https://www.mwi.gov.jo/AR/Modules/tenders"),
  ("ADC procurement","https://adc.jo/procurement-tenders"),
  ("ADC procurement www","https://www.adc.jo/procurement-tenders"),
+ ("JONEPS prequalification invitations","https://www.joneps.gov.jo/ep/invt/selectListPQAL.do?menuId=EP03000000"),
+ ("JONEPS expressions of interest","https://www.joneps.gov.jo/ep/invt/selectListEOIAL.do"),
 ]
 class Parser(HTMLParser):
  def __init__(self):
