@@ -1427,6 +1427,22 @@ def main():
     items = current_items
     for reason, count in sorted(expiry_counts.items()):
         status["filtered_" + reason] = count
+    # Status counts describe what is actually published, not raw cards scraped
+    # from a source (which may include closed or undated notices).
+    for source in ("ted", "wb", "bh", "ae", "joneps-index", "aseza-index",
+                   "nepco", "apc", "jopetrol", "jpmc"):
+        if isinstance(status.get(source), int):
+            if source == "ted":
+                status[source] = sum(1 for x in items if x.get("s", "ted") == "ted")
+            else:
+                status[source] = sum(1 for x in items if x.get("s") == source)
+    if isinstance(status.get("gam"), int):
+        status["gam"] = sum(
+            1 for x in items
+            if x.get("s") == "gam"
+            and str(x.get("u", "")).rstrip("/").endswith("adlocaltenders.aspx")
+        )
+    status["jordan_curated"] = sum(1 for x in items if x.get("id") in curated_ids)
     status["published_active_total"] = len(items)
 
     items.sort(key=lambda x: x.get("p", ""), reverse=True)
