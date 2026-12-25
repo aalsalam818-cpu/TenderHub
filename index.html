@@ -126,7 +126,29 @@ try{const s=JSON.parse(localStorage.getItem("mn2")||"null");if(s){S=s.S||D();S.K
 const save=()=>{try{localStorage.setItem("mn2",JSON.stringify({S,F,A}))}catch(e){}};
 const el=(tag,txt,cls)=>{const e=document.createElement(tag);e.textContent=txt||"";if(cls)e.className=cls;return e};
 const title=k=>titles[k]?L(titles[k])+(lang==="en"?" (example)":" (مثال)"):lang==="en"?L(k)+" project (example)":"مشروع في قطاع "+k+" (مثال)";
-function build(){T=[];if(REAL){const today=new Date().toISOString().slice(0,10),cs=S.R.flat();T=REAL.items.filter(t=>cs.includes(t.c)&&S.K.includes(t.k)&&!(t.e&&t.e<today))}
+const COUNTRY_TIMEZONES={
+"ألمانيا":"Europe/Berlin","فرنسا":"Europe/Paris","إيطاليا":"Europe/Rome","إسبانيا":"Europe/Madrid","البرتغال":"Europe/Lisbon","هولندا":"Europe/Amsterdam","بلجيكا":"Europe/Brussels","لوكسمبورغ":"Europe/Luxembourg","النمسا":"Europe/Vienna","سويسرا":"Europe/Zurich","بريطانيا":"Europe/London","أيرلندا":"Europe/Dublin","الدنمارك":"Europe/Copenhagen","السويد":"Europe/Stockholm","النرويج":"Europe/Oslo","فنلندا":"Europe/Helsinki","آيسلندا":"Atlantic/Reykjavik","بولندا":"Europe/Warsaw","التشيك":"Europe/Prague","سلوفاكيا":"Europe/Bratislava","المجر":"Europe/Budapest","رومانيا":"Europe/Bucharest","بلغاريا":"Europe/Sofia","اليونان":"Europe/Athens","قبرص":"Asia/Nicosia","مالطا":"Europe/Malta","كرواتيا":"Europe/Zagreb","سلوفينيا":"Europe/Ljubljana","صربيا":"Europe/Belgrade","البوسنة والهرسك":"Europe/Sarajevo","الجبل الأسود":"Europe/Podgorica","مقدونيا الشمالية":"Europe/Skopje","ألبانيا":"Europe/Tirane","إستونيا":"Europe/Tallinn","لاتفيا":"Europe/Riga","ليتوانيا":"Europe/Vilnius","أوكرانيا":"Europe/Kyiv","مولدوفا":"Europe/Chisinau","تركيا":"Europe/Istanbul","الأردن":"Asia/Amman","البحرين":"Asia/Bahrain","الإمارات":"Asia/Dubai","السعودية":"Asia/Riyadh","قطر":"Asia/Qatar","الكويت":"Asia/Kuwait","عُمان":"Asia/Muscat","مصر":"Africa/Cairo","اليمن":"Asia/Aden","فلسطين":"Asia/Gaza","العراق":"Asia/Baghdad","لبنان":"Asia/Beirut","سوريا":"Asia/Damascus","المغرب":"Africa/Casablanca","تونس":"Africa/Tunis","الجزائر":"Africa/Algiers","ليبيا":"Africa/Tripoli","السودان":"Africa/Khartoum","الصومال":"Africa/Mogadishu","جيبوتي":"Africa/Djibouti","موريتانيا":"Africa/Nouakchott","جزر القمر":"Indian/Comoro"
+};
+function dateInZone(now,zone){
+ const p=new Intl.DateTimeFormat("en-CA",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);
+ const v=Object.fromEntries(p.filter(x=>x.type!=="literal").map(x=>[x.type,x.value]));
+ return v.year+"-"+v.month+"-"+v.day;
+}
+function tenderIsCurrent(t){
+ const raw=String(t.e||"").trim();
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(raw))return false;
+ const parsed=new Date(raw+"T00:00:00Z");
+ if(Number.isNaN(parsed.getTime())||parsed.toISOString().slice(0,10)!==raw)return false;
+ const now=new Date(),zone=COUNTRY_TIMEZONES[t.c];if(!zone)return false;const today=dateInZone(now,zone);
+ if(raw<today)return false;
+ if(raw===today&&t.c==="الأردن"&&t.ct){
+  if(!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(String(t.ct)))return false;
+  const clock=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Amman",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(now);
+  if(clock>=t.ct)return false;
+ }
+ return true;
+}
+function build(){T=[];if(REAL){const cs=S.R.flat();T=REAL.items.filter(t=>cs.includes(t.c)&&S.K.includes(t.k)&&tenderIsCurrent(t))}
 const c=$("c"),k=$("k"),vc=c.value,vk=k.value;
 c.replaceChildren(new Option(L("حدد الدولة (الكل)"),""),...S.R.map((r,i)=>{const g=document.createElement("optgroup");g.label=L(R[i]);r.forEach(x=>g.append(new Option(L(x),x)));return g}).filter(g=>g.children.length));
 k.replaceChildren(new Option(L("حدد القطاع (الكل)"),""),...S.K.map(x=>new Option(L(x),x)));
@@ -145,7 +167,7 @@ const label=f=>L(f.k||"كل القطاعات")+" · "+L(f.c||"كل الدول");
 const PORTALS={"السعودية":"https://portal.etimad.sa/","الأردن":"https://www.joneps.gov.jo/","المغرب":"https://www.marchespublics.gov.ma/","تونس":"https://www.tuneps.tn/","عُمان":"https://etendering.tenderboard.gov.om/","البحرين":"https://www.tenderboard.gov.bh/","الإمارات":"https://mof.gov.ae/en/public-finance/government-procurement/current-business-opportunities/"};
 function list(){const c=$("c").value,k=$("k").value;
 const u=PORTALS[c];$("portal").hidden=!u;if(u){const a=el("a",lang==="en"?"Official government tender portal: "+L(c):"منصة المناقصات الحكومية الرسمية: "+c,"tag");a.href=u;a.target="_blank";a.rel="noopener";$("portal").replaceChildren(a,el("p",c==="البحرين"?(lang==="en"?"Bahrain Tender Board notices are also imported automatically into the live feed.":"مناقصات مجلس المناقصات البحريني تُستورد أيضاً تلقائياً إلى صفحة الفرص."):c==="الإمارات"?(lang==="en"?"UAE federal tenders are imported automatically; some details open on the official procurement portal.":"تُستورد المناقصات الاتحادية الإماراتية تلقائياً؛ وقد تُفتح بعض التفاصيل عبر منصة المشتريات الرسمية."):c==="الأردن"?(lang==="en"?"JONEPS listings refresh automatically through a secondary public index; each imported notice links to its original JONEPS page. Other Jordan sources are refreshed separately or maintained manually. Verify amendments and documents on the original publisher.":"تُحدّث إعلانات JONEPS تلقائياً عبر فهرس عام ثانوي، وكل إعلان مستورد يحتوي رابط الإعلان الأصلي. أما بقية المصادر الأردنية فتُحدّث كلٌّ حسب مصدرها أو تُدار يدوياً. تأكد من التعديلات والوثائق من الجهة الأصلية."):lang==="en"?"Other ministry tenders are published there and are not imported into this site yet.":"مناقصات الجهات الأخرى تُنشر هناك ولم تُنقل إلى الموقع بعد.","m"))}
-const r=(REAL?T:[...A,...T]).filter(t=>(!c||t.c===c)&&(!k||t.k===k));
+const r=(REAL?T:[]).filter(t=>(!c||t.c===c)&&(!k||t.k===k));
 $("head").textContent=c||k?(lang==="en"?(k?L(k):"All")+" tenders"+(c?" in "+L(c):""):"مناقصات "+(k?"قطاع "+k:"كل القطاعات")+(c?" في "+c:"")):L("أحدث المناقصات");
 $("all").hidden=!(c||k);$("more").hidden=r.length<=shown;
 $("list").replaceChildren(...r.slice(0,shown).map(card));
@@ -154,7 +176,7 @@ const chip=(txt,aria,fn)=>{const b=el("button",L(txt)+" ✕");b.type="button";b.
 function alerts(){$("n").textContent=A.length?"("+A.length+")":"";
 $("follows").replaceChildren(...F.map((f,i)=>chip(label(f),"إلغاء متابعة",()=>{F.splice(i,1);save();alerts()})));
 if(!F.length)$("follows").append(el("p",L("لا تتابع شيئاً بعد. اختر دولة وقطاعاً ثم فعّل التنبيهات."),"m"));
-$("feed").replaceChildren(...(REAL?T.filter(t=>F.some(f=>(!f.c||f.c===t.c)&&(!f.k||f.k===t.k))).slice(0,30):A).map(card));
+$("feed").replaceChildren(...(REAL?T.filter(t=>F.some(f=>(!f.c||f.c===t.c)&&(!f.k||f.k===t.k))).slice(0,30):[]).map(card));
 if(REAL){$("n").textContent="";$("sim").hidden=true}}
 function admin(){$("cc").replaceChildren(...S.R.flatMap(r=>r.map(x=>chip(x,"حذف",()=>{r.splice(r.indexOf(x),1);changed()}))));
 $("kc").replaceChildren(...S.K.map(x=>chip(x,"حذف",()=>{S.K.splice(S.K.indexOf(x),1);changed()})))}
@@ -186,8 +208,11 @@ const keep=()=>{try{localStorage.setItem("mnl",M);U?localStorage.setItem("mnu",U
 $("lg").onclick=()=>{U=lang==="en"?"ar":"en";keep();apply()};
 $("ml").onchange=()=>{M=$("ml").value;U=null;keep();apply()};
 apply();
+const refreshExpiredTenders=()=>{if(REAL){build();list();alerts()}};
+setInterval(refreshExpiredTenders,60_000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshExpiredTenders()});
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
-fetch("./data.json").then(r=>r.ok?r.json():null).then(d=>{if(d&&d.items&&d.items.length){REAL=d;LOAD_ERROR=false;apply()}else{LOAD_ERROR=true;list()}}).catch(()=>{LOAD_ERROR=true;list()});
+fetch("./data.json").then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.items)){REAL=d;LOAD_ERROR=false;apply()}else{LOAD_ERROR=true;list()}}).catch(()=>{LOAD_ERROR=true;list()});
 </script>
 </body>
 </html>

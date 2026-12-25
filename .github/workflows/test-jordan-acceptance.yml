@@ -6,6 +6,8 @@ on:
     - cron: "30 0,6,12,18 * * *"
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
     paths:
       - "data.json"
       - "status.json"
@@ -24,9 +26,11 @@ jobs:
     timeout-minutes: 8
     steps:
       - name: Download repository
-        run: git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+        run: git clone --depth 1 --branch "${GITHUB_HEAD_REF:-${GITHUB_REF_NAME}}" "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
         env:
           TOKEN: ${{ github.token }}
+      - name: Verify expiry filtering rules (offline)
+        run: python3 scripts/test_expiry_filter.py
       - name: Validate published Jordan tenders
         run: python3 scripts/test_jordan_acceptance.py
       - name: Probe live Greater Amman tenders
