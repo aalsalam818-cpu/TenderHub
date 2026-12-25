@@ -2,20 +2,34 @@
 import json, re, sys, time, datetime, urllib.request, urllib.error, urllib.parse
 from html.parser import HTMLParser
 
-def tender_expiry_reason(item, today=None, amman_now=None):
+def tender_expiry_reason(item, today=None, amman_now=None, now_utc=None):
     """Return why a tender must be hidden, or an empty string while still current.
 
-    A date-only deadline remains valid through that calendar date. Jordan notices
-    with a verified ct field expire at that exact Amman-local cutoff. Records
-    without a valid closing date are excluded rather than presented as open.
+    Date-only deadlines expire at midnight after the tendering country's local
+    closing date. Jordan notices with a verified ct field expire at that exact
+    Amman-local cutoff. Missing/invalid deadlines fail closed.
     """
+    explicit_today = today is not None
+    if now_utc is None:
+        now_utc = datetime.datetime.now(datetime.timezone.utc)
     if today is None:
-        today = datetime.datetime.now(datetime.timezone.utc).date()
+        today = now_utc.date()
     elif isinstance(today, str):
         try:
             today = datetime.date.fromisoformat(today)
         except ValueError:
             return "invalid_reference_date"
+
+    local_now = None
+    timezone_name = COUNTRY_TIMEZONES.get(str(item.get("c") or ""))
+    if timezone_name and not explicit_today:
+        try:
+            from zoneinfo import ZoneInfo
+            local_now = now_utc.astimezone(ZoneInfo(timezone_name))
+            today = local_now.date()
+        except Exception:
+            # A timezone database issue must not keep known-expired records visible.
+            return "timezone_unavailable"
 
     raw_deadline = str(item.get("e") or "").strip()
     if not raw_deadline:
@@ -36,15 +50,15 @@ def tender_expiry_reason(item, today=None, amman_now=None):
         except ValueError:
             return "invalid_cutoff"
         if amman_now is None:
-            amman_now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3)
+            amman_now = local_now or now_utc.astimezone(__import__("zoneinfo").ZoneInfo("Asia/Amman"))
         current_amman_time = amman_now.time().replace(tzinfo=None)
         if current_amman_time >= cutoff_time:
             return "passed_cutoff"
     return ""
 
 
-def tender_is_current(item, today=None, amman_now=None):
-    return not tender_expiry_reason(item, today=today, amman_now=amman_now)
+def tender_is_current(item, today=None, amman_now=None, now_utc=None):
+    return not tender_expiry_reason(item, today=today, amman_now=amman_now, now_utc=now_utc)
 
 
 URL = "https://api.ted.europa.eu/v3/notices/search"
@@ -54,6 +68,31 @@ FIELDS = ["publication-number", "notice-title", "buyer-name", "buyer-country",
 COUNTRIES = dict(zip(
     "DEU FRA ITA ESP PRT NLD BEL LUX AUT CHE GBR IRL DNK SWE NOR FIN ISL POL CZE SVK HUN ROU BGR GRC CYP MLT HRV SVN SRB BIH MNE MKD ALB EST LVA LTU UKR MDA TUR".split(),
     "ألمانيا,فرنسا,إيطاليا,إسبانيا,البرتغال,هولندا,بلجيكا,لوكسمبورغ,النمسا,سويسرا,بريطانيا,أيرلندا,الدنمارك,السويد,النرويج,فنلندا,آيسلندا,بولندا,التشيك,سلوفاكيا,المجر,رومانيا,بلغاريا,اليونان,قبرص,مالطا,كرواتيا,سلوفينيا,صربيا,البوسنة والهرسك,الجبل الأسود,مقدونيا الشمالية,ألبانيا,إستونيا,لاتفيا,ليتوانيا,أوكرانيا,مولدوفا,تركيا".split(",")))
+
+# Closing dates are calendar dates in the tendering country's local time.
+COUNTRY_TIMEZONES = {
+    "ألمانيا":"Europe/Berlin", "فرنسا":"Europe/Paris", "إيطاليا":"Europe/Rome",
+    "إسبانيا":"Europe/Madrid", "البرتغال":"Europe/Lisbon", "هولندا":"Europe/Amsterdam",
+    "بلجيكا":"Europe/Brussels", "لوكسمبورغ":"Europe/Luxembourg", "النمسا":"Europe/Vienna",
+    "سويسرا":"Europe/Zurich", "بريطانيا":"Europe/London", "أيرلندا":"Europe/Dublin",
+    "الدنمارك":"Europe/Copenhagen", "السويد":"Europe/Stockholm", "النرويج":"Europe/Oslo",
+    "فنلندا":"Europe/Helsinki", "آيسلندا":"Atlantic/Reykjavik", "بولندا":"Europe/Warsaw",
+    "التشيك":"Europe/Prague", "سلوفاكيا":"Europe/Bratislava", "المجر":"Europe/Budapest",
+    "رومانيا":"Europe/Bucharest", "بلغاريا":"Europe/Sofia", "اليونان":"Europe/Athens",
+    "قبرص":"Asia/Nicosia", "مالطا":"Europe/Malta", "كرواتيا":"Europe/Zagreb",
+    "سلوفينيا":"Europe/Ljubljana", "صربيا":"Europe/Belgrade", "البوسنة والهرسك":"Europe/Sarajevo",
+    "الجبل الأسود":"Europe/Podgorica", "مقدونيا الشمالية":"Europe/Skopje", "ألبانيا":"Europe/Tirane",
+    "إستونيا":"Europe/Tallinn", "لاتفيا":"Europe/Riga", "ليتوانيا":"Europe/Vilnius",
+    "أوكرانيا":"Europe/Kyiv", "مولدوفا":"Europe/Chisinau", "تركيا":"Europe/Istanbul",
+    "الأردن":"Asia/Amman", "البحرين":"Asia/Bahrain", "الإمارات":"Asia/Dubai",
+    "السعودية":"Asia/Riyadh", "قطر":"Asia/Qatar", "الكويت":"Asia/Kuwait",
+    "عُمان":"Asia/Muscat", "مصر":"Africa/Cairo", "اليمن":"Asia/Aden",
+    "فلسطين":"Asia/Gaza", "العراق":"Asia/Baghdad", "لبنان":"Asia/Beirut",
+    "سوريا":"Asia/Damascus", "المغرب":"Africa/Casablanca", "تونس":"Africa/Tunis",
+    "الجزائر":"Africa/Algiers", "ليبيا":"Africa/Tripoli", "السودان":"Africa/Khartoum",
+    "الصومال":"Africa/Mogadishu", "جيبوتي":"Africa/Djibouti", "موريتانيا":"Africa/Nouakchott",
+    "جزر القمر":"Indian/Comoro",
+}
 # CPV prefixes, most specific first
 SECTORS = [("4523", "النقل"), ("45", "البناء"), ("44", "البناء"), ("71", "البناء"), ("33", "الصحة"), ("85", "الصحة"), ("80", "التعليم"),
            ("72", "التقنية"), ("48", "التقنية"), ("302", "التقنية"), ("32", "التقنية"),
@@ -1284,8 +1323,10 @@ def main():
     except Exception:
         old = []
     items, status = [], {"at": now}
-    today = datetime.datetime.now(datetime.timezone.utc).date()
-    amman_now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3)
+    now_utc = datetime.datetime.now(datetime.timezone.utc)
+    today = now_utc.date()
+    from zoneinfo import ZoneInfo
+    amman_now = now_utc.astimezone(ZoneInfo("Asia/Amman"))
     managed = {"ted", "wb", "bh", "ae", "joneps-index", "aseza-index", "aseza", "nepco", "apc", "gam", "jopetrol", "jpmc"}
     for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("joneps-index", joneps_index), ("aseza-index", aseza_index), ("nepco", nepco), ("apc", arab_potash), ("gam", greater_ammam), ("jopetrol", jopetrol), ("jpmc", jordan_phosphate)):
         source_started = time.monotonic()
@@ -1301,7 +1342,7 @@ def main():
             if source == "aseza-index":
                 status["aseza-index-error"] = str(e)[:500]
             got = [x for x in old if x.get("s", "ted") == source
-                   and tender_is_current(x, today=today, amman_now=amman_now)
+                   and tender_is_current(x, today=today, amman_now=amman_now, now_utc=now_utc)
                    and x.get("id") not in EXPIRED_WB_IDS]  # keep last good, current data
         items += got
 
@@ -1380,7 +1421,7 @@ def main():
     expiry_counts = {}
     current_items = []
     for item in items:
-        reason = tender_expiry_reason(item, today=today, amman_now=amman_now)
+        reason = tender_expiry_reason(item, today=today, amman_now=amman_now, now_utc=now_utc)
         if reason:
             expiry_counts[reason] = expiry_counts.get(reason, 0) + 1
         else:
