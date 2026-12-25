@@ -30,6 +30,21 @@ check(not tender_is_current(jordan, today=TODAY, amman_now=AT_CUTOFF), "Tender m
 check(tender_expiry_reason({**jordan, "ct": "25:90"}, today=TODAY, amman_now=BEFORE_CUTOFF) == "invalid_cutoff", "Invalid cutoff must fail closed")
 check(tender_is_current({"c": "البحرين", "e": "2026-12-25", "ct": "09:00"}, today=TODAY, amman_now=AT_CUTOFF), "Jordan cutoff metadata must not be applied to another country")
 
+# Date-only notices expire on the source country's local calendar date.
+utc_before_jordan_midnight = datetime.datetime(2026, 12, 24, 21, 0, tzinfo=datetime.timezone.utc)
+utc_after_jordan_midnight = datetime.datetime(2026, 12, 25, 21, 0, tzinfo=datetime.timezone.utc)
+check(tender_is_current({"c": "الأردن", "e": "2026-12-25"}, now_utc=utc_before_jordan_midnight),
+      "Jordan notice must remain visible until Jordan's closing date ends")
+check(not tender_is_current({"c": "الأردن", "e": "2026-12-25"}, now_utc=utc_after_jordan_midnight),
+      "Jordan notice must disappear immediately after Jordan's closing date ends")
+
+utc_before_germany_midnight = datetime.datetime(2026, 12, 24, 23, 30, tzinfo=datetime.timezone.utc)
+utc_after_germany_midnight = datetime.datetime(2026, 12, 25, 23, 30, tzinfo=datetime.timezone.utc)
+check(tender_is_current({"c": "ألمانيا", "e": "2026-12-25"}, now_utc=utc_before_germany_midnight),
+      "German notice must remain visible through the German closing date")
+check(not tender_is_current({"c": "ألمانيا", "e": "2026-12-25"}, now_utc=utc_after_germany_midnight),
+      "German notice must disappear after the German closing date ends")
+
 # Simulate a source outage: stale and undated cached notices are never reusable.
 cached = [
     {"id": "stale", "s": "ted", "e": "2026-12-24"},
