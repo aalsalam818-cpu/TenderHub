@@ -1391,8 +1391,8 @@ def main():
     status["published_active_total"] = len(items)
 
     items.sort(key=lambda x: x.get("p", ""), reverse=True)
-    if items:
-        json.dump({"updated": now, "items": items}, open("data.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    # Always replace the feed, including with an empty list, so an all-expired old file cannot survive.
+    json.dump({"updated": now, "items": items}, open("data.json", "w"), ensure_ascii=False, separators=(",", ":"))
     json.dump(status, open("status.json", "w"), ensure_ascii=False)
 
 if __name__ == "__main__":
