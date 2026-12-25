@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - "probes/probe_jordan_sources_v2.py"
+      - "probes/test_gam_integration.py"
+      - "scripts/fetch_ted.py"
       - ".github/workflows/probe-jordan-sources-v2.yml"
   workflow_dispatch:
   schedule:
@@ -12,6 +14,8 @@ on:
     branches: [main]
     paths:
       - "probes/probe_jordan_sources_v2.py"
+      - "probes/test_gam_integration.py"
+      - "scripts/fetch_ted.py"
       - ".github/workflows/probe-jordan-sources-v2.yml"
 permissions:
   contents: read
