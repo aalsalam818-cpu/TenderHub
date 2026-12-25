@@ -1309,6 +1309,8 @@ def greater_ammam():
             "n": number, "q": purchase_date.isoformat(),
             "z": deadline_note + " تاريخ النشر غير ظاهر في صفحة المصدر.",
         }
+        if deadline_time:
+            record["ct"] = deadline_time[:5]  # Exact Amman-local submission cutoff (HH:MM).
         if key in output and output[key] != record:
             raise RuntimeError("Conflicting GAM tender " + number)
         output[key] = record
