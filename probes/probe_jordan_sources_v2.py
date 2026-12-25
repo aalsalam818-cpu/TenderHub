@@ -1,3 +1,4 @@
+# Read-only audit: include JONEPS prequalification and expressions-of-interest portals.
 """Read-only second-pass probe for additional official Jordan tender sources."""
 from html.parser import HTMLParser
 from urllib.request import Request, urlopen
