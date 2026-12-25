@@ -68,6 +68,7 @@ gam_items = [item for item in jordan
              if item.get("s") == "gam"
              and str(item.get("u", "")).rstrip("/").endswith("adlocaltenders.aspx")]
 gam_numbers = [str(item.get("n", "")) for item in gam_items]
+check(len(gam_items) > 0, "No published Greater Amman local tenders found")
 check(len(gam_numbers) == len(set(gam_numbers)), "Duplicate Greater Amman tender numbers")
 check(STATUS.get("gam") == len(gam_items),
       f"status.json GAM count {STATUS.get('gam')} != published local {len(gam_items)}")
