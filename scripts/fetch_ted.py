@@ -195,7 +195,7 @@ def wb_date(value):
 def worldbank():
     raw = []
     for offset in range(0, 4000, 500):
-        with urllib.request.urlopen(urllib.request.Request(WB_URL + str(offset), headers={"Accept": "application/json"}), timeout=25) as r:
+        with urllib.request.urlopen(urllib.request.Request(WB_URL + str(offset), headers={"Accept": "application/json"}), timeout=15) as r:
             batch = json.load(r).get("procnotices", [])
         raw += list(batch.values()) if isinstance(batch, dict) else batch
     oldest = (datetime.date.today() - datetime.timedelta(days=90)).isoformat()
@@ -296,10 +296,10 @@ def bahrain():
     common={"tenderNumber":"","ministry":"0","category":"0","tendertype":"0","closingDate_filter":"","publicTenderOnly":"false","prequalificationOnly":"false","auctionOnly":"false","sortingType":"0","listPage":"mainList","smeTendersOnly":"false","sectionName":"0"}
     def post(url,payload):
         req=urllib.request.Request(url,json.dumps(payload).encode("utf-8"),headers,method="POST")
-        with urllib.request.urlopen(req,timeout=45) as r:return json.load(r)
+        with urllib.request.urlopen(req,timeout=15) as r:return json.load(r)
     # Touch the public listing page first and use its official AJAX service.
     req=urllib.request.Request(BH_PAGE,headers={"User-Agent":headers["User-Agent"],"Accept":"text/html"})
-    with urllib.request.urlopen(req,timeout=30) as r:
+    with urllib.request.urlopen(req,timeout=15) as r:
         if r.status!=200:raise RuntimeError("Bahrain listing page HTTP "+str(r.status))
     count=int(post(BH_COUNT,dict(common,Page="-1")).get("d",0))
     if count<1 or count>500:raise RuntimeError("Unexpected Bahrain page count: "+str(count))
@@ -406,7 +406,7 @@ def uae():
     def get_page(page):
         url=UAE_PAGE if page==1 else UAE_PAGE+'?'+urllib.parse.urlencode({'mof-dpp-page':page})
         request=urllib.request.Request(url,headers=headers)
-        with urllib.request.urlopen(request,timeout=45) as response:
+        with urllib.request.urlopen(request,timeout=15) as response:
             if response.status!=200: raise RuntimeError('UAE official listing HTTP '+str(response.status)+' on page '+str(page))
             return response.read().decode('utf-8','replace')
     # Use the Ministry's public, server-rendered opportunities pages. This avoids
@@ -502,7 +502,7 @@ class TenderDaleelDetail(HTMLParser):
 
 def td_get(url):
     req=urllib.request.Request(url,headers={"User-Agent":"TenderHub public tender index/1.0","Accept":"text/html"})
-    with urllib.request.urlopen(req,timeout=45) as response:
+    with urllib.request.urlopen(req,timeout=15) as response:
         if response.status!=200:raise RuntimeError("TenderDaleel HTTP "+str(response.status))
         return response.read().decode("utf-8","replace")
 
@@ -727,7 +727,7 @@ def jopetrol():
         if body is not None:
             request_headers["Content-Type"]="application/x-www-form-urlencoded"
         req=urllib.request.Request(JOPETROL_LIST,data=body,headers=request_headers)
-        with opener.open(req,timeout=30) as response:
+        with opener.open(req,timeout=15) as response:
             if response.status != 200:
                 raise RuntimeError("Jordan Petroleum Refinery HTTP "+str(response.status))
             return response.read(5_000_000).decode("utf-8","replace")
@@ -857,7 +857,7 @@ def nepco():
     headers = {"User-Agent": "TenderHub/1.0 public tender index", "Accept": "text/html"}
     def get(url):
         req = urllib.request.Request(url, headers=headers)
-        with urllib.request.urlopen(req, timeout=45) as response:
+        with urllib.request.urlopen(req, timeout=15) as response:
             if response.status != 200:
                 raise RuntimeError("NEPCO HTTP " + str(response.status))
             return response.read().decode("utf-8", "replace")
@@ -960,7 +960,7 @@ def arab_potash():
 
     def get(url):
         req=urllib.request.Request(url,headers=headers)
-        with opener.open(req,timeout=45) as response:
+        with opener.open(req,timeout=15) as response:
             if response.status != 200:
                 raise RuntimeError("APC HTTP " + str(response.status))
             return response.read().decode("utf-8","replace")
@@ -1071,7 +1071,7 @@ def arab_potash():
                 fields['__EVENTTARGET'],fields['__EVENTARGUMENT']=target
                 req=urllib.request.Request(APC_LIST,data=urlencode(fields).encode('utf-8'),
                     headers={**headers,'Content-Type':'application/x-www-form-urlencoded','Referer':APC_LIST})
-                with opener.open(req,timeout=45) as response:
+                with opener.open(req,timeout=15) as response:
                     if response.status != 200:
                         raise RuntimeError('APC page ' + str(page_no+1) + ' HTTP ' + str(response.status))
                     body=response.read().decode('utf-8','replace')
@@ -1102,7 +1102,7 @@ def jpmc_date(value):
 def jordan_phosphate():
     headers={"User-Agent":"Mozilla/5.0 TenderHub/1.0","Accept-Language":"en,ar;q=0.8"}
     req=urllib.request.Request(JPMC_LIST,headers=headers)
-    with urllib.request.urlopen(req,timeout=40) as response:
+    with urllib.request.urlopen(req,timeout=15) as response:
         if response.status != 200:
             raise RuntimeError("JPMC HTTP " + str(response.status))
         body=response.read().decode("utf-8","replace")
@@ -1126,7 +1126,7 @@ def jordan_phosphate():
     for url in links:
         detail_url=url.replace("https://www.jpmc.com.jo/ar/tender/","https://www.jpmc.com.jo/en/tender/")
         detail_req=urllib.request.Request(detail_url,headers=headers)
-        with urllib.request.urlopen(detail_req,timeout=40) as response:
+        with urllib.request.urlopen(detail_req,timeout=15) as response:
             if response.status != 200:
                 raise RuntimeError("JPMC detail HTTP " + str(response.status) + " for " + url[:160])
             detail=response.read().decode("utf-8","replace")
