@@ -4,7 +4,7 @@ from urllib.request import Request, build_opener, HTTPCookieProcessor
 from http.cookiejar import CookieJar
 from urllib.parse import urlencode
 from datetime import datetime, timezone
-import json, re
+import json, re, html as html_lib
 
 URL = "https://www.gamtenders.gov.jo/adlocaltenders.aspx"
 OPENER = build_opener(HTTPCookieProcessor(CookieJar()))
@@ -62,7 +62,7 @@ def fetch(fields=None):
     page.feed(html)
     text = " ".join(page.text)
     numbers = sorted(set(re.findall(r"(?<![0-9])\d{1,4}/\d{1,4}/20\d{2}(?![0-9])", text)))
-    return page, numbers
+    return page, numbers, html
 
 def main():
     first, first_numbers = fetch()
@@ -79,7 +79,7 @@ def main():
         target, argument = page_targets[page_no]
         fields = dict(first.fields)
         fields.update({"__EVENTTARGET": target, "__EVENTARGUMENT": "Page$" + argument})
-        page, numbers = fetch(fields)
+        page, numbers, _ = fetch(fields)
         overlap = sorted(seen.intersection(numbers))
         results.append({"page": page_no, "numbers": numbers, "count": len(numbers), "overlap_with_previous_pages": overlap})
         seen.update(numbers)
