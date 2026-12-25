@@ -67,4 +67,11 @@ cached = [
 reused = [x for x in cached if x.get("s") == "ted" and tender_is_current(x, today=TODAY)]
 check([x["id"] for x in reused] == ["current"], "Source fallback must reuse only notices with a current verified deadline")
 
+# A valid empty feed is still authoritative: it must not fall back to demo/sample records.
+index_html = (ROOT / "index.html").read_text(encoding="utf-8")
+check('if(d&&Array.isArray(d.items))' in index_html,
+      "A valid empty data.json must be loaded as the real feed")
+check('if(d&&d.items&&d.items.length)' not in index_html,
+      "The app must not treat an empty valid feed as a failed load and show sample records")
+
 print("PASS: expiry rules, exact Jordan cutoffs, missing/invalid deadlines, and source-outage fallback")
