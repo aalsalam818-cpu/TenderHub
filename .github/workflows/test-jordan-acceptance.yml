@@ -19,7 +19,7 @@ permissions:
 jobs:
   jordan-acceptance:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - name: Download repository
         run: git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
@@ -29,3 +29,5 @@ jobs:
         run: python3 scripts/test_jordan_acceptance.py
       - name: Probe live Greater Amman tenders
         run: python3 probes/test_gam_integration.py
+      - name: Discover additional official Jordan tender portals (read-only)
+        run: python3 probes/probe_jordan_sources_v2.py
