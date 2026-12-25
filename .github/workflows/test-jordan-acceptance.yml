@@ -13,6 +13,7 @@ on:
       - "scripts/fetch_ted.py"
       - "probes/test_gam_integration.py"
       - "probes/probe_gam_pagination.py"
+      - "probes/probe_joneps_detail_links.py"
       - "jordan-data.json"
       - ".github/workflows/test-jordan-acceptance.yml"
 permissions:
@@ -32,5 +33,7 @@ jobs:
         run: python3 probes/test_gam_integration.py
       - name: Verify Greater Amman tender pagination (read-only)
         run: python3 probes/probe_gam_pagination.py
+      - name: Audit individual JONEPS links for known fallback records (read-only)
+        run: python3 probes/probe_joneps_detail_links.py
       - name: Discover additional official Jordan tender portals (read-only)
         run: python3 probes/probe_jordan_sources_v2.py
