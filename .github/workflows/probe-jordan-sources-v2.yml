@@ -23,9 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
-      - name: Download repository
-        run: git clone --depth 1 "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
+      - name: Checkout exact workflow revision
+        uses: actions/checkout@v4
       - name: Probe official Jordan portals (read-only)
         run: python3 probes/probe_jordan_sources_v2.py
