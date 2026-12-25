@@ -76,9 +76,13 @@ def fetch(fields=None):
                 raise RuntimeError("GAM pagination request failed after 3 attempts: " + str(last_error))
     page = Page()
     page.feed(html)
-    text = " ".join(page.text)
-    numbers = sorted(set(re.findall(r"(?<![0-9])\d{1,4}/\d{1,4}/20\d{2}(?![0-9])", text)))
-    return page, numbers, html
+    numbers = []
+    for row in page.rows:
+        if row:
+            first_cell = row[0].strip()
+            if re.fullmatch(r"\d{1,4}/\d{1,4}/20\d{2}", first_cell):
+                numbers.append(first_cell)
+    return page, sorted(set(numbers)), html
 
 def main():
     first, first_numbers, first_html = fetch()
