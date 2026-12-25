@@ -1338,7 +1338,7 @@ def main():
     now_utc = datetime.datetime.now(datetime.timezone.utc)
     from zoneinfo import ZoneInfo
     amman_now = now_utc.astimezone(ZoneInfo("Asia/Amman"))
-    managed = {"ted", "wb", "bh", "ae", "joneps-index", "aseza-index", "aseza", "nepco", "apc", "gam", "jopetrol", "jpmc"}
+    managed = {"ted", "wb", "bh", "ae", "joneps-index", "aseza-index", "aseza", "nepco", "apc", "gam", "jopetrol", "jpmc", "ywc"}
     for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("joneps-index", joneps_index), ("aseza-index", aseza_index), ("nepco", nepco), ("apc", arab_potash), ("gam", greater_ammam), ("jopetrol", jopetrol), ("jpmc", jordan_phosphate)):
         source_started = time.monotonic()
         print(f"[source] START {source}", flush=True)
