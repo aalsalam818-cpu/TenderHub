@@ -2,6 +2,51 @@
 import json, re, sys, time, datetime, urllib.request, urllib.error, urllib.parse
 from html.parser import HTMLParser
 
+def tender_expiry_reason(item, today=None, amman_now=None):
+    """Return why a tender must be hidden, or an empty string while still current.
+
+    A date-only deadline remains valid through that calendar date. Jordan notices
+    with a verified ct field expire at that exact Amman-local cutoff. Records
+    without a valid closing date are excluded rather than presented as open.
+    """
+    if today is None:
+        today = datetime.datetime.now(datetime.timezone.utc).date()
+    elif isinstance(today, str):
+        try:
+            today = datetime.date.fromisoformat(today)
+        except ValueError:
+            return "invalid_reference_date"
+
+    raw_deadline = str(item.get("e") or "").strip()
+    if not raw_deadline:
+        return "missing_deadline"
+    try:
+        deadline = datetime.date.fromisoformat(raw_deadline)
+    except ValueError:
+        return "invalid_deadline"
+    if deadline.isoformat() != raw_deadline:
+        return "invalid_deadline"
+    if deadline < today:
+        return "expired"
+
+    cutoff = str(item.get("ct") or "").strip()
+    if deadline == today and item.get("c") == "الأردن" and cutoff:
+        try:
+            cutoff_time = datetime.datetime.strptime(cutoff, "%H:%M").time()
+        except ValueError:
+            return "invalid_cutoff"
+        if amman_now is None:
+            amman_now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3)
+        current_amman_time = amman_now.time().replace(tzinfo=None)
+        if current_amman_time >= cutoff_time:
+            return "passed_cutoff"
+    return ""
+
+
+def tender_is_current(item, today=None, amman_now=None):
+    return not tender_expiry_reason(item, today=today, amman_now=amman_now)
+
+
 URL = "https://api.ted.europa.eu/v3/notices/search"
 QUERY = "publication-date>=today(-4) AND notice-type IN (cn-standard cn-social cn-desg) SORT BY publication-date DESC"
 FIELDS = ["publication-number", "notice-title", "buyer-name", "buyer-country",
@@ -1239,7 +1284,8 @@ def main():
     except Exception:
         old = []
     items, status = [], {"at": now}
-    today = datetime.date.today().isoformat()
+    today = datetime.datetime.now(datetime.timezone.utc).date()
+    amman_now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3)
     managed = {"ted", "wb", "bh", "ae", "joneps-index", "aseza-index", "aseza", "nepco", "apc", "gam", "jopetrol", "jpmc"}
     for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("joneps-index", joneps_index), ("aseza-index", aseza_index), ("nepco", nepco), ("apc", arab_potash), ("gam", greater_ammam), ("jopetrol", jopetrol), ("jpmc", jordan_phosphate)):
         source_started = time.monotonic()
@@ -1254,10 +1300,9 @@ def main():
             print(f"[source] ERROR {source}: {e} after {time.monotonic() - source_started:.1f}s", flush=True)
             if source == "aseza-index":
                 status["aseza-index-error"] = str(e)[:500]
-            today = datetime.date.today().isoformat()
             got = [x for x in old if x.get("s", "ted") == source
-                   and (not x.get("e") or str(x.get("e")) >= today)
-                   and x.get("id") not in EXPIRED_WB_IDS]  # keep last good, non-expired data
+                   and tender_is_current(x, today=today, amman_now=amman_now)
+                   and x.get("id") not in EXPIRED_WB_IDS]  # keep last good, current data
         items += got
 
     joneps_numbers = {str(x.get("n")).split("-")[0] for x in items if x.get("s") == "joneps-index" and x.get("n")}
@@ -1291,22 +1336,8 @@ def main():
         raise RuntimeError("jordan-data.json must contain an items list")
     # Replace manually maintained JONEPS snapshots with the automatically refreshed
     # index records when the same tender reference is available.
-    amman_now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3)
-    def curated_is_current(item):
-        deadline = str(item.get("e", ""))
-        if deadline and deadline < today:
-            return False
-        cutoff = str(item.get("ct", "")).strip()
-        if deadline == today and cutoff:
-            try:
-                cutoff_time = datetime.datetime.strptime(cutoff, "%H:%M").time()
-            except ValueError:
-                raise RuntimeError("Invalid curated Jordan cutoff time for " + str(item.get("id", "")))
-            if amman_now.time() >= cutoff_time:
-                return False
-        return True
-
-    curated_jordan = [x for x in curated_jordan if curated_is_current(x)
+    curated_jordan = [x for x in curated_jordan
+                      if tender_is_current(x, today=today, amman_now=amman_now)
                       and not (x.get("s") == "jo" and str(x.get("n", "")).split("-")[0] in joneps_numbers)
                       and not (x.get("s") == "nepco" and (x.get("id") in nepco_ids or x.get("n") in nepco_numbers))
                       and not (x.get("s") == "apc" and (x.get("id") in apc_ids or str(x.get("n", "")).replace("IFB ", "") in apc_numbers))
@@ -1320,13 +1351,12 @@ def main():
     # Preserve other manually sourced records only when the maintained Jordan
     # pack does not already contain the same ID. This prevents stale copies
     # from conflicting with the curated record when an automatic source fails.
-    today = datetime.date.today().isoformat()
     preserved = [
         x for x in old
         if x.get("s", "ted") not in managed
         and x.get("id") not in curated_ids
         and not (x.get("s") == "jo" and str(x.get("n", "")).split("-")[0] in joneps_numbers)
-        and (not x.get("e") or str(x.get("e")) >= today)
+        and tender_is_current(x, today=today, amman_now=amman_now)
     ]
     items += preserved
 
@@ -1343,6 +1373,23 @@ def main():
             continue
         unique[key] = item
     items = list(unique.values())
+
+    # Final fail-closed expiry gate covers every source and every fallback path.
+    # Date-only deadlines remain visible until the end of their stated date;
+    # missing/invalid deadlines and passed verified cutoffs are never published.
+    expiry_counts = {}
+    current_items = []
+    for item in items:
+        reason = tender_expiry_reason(item, today=today, amman_now=amman_now)
+        if reason:
+            expiry_counts[reason] = expiry_counts.get(reason, 0) + 1
+        else:
+            current_items.append(item)
+    items = current_items
+    for reason, count in sorted(expiry_counts.items()):
+        status["filtered_" + reason] = count
+    status["published_active_total"] = len(items)
+
     items.sort(key=lambda x: x.get("p", ""), reverse=True)
     if items:
         json.dump({"updated": now, "items": items}, open("data.json", "w"), ensure_ascii=False, separators=(",", ":"))
