@@ -73,5 +73,9 @@ check('if(d&&Array.isArray(d.items))' in index_html,
       "A valid empty data.json must be loaded as the real feed")
 check('if(d&&d.items&&d.items.length)' not in index_html,
       "The app must not treat an empty valid feed as a failed load and show sample records")
+check('const r=(REAL?T:[]).filter' in index_html,
+      "The main feed must never fall back to simulated alert records")
+check('.slice(0,30):[])' in index_html,
+      "The alerts feed must never show simulated records as live notices")
 
 print("PASS: expiry rules, exact Jordan cutoffs, missing/invalid deadlines, and source-outage fallback")
