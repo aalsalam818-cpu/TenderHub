@@ -1135,10 +1135,21 @@ def greater_ammam():
         if body is not None:
             h["Content-Type"] = "application/x-www-form-urlencoded"
         req = urllib.request.Request(url, data=body, headers=h)
-        with opener.open(req, timeout=18) as response:
-            if response.status != 200:
-                raise RuntimeError("GAM HTTP " + str(response.status))
-            return response.geturl(), response.read(5_000_000).decode("utf-8", "replace")
+        last_error = None
+        for attempt in range(1, 4):
+            try:
+                with opener.open(req, timeout=30) as response:
+                    if response.status != 200:
+                        raise RuntimeError("GAM HTTP " + str(response.status))
+                    return response.geturl(), response.read(5_000_000).decode("utf-8", "replace")
+            except urllib.error.HTTPError:
+                raise
+            except (urllib.error.URLError, TimeoutError) as exc:
+                last_error = exc
+                print(f"[GAM] temporary request failure ({attempt}/3): {exc}", flush=True)
+                if attempt < 3:
+                    time.sleep(2 * attempt)
+        raise RuntimeError("GAM request failed after 3 attempts: " + str(last_error))
     final_url, html = request(GAM_URL)
     page = GAMPage()
     page.feed(html)
