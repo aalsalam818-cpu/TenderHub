@@ -1,3 +1,4 @@
+# Included in Jordan source-coverage acceptance checks.
 #!/usr/bin/env python3
 """Read-only audit of Aqaba Water's official tender posts and linked notices."""
 from html.parser import HTMLParser
