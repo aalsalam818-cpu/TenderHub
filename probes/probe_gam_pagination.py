@@ -130,6 +130,58 @@ def main():
     repeated_postback = bool(later_pages) and all(x["numbers"] == first_numbers for x in later_pages)
     if repeated_postback and len(first_numbers) < 15:
         raise RuntimeError("GAM postback repeated the first response and fewer than 15 tender numbers were present; coverage is unverified. " + json.dumps({"postback_url": postback_url, "first_url": first_url, "targets": page_targets, "results": results}, ensure_ascii=False))
+
+    # Read every official grid detail link and compare active notices with the
+    # production data snapshot. This is read-only and never adds records.
+    from zoneinfo import ZoneInfo
+    today = datetime.now(ZoneInfo("Asia/Amman")).date()
+    grid_audit = []
+    for row in tender_rows(first):
+        detail_link = next((x for x in row["links"] if "lnkdetails" in x.get("href", "")), None)
+        target_match = re.search(r"__doPostBack\('([^']+)','([^']*)'\)", detail_link["href"]) if detail_link else None
+        if not target_match:
+            grid_audit.append({"number": row["number"], "status": "missing_detail_postback"})
+            continue
+        fields = dict(first.fields)
+        fields.update({"__EVENTTARGET": target_match.group(1), "__EVENTARGUMENT": target_match.group(2)})
+        try:
+            detail, _, _, _ = fetch(fields, request_url=postback_url, referer=first_url)
+            body = " ".join(detail.text)
+            number_match = re.search(r"رقم المناقصة\s*[:：]?\s*(\d{1,4}/\d{1,4}/20\d{2})", body)
+            deadline_match = re.search(
+                r"آخر موعد لإيداع العروض\s*[:：]?\s*(\d{1,2}/\d{1,2}/\d{4})(?:\s*الساعة\s*(\d{1,2}:\d{2}:\d{2}))?",
+                body,
+            )
+            purchase_match = re.search(r"آخر موعد لبيع النسخ\s*[:：]?\s*(\d{1,2}/\d{1,2}/\d{4})", body)
+            if not number_match or not deadline_match:
+                grid_audit.append({"number": row["number"], "status": "detail_fields_unresolved",
+                                   "detail_number_found": bool(number_match),
+                                   "submission_deadline_found": bool(deadline_match),
+                                   "purchase_deadline_found": bool(purchase_match)})
+                continue
+            closing = datetime.datetime.strptime(deadline_match.group(1), "%d/%m/%Y").date()
+            purchase = datetime.datetime.strptime(purchase_match.group(1), "%d/%m/%Y").date() if purchase_match else None
+            grid_audit.append({
+                "number": number_match.group(1), "status": "verified",
+                "submission_deadline": closing.isoformat(),
+                "submission_time": deadline_match.group(2)[:5] if deadline_match.group(2) else None,
+                "document_sale_deadline": purchase.isoformat() if purchase else None,
+                "document_sale_closed": bool(purchase and purchase < today),
+                "active_by_submission_date": closing >= today,
+            })
+        except Exception as exc:
+            grid_audit.append({"number": row["number"], "status": "detail_request_failed",
+                               "error": type(exc).__name__ + ": " + str(exc)[:180]})
+
+    published = json.load(open("data.json", encoding="utf-8")).get("items", [])
+    published_numbers = {str(x.get("n")) for x in published
+                         if x.get("s") == "gam" and str(x.get("u", "")).rstrip("/").endswith("adlocaltenders.aspx")}
+    active_grid = {x["number"] for x in grid_audit
+                   if x.get("status") == "verified" and x.get("active_by_submission_date")}
+    unresolved_grid = [x for x in grid_audit if x.get("status") != "verified"]
+    missing_active = sorted(active_grid - published_numbers)
+    if not unresolved_grid and missing_active:
+        raise RuntimeError("Active GAM grid tenders missing from production data: " + ", ".join(missing_active))
     print(json.dumps({
         "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "read_only": True,
@@ -137,7 +189,13 @@ def main():
         "postback_changes_dataset": not repeated_postback,
         "first_response_tender_numbers": len(first_numbers),
         "unique_tender_numbers_observed": len(seen),
-        "coverage_note": ("The official first response already contains 15 unique local tender numbers; the page-2 postback repeats the same dataset, so no additional tender numbers are hidden from this probe." if repeated_postback else "Later page response differs from the first response."),
+        "grid_detail_rows": len(grid_audit),
+        "grid_details_verified": len(grid_audit) - len(unresolved_grid),
+        "grid_details_unresolved": len(unresolved_grid),
+        "active_grid_numbers": sorted(active_grid),
+        "active_grid_numbers_missing_from_published_data": missing_active,
+        "grid_detail_audit": grid_audit,
+        "coverage_note": ("The official first response already contains 15 unique local tender numbers; the page-2 postback repeats the same dataset. Individual grid detail rows are checked below." if repeated_postback else "Later page response differs from the first response."),
         "pages": results,
     }, ensure_ascii=False, indent=2))
 
