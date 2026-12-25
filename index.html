@@ -126,17 +126,24 @@ try{const s=JSON.parse(localStorage.getItem("mn2")||"null");if(s){S=s.S||D();S.K
 const save=()=>{try{localStorage.setItem("mn2",JSON.stringify({S,F,A}))}catch(e){}};
 const el=(tag,txt,cls)=>{const e=document.createElement(tag);e.textContent=txt||"";if(cls)e.className=cls;return e};
 const title=k=>titles[k]?L(titles[k])+(lang==="en"?" (example)":" (مثال)"):lang==="en"?L(k)+" project (example)":"مشروع في قطاع "+k+" (مثال)";
+const COUNTRY_TIMEZONES={
+"ألمانيا":"Europe/Berlin","فرنسا":"Europe/Paris","إيطاليا":"Europe/Rome","إسبانيا":"Europe/Madrid","البرتغال":"Europe/Lisbon","هولندا":"Europe/Amsterdam","بلجيكا":"Europe/Brussels","لوكسمبورغ":"Europe/Luxembourg","النمسا":"Europe/Vienna","سويسرا":"Europe/Zurich","بريطانيا":"Europe/London","أيرلندا":"Europe/Dublin","الدنمارك":"Europe/Copenhagen","السويد":"Europe/Stockholm","النرويج":"Europe/Oslo","فنلندا":"Europe/Helsinki","آيسلندا":"Atlantic/Reykjavik","بولندا":"Europe/Warsaw","التشيك":"Europe/Prague","سلوفاكيا":"Europe/Bratislava","المجر":"Europe/Budapest","رومانيا":"Europe/Bucharest","بلغاريا":"Europe/Sofia","اليونان":"Europe/Athens","قبرص":"Asia/Nicosia","مالطا":"Europe/Malta","كرواتيا":"Europe/Zagreb","سلوفينيا":"Europe/Ljubljana","صربيا":"Europe/Belgrade","البوسنة والهرسك":"Europe/Sarajevo","الجبل الأسود":"Europe/Podgorica","مقدونيا الشمالية":"Europe/Skopje","ألبانيا":"Europe/Tirane","إستونيا":"Europe/Tallinn","لاتفيا":"Europe/Riga","ليتوانيا":"Europe/Vilnius","أوكرانيا":"Europe/Kyiv","مولدوفا":"Europe/Chisinau","تركيا":"Europe/Istanbul","الأردن":"Asia/Amman","البحرين":"Asia/Bahrain","الإمارات":"Asia/Dubai","السعودية":"Asia/Riyadh","قطر":"Asia/Qatar","الكويت":"Asia/Kuwait","عُمان":"Asia/Muscat","مصر":"Africa/Cairo","اليمن":"Asia/Aden","فلسطين":"Asia/Gaza","العراق":"Asia/Baghdad","لبنان":"Asia/Beirut","سوريا":"Asia/Damascus","المغرب":"Africa/Casablanca","تونس":"Africa/Tunis","الجزائر":"Africa/Algiers","ليبيا":"Africa/Tripoli","السودان":"Africa/Khartoum","الصومال":"Africa/Mogadishu","جيبوتي":"Africa/Djibouti","موريتانيا":"Africa/Nouakchott","جزر القمر":"Indian/Comoro"
+};
+function dateInZone(now,zone){
+ const p=new Intl.DateTimeFormat("en-CA",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);
+ const v=Object.fromEntries(p.filter(x=>x.type!=="literal").map(x=>[x.type,x.value]));
+ return v.year+"-"+v.month+"-"+v.day;
+}
 function tenderIsCurrent(t){
  const raw=String(t.e||"").trim();
  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(raw))return false;
  const parsed=new Date(raw+"T00:00:00Z");
  if(Number.isNaN(parsed.getTime())||parsed.toISOString().slice(0,10)!==raw)return false;
- const today=new Date().toISOString().slice(0,10);
+ const now=new Date(),zone=COUNTRY_TIMEZONES[t.c]||"UTC",today=dateInZone(now,zone);
  if(raw<today)return false;
  if(raw===today&&t.c==="الأردن"&&t.ct){
   if(!/^(?:[01]\\d|2[0-3]):[0-5]\\d$/.test(String(t.ct)))return false;
-  const amman=new Date(Date.now()+3*60*60*1000);
-  const clock=String(amman.getUTCHours()).padStart(2,"0")+":"+String(amman.getUTCMinutes()).padStart(2,"0");
+  const clock=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Amman",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(now);
   if(clock>=t.ct)return false;
  }
  return true;
