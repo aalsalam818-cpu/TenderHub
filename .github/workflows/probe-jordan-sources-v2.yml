@@ -1,11 +1,11 @@
 name: Probe additional Jordan sources v2
 on:
-  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:
       - "probes/probe_jordan_sources_v2.py"
       - ".github/workflows/probe-jordan-sources-v2.yml"
+  workflow_dispatch:
   schedule:
     - cron: "29 5 * * *"
   push:
@@ -23,6 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
+      # Read-only probe: it never edits tender data or deploys Pages.
       - name: Checkout pull request branch
         uses: actions/checkout@v4
         with:
