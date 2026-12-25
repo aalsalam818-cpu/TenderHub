@@ -136,13 +136,13 @@ function dateInZone(now,zone){
 }
 function tenderIsCurrent(t){
  const raw=String(t.e||"").trim();
- if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(raw))return false;
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(raw))return false;
  const parsed=new Date(raw+"T00:00:00Z");
  if(Number.isNaN(parsed.getTime())||parsed.toISOString().slice(0,10)!==raw)return false;
  const now=new Date(),zone=COUNTRY_TIMEZONES[t.c];if(!zone)return false;const today=dateInZone(now,zone);
  if(raw<today)return false;
  if(raw===today&&t.c==="الأردن"&&t.ct){
-  if(!/^(?:[01]\\d|2[0-3]):[0-5]\\d$/.test(String(t.ct)))return false;
+  if(!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(String(t.ct)))return false;
   const clock=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Amman",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(now);
   if(clock>=t.ct)return false;
  }
