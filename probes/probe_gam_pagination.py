@@ -65,23 +65,24 @@ def fetch(fields=None):
     return page, numbers, html
 
 def main():
-    first, first_numbers = fetch()
+    first, first_numbers, first_html = fetch()
     page_targets = {}
-    for link in first.links:
-        match = re.search(r"__doPostBack\('([^']+)','Page\$(\d+)'\)", link["href"])
-        if match:
-            page_targets[int(match.group(2))] = (match.group(1), match.group(2))
+    decoded_html = html_lib.unescape(first_html)
+    for match in re.finditer(r"__doPostBack\\('([^']+)','Page\\$(\\d+)'\\)", decoded_html):
+        page_targets[int(match.group(2))] = (match.group(1), match.group(2))
     if not page_targets:
-        raise RuntimeError("GAM local tender pagination controls were not found")
+        raise RuntimeError("GAM local tender pagination controls were not found; sample links=" +
+                           json.dumps(first.links[:25], ensure_ascii=False))
     results = [{"page": 1, "numbers": first_numbers, "count": len(first_numbers)}]
     seen = set(first_numbers)
     for page_no in sorted(page_targets):
         target, argument = page_targets[page_no]
         fields = dict(first.fields)
         fields.update({"__EVENTTARGET": target, "__EVENTARGUMENT": "Page$" + argument})
-        page, numbers, _ = fetch(fields)
+        _, numbers, _ = fetch(fields)
         overlap = sorted(seen.intersection(numbers))
-        results.append({"page": page_no, "numbers": numbers, "count": len(numbers), "overlap_with_previous_pages": overlap})
+        results.append({"page": page_no, "numbers": numbers, "count": len(numbers),
+                        "overlap_with_previous_pages": overlap})
         seen.update(numbers)
     later_pages = [x for x in results if x["page"] > 1]
     if not later_pages or not any(x["count"] for x in later_pages):
