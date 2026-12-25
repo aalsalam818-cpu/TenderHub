@@ -1,12 +1,6 @@
 name: Validate GAM production adapter
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/fetch_ted.py"
-      - "probes/test_gam_integration.py"
-      - ".github/workflows/probe-gam-postback.yml"
 permissions:
   contents: read
 concurrency:
