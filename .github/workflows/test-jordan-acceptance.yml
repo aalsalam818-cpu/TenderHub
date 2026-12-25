@@ -27,6 +27,8 @@ jobs:
         run: git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
         env:
           TOKEN: ${{ github.token }}
+      - name: Verify expiry filtering rules (offline)
+        run: python3 scripts/test_expiry_filter.py
       - name: Validate published Jordan tenders
         run: python3 scripts/test_jordan_acceptance.py
       - name: Probe live Greater Amman tenders
