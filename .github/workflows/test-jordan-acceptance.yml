@@ -12,6 +12,7 @@ on:
       - "scripts/test_jordan_acceptance.py"
       - "scripts/fetch_ted.py"
       - "probes/test_gam_integration.py"
+      - "probes/probe_gam_pagination.py"
       - "jordan-data.json"
       - ".github/workflows/test-jordan-acceptance.yml"
 permissions:
@@ -29,5 +30,7 @@ jobs:
         run: python3 scripts/test_jordan_acceptance.py
       - name: Probe live Greater Amman tenders
         run: python3 probes/test_gam_integration.py
+      - name: Verify Greater Amman tender pagination (read-only)
+        run: python3 probes/probe_gam_pagination.py
       - name: Discover additional official Jordan tender portals (read-only)
         run: python3 probes/probe_jordan_sources_v2.py
