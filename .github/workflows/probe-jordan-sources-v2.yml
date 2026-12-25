@@ -25,5 +25,7 @@ jobs:
     steps:
       - name: Checkout exact workflow revision
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Probe official Jordan portals (read-only)
         run: python3 probes/probe_jordan_sources_v2.py
