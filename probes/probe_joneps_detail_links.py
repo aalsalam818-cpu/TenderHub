@@ -43,7 +43,7 @@ class Parser(HTMLParser):
 def main():
     req=Request(URL,headers={"User-Agent":"Mozilla/5.0 TenderHub official-source-audit/1.0","Accept":"text/html,application/xhtml+xml","Accept-Language":"ar,en;q=0.8"})
     try:
-        with urlopen(req,timeout=20) as response:
+        with urlopen(req,timeout=8) as response:
             if response.status!=200:raise RuntimeError("JONEPS HTTP "+str(response.status))
             final=response.geturl(); body=response.read(8_000_000).decode("utf-8","replace")
     except (TimeoutError, socket.timeout, URLError) as exc:
