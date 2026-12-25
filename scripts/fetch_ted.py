@@ -1259,7 +1259,8 @@ def greater_ammam():
         raise RuntimeError("GAM local tender detail links missing")
     if len(candidates) > 30:
         raise RuntimeError("Unexpected GAM local tender card count: " + str(len(candidates)))
-    today = datetime.date.today()
+    from zoneinfo import ZoneInfo
+    today = datetime.datetime.now(ZoneInfo("Asia/Amman")).date()
     output = {}
     for card in candidates:
         fields = dict(page.fields)
@@ -1315,7 +1316,7 @@ def greater_ammam():
             "b": "أمانة عمّان الكبرى", "p": "", "e": closing.isoformat(),
             "u": "https://www.gamtenders.gov.jo/adlocaltenders.aspx",
             "n": number, "q": purchase_date.isoformat(),
-            "z": deadline_note + " تاريخ النشر غير ظاهر في صفحة المصدر.",
+            "z": deadline_note + " تاريخ النشر غير ظاهر في صفحة المصدر." + ((" آخر موعد لشراء الوثائق كان " + purchase_date.strftime("%d/%m/%Y") + " وقد انقضى؛ تحقق من أمانة عمّان من إمكانية المشاركة أو وجود تمديد.") if purchase_date < today else ""),
         }
         if deadline_time:
             record["ct"] = deadline_time[:5]  # Exact Amman-local submission cutoff (HH:MM).
