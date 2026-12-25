@@ -20,6 +20,9 @@ on:
       - ".github/workflows/test-jordan-acceptance.yml"
 permissions:
   contents: read
+concurrency:
+  group: jordan-acceptance
+  cancel-in-progress: true
 jobs:
   jordan-acceptance:
     runs-on: ubuntu-latest
