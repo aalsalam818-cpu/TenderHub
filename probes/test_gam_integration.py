@@ -2,6 +2,7 @@
 import importlib.util
 import json
 import datetime
+from zoneinfo import ZoneInfo
 
 spec = importlib.util.spec_from_file_location("tender_feed", "scripts/fetch_ted.py")
 module = importlib.util.module_from_spec(spec)
@@ -23,6 +24,13 @@ for item in records:
     assert item.get("n") and item.get("u", "").startswith("https://www.gamtenders.gov.jo/")
     assert item.get("e") and item["e"] >= today, "missing or expired submission deadline"
     assert item.get("q") and item["q"] <= item["e"], "missing or invalid document-sale deadline"
+    assert item.get("ct") == "12:00", "missing exact GAM submission cutoff"
+# Exact-cutoff regression: visible one minute before noon, expired at noon Amman time.
+sample = {"c": "الأردن", "e": "2026-12-30", "ct": "12:00"}
+before = datetime.datetime(2026, 12, 30, 11, 59, tzinfo=ZoneInfo("Asia/Amman"))
+at_cutoff = datetime.datetime(2026, 12, 30, 12, 0, tzinfo=ZoneInfo("Asia/Amman"))
+assert module.tender_expiry_reason(sample, today="2026-12-30", amman_now=before) == ""
+assert module.tender_expiry_reason(sample, today="2026-12-30", amman_now=at_cutoff) == "passed_cutoff"
 print(json.dumps({
     "checked_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
     "count": len(records),
