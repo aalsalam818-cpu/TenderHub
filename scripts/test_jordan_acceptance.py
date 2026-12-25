@@ -61,6 +61,24 @@ for item in jordan:
             check(ident == "JONEPS-" + number, f"{ident}: ID does not match tender number")
 
 source_counts = Counter(item.get("s", "missing") for item in jordan)
+
+# Greater Amman is a live source: its published count must agree with the
+# latest fetch status, and every published local record must retain its
+# tender number and verified document-sale date.
+gam_items = [item for item in jordan if item.get("s") == "gam"]
+gam_numbers = [str(item.get("n", "")) for item in gam_items]
+check(len(gam_numbers) == len(set(gam_numbers)), "Duplicate Greater Amman tender numbers")
+check(STATUS.get("gam") == len(gam_items),
+      f"status.json GAM count {STATUS.get('gam')} != published {len(gam_items)}")
+for item in gam_items:
+    ident = item.get("id", "<missing-id>")
+    check(bool(re.fullmatch(r"\\d{1,4}/\\d{1,4}/20\\d{2}", str(item.get("n", "")))),
+          f"{ident}: invalid Greater Amman tender number")
+    check(bool(re.fullmatch(r"20\\d{2}-\\d{2}-\\d{2}", str(item.get("q", "")))),
+          f"{ident}: missing or invalid document-sale deadline")
+    if item.get("q") and item.get("e"):
+        check(str(item["q"]) <= str(item["e"]),
+              f"{ident}: document-sale deadline follows submission deadline")
 joneps_index_count = source_counts.get("joneps-index", 0)
 joneps_curated_count = source_counts.get("jo", 0)
 joneps_crosslink_items = [item for item in jordan if item.get("j")]
