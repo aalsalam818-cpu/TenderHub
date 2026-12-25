@@ -46,10 +46,18 @@ def fetch(fields=None):
     if body is not None:
         headers["Content-Type"] = "application/x-www-form-urlencoded"
     req = Request(URL, data=body, headers=headers)
-    with OPENER.open(req, timeout=18) as response:
-        if response.status != 200:
-            raise RuntimeError("GAM pagination HTTP " + str(response.status))
-        html = response.read(5_000_000).decode("utf-8", "replace")
+    last_error = None
+    for attempt in range(1, 4):
+        try:
+            with OPENER.open(req, timeout=30) as response:
+                if response.status != 200:
+                    raise RuntimeError("GAM pagination HTTP " + str(response.status))
+                html = response.read(5_000_000).decode("utf-8", "replace")
+            break
+        except Exception as exc:
+            last_error = exc
+            if attempt == 3:
+                raise RuntimeError("GAM pagination request failed after 3 attempts: " + str(last_error))
     page = Page()
     page.feed(html)
     text = " ".join(page.text)
