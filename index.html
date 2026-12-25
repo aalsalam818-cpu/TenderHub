@@ -126,7 +126,22 @@ try{const s=JSON.parse(localStorage.getItem("mn2")||"null");if(s){S=s.S||D();S.K
 const save=()=>{try{localStorage.setItem("mn2",JSON.stringify({S,F,A}))}catch(e){}};
 const el=(tag,txt,cls)=>{const e=document.createElement(tag);e.textContent=txt||"";if(cls)e.className=cls;return e};
 const title=k=>titles[k]?L(titles[k])+(lang==="en"?" (example)":" (مثال)"):lang==="en"?L(k)+" project (example)":"مشروع في قطاع "+k+" (مثال)";
-function build(){T=[];if(REAL){const today=new Date().toISOString().slice(0,10),cs=S.R.flat();T=REAL.items.filter(t=>cs.includes(t.c)&&S.K.includes(t.k)&&!(t.e&&t.e<today))}
+function tenderIsCurrent(t){
+ const raw=String(t.e||"").trim();
+ if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(raw))return false;
+ const parsed=new Date(raw+"T00:00:00Z");
+ if(Number.isNaN(parsed.getTime())||parsed.toISOString().slice(0,10)!==raw)return false;
+ const today=new Date().toISOString().slice(0,10);
+ if(raw<today)return false;
+ if(raw===today&&t.c==="الأردن"&&t.ct){
+  if(!/^(?:[01]\\d|2[0-3]):[0-5]\\d$/.test(String(t.ct)))return false;
+  const amman=new Date(Date.now()+3*60*60*1000);
+  const clock=String(amman.getUTCHours()).padStart(2,"0")+":"+String(amman.getUTCMinutes()).padStart(2,"0");
+  if(clock>=t.ct)return false;
+ }
+ return true;
+}
+function build(){T=[];if(REAL){const cs=S.R.flat();T=REAL.items.filter(t=>cs.includes(t.c)&&S.K.includes(t.k)&&tenderIsCurrent(t))}
 const c=$("c"),k=$("k"),vc=c.value,vk=k.value;
 c.replaceChildren(new Option(L("حدد الدولة (الكل)"),""),...S.R.map((r,i)=>{const g=document.createElement("optgroup");g.label=L(R[i]);r.forEach(x=>g.append(new Option(L(x),x)));return g}).filter(g=>g.children.length));
 k.replaceChildren(new Option(L("حدد القطاع (الكل)"),""),...S.K.map(x=>new Option(L(x),x)));
