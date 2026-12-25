@@ -42,5 +42,3 @@ jobs:
         run: python3 probes/probe_gam_pagination.py
       - name: Audit individual JONEPS links for known fallback records (read-only)
         run: python3 probes/probe_joneps_detail_links.py
-      - name: Discover additional official Jordan tender portals (read-only)
-        run: python3 probes/probe_jordan_sources_v2.py
