@@ -23,9 +23,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
-      - name: Checkout exact workflow revision
+      - name: Checkout pull request branch
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.head_ref || github.ref_name }}
       - name: Probe official Jordan portals (read-only)
         run: python3 probes/probe_jordan_sources_v2.py
