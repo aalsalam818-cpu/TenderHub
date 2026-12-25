@@ -4,8 +4,21 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "30 0,6,12,18 * * *"
+  workflow_run:
+    workflows: ["Update tenders"]
+    types: [completed]
+    branches: [main]
   push:
     branches: [main]
+    paths:
+      - "data.json"
+      - "status.json"
+      - "jordan-data.json"
+      - "scripts/test_jordan_acceptance.py"
+      - "scripts/fetch_ted.py"
+      - "probes/test_gam_integration.py"
+      - "probes/probe_gam_pagination.py"
+      - "probes/probe_joneps_detail_links.py"
   pull_request:
     branches: [main]
     paths:
