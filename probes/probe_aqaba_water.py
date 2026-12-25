@@ -3,7 +3,7 @@
 """Read-only audit of Aqaba Water's official tender posts and linked notices."""
 from html.parser import HTMLParser
 from urllib.request import Request, urlopen
-from urllib.parse import urljoin
+from urllib.parse import urljoin, unquote, urlsplit
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 import json, re
@@ -15,13 +15,18 @@ class Parser(HTMLParser):
         super().__init__()
         self.text, self.links = [], []
         self.anchor, self.title, self.in_title = None, "", False
+        self.ignored = False
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag in ("script", "style"):
+            self.ignored = True
         if tag == "title":
             self.in_title = True
         if tag == "a":
             self.anchor = {"href": a.get("href", ""), "text": ""}
     def handle_data(self, data):
+        if self.ignored:
+            return
         v = " ".join(data.split())
         if not v:
             return
@@ -31,6 +36,8 @@ class Parser(HTMLParser):
         if self.anchor is not None:
             self.anchor["text"] = (self.anchor["text"] + " " + v).strip()
     def handle_endtag(self, tag):
+        if tag in ("script", "style"):
+            self.ignored = False
         if tag == "title":
             self.in_title = False
         if tag == "a" and self.anchor is not None:
@@ -61,7 +68,8 @@ def inspect_post(link):
             if len(snippets) >= 18:
                 break
         pdfs = [urljoin(final, a["href"]) for a in p.links
-                if ".pdf" in a["href"].lower() or "pdf" in a["href"].lower()]
+                if urlsplit(urljoin(final, a["href"])).netloc.lower() in {"aw.jo", "www.aw.jo"}
+                and ".pdf" in a["href"].lower()]
         return {
             "title": link["text"], "url": link["url"], "final_url": final,
             "http_status": status, "content_type": ctype, "bytes": len(raw),
@@ -81,8 +89,9 @@ def main():
     for a in p.links:
         label = a["text"].strip()
         href = urljoin(final, a["href"])
-        if (href.startswith("https://aw.jo/") and "/category/" not in href
-                and href.rstrip("/") != final.rstrip("/")
+        same_listing = unquote(urlsplit(href).path).rstrip("/") == unquote(urlsplit(final).path).rstrip("/")
+        if (href.startswith("https://aw.jo/") and "/category/" not in unquote(href).lower()
+                and not same_listing
                 and re.search(r"عطاء|مناقصة|تمديد", label) and href not in seen):
             seen.add(href)
             candidates.append({"text": label, "url": href})
