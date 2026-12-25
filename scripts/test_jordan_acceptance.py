@@ -62,6 +62,13 @@ for item in jordan:
 
 source_counts = Counter(item.get("s", "missing") for item in jordan)
 
+# Keep the published counts for independently refreshed Jordan sources aligned
+# with the source-run status. Curated snapshots are intentionally excluded.
+for source in ("joneps-index", "aseza-index", "nepco", "apc", "jopetrol", "jpmc"):
+    published_count = source_counts.get(source, 0)
+    check(STATUS.get(source) == published_count,
+          f"status.json {source} count {STATUS.get(source)} != published {published_count}")
+
 # Greater Amman local tenders are counted separately from the curated
 # international notice, which is also tagged with source "gam".
 gam_items = [item for item in jordan
