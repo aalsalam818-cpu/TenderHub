@@ -10,13 +10,16 @@ on:
       - "data.json"
       - "status.json"
       - "scripts/test_jordan_acceptance.py"
+      - "scripts/fetch_ted.py"
+      - "probes/test_gam_integration.py"
+      - "jordan-data.json"
       - ".github/workflows/test-jordan-acceptance.yml"
 permissions:
   contents: read
 jobs:
   jordan-acceptance:
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 5
     steps:
       - name: Download repository
         run: git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
@@ -24,3 +27,5 @@ jobs:
           TOKEN: ${{ github.token }}
       - name: Validate published Jordan tenders
         run: python3 scripts/test_jordan_acceptance.py
+      - name: Probe live Greater Amman tenders
+        run: python3 probes/test_gam_integration.py
