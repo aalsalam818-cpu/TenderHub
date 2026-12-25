@@ -58,7 +58,7 @@ def tender_expiry_reason(item, today=None, amman_now=None, now_utc=None):
 
 
 def tender_is_current(item, today=None, amman_now=None, now_utc=None):
-    return not tender_expiry_reason(item, today=today, amman_now=amman_now, now_utc=now_utc)
+    return not tender_expiry_reason(item, amman_now=amman_now, now_utc=now_utc)
 
 
 URL = "https://api.ted.europa.eu/v3/notices/search"
@@ -1324,7 +1324,6 @@ def main():
         old = []
     items, status = [], {"at": now}
     now_utc = datetime.datetime.now(datetime.timezone.utc)
-    today = now_utc.date()
     from zoneinfo import ZoneInfo
     amman_now = now_utc.astimezone(ZoneInfo("Asia/Amman"))
     managed = {"ted", "wb", "bh", "ae", "joneps-index", "aseza-index", "aseza", "nepco", "apc", "gam", "jopetrol", "jpmc"}
@@ -1342,7 +1341,7 @@ def main():
             if source == "aseza-index":
                 status["aseza-index-error"] = str(e)[:500]
             got = [x for x in old if x.get("s", "ted") == source
-                   and tender_is_current(x, today=today, amman_now=amman_now, now_utc=now_utc)
+                   and tender_is_current(x, amman_now=amman_now, now_utc=now_utc)
                    and x.get("id") not in EXPIRED_WB_IDS]  # keep last good, current data
         items += got
 
