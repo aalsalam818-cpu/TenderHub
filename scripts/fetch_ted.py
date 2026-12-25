@@ -22,6 +22,8 @@ def tender_expiry_reason(item, today=None, amman_now=None, now_utc=None):
 
     local_now = None
     timezone_name = COUNTRY_TIMEZONES.get(str(item.get("c") or ""))
+    if not explicit_today and not timezone_name:
+        return "timezone_unavailable"
     if timezone_name and not explicit_today:
         try:
             from zoneinfo import ZoneInfo
