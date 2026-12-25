@@ -16,20 +16,36 @@ class Page(HTMLParser):
         self.links = []
         self.text = []
         self.anchor = None
+        self.rows = []
+        self.row = None
+        self.cell = None
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag == "input" and a.get("name"):
             self.fields[a["name"]] = a.get("value", "")
         if tag == "a":
             self.anchor = {"href": a.get("href", ""), "text": ""}
+        if tag == "tr":
+            self.row = []
+        if tag in ("td", "th") and self.row is not None:
+            self.cell = ""
     def handle_data(self, data):
         value = " ".join(data.split())
         if not value:
             return
         self.text.append(value)
+        if self.cell is not None:
+            self.cell = (self.cell + " " + value).strip()
         if self.anchor is not None:
             self.anchor["text"] = (self.anchor["text"] + " " + value).strip()
     def handle_endtag(self, tag):
+        if tag in ("td", "th") and self.cell is not None and self.row is not None:
+            self.row.append(self.cell)
+            self.cell = None
+        if tag == "tr" and self.row is not None:
+            if self.row:
+                self.rows.append(self.row)
+            self.row = None
         if tag == "a" and self.anchor is not None:
             if self.anchor["href"]:
                 self.links.append(self.anchor)
