@@ -1231,7 +1231,7 @@ def greater_ammam():
         last_error = None
         for attempt in range(1, 3):
             try:
-                with opener.open(req, timeout=15) as response:
+                with opener.open(req, timeout=10) as response:
                     if response.status != 200:
                         raise RuntimeError("GAM HTTP " + str(response.status))
                     return response.geturl(), response.read(5_000_000).decode("utf-8", "replace")
@@ -1241,7 +1241,7 @@ def greater_ammam():
                 last_error = exc
                 print(f"[GAM] temporary request failure ({attempt}/2): {exc}", flush=True)
                 if attempt < 2:
-                    time.sleep(2 * attempt)
+                    time.sleep(1)
         raise RuntimeError("GAM request failed after 2 attempts: " + str(last_error))
     final_url, html = request(GAM_URL)
     page = GAMPage()
