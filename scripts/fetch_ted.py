@@ -133,23 +133,31 @@ def search(page):
     body = json.dumps({"query": QUERY, "fields": FIELDS, "limit": 250, "page": page}).encode()
     headers = {"Content-Type": "application/json", "Accept": "application/json",
                "User-Agent": "TenderHub/1.0 public tender index"}
-    for attempt in range(4):
+    # Keep the scheduled refresh bounded when the external TED API stalls.
+    # Two short attempts are enough; on persistent outage main() safely keeps
+    # the last verified TED records and continues refreshing other sources.
+    for attempt in range(2):
         req = urllib.request.Request(URL, body, headers)
         try:
-            with urllib.request.urlopen(req, timeout=35) as r:
+            with urllib.request.urlopen(req, timeout=18) as r:
                 return json.load(r).get("notices", [])
         except urllib.error.HTTPError as exc:
             # Retry only temporary rate-limit/server responses; never bypass TLS or other errors.
             if exc.code != 429 and exc.code not in (500, 502, 503, 504):
                 raise
-            if attempt == 3:
+            if attempt == 1:
                 raise
             retry_after = exc.headers.get("Retry-After", "")
             try:
-                delay = min(30, max(1, int(retry_after)))
+                delay = min(8, max(1, int(retry_after)))
             except (TypeError, ValueError):
-                delay = (2, 5, 10)[attempt]
+                delay = 3
             time.sleep(delay)
+        except (urllib.error.URLError, TimeoutError) as exc:
+            if attempt == 1:
+                raise
+            print(f"[TED] temporary API timeout; retrying once: {exc}", flush=True)
+            time.sleep(2)
 
 def convert(n):
     number = first(n.get("publication-number"))
