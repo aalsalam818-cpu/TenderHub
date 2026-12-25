@@ -208,6 +208,9 @@ const keep=()=>{try{localStorage.setItem("mnl",M);U?localStorage.setItem("mnu",U
 $("lg").onclick=()=>{U=lang==="en"?"ar":"en";keep();apply()};
 $("ml").onchange=()=>{M=$("ml").value;U=null;keep();apply()};
 apply();
+const refreshExpiredTenders=()=>{if(REAL){build();list();alerts()}};
+setInterval(refreshExpiredTenders,60_000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshExpiredTenders()});
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 fetch("./data.json").then(r=>r.ok?r.json():null).then(d=>{if(d&&d.items&&d.items.length){REAL=d;LOAD_ERROR=false;apply()}else{LOAD_ERROR=true;list()}}).catch(()=>{LOAD_ERROR=true;list()});
 </script>
