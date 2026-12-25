@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - "probes/probe_jordan_sources_v2.py"
+      - "probes/test_gam_integration.py"
+      - "scripts/fetch_ted.py"
       - ".github/workflows/probe-jordan-sources-v2.yml"
   workflow_dispatch:
   schedule:
@@ -12,6 +14,8 @@ on:
     branches: [main]
     paths:
       - "probes/probe_jordan_sources_v2.py"
+      - "probes/test_gam_integration.py"
+      - "scripts/fetch_ted.py"
       - ".github/workflows/probe-jordan-sources-v2.yml"
 permissions:
   contents: read
@@ -23,9 +27,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
-      - name: Checkout pull request branch
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.head_ref || github.ref_name }}
+      - name: Download repository archive (read-only)
+        shell: bash
+        run: |
+          branch="${GITHUB_HEAD_REF:-${GITHUB_REF_NAME}}"
+          curl --fail --location --silent --show-error "https://codeload.github.com/${GITHUB_REPOSITORY}/tar.gz/refs/heads/${branch}" -o /tmp/tenderhub.tar.gz
+          tar -xzf /tmp/tenderhub.tar.gz --strip-components=1
+      - name: Validate production GAM adapter (read-only)
+        run: python3 probes/test_gam_integration.py
       - name: Probe official Jordan portals (read-only)
         run: python3 probes/probe_jordan_sources_v2.py
