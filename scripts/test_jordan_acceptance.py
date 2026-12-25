@@ -60,6 +60,14 @@ for item in jordan:
         if item.get("s") == "joneps-index":
             check(ident == "JONEPS-" + number, f"{ident}: ID does not match tender number")
 
+ywc = [item for item in jordan if item.get("s") == "ywc"]
+check(len(ywc) == 1, "Expected one curated Yarmouk Water tender record")
+if ywc:
+    item = ywc[0]
+    check(item.get("id") == "YWC-C-T-W-2026-092", "Unexpected Yarmouk Water tender ID")
+    check(item.get("e") == "2026-12-28", "Yarmouk Water submission date changed")
+    check(item.get("q") == "2026-12-21", "Yarmouk Water document-sale date changed")
+    check("time not shown" in item.get("ze", ""), "Yarmouk Water missing unknown-cutoff warning")
 source_counts = Counter(item.get("s", "missing") for item in jordan)
 
 # Keep the published counts for independently refreshed Jordan sources aligned
