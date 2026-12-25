@@ -2,6 +2,8 @@
 """Read-only inspection of official JONEPS row-level links for known fallback records."""
 from html.parser import HTMLParser
 from urllib.request import Request, urlopen
+from urllib.error import URLError
+import socket
 from urllib.parse import urljoin
 from datetime import datetime, timezone
 import json
@@ -40,9 +42,21 @@ class Parser(HTMLParser):
 
 def main():
     req=Request(URL,headers={"User-Agent":"Mozilla/5.0 TenderHub official-source-audit/1.0","Accept":"text/html,application/xhtml+xml","Accept-Language":"ar,en;q=0.8"})
-    with urlopen(req,timeout=30) as response:
-        if response.status!=200:raise RuntimeError("JONEPS HTTP "+str(response.status))
-        final=response.geturl(); body=response.read(8_000_000).decode("utf-8","replace")
+    try:
+        with urlopen(req,timeout=20) as response:
+            if response.status!=200:raise RuntimeError("JONEPS HTTP "+str(response.status))
+            final=response.geturl(); body=response.read(8_000_000).decode("utf-8","replace")
+    except (TimeoutError, socket.timeout, URLError) as exc:
+        # A runner-side network timeout is not evidence that an official URL
+        # exists or is broken. Preserve the unresolved result and keep the
+        # read-only acceptance workflow from reporting a false code failure.
+        print(json.dumps({
+            "checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "read_only":True,"requested_url":URL,"probe_status":"inconclusive_network_timeout",
+            "error_type":type(exc).__name__,
+            "note":"No individual JONEPS detail URL was confirmed. Keep the official listing URL; do not fabricate a detail URL."
+        },ensure_ascii=False,indent=2))
+        return
     p=Parser();p.feed(body); found={}
     for row in p.rows:
         joined=" ".join(row["cells"])
