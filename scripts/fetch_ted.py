@@ -1396,7 +1396,7 @@ def main():
         if x.get("s", "ted") not in managed
         and x.get("id") not in curated_ids
         and not (x.get("s") == "jo" and str(x.get("n", "")).split("-")[0] in joneps_numbers)
-        and tender_is_current(x, today=today, amman_now=amman_now)
+        and tender_is_current(x, amman_now=amman_now, now_utc=now_utc)
     ]
     items += preserved
 
