@@ -2,7 +2,7 @@
 from html.parser import HTMLParser
 from urllib.request import Request, build_opener, HTTPCookieProcessor
 from http.cookiejar import CookieJar
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urljoin
 from datetime import datetime, timezone
 import json, re, html as html_lib
 
@@ -19,8 +19,11 @@ class Page(HTMLParser):
         self.rows = []
         self.row = None
         self.cell = None
+        self.form_action = ""
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "form":
+            self.form_action = a.get("action", "")
         if tag == "input" and a.get("name"):
             self.fields[a["name"]] = a.get("value", "")
         if tag == "a":
@@ -51,17 +54,17 @@ class Page(HTMLParser):
                 self.links.append(self.anchor)
             self.anchor = None
 
-def fetch(fields=None):
+def fetch(fields=None, request_url=URL, referer=URL):
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36",
         "Accept": "text/html,application/xhtml+xml,*/*",
         "Accept-Language": "ar,en-US;q=0.8,en;q=0.7",
-        "Referer": URL,
+        "Referer": referer,
     }
     body = urlencode(fields).encode("utf-8") if fields is not None else None
     if body is not None:
         headers["Content-Type"] = "application/x-www-form-urlencoded"
-    req = Request(URL, data=body, headers=headers)
+    req = Request(request_url, data=body, headers=headers)
     last_error = None
     for attempt in range(1, 4):
         try:
@@ -69,6 +72,7 @@ def fetch(fields=None):
                 if response.status != 200:
                     raise RuntimeError("GAM pagination HTTP " + str(response.status))
                 html = response.read(5_000_000).decode("utf-8", "replace")
+                final_url = response.geturl()
             break
         except Exception as exc:
             last_error = exc
@@ -82,32 +86,33 @@ def fetch(fields=None):
             first_cell = row[0].strip()
             if re.fullmatch(r"\d{1,4}/\d{1,4}/20\d{2}", first_cell):
                 numbers.append(first_cell)
-    return page, sorted(set(numbers)), html
+    return page, sorted(set(numbers)), html, final_url
 
 def main():
-    first, first_numbers, first_html = fetch()
+    first, first_numbers, first_html, first_url = fetch()
     page_targets = {}
     decoded_html = html_lib.unescape(first_html)
     for match in re.finditer(r"__doPostBack\('([^']+)','Page\$(\d+)'\)", decoded_html):
         page_targets[int(match.group(2))] = (match.group(1), match.group(2))
     if not page_targets:
         raise RuntimeError("GAM local tender pagination controls were not found")
-    results = [{"page": 1, "numbers": first_numbers, "count": len(first_numbers)}]
+    postback_url = urljoin(first_url, first.form_action) if first.form_action else first_url
+    results = [{"page": 1, "url": first_url, "numbers": first_numbers, "count": len(first_numbers)}]
     seen = set(first_numbers)
     for page_no in sorted(page_targets):
         target, argument = page_targets[page_no]
         fields = dict(first.fields)
         fields.update({"__EVENTTARGET": target, "__EVENTARGUMENT": "Page$" + argument})
-        _, numbers, _ = fetch(fields)
+        _, numbers, _, response_url = fetch(fields, request_url=postback_url, referer=first_url)
         overlap = sorted(seen.intersection(numbers))
-        results.append({"page": page_no, "numbers": numbers, "count": len(numbers),
+        results.append({"page": page_no, "url": response_url, "numbers": numbers, "count": len(numbers),
                         "overlap_with_previous_pages": overlap})
         seen.update(numbers)
     later_pages = [x for x in results if x["page"] > 1]
     if not later_pages or not any(x["count"] for x in later_pages):
         raise RuntimeError("GAM pagination controls did not return tender records on later pages")
     if all(x["numbers"] == first_numbers for x in later_pages):
-        raise RuntimeError("GAM page postback returned the first page again; pagination not verified")
+        raise RuntimeError("GAM page postback returned the first page again; pagination not verified. " + json.dumps({"postback_url": postback_url, "first_url": first_url, "targets": page_targets, "results": results}, ensure_ascii=False))
     print(json.dumps({
         "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "read_only": True,
