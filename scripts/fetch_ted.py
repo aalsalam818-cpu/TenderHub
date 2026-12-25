@@ -58,8 +58,7 @@ def tender_expiry_reason(item, today=None, amman_now=None, now_utc=None):
 
 
 def tender_is_current(item, today=None, amman_now=None, now_utc=None):
-    return not tender_expiry_reason(item, amman_now=amman_now, now_utc=now_utc)
-
+    return not tender_expiry_reason(item, today=today, amman_now=amman_now, now_utc=now_utc)
 
 URL = "https://api.ted.europa.eu/v3/notices/search"
 QUERY = "publication-date>=today(-4) AND notice-type IN (cn-standard cn-social cn-desg) SORT BY publication-date DESC"
@@ -1420,7 +1419,7 @@ def main():
     expiry_counts = {}
     current_items = []
     for item in items:
-        reason = tender_expiry_reason(item, today=today, amman_now=amman_now, now_utc=now_utc)
+        reason = tender_expiry_reason(item, amman_now=amman_now, now_utc=now_utc)
         if reason:
             expiry_counts[reason] = expiry_counts.get(reason, 0) + 1
         else:
