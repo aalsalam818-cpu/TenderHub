@@ -89,10 +89,9 @@ def main():
     for a in p.links:
         label = a["text"].strip()
         href = urljoin(final, a["href"])
-        same_listing = unquote(urlsplit(href).path).rstrip("/") == unquote(urlsplit(final).path).rstrip("/")
         if (href.startswith("https://aw.jo/") and "/category/" not in unquote(href).lower()
-                and not same_listing
-                and re.search(r"عطاء|مناقصة|تمديد", label) and href not in seen):
+                and re.search(r"تعلن شركة مياه العقبة|عطاء رقم|مناقصة رقم", label)
+                and href not in seen):
             seen.add(href)
             candidates.append({"text": label, "url": href})
     results = []
