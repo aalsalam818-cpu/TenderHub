@@ -17,6 +17,7 @@ PAGES = [
  ("ADC procurement","https://adc.jo/procurement-tenders"),
  ("ADC procurement www","https://www.adc.jo/procurement-tenders"),
  ("JONEPS official portal home","https://www.joneps.gov.jo/"),
+ ("JONEPS official tender invitations list","https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do"),
  ("JONEPS prequalification invitations","https://www.joneps.gov.jo/ep/invt/selectListPQAL.do?menuId=EP03000000"),
  ("JONEPS expressions of interest","https://www.joneps.gov.jo/ep/invt/selectListEOIAL.do"),
 ]
