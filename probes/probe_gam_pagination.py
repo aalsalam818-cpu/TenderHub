@@ -88,11 +88,10 @@ def main():
     first, first_numbers, first_html = fetch()
     page_targets = {}
     decoded_html = html_lib.unescape(first_html)
-    for match in re.finditer(r"__doPostBack\\('([^']+)','Page\\$(\\d+)'\\)", decoded_html):
+    for match in re.finditer(r"__doPostBack\('([^']+)','Page\$(\d+)'\)", decoded_html):
         page_targets[int(match.group(2))] = (match.group(1), match.group(2))
     if not page_targets:
-        raise RuntimeError("GAM local tender pagination controls were not found; sample links=" +
-                           json.dumps(first.links[:25], ensure_ascii=False))
+        raise RuntimeError("GAM local tender pagination controls were not found")
     results = [{"page": 1, "numbers": first_numbers, "count": len(first_numbers)}]
     seen = set(first_numbers)
     for page_no in sorted(page_targets):
@@ -107,6 +106,8 @@ def main():
     later_pages = [x for x in results if x["page"] > 1]
     if not later_pages or not any(x["count"] for x in later_pages):
         raise RuntimeError("GAM pagination controls did not return tender records on later pages")
+    if all(x["numbers"] == first_numbers for x in later_pages):
+        raise RuntimeError("GAM page postback returned the first page again; pagination not verified")
     print(json.dumps({
         "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "read_only": True,
