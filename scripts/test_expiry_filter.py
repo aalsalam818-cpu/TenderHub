@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Offline regression tests for the fail-closed tender expiry policy."""
+import sys
+import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from fetch_ted import tender_expiry_reason, tender_is_current
+
+TODAY = datetime.date(2026, 12, 25)
+BEFORE_CUTOFF = datetime.datetime(2026, 12, 25, 11, 59)
+AT_CUTOFF = datetime.datetime(2026, 12, 25, 12, 0)
+
+def check(condition, message):
+    if not condition:
+        raise AssertionError(message)
+
+check(tender_is_current({"e": "2026-12-26"}, today=TODAY), "Future deadline must remain visible")
+check(tender_is_current({"e": "2026-12-25"}, today=TODAY), "Date-only deadline must remain visible through its date")
+check(not tender_is_current({"e": "2026-12-24"}, today=TODAY), "Past deadline must be hidden")
+check(tender_expiry_reason({"e": ""}, today=TODAY) == "missing_deadline", "Missing deadline must fail closed")
+check(tender_expiry_reason({"e": None}, today=TODAY) == "missing_deadline", "Null deadline must fail closed")
+check(tender_expiry_reason({"e": "2026-02-31"}, today=TODAY) == "invalid_deadline", "Impossible date must fail closed")
+check(tender_expiry_reason({"e": "2026-12-25T12:00:00"}, today=TODAY) == "invalid_deadline", "Unexpected timestamp format must fail closed")
+
+jordan = {"c": "الأردن", "e": "2026-12-25", "ct": "12:00"}
+check(tender_is_current(jordan, today=TODAY, amman_now=BEFORE_CUTOFF), "Tender must remain open before verified Amman cutoff")
+check(not tender_is_current(jordan, today=TODAY, amman_now=AT_CUTOFF), "Tender must disappear at verified Amman cutoff")
+check(tender_expiry_reason({**jordan, "ct": "25:90"}, today=TODAY, amman_now=BEFORE_CUTOFF) == "invalid_cutoff", "Invalid cutoff must fail closed")
+check(tender_is_current({"c": "البحرين", "e": "2026-12-25", "ct": "09:00"}, today=TODAY, amman_now=AT_CUTOFF), "Jordan cutoff metadata must not be applied to another country")
+
+# Simulate a source outage: stale and undated cached notices are never reusable.
+cached = [
+    {"id": "stale", "s": "ted", "e": "2026-12-24"},
+    {"id": "unknown", "s": "ted"},
+    {"id": "current", "s": "ted", "e": "2026-12-26"},
+]
+reused = [x for x in cached if x.get("s") == "ted" and tender_is_current(x, today=TODAY)]
+check([x["id"] for x in reused] == ["current"], "Source fallback must reuse only notices with a current verified deadline")
+
+print("PASS: expiry rules, exact Jordan cutoffs, missing/invalid deadlines, and source-outage fallback")
