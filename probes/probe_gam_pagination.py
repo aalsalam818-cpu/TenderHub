@@ -1,0 +1,90 @@
+"""Read-only pagination verification for Greater Amman local tender listings."""
+from html.parser import HTMLParser
+from urllib.request import Request, build_opener, HTTPCookieProcessor
+from http.cookiejar import CookieJar
+from urllib.parse import urlencode
+from datetime import datetime, timezone
+import json, re
+
+URL = "https://www.gamtenders.gov.jo/adlocaltenders.aspx"
+OPENER = build_opener(HTTPCookieProcessor(CookieJar()))
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.fields = {}
+        self.links = []
+        self.text = []
+        self.anchor = None
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "input" and a.get("name"):
+            self.fields[a["name"]] = a.get("value", "")
+        if tag == "a":
+            self.anchor = {"href": a.get("href", ""), "text": ""}
+    def handle_data(self, data):
+        value = " ".join(data.split())
+        if not value:
+            return
+        self.text.append(value)
+        if self.anchor is not None:
+            self.anchor["text"] = (self.anchor["text"] + " " + value).strip()
+    def handle_endtag(self, tag):
+        if tag == "a" and self.anchor is not None:
+            if self.anchor["href"]:
+                self.links.append(self.anchor)
+            self.anchor = None
+
+def fetch(fields=None):
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,*/*",
+        "Accept-Language": "ar,en-US;q=0.8,en;q=0.7",
+        "Referer": URL,
+    }
+    body = urlencode(fields).encode("utf-8") if fields is not None else None
+    if body is not None:
+        headers["Content-Type"] = "application/x-www-form-urlencoded"
+    req = Request(URL, data=body, headers=headers)
+    with OPENER.open(req, timeout=18) as response:
+        if response.status != 200:
+            raise RuntimeError("GAM pagination HTTP " + str(response.status))
+        html = response.read(5_000_000).decode("utf-8", "replace")
+    page = Page()
+    page.feed(html)
+    text = " ".join(page.text)
+    numbers = sorted(set(re.findall(r"(?<![0-9])\\d{1,4}/\\d{1,4}/20\\d{2}(?![0-9])", text)))
+    return page, numbers
+
+def main():
+    first, first_numbers = fetch()
+    page_targets = {}
+    for link in first.links:
+        match = re.search(r"__doPostBack\\('([^']+)','Page\\$(\\d+)'\\)", link["href"])
+        if match:
+            page_targets[int(match.group(2))] = (match.group(1), match.group(2))
+    if not page_targets:
+        raise RuntimeError("GAM local tender pagination controls were not found")
+    results = [{"page": 1, "numbers": first_numbers, "count": len(first_numbers)}]
+    seen = set(first_numbers)
+    for page_no in sorted(page_targets):
+        target, argument = page_targets[page_no]
+        fields = dict(first.fields)
+        fields.update({"__EVENTTARGET": target, "__EVENTARGUMENT": "Page$" + argument})
+        page, numbers = fetch(fields)
+        overlap = sorted(seen.intersection(numbers))
+        results.append({"page": page_no, "numbers": numbers, "count": len(numbers), "overlap_with_previous_pages": overlap})
+        seen.update(numbers)
+    later_pages = [x for x in results if x["page"] > 1]
+    if not later_pages or not any(x["count"] for x in later_pages):
+        raise RuntimeError("GAM pagination controls did not return tender records on later pages")
+    print(json.dumps({
+        "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "read_only": True,
+        "page_count_detected": len(results),
+        "unique_tender_numbers": len(seen),
+        "pages": results,
+    }, ensure_ascii=False, indent=2))
+
+if __name__ == "__main__":
+    main()
