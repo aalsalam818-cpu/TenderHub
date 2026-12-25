@@ -167,7 +167,7 @@ const label=f=>L(f.k||"كل القطاعات")+" · "+L(f.c||"كل الدول");
 const PORTALS={"السعودية":"https://portal.etimad.sa/","الأردن":"https://www.joneps.gov.jo/","المغرب":"https://www.marchespublics.gov.ma/","تونس":"https://www.tuneps.tn/","عُمان":"https://etendering.tenderboard.gov.om/","البحرين":"https://www.tenderboard.gov.bh/","الإمارات":"https://mof.gov.ae/en/public-finance/government-procurement/current-business-opportunities/"};
 function list(){const c=$("c").value,k=$("k").value;
 const u=PORTALS[c];$("portal").hidden=!u;if(u){const a=el("a",lang==="en"?"Official government tender portal: "+L(c):"منصة المناقصات الحكومية الرسمية: "+c,"tag");a.href=u;a.target="_blank";a.rel="noopener";$("portal").replaceChildren(a,el("p",c==="البحرين"?(lang==="en"?"Bahrain Tender Board notices are also imported automatically into the live feed.":"مناقصات مجلس المناقصات البحريني تُستورد أيضاً تلقائياً إلى صفحة الفرص."):c==="الإمارات"?(lang==="en"?"UAE federal tenders are imported automatically; some details open on the official procurement portal.":"تُستورد المناقصات الاتحادية الإماراتية تلقائياً؛ وقد تُفتح بعض التفاصيل عبر منصة المشتريات الرسمية."):c==="الأردن"?(lang==="en"?"JONEPS listings refresh automatically through a secondary public index; each imported notice links to its original JONEPS page. Other Jordan sources are refreshed separately or maintained manually. Verify amendments and documents on the original publisher.":"تُحدّث إعلانات JONEPS تلقائياً عبر فهرس عام ثانوي، وكل إعلان مستورد يحتوي رابط الإعلان الأصلي. أما بقية المصادر الأردنية فتُحدّث كلٌّ حسب مصدرها أو تُدار يدوياً. تأكد من التعديلات والوثائق من الجهة الأصلية."):lang==="en"?"Other ministry tenders are published there and are not imported into this site yet.":"مناقصات الجهات الأخرى تُنشر هناك ولم تُنقل إلى الموقع بعد.","m"))}
-const r=(REAL?T:[...A,...T]).filter(t=>(!c||t.c===c)&&(!k||t.k===k));
+const r=(REAL?T:[]).filter(t=>(!c||t.c===c)&&(!k||t.k===k));
 $("head").textContent=c||k?(lang==="en"?(k?L(k):"All")+" tenders"+(c?" in "+L(c):""):"مناقصات "+(k?"قطاع "+k:"كل القطاعات")+(c?" في "+c:"")):L("أحدث المناقصات");
 $("all").hidden=!(c||k);$("more").hidden=r.length<=shown;
 $("list").replaceChildren(...r.slice(0,shown).map(card));
@@ -176,7 +176,7 @@ const chip=(txt,aria,fn)=>{const b=el("button",L(txt)+" ✕");b.type="button";b.
 function alerts(){$("n").textContent=A.length?"("+A.length+")":"";
 $("follows").replaceChildren(...F.map((f,i)=>chip(label(f),"إلغاء متابعة",()=>{F.splice(i,1);save();alerts()})));
 if(!F.length)$("follows").append(el("p",L("لا تتابع شيئاً بعد. اختر دولة وقطاعاً ثم فعّل التنبيهات."),"m"));
-$("feed").replaceChildren(...(REAL?T.filter(t=>F.some(f=>(!f.c||f.c===t.c)&&(!f.k||f.k===t.k))).slice(0,30):A).map(card));
+$("feed").replaceChildren(...(REAL?T.filter(t=>F.some(f=>(!f.c||f.c===t.c)&&(!f.k||f.k===t.k))).slice(0,30):[]).map(card));
 if(REAL){$("n").textContent="";$("sim").hidden=true}}
 function admin(){$("cc").replaceChildren(...S.R.flatMap(r=>r.map(x=>chip(x,"حذف",()=>{r.splice(r.indexOf(x),1);changed()}))));
 $("kc").replaceChildren(...S.K.map(x=>chip(x,"حذف",()=>{S.K.splice(S.K.indexOf(x),1);changed()})))}
