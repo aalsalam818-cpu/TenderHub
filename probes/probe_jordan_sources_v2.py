@@ -16,6 +16,7 @@ PAGES = [
  ("MWI tenders","https://www.mwi.gov.jo/AR/Modules/tenders"),
  ("ADC procurement","https://adc.jo/procurement-tenders"),
  ("ADC procurement www","https://www.adc.jo/procurement-tenders"),
+ ("JONEPS official portal home","https://www.joneps.gov.jo/"),
  ("JONEPS prequalification invitations","https://www.joneps.gov.jo/ep/invt/selectListPQAL.do?menuId=EP03000000"),
  ("JONEPS expressions of interest","https://www.joneps.gov.jo/ep/invt/selectListEOIAL.do"),
 ]
@@ -50,7 +51,7 @@ def fetch(item):
  name,url=item
  try:
   req=Request(url,headers={"User-Agent":"Mozilla/5.0 (compatible; TenderHub/1.0; official tender monitoring)","Accept":"text/html,application/xhtml+xml,application/pdf;q=0.9,*/*;q=0.8","Accept-Language":"ar,en;q=0.8"})
-  with urlopen(req,timeout=24) as r:
+  with urlopen(req,timeout=18) as r:
    raw=r.read(4_000_000); final=r.geturl(); status=r.status; ctype=r.headers.get("Content-Type","")
   if "pdf" in ctype.lower() or raw[:4]==b"%PDF":
    return {"source":name,"url":url,"final_url":final,"http_status":status,"content_type":ctype,"bytes":len(raw),"note":"PDF response; needs PDF extraction before records can be accepted"}
