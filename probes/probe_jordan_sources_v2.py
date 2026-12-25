@@ -14,6 +14,11 @@ PAGES = [
  ("GTD current tenders www","https://www.gtd.gov.jo/ar/tenders/new"),
  ("GTD English openings index","https://gtd.gov.jo/EN/modules/tendersopening"),
  ("MWI tenders","https://www.mwi.gov.jo/AR/Modules/tenders"),
+ ("Miyahuna official tenders","https://www.miyahuna.com.jo/ar/modules/tenders"),
+ ("Yarmouk Water official tenders","https://yw.com.jo/Tenders.aspx"),
+ ("Yarmouk Water official tenders www","https://www.yw.com.jo/EN/Tenders.aspx"),
+ ("Aqaba Water official tenders","https://aw.jo/%D8%A7%D9%84%D8%B9%D8%B7%D8%A7%D8%A1%D8%A7%D8%AA/"),
+ ("JEPCO current tenders","https://www.jepco.com.jo/ar/Home/%D8%B9%D8%B1%D8%B6-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%82%D8%B5%D8%A7%D8%AA-%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A%D8%A9"),
  ("ADC procurement","https://adc.jo/procurement-tenders"),
  ("ADC procurement www","https://www.adc.jo/procurement-tenders"),
  ("JONEPS official portal home","https://www.joneps.gov.jo/"),
@@ -52,7 +57,7 @@ def fetch(item):
  name,url=item
  try:
   req=Request(url,headers={"User-Agent":"Mozilla/5.0 (compatible; TenderHub/1.0; official tender monitoring)","Accept":"text/html,application/xhtml+xml,application/pdf;q=0.9,*/*;q=0.8","Accept-Language":"ar,en;q=0.8"})
-  with urlopen(req,timeout=18) as r:
+  with urlopen(req,timeout=15) as r:
    raw=r.read(4_000_000); final=r.geturl(); status=r.status; ctype=r.headers.get("Content-Type","")
   if "pdf" in ctype.lower() or raw[:4]==b"%PDF":
    return {"source":name,"url":url,"final_url":final,"http_status":status,"content_type":ctype,"bytes":len(raw),"note":"PDF response; needs PDF extraction before records can be accepted"}
