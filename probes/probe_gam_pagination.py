@@ -61,14 +61,14 @@ def fetch(fields=None):
     page = Page()
     page.feed(html)
     text = " ".join(page.text)
-    numbers = sorted(set(re.findall(r"(?<![0-9])\\d{1,4}/\\d{1,4}/20\\d{2}(?![0-9])", text)))
+    numbers = sorted(set(re.findall(r"(?<![0-9])\d{1,4}/\d{1,4}/20\d{2}(?![0-9])", text)))
     return page, numbers
 
 def main():
     first, first_numbers = fetch()
     page_targets = {}
     for link in first.links:
-        match = re.search(r"__doPostBack\\('([^']+)','Page\\$(\\d+)'\\)", link["href"])
+        match = re.search(r"__doPostBack\('([^']+)','Page\$(\d+)'\)", link["href"])
         if match:
             page_targets[int(match.group(2))] = (match.group(1), match.group(2))
     if not page_targets:
