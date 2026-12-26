@@ -111,16 +111,19 @@ def main():
                     and "/category/" in path and re.search(r"/page/\d+/?$", path)
                     and href not in listing_pages and len(listing_pages) < 5):
                 listing_pages.append(href)
+            # Accept only WordPress announcement slugs, never navigation, category,
+            # homepage, or informational pages that inherit a stale heading label.
+            is_announcement = ("/category/" not in path and
+                               re.search(r"(تعلن|عطاء|مناقصة)", path) is not None)
             if (urlsplit(href).netloc.lower() in {"aw.jo", "www.aw.jo"}
-                    and "/category/" not in path
-                    and (a["text"].strip() == "اقرأ المزيد" or re.search(r"عطاء|مناقصة", label))
+                    and is_announcement and href.rstrip("/") != "https://aw.jo"
                     and href not in seen):
                 seen.add(href)
                 candidates.append({"text": label, "url": href})
         page_index += 1
     results = []
     with ThreadPoolExecutor(max_workers=5) as pool:
-        futures = [pool.submit(inspect_post, x) for x in candidates[:25]]
+        futures = [pool.submit(inspect_post, x) for x in candidates[:40]]
         for future in as_completed(futures):
             results.append(future.result())
     results.sort(key=lambda x: x.get("url", ""))
