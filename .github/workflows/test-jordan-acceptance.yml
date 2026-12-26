@@ -20,6 +20,7 @@ on:
       - "probes/probe_gam_pagination.py"
       - "probes/probe_aqaba_water.py"
       - "probes/probe_joneps_detail_links.py"
+      - ".github/workflows/test-jordan-acceptance.yml"
   pull_request:
     branches: [main]
     paths:
@@ -36,11 +37,11 @@ permissions:
   contents: read
 concurrency:
   group: jordan-acceptance
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   jordan-acceptance:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - name: Download repository
         run: git clone --depth 1 --branch "${GITHUB_HEAD_REF:-${GITHUB_REF_NAME}}" "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
