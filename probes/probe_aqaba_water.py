@@ -15,6 +15,7 @@ class Parser(HTMLParser):
         super().__init__()
         self.text, self.links = [], []
         self.anchor, self.title, self.in_title = None, "", False
+        self.heading, self.last_heading = "", ""
         self.ignored = False
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -22,8 +23,10 @@ class Parser(HTMLParser):
             self.ignored = True
         if tag == "title":
             self.in_title = True
+        if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
+            self.heading = ""
         if tag == "a":
-            self.anchor = {"href": a.get("href", ""), "text": ""}
+            self.anchor = {"href": a.get("href", ""), "text": "", "title": self.last_heading}
     def handle_data(self, data):
         if self.ignored:
             return
@@ -33,6 +36,8 @@ class Parser(HTMLParser):
         self.text.append(v)
         if self.in_title:
             self.title = (self.title + " " + v).strip()
+        if self.heading is not None:
+            self.heading = (self.heading + " " + v).strip()
         if self.anchor is not None:
             self.anchor["text"] = (self.anchor["text"] + " " + v).strip()
     def handle_endtag(self, tag):
@@ -40,6 +45,10 @@ class Parser(HTMLParser):
             self.ignored = False
         if tag == "title":
             self.in_title = False
+        if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
+            if self.heading:
+                self.last_heading = self.heading
+            self.heading = ""
         if tag == "a" and self.anchor is not None:
             if self.anchor["href"]:
                 self.links.append(self.anchor)
@@ -82,18 +91,31 @@ def inspect_post(link):
                 "error": type(exc).__name__ + ": " + str(exc)[:220]}
 
 def main():
-    final, status, _, raw = get(URL)
-    p = Parser()
-    p.feed(raw.decode("utf-8", "replace"))
+    listing_pages = [URL]
+    listing_results = []
     candidates, seen = [], set()
-    for a in p.links:
-        label = a["text"].strip()
-        href = urljoin(final, a["href"])
-        if (href.startswith("https://aw.jo/") and "/category/" not in unquote(href).lower()
-                and re.search(r"تعلن شركة مياه العقبة|عطاء رقم|مناقصة رقم", label)
-                and href not in seen):
-            seen.add(href)
-            candidates.append({"text": label, "url": href})
+    page_index = 0
+    while page_index < len(listing_pages) and page_index < 5:
+        listing_url = listing_pages[page_index]
+        final, status, _, raw = get(listing_url)
+        p = Parser()
+        p.feed(raw.decode("utf-8", "replace"))
+        listing_results.append({"url": listing_url, "final_url": final, "http_status": status})
+        for a in p.links:
+            href = urljoin(final, a["href"])
+            path = unquote(urlsplit(href).path).lower()
+            label = (a.get("title", "") + " " + a["text"]).strip()
+            if (urlsplit(href).netloc.lower() in {"aw.jo", "www.aw.jo"}
+                    and "/category/" in path and re.search(r"/page/\d+/?$", path)
+                    and href not in listing_pages and len(listing_pages) < 5):
+                listing_pages.append(href)
+            if (urlsplit(href).netloc.lower() in {"aw.jo", "www.aw.jo"}
+                    and "/category/" not in path
+                    and (a["text"].strip() == "اقرأ المزيد" or re.search(r"عطاء|مناقصة", label))
+                    and href not in seen):
+                seen.add(href)
+                candidates.append({"text": label, "url": href})
+        page_index += 1
     results = []
     with ThreadPoolExecutor(max_workers=5) as pool:
         futures = [pool.submit(inspect_post, x) for x in candidates[:25]]
@@ -102,7 +124,8 @@ def main():
     results.sort(key=lambda x: x.get("url", ""))
     print(json.dumps({
         "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "read_only": True, "listing_url": URL, "http_status": status,
+        "read_only": True, "listing_url": URL, "listing_pages": listing_results,
+        "listing_page_count": len(listing_results), "candidate_post_count": len(candidates),
         "post_count": len(results), "posts": results,
     }, ensure_ascii=False, indent=2))
 
