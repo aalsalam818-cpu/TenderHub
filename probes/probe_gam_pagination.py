@@ -3,7 +3,7 @@ from html.parser import HTMLParser
 from urllib.request import Request, build_opener, HTTPCookieProcessor
 from http.cookiejar import CookieJar
 from urllib.parse import urlencode, urljoin
-from datetime import datetime, timezone
+from datetime import datetime, timezone, date
 import json, re, html as html_lib
 
 URL = "https://www.gamtenders.gov.jo/adlocaltenders.aspx"
@@ -159,8 +159,8 @@ def main():
                                    "submission_deadline_found": bool(deadline_match),
                                    "purchase_deadline_found": bool(purchase_match)})
                 continue
-            closing = datetime.datetime.strptime(deadline_match.group(1), "%d/%m/%Y").date()
-            purchase = datetime.datetime.strptime(purchase_match.group(1), "%d/%m/%Y").date() if purchase_match else None
+            closing = datetime.strptime(deadline_match.group(1), "%d/%m/%Y").date()
+            purchase = datetime.strptime(purchase_match.group(1), "%d/%m/%Y").date() if purchase_match else None
             grid_audit.append({
                 "number": number_match.group(1), "status": "verified",
                 "submission_deadline": closing.isoformat(),
