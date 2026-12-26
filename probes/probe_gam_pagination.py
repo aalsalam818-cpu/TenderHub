@@ -165,7 +165,7 @@ def main():
                                    "detail_number_found": bool(number_match),
                                    "submission_deadline_found": bool(deadline_match),
                                    "purchase_deadline_found": bool(purchase_match),
-                                   "detail_text_sample": body[:1800]})
+                                   "detail_text_sample": body[:12000]})
                 continue
             closing = datetime.strptime(deadline_match.group(1), "%d/%m/%Y").date()
             purchase = datetime.strptime(purchase_match.group(1), "%d/%m/%Y").date() if purchase_match else None
