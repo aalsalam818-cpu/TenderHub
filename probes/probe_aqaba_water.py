@@ -72,6 +72,7 @@ def inspect_post(link):
         p = Parser()
         p.feed(raw.decode("utf-8", "replace"))
         body = " ".join(p.text)
+        normalized_body = body.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789"))
         keywords = re.compile(r"آخر موعد|موعد الإيداع|موعد تقديم|تمديد|تاريخ|deadline|closing|تقديم العروض|بيع العطاء", re.I)
         snippets = []
         for m in keywords.finditer(body):
@@ -86,7 +87,8 @@ def inspect_post(link):
             "http_status": status, "content_type": ctype, "bytes": len(raw),
             "page_title": p.title, "pdf_links": pdfs[:12],
             "deadline_snippets": snippets,
-            "dates_found": sorted(set(re.findall(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}", body))),
+            "dates_found": sorted(set(re.findall(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}", normalized_body))),
+            "arabic_date_words": sorted(set(re.findall(r"\d{1,2}\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\s*[،,]?\s*20\d{2}", normalized_body))),
         }
     except Exception as exc:
         return {"title": link["text"], "url": link["url"],
