@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Read-only inspection of official JONEPS row-level links for known fallback records."""
 from html.parser import HTMLParser
-from urllib.request import Request, urlopen
+from urllib.request import Request, build_opener, HTTPCookieProcessor
+from http.cookiejar import CookieJar
 from urllib.error import URLError
 import socket
 from urllib.parse import urljoin
 from datetime import datetime, timezone
 import json
 
-URL = "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=0000000000&subMenuId=EP03020000&upperMenuId=EP03000000"
+URL = "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?currentPageNo=1&recordCountPerPage=50"
 TARGETS = {"2026005156-00", "2026005120-00", "2026005146-00", "2026004729-01"}
 
 class Parser(HTMLParser):
@@ -42,10 +43,16 @@ class Parser(HTMLParser):
 
 def main():
     req=Request(URL,headers={"User-Agent":"Mozilla/5.0 TenderHub official-source-audit/1.0","Accept":"text/html,application/xhtml+xml","Accept-Language":"ar,en;q=0.8"})
+    opener=build_opener(HTTPCookieProcessor(CookieJar()))
     try:
-        with urlopen(req,timeout=8) as response:
-            if response.status!=200:raise RuntimeError("JONEPS HTTP "+str(response.status))
-            final=response.geturl(); body=response.read(8_000_000).decode("utf-8","replace")
+        for attempt in range(1,3):
+            try:
+                with opener.open(req,timeout=30) as response:
+                    if response.status!=200:raise RuntimeError("JONEPS HTTP "+str(response.status))
+                    final=response.geturl(); body=response.read(8_000_000).decode("utf-8","replace")
+                break
+            except (TimeoutError, socket.timeout, URLError):
+                if attempt==2: raise
     except (TimeoutError, socket.timeout, URLError) as exc:
         # A runner-side network timeout is not evidence that an official URL
         # exists or is broken. Preserve the unresolved result and keep the
