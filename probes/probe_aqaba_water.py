@@ -15,7 +15,7 @@ class Parser(HTMLParser):
         super().__init__()
         self.text, self.links = [], []
         self.anchor, self.title, self.in_title = None, "", False
-        self.heading, self.last_heading = "", ""
+        self.heading, self.last_heading, self.in_heading = "", "", False
         self.ignored = False
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -25,6 +25,7 @@ class Parser(HTMLParser):
             self.in_title = True
         if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
             self.heading = ""
+            self.in_heading = True
         if tag == "a":
             self.anchor = {"href": a.get("href", ""), "text": "", "title": self.last_heading}
     def handle_data(self, data):
@@ -36,7 +37,7 @@ class Parser(HTMLParser):
         self.text.append(v)
         if self.in_title:
             self.title = (self.title + " " + v).strip()
-        if self.heading is not None:
+        if self.in_heading:
             self.heading = (self.heading + " " + v).strip()
         if self.anchor is not None:
             self.anchor["text"] = (self.anchor["text"] + " " + v).strip()
@@ -49,6 +50,7 @@ class Parser(HTMLParser):
             if self.heading:
                 self.last_heading = self.heading
             self.heading = ""
+            self.in_heading = False
         if tag == "a" and self.anchor is not None:
             if self.anchor["href"]:
                 self.links.append(self.anchor)
