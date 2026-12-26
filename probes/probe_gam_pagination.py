@@ -61,7 +61,7 @@ class Page(HTMLParser):
             self.row = None
             self.row_links = None
 
-def fetch(fields=None, request_url=URL, referer=URL):
+def fetch(fields=None, request_url=URL, referer=URL, async_target=None):
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36",
         "Accept": "text/html,application/xhtml+xml,*/*",
@@ -71,6 +71,12 @@ def fetch(fields=None, request_url=URL, referer=URL):
     body = urlencode(fields).encode("utf-8") if fields is not None else None
     if body is not None:
         headers["Content-Type"] = "application/x-www-form-urlencoded"
+    if async_target:
+        fields = dict(fields or {})
+        fields["ScriptManager1"] = "tUpdatePanel1|" + async_target
+        fields["__ASYNCPOST"] = "true"
+        body = urlencode(fields).encode("utf-8")
+        headers["X-MicrosoftAjax"] = "Delta=true"
     req = Request(request_url, data=body, headers=headers)
     last_error = None
     for attempt in range(1, 4):
@@ -145,8 +151,9 @@ def main():
         fields = dict(first.fields)
         fields.update({"__EVENTTARGET": target_match.group(1), "__EVENTARGUMENT": target_match.group(2)})
         try:
-            detail, _, _, _ = fetch(fields, request_url=postback_url, referer=first_url)
+            detail, _, _, _ = fetch(fields, request_url=postback_url, referer=first_url, async_target=target_match.group(1))
             body = " ".join(detail.text)
+            body = re.sub(r"^\d+\|updatePanel\|[^|]*\|", "", body)
             number_match = re.search(r"رقم المناقصة\s*[:：]?\s*(\d{1,4}/\d{1,4}/20\d{2})", body)
             deadline_match = re.search(
                 r"آخر موعد لإيداع العروض\s*[:：]?\s*(\d{1,2}/\d{1,2}/\d{4})(?:\s*الساعة\s*(\d{1,2}:\d{2}:\d{2}))?",
