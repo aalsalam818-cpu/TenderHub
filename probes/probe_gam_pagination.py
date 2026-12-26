@@ -7,6 +7,7 @@ from datetime import datetime, timezone, date
 import json, re, html as html_lib
 
 URL = "https://www.gamtenders.gov.jo/adlocaltenders.aspx"
+OPEN_URL = "https://www.gamtenders.gov.jo/adopenloctenders.aspx"
 OPENER = build_opener(HTTPCookieProcessor(CookieJar()))
 
 class Page(HTMLParser):
@@ -104,6 +105,8 @@ def fetch(fields=None, request_url=URL, referer=URL, async_target=None):
 
 def main():
     first, first_numbers, first_html, first_url = fetch()
+    opened_page, opened_numbers, _, opened_url = fetch(request_url=OPEN_URL)
+    opened_set = set(opened_numbers)
     page_targets = {}
     decoded_html = html_lib.unescape(first_html)
     for match in re.finditer(r"__doPostBack\('([^']+)','Page\$(\d+)'\)", decoded_html):
@@ -202,6 +205,10 @@ def main():
         "grid_details_unresolved": len(unresolved_grid),
         "active_grid_numbers": sorted(active_grid),
         "active_grid_numbers_missing_from_published_data": missing_active,
+        "opened_result_numbers": sorted(opened_set),
+        "grid_numbers_also_listed_in_opening_results": sorted(set(first_numbers) & opened_set),
+        "grid_numbers_not_listed_in_opening_results": sorted(set(first_numbers) - opened_set),
+        "opening_results_url": opened_url,
         "grid_detail_audit": grid_audit,
         "coverage_note": ("The official first response already contains 15 unique local tender numbers; the page-2 postback repeats the same dataset. Individual grid detail rows are checked below." if repeated_postback else "Later page response differs from the first response."),
         "pages": results,
