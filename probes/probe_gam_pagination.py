@@ -128,7 +128,7 @@ def main():
         target, argument = page_targets[page_no]
         fields = dict(first.fields)
         fields.update({"__EVENTTARGET": target, "__EVENTARGUMENT": "Page$" + argument})
-        parsed, numbers, _, response_url = fetch(fields, request_url=postback_url, referer=first_url)
+        parsed, numbers, _, response_url = fetch(fields, request_url=postback_url, referer=first_url, async_target=target)
         overlap = sorted(seen.intersection(numbers))
         results.append({"page": page_no, "url": response_url, "numbers": numbers, "count": len(numbers),
                         "overlap_with_previous_pages": overlap, "tender_rows": tender_rows(parsed)})
@@ -137,8 +137,8 @@ def main():
     if not later_pages or not any(x["count"] for x in later_pages):
         raise RuntimeError("GAM pagination controls did not return tender records on later pages")
     repeated_postback = bool(later_pages) and all(x["numbers"] == first_numbers for x in later_pages)
-    if repeated_postback and len(first_numbers) < 15:
-        raise RuntimeError("GAM postback repeated the first response and fewer than 15 tender numbers were present; coverage is unverified. " + json.dumps({"postback_url": postback_url, "first_url": first_url, "targets": page_targets, "results": results}, ensure_ascii=False))
+    if repeated_postback:
+        raise RuntimeError("GAM pagination postback repeated the first page; later-page coverage is unverified. " + json.dumps({"postback_url": postback_url, "first_url": first_url, "targets": page_targets, "results": results}, ensure_ascii=False))
 
     # Reconcile the official 15-row grid against the live production adapter
     # and the authority's official opening-results list. Do not infer deadlines
