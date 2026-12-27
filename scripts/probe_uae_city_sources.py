@@ -172,31 +172,72 @@ def inspect_assets():
     return output
 
 def probe_adgpg_api():
-    url = "https://www.adgpg.gov.ae/SCAPI/ADGEs/AlMaqtaa/Tender/List"
-    body = "status=OPEN&offset=0&limit=10&Category=&Entity=&Sorting=LAST_CREATED&DueDate=&Name="
-    request = Request(url, data=body.encode("utf-8"), headers={
+    base = "https://www.adgpg.gov.ae/SCAPI/ADGEs/AlMaqtaa/Tender"
+    list_url = base + "/List"
+    headers = {
         "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
         "Accept": "application/json, text/plain, */*",
         "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
         "Origin": "https://supplier.adgpg.gov.ae",
         "Referer": "https://supplier.adgpg.gov.ae/pages/tender-list.html"
-    }, method="POST")
+    }
+    all_items = []
+    page_report = []
     try:
-        with urlopen(request, timeout=30) as response:
-            raw = response.read(4_000_000)
-            parsed = json.loads(raw.decode("utf-8", "replace"))
+        expected_count = None
+        for offset in range(0, 200, 10):
+            body = ("status=OPEN&offset=" + str(offset) +
+                    "&limit=10&Category=&Entity=&Sorting=LAST_CREATED&DueDate=&Name=")
+            request = Request(list_url, data=body.encode("utf-8"), headers=headers, method="POST")
+            with urlopen(request, timeout=30) as response:
+                parsed = json.loads(response.read(4_000_000).decode("utf-8", "replace"))
+                if response.status != 200 or parsed.get("ResponseStatus") not in (None, 0, "Success", True):
+                    raise RuntimeError("Unexpected ADGPG response status: " + repr(parsed.get("ResponseStatus")))
+            if expected_count is None:
+                expected_count = int(parsed.get("TenderCount") or 0)
+            elif int(parsed.get("TenderCount") or 0) != expected_count:
+                raise RuntimeError("ADGPG TenderCount changed during pagination")
             items = parsed.get("TenderList") or []
-            return {
-                "url": url, "http_status": response.status,
-                "top_level_keys": sorted(parsed.keys()),
-                "tender_count": parsed.get("TenderCount"),
-                "returned_count": len(items),
-                "sample": items[:3],
-                "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")
-            }
+            page_report.append({"offset": offset, "returned": len(items)})
+            if not items:
+                break
+            all_items.extend(items)
+            if len(all_items) >= expected_count:
+                break
+        ids = [str(item.get("TenderID")) for item in all_items]
+        if len(ids) != len(set(ids)):
+            raise RuntimeError("Duplicate ADGPG TenderID across pages")
+        details = []
+        for item in all_items[:3]:
+            tender_id = item.get("TenderID")
+            detail_url = base + "/Details/" + str(tender_id) + "?recommendedLimit=3"
+            req = Request(detail_url, headers={
+                "User-Agent": headers["User-Agent"], "Accept": "application/json, text/plain, */*",
+                "Origin": "https://supplier.adgpg.gov.ae",
+                "Referer": "https://supplier.adgpg.gov.ae/pages/tender-list.html"
+            })
+            try:
+                with urlopen(req, timeout=30) as response:
+                    detail_body = response.read(1_000_000).decode("utf-8", "replace")
+                    detail = json.loads(detail_body)
+                    details.append({"tender_id": tender_id, "status": response.status,
+                                    "keys": sorted(detail.keys()) if isinstance(detail, dict) else [],
+                                    "sample": detail})
+            except Exception as exc:
+                details.append({"tender_id": tender_id, "error": type(exc).__name__,
+                                "message": str(exc)[:400]})
+        return {
+            "list_url": list_url, "http_status": 200,
+            "reported_tender_count": expected_count,
+            "collected_count": len(all_items), "unique_ids": len(set(ids)),
+            "page_report": page_report,
+            "sample": all_items[:5], "detail_samples": details,
+            "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")
+        }
     except Exception as exc:
-        return {"url": url, "error": type(exc).__name__,
-                "message": str(exc)[:500]}
+        return {"list_url": list_url, "error": type(exc).__name__,
+                "message": str(exc)[:500], "page_report": page_report,
+                "collected_count": len(all_items)}
 
 def main():
     results = [inspect(name, url) for name, url in SOURCES]
