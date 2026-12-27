@@ -253,14 +253,9 @@ def has_submission_deadline_evidence(post):
             dates = list(date_pattern.finditer(normalized))
             if not deadlines or not dates:
                 continue
-            candidates = [match.group(0) for match in dates]
-            valid_dates, _ = validate_date_candidates(candidates)
-            if not valid_dates:
-                continue
             for date_match in dates:
-                if date_match.group(0) not in candidates:
-                    continue
-                if any(abs(date_match.start() - term.start()) <= 120 for term in deadlines):
+                valid_dates, _ = validate_date_candidates([date_match.group(0)])
+                if valid_dates and any(abs(date_match.start() - term.start()) <= 120 for term in deadlines):
                     return True
         return False
 
