@@ -154,7 +154,7 @@ function tenderIsCurrent(t){
  }
  return true;
 }
-function build(){T=[];if(REAL){const cs=S.R.flat();T=REAL.items.filter(t=>t.s!=="joneps-index"&&cs.includes(t.c)&&S.K.includes(t.k)&&tenderIsCurrent(t))}
+function build(){T=[];if(REAL){const cs=S.R.flat();T=REAL.items.filter(t=>!["jo","joneps-index"].includes(t.s)&&cs.includes(t.c)&&S.K.includes(t.k)&&tenderIsCurrent(t))}
 const c=$("c"),k=$("k"),vc=c.value,vk=k.value;
 c.replaceChildren(new Option(L("حدد الدولة (الكل)"),""),...S.R.map((r,i)=>{const g=document.createElement("optgroup");g.label=L(R[i]);r.forEach(x=>g.append(new Option(L(x),x)));return g}).filter(g=>g.children.length));
 k.replaceChildren(new Option(L("حدد القطاع (الكل)"),""),...S.K.map(x=>new Option(L(x),x)));
