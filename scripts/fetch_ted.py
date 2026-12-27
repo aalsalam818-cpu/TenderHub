@@ -1305,7 +1305,7 @@ def gam_extract_update_panels(delta):
         if item_type == "updatePanel":
             panels.append(content)
         position = content_end + 1
-    return "\\n".join(panels) if panels else delta
+    return "\n".join(panels) if panels else delta
 
 def gam_sector(title):
     value = (title or "").lower()
