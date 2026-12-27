@@ -302,93 +302,121 @@ def has_submission_deadline_evidence(post):
     return bool(submission_deadline_dates(post))
 
 def fetch_wordpress_rest_candidates():
-    """Try public official WordPress REST endpoints; never bypass anti-bot controls."""
+    """Cross-check the public official WordPress REST inventory with bounded retries."""
     diagnostics = {"attempted": True, "category_endpoints": [], "post_pages": [],
                    "category_ids": [], "complete_inventory": False}
     category_urls = [
         "https://aw.jo/wp-json/wp/v2/categories?search=%D8%A7%D9%84%D8%B9%D8%B7%D8%A7%D8%A1%D8%A7%D8%AA&per_page=100",
         "https://aw.jo/?rest_route=%2Fwp%2Fv2%2Fcategories&search=%D8%A7%D9%84%D8%B9%D8%B7%D8%A7%D8%A1%D8%A7%D8%AA&per_page=100",
     ]
+
+    def is_challenge(decoded):
+        lower = decoded.casefold()
+        return any(term in lower for term in (
+            "please wait while your request is being verified",
+            "checking your browser", "cf-chl-", "cloudflare",
+            "لحظة واحدة من فضلك", "window.location.reload"
+        ))
+
     category_ids = []
     for endpoint in category_urls:
-        try:
-            final, status, ctype, raw = get(endpoint)
-            decoded = raw.decode("utf-8", "replace")
-            challenge = any(term in decoded.casefold() for term in (
-                "please wait while your request is being verified",
-                "checking your browser", "cf-chl-", "cloudflare",
-                "لحظة واحدة من فضلك", "window.location.reload"
-            ))
-            diagnostics["category_endpoints"].append({
-                "url": endpoint, "final_url": final, "http_status": status,
-                "content_type": ctype, "bytes": len(raw), "challenge_detected": challenge
-            })
-            if challenge:
-                continue
-            payload = json.loads(decoded)
-            if isinstance(payload, list):
-                category_ids = [str(item.get("id")) for item in payload
-                                if "العطاءات" in html.unescape(str(item.get("name", "")))
-                                or "tender" in str(item.get("slug", "")).casefold()]
-                if category_ids:
+        for attempt in range(1, 4):
+            try:
+                final, status, ctype, raw = get(endpoint)
+                decoded = raw.decode("utf-8", "replace")
+                challenge = is_challenge(decoded)
+                diagnostics["category_endpoints"].append({
+                    "url": endpoint, "attempt": attempt, "final_url": final,
+                    "http_status": status, "content_type": ctype,
+                    "bytes": len(raw), "challenge_detected": challenge
+                })
+                if challenge:
+                    if attempt < 3:
+                        time.sleep(6)
+                        continue
                     break
-        except Exception as exc:
-            diagnostics["category_endpoints"].append({
-                "url": endpoint, "error": type(exc).__name__ + ": " + str(exc)[:180]
-            })
+                payload = json.loads(decoded)
+                if isinstance(payload, list):
+                    category_ids = [str(item.get("id")) for item in payload
+                                    if "العطاءات" in html.unescape(str(item.get("name", "")))
+                                    or "tender" in str(item.get("slug", "")).casefold()]
+                    if category_ids:
+                        break
+            except Exception as exc:
+                diagnostics["category_endpoints"].append({
+                    "url": endpoint, "attempt": attempt,
+                    "error": type(exc).__name__ + ": " + str(exc)[:180]
+                })
+                if attempt < 3:
+                    time.sleep(3)
+        if category_ids:
+            break
+
     diagnostics["category_ids"] = category_ids
     candidates, seen_urls = [], set()
-    if category_ids:
-        query_base = "categories=" + ",".join(category_ids)
-    else:
-        query_base = "search=%D8%B9%D8%B7%D8%A7%D8%A1"
+    query_base = ("categories=" + ",".join(category_ids)
+                  if category_ids else "search=%D8%B9%D8%B7%D8%A7%D8%A1")
     exhausted = False
     for page_no in range(1, 6):
         endpoint = ("https://aw.jo/wp-json/wp/v2/posts?" + query_base
                     + "&per_page=100&page=" + str(page_no))
-        try:
-            final, status, ctype, raw = get(endpoint)
-            decoded = raw.decode("utf-8", "replace")
-            challenge = any(term in decoded.casefold() for term in (
-                "please wait while your request is being verified",
-                "checking your browser", "cf-chl-", "cloudflare",
-                "لحظة واحدة من فضلك", "window.location.reload"
-            ))
-            if challenge:
-                diagnostics["post_pages"].append({"page": page_no, "url": endpoint,
-                    "http_status": status, "challenge_detected": True})
+        payload = None
+        for attempt in range(1, 4):
+            try:
+                final, status, ctype, raw = get(endpoint)
+                decoded = raw.decode("utf-8", "replace")
+                challenge = is_challenge(decoded)
+                if challenge:
+                    diagnostics["post_pages"].append({
+                        "page": page_no, "attempt": attempt, "url": endpoint,
+                        "http_status": status, "challenge_detected": True
+                    })
+                    if attempt < 3:
+                        time.sleep(6)
+                        continue
+                    break
+                parsed = json.loads(decoded)
+                if not isinstance(parsed, list):
+                    diagnostics["post_pages"].append({
+                        "page": page_no, "attempt": attempt, "url": endpoint,
+                        "http_status": status, "error": "REST response was not a JSON list"
+                    })
+                    break
+                payload = parsed
+                diagnostics["post_pages"].append({
+                    "page": page_no, "attempt": attempt, "url": endpoint,
+                    "http_status": status, "post_count": len(payload)
+                })
                 break
-            payload = json.loads(decoded)
-            if not isinstance(payload, list):
-                diagnostics["post_pages"].append({"page": page_no, "url": endpoint,
-                    "http_status": status, "error": "REST response was not a JSON list"})
-                break
-            diagnostics["post_pages"].append({"page": page_no, "url": endpoint,
-                "http_status": status, "post_count": len(payload)})
-            if not payload:
-                exhausted = True
-                break
-            for post in payload:
-                title_html = str((post.get("title") or {}).get("rendered", ""))
-                title_parser = Parser()
-                title_parser.feed(title_html)
-                title = html.unescape(" ".join(title_parser.text)).strip()
-                if not re.search(r"عطاء|مناقصة|طرح|إعلان|اعلان|tender", title, re.I):
-                    continue
-                post_url = str(post.get("link", ""))
-                if urlsplit(post_url).netloc.lower() not in {"aw.jo", "www.aw.jo"}:
-                    continue
-                if post_url in seen_urls:
-                    continue
-                seen_urls.add(post_url)
-                content = str((post.get("content") or {}).get("rendered", ""))
-                candidates.append({"text": title, "url": post_url, "rest_content": content})
-            if len(payload) < 100:
-                exhausted = True
-                break
-        except Exception as exc:
-            diagnostics["post_pages"].append({"page": page_no, "url": endpoint,
-                "error": type(exc).__name__ + ": " + str(exc)[:180]})
+            except Exception as exc:
+                diagnostics["post_pages"].append({
+                    "page": page_no, "attempt": attempt, "url": endpoint,
+                    "error": type(exc).__name__ + ": " + str(exc)[:180]
+                })
+                if attempt < 3:
+                    time.sleep(3)
+        if payload is None:
+            break
+        if not payload:
+            exhausted = True
+            break
+        for post in payload:
+            title_html = str((post.get("title") or {}).get("rendered", ""))
+            title_parser = Parser()
+            title_parser.feed(title_html)
+            title = html.unescape(" ".join(title_parser.text)).strip()
+            if not re.search(r"عطاء|مناقصة|طرح|إعلان|اعلان|tender", title, re.I):
+                continue
+            post_url = str(post.get("link", ""))
+            if urlsplit(post_url).netloc.lower() not in {"aw.jo", "www.aw.jo"}:
+                continue
+            if post_url in seen_urls:
+                continue
+            seen_urls.add(post_url)
+            content = str((post.get("content") or {}).get("rendered", ""))
+            candidates.append({"text": title, "url": post_url, "rest_content": content})
+        if len(payload) < 100:
+            exhausted = True
             break
     diagnostics["complete_inventory"] = bool(category_ids and exhausted)
     diagnostics["pagination_exhausted"] = exhausted
