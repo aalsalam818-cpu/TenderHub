@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 import json, re, shutil, subprocess, tempfile, os, time
 
 URL = "https://aw.jo/العطاءات/"
+# Use the dedicated tenders page; the old category endpoint is challenged by the runner.
 
 DIGIT_TRANSLATION = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
 
