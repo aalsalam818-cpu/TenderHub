@@ -164,8 +164,17 @@ def main():
                 listing_pages.append(href)
             # Accept only WordPress announcement slugs, never navigation, category,
             # homepage, or informational pages that inherit a stale heading label.
-            is_announcement = ("/category/" not in path and
-                               re.search(r"(تعلن|عطاء|مناقصة)", path) is not None)
+            # WordPress may expose Arabic post slugs as percent-encoded paths,
+            # so classify by the decoded slug and by the visible card label.
+            decoded_path = unquote(urlsplit(href).path).casefold()
+            is_announcement = (
+                "/category/" not in decoded_path
+                and "/tag/" not in decoded_path
+                and "/wp-" not in decoded_path
+                and len(decoded_path.strip("/")) > 12
+                and (re.search(r"[\\u0600-\\u06FF]", decoded_path) is not None
+                     or re.search(r"(تعلن|عطاء|مناقصة)", label) is not None)
+            )
             if (urlsplit(href).netloc.lower() in {"aw.jo", "www.aw.jo"}
                     and is_announcement and href.rstrip("/") != "https://aw.jo"
                     and href not in seen):
@@ -178,12 +187,23 @@ def main():
         for future in as_completed(futures):
             results.append(future.result())
     results.sort(key=lambda x: x.get("url", ""))
-    print(json.dumps({
+    report = {
         "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "read_only": True, "listing_url": URL, "listing_pages": listing_results,
         "listing_page_count": len(listing_results), "candidate_post_count": len(candidates),
         "post_count": len(results), "posts": results,
-    }, ensure_ascii=False, indent=2))
+    }
+    if not candidates:
+        report["diagnostic_link_count"] = len(p.links)
+        report["sample_internal_links"] = [
+            {"href": a["href"], "text": a["text"], "title": a["title"],
+             "decoded_path": unquote(urlsplit(urljoin(final, a["href"])).path)}
+            for a in p.links
+            if urlsplit(urljoin(final, a["href"])).netloc.lower() in {"aw.jo", "www.aw.jo"}
+        ][:30]
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    if not candidates:
+        raise RuntimeError("Aqaba Water listing returned zero tender announcement links; source coverage is unverified.")
 
 if __name__ == "__main__":
     main()
