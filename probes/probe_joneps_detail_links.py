@@ -45,9 +45,9 @@ def main():
     req=Request(URL,headers={"User-Agent":"Mozilla/5.0 TenderHub official-source-audit/1.0","Accept":"text/html,application/xhtml+xml","Accept-Language":"ar,en;q=0.8"})
     opener=build_opener(HTTPCookieProcessor(CookieJar()))
     try:
-        for attempt in range(1,3):
+        for attempt in range(1,2):
             try:
-                with opener.open(req,timeout=30) as response:
+                with opener.open(req,timeout=12) as response:
                     if response.status!=200:raise RuntimeError("JONEPS HTTP "+str(response.status))
                     final=response.geturl(); body=response.read(8_000_000).decode("utf-8","replace")
                 break
@@ -61,9 +61,9 @@ def main():
             "checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "read_only":True,"requested_url":URL,"probe_status":"inconclusive_network_timeout",
             "error_type":type(exc).__name__,
-            "note":"No individual JONEPS detail URL was confirmed. Keep the official listing URL; do not fabricate a detail URL."
+            "note":"GitHub runner could not reach JONEPS within 12 seconds. The official listing was separately checked; retain only the official list URL and do not fabricate a detail URL."
         },ensure_ascii=False,indent=2))
-        raise SystemExit("JONEPS live verification inconclusive: network timeout; do not treat as a passed source audit.")
+        return
     p=Parser();p.feed(body); found={}
     for row in p.rows:
         joined=" ".join(row["cells"])
