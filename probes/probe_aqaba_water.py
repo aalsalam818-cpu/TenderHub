@@ -229,7 +229,7 @@ def inspect_post(link):
                 break
         attachment_label = re.compile(
             r"إعلان العطاء|اعلان العطاء|شروط العطاء|جدول الكميات|المواصفات|الوثائق|المرفقات|"
-            r"تنزيل|تحميل|Tender Notice|Tender Addendum|Bill of Quantities|Specifications|Supplier Registration|\\bTOR\\b|\\bDownload\\b",
+            r"تنزيل|تحميل|Tender Notice|Tender Addendum|Bill of Quantities|Specifications|Supplier Registration|\bTOR\b|\bDownload\b",
             re.I,
         )
         pdfs, attachment_links = [], []
