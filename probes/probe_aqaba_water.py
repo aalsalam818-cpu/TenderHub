@@ -81,7 +81,7 @@ def inspect_pdf(url):
             if proc.returncode == 0:
                 body = proc.stdout.decode("utf-8", "replace")
                 deadline_terms = re.search(r"آخر موعد|موعد الإيداع|موعد تقديم|تقديم العروض|إيداع العروض|deadline|closing", body, re.I)
-                date_terms = re.search(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}|[٠-٩۰-۹]{1,2}[/-][٠-٩۰-۹]{1,2}[/-]20[٠-٩۰-۹]{2}|[٠-٩۰-۹0-9]{1,2}\\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\\s*[،,]?\\s*20[٠-٩۰-۹0-9]{2}", body, re.I)
+                date_terms = re.search(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}|[٠-٩۰-۹]{1,2}[/-][٠-٩۰-۹]{1,2}[/-]20[٠-٩۰-۹]{2}|[٠-٩۰-۹0-9]{1,2}\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\s*[،,]?\s*20[٠-٩۰-۹0-9]{2}", body, re.I)
                 if len(re.findall(r"[\u0600-\u06FF]", body)) >= 30 and deadline_terms and date_terms:
                     extraction_method = "pdftotext"
         # Aqaba Water notices may be image PDFs or use a font encoding that
@@ -116,7 +116,7 @@ def inspect_pdf(url):
             snippets = [body[max(0,m.start()-140):m.start()+220] for m in list(date_pattern.finditer(body))[:12]]
         dates = sorted(set(re.findall(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}", body)))
         return {"url": url, "status": "extracted", "extraction_method": extraction_method,
-                "bytes": len(raw), "text_chars": len(body), "dates_found": sorted(set(dates + re.findall(r"[0-9]{1,2}\\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\\s*[،,]?\\s*20[0-9]{2}", body, re.I))), "deadline_snippets": snippets}
+                "bytes": len(raw), "text_chars": len(body), "dates_found": sorted(set(dates + re.findall(r"[0-9]{1,2}\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\s*[،,]?\s*20[0-9]{2}", body, re.I))), "deadline_snippets": snippets}
     except Exception as exc:
         return {"url": url, "status": "pdf_error", "error": type(exc).__name__ + ": " + str(exc)[:180]}
 def inspect_post(link):
