@@ -93,7 +93,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: aqaba-water-2026-official-pdfs
-          path: aqaba-documents/
+          path: |
+            aqaba-documents/
+            aqaba-audit.json
           if-no-files-found: ignore
           retention-days: 1
       - name: Report Aqaba Water source status and evidence counts
