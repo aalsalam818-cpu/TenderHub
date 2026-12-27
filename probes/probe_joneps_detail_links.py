@@ -6,7 +6,8 @@ from http.cookiejar import CookieJar
 from urllib.error import URLError
 import socket
 socket.setdefaulttimeout(12)
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
+import http.client, ssl
 from datetime import datetime, timezone
 import json, time
 
@@ -43,6 +44,55 @@ class Parser(HTMLParser):
             self.anchor=None
         elif tag=="tr": self.row=None
 
+
+def fetch_pinned_ip(candidate_url, headers):
+    """Try the same public HTTPS endpoint through each DNS-resolved IP, preserving TLS SNI and Host."""
+    parts = urlsplit(candidate_url)
+    host = parts.hostname
+    if not host or parts.scheme != "https":
+        raise RuntimeError("Pinned-IP fallback requires an HTTPS hostname")
+    target = parts.path or "/"
+    if parts.query:
+        target += "?" + parts.query
+    addresses = socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)
+    errors = []
+    for family, socktype, proto, _, sockaddr in addresses:
+        raw = socket.socket(family, socktype, proto)
+        try:
+            raw.settimeout(6)
+            raw.connect(sockaddr)
+            tls = ssl.create_default_context().wrap_socket(raw, server_hostname=host)
+            request_headers = {
+                **headers,
+                "Host": host,
+                "Connection": "close",
+                "Accept-Encoding": "identity",
+            }
+            request = "GET " + target + " HTTP/1.1\\r\\n" + "".join(
+                key + ": " + value + "\\r\\n" for key, value in request_headers.items()
+            ) + "\\r\\n"
+            tls.sendall(request.encode("ascii"))
+            response = http.client.HTTPResponse(tls)
+            response.begin()
+            status = response.status
+            location = response.getheader("Location", "")
+            body = response.read(8_000_000).decode("utf-8", "replace")
+            response.close()
+            if status == 200 and body:
+                return candidate_url, status, body, {
+                    "transport": "direct_tls_to_resolved_ip",
+                    "ip": sockaddr[0],
+                    "host": host,
+                }
+            errors.append({"ip": sockaddr[0], "status": status, "location": location[:240]})
+        except Exception as exc:
+            errors.append({"ip": sockaddr[0], "error_type": type(exc).__name__, "error": str(exc)[:180]})
+            try:
+                raw.close()
+            except Exception:
+                pass
+    raise RuntimeError("Pinned-IP HTTPS attempts failed: " + json.dumps(errors, ensure_ascii=False)[:1200])
+
 def main():
     opener=build_opener(HTTPCookieProcessor(CookieJar()))
     headers={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36","Accept":"text/html,application/xhtml+xml","Accept-Language":"ar,en-US;q=0.8,en;q=0.7","Accept-Encoding":"identity","Connection":"close"}
@@ -77,13 +127,29 @@ def main():
         except Exception as exc:
             last_error = exc
             endpoint_errors.append({"url":candidate_url,"error_type":type(exc).__name__,"error":str(exc)[:240]})
+    transport = "urllib"
+    pinned_ip_attempts = []
+    if not body:
+        # Alternate transport only: connect to DNS-resolved official host IPs while
+        # preserving HTTPS certificate validation, SNI, and the original Host header.
+        # This is a normal direct request; it does not use a proxy or bypass site controls.
+        for candidate_url in (URL, "https://joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y"):
+            try:
+                final, status, body, diagnostic = fetch_pinned_ip(candidate_url, headers)
+                pinned_ip_attempts.append(diagnostic)
+                if status == 200 and body:
+                    transport = diagnostic["transport"]
+                    break
+            except Exception as exc:
+                pinned_ip_attempts.append({"url": candidate_url, "error_type": type(exc).__name__, "error": str(exc)[:900]})
     if not body:
         exc = last_error or RuntimeError("No JONEPS response body")
         print(json.dumps({
             "checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "read_only":True,"bootstrap":bootstrap,"requested_urls":request_urls,"probe_status":"inconclusive_network_or_http_error",
             "error_type":type(exc).__name__,"error":str(exc)[:400],"endpoint_errors":endpoint_errors,
-            "note":"Official JONEPS listing could not be reached after bounded retries. Keep only the official list URL; do not fabricate detail URLs."
+            "pinned_ip_attempts":pinned_ip_attempts,
+            "note":"Official JONEPS listing could not be reached after standard and direct-IP HTTPS attempts. Keep only the official list URL; do not fabricate detail URLs."
         },ensure_ascii=False,indent=2))
         raise SystemExit("JONEPS live verification inconclusive: "+type(exc).__name__+".")
     p=Parser();p.feed(body); found={}
@@ -99,7 +165,7 @@ def main():
                    or link.get("onclick") for link in row.get("links", []))
     )
     result={"checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),"read_only":True,
-            "requested_url":URL,"final_url":final,"http_status":200,"bytes":len(body.encode("utf-8")),
+            "requested_url":URL,"final_url":final,"http_status":200,"transport":transport,"bytes":len(body.encode("utf-8")),
             "form_action":urljoin(final,p.form_action) if p.form_action else "",
             "hidden_field_names":sorted(p.hidden),"target_rows":found,"missing_target_rows":missing,
             "target_rows_missing_detail_links":missing_detail_links}
