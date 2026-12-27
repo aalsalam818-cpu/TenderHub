@@ -45,7 +45,7 @@ class Parser(HTMLParser):
 
 def main():
     opener=build_opener(HTTPCookieProcessor(CookieJar()))
-    request_urls = [URL, FALLBACK_URL]
+    request_urls = [URL, "https://joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y", FALLBACK_URL, "http://joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y"]
     last_error = None
     final = ""
     body = ""
@@ -53,7 +53,7 @@ def main():
         for attempt in range(1, 3):
             req=Request(candidate_url,headers={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36","Accept":"text/html,application/xhtml+xml","Accept-Language":"ar,en-US;q=0.8,en;q=0.7","Referer":"https://www.joneps.gov.jo/"})
             try:
-                with opener.open(req,timeout=8) as response:
+                with opener.open(req,timeout=6) as response:
                     if response.status!=200:
                         raise RuntimeError("JONEPS HTTP "+str(response.status))
                     final=response.geturl()
@@ -71,7 +71,7 @@ def main():
         print(json.dumps({
             "checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "read_only":True,"requested_urls":request_urls,"probe_status":"inconclusive_network_or_http_error",
-            "error_type":type(exc).__name__,
+            "error_type":type(exc).__name__,"error":str(exc)[:400],
             "note":"Official JONEPS listing could not be reached after bounded retries. Keep only the official list URL; do not fabricate detail URLs."
         },ensure_ascii=False,indent=2))
         raise SystemExit("JONEPS live verification inconclusive: "+type(exc).__name__+".")
