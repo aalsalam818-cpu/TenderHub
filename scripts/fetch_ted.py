@@ -49,7 +49,7 @@ def tender_expiry_reason(item, today=None, amman_now=None, now_utc=None):
         return "invalid_deadline"
     if deadline < today:
         return "expired"
-    if item.get("s") == "joneps-index" and deadline == today and not str(item.get("ct") or "").strip():
+    if item.get("c") == "الأردن" and deadline == today and not str(item.get("ct") or "").strip():
         return "unverified_same_day_cutoff"
 
     cutoff = str(item.get("ct") or "").strip()
@@ -1030,7 +1030,7 @@ def arab_potash():
             purchase=apc_date(purchase_match.group(1))
             deadline=apc_date(close_match.group(1))
             # Skip old closed notices before validating current tender fields.
-            if datetime.date.fromisoformat(deadline) < today:
+            if datetime.date.fromisoformat(deadline) <= today:
                 continue
             number_match=re.search(r"\b(\d{6,12}(?:/[A-Z]{2,4})?)\b",text)
             if not number_match:
@@ -1572,6 +1572,9 @@ def main():
         and tender_is_current(x, amman_now=amman_now, now_utc=now_utc)
     ]
     items += preserved
+
+    # Apply the same fail-closed expiry policy to fresh records from every source.
+    items = [x for x in items if tender_is_current(x, amman_now=amman_now, now_utc=now_utc)]
 
     # Collapse exact repeated records, but stop rather than silently choose
     # between two records that reuse an ID with conflicting details.
