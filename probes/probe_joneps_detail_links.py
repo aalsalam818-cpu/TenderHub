@@ -71,11 +71,19 @@ def main():
             if number in joined:
                 found[number]={"cells":row["cells"],"links":[{**a,"absolute_url":urljoin(final,a["href"])} for a in row["links"]]}
     missing=sorted(TARGETS-set(found))
+    missing_detail_links=sorted(
+        number for number,row in found.items()
+        if not any((link.get("href") and link.get("href") not in {"#", "javascript:void(0)"})
+                   or link.get("onclick") for link in row.get("links", []))
+    )
     result={"checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),"read_only":True,
             "requested_url":URL,"final_url":final,"http_status":200,"bytes":len(body.encode("utf-8")),
             "form_action":urljoin(final,p.form_action) if p.form_action else "",
-            "hidden_field_names":sorted(p.hidden),"target_rows":found,"missing_target_rows":missing}
+            "hidden_field_names":sorted(p.hidden),"target_rows":found,"missing_target_rows":missing,
+            "target_rows_missing_detail_links":missing_detail_links}
     print(json.dumps(result,ensure_ascii=False,indent=2))
     if missing:raise SystemExit("Official JONEPS listing did not expose all target rows: "+", ".join(missing))
+    if missing_detail_links:
+        raise SystemExit("Official JONEPS target rows have no actionable detail link: "+", ".join(missing_detail_links))
 
 if __name__=="__main__":main()
