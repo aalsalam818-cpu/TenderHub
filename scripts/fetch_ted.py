@@ -1354,9 +1354,12 @@ def greater_ammam():
         if not match:
             continue
         target, argument = match.group(1), match.group(2)
-        # GAM's local grid uses targets such as GVtenders$ctl12$lnkdetails;
-        # the previous localtender-only filter silently skipped those rows.
-        is_detail_target = ("localtender" in target.lower() or bool(re.fullmatch(r"GVtenders\$ctl\d+\$lnkdetails", target, re.I)))
+        # The rendered GAM grid uses underscore IDs in its HTML, while
+        # ASP.NET postbacks require the equivalent dollar-separated target.
+        is_gam_detail = bool(re.fullmatch(r"GVtenders(?:\$|_)ctl\d+(?:\$|_)lnkdetails", target, re.I))
+        is_detail_target = ("localtender" in target.lower() or is_gam_detail)
+        if is_gam_detail and "_" in target:
+            target = target.replace("_", "$")
         is_pager = bool(re.fullmatch(r"Page\$\d+", argument, re.I))
         if is_detail_target and not is_pager and target not in seen_targets:
             seen_targets.add(target)
