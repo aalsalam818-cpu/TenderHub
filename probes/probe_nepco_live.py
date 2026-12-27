@@ -32,7 +32,7 @@ def main():
         # current format by accident in some IDs. Extract the 10-digit
         # tender reference explicitly and also accept an exact stored ref.
         for candidate in (indexed.get("n"), indexed.get("id")):
-            match = __import__("re").search(r"(20\\d{8})", str(candidate or ""))
+            match = __import__("re").search(r"(20\d{8})", str(candidate or ""))
             if match:
                 secondary_refs.add(match.group(1))
     overlaps = [
