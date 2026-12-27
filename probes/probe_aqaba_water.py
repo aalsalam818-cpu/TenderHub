@@ -6,7 +6,7 @@ from urllib.request import Request, urlopen
 from urllib.parse import urljoin, unquote, urlsplit, urlunsplit, quote
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
-import json, re, shutil, subprocess
+import json, re, shutil, subprocess, tempfile, os
 
 URL = "https://aw.jo/category/%D8%A7%D9%84%D8%B9%D8%B7%D8%A7%D8%A1%D8%A7%D8%AA/"
 
@@ -74,17 +74,44 @@ def inspect_pdf(url):
         final, status, ctype, raw = get(url)
         if b"%PDF" not in raw[:1024]:
             return {"url": url, "status": "blocked_or_not_pdf", "http_status": status, "content_type": ctype}
-        if not shutil.which("pdftotext"):
-            return {"url": url, "status": "pdf_downloaded_no_pdftotext", "bytes": len(raw)}
-        proc = subprocess.run(["pdftotext", "-layout", "-", "-"], input=raw, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=25, check=False)
-        if proc.returncode != 0:
-            return {"url": url, "status": "pdf_text_extraction_failed", "error": proc.stderr.decode("utf-8", "replace")[:200]}
-        body = proc.stdout.decode("utf-8", "replace")
+        body = ""
+        extraction_method = ""
+        if shutil.which("pdftotext"):
+            proc = subprocess.run(["pdftotext", "-layout", "-", "-"], input=raw, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=25, check=False)
+            if proc.returncode == 0:
+                body = proc.stdout.decode("utf-8", "replace")
+                if len(re.findall(r"[\\u0600-\\u06FF]", body)) >= 30:
+                    extraction_method = "pdftotext"
+        # Aqaba Water notices may be image PDFs or use a font encoding that
+        # pdftotext cannot map. OCR the first five pages rather than silently
+        # treating a downloaded-but-unreadable notice as an audited deadline.
+        if not extraction_method and shutil.which("pdftoppm") and shutil.which("tesseract"):
+            with tempfile.TemporaryDirectory() as tmp:
+                pdf_path = os.path.join(tmp, "notice.pdf")
+                with open(pdf_path, "wb") as handle:
+                    handle.write(raw)
+                render = subprocess.run(["pdftoppm", "-f", "1", "-l", "5", "-r", "250", "-png", pdf_path, os.path.join(tmp, "page")],
+                                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=45, check=False)
+                if render.returncode == 0:
+                    pages = sorted(os.path.join(tmp, name) for name in os.listdir(tmp) if name.endswith(".png"))
+                    chunks = []
+                    for page in pages:
+                        ocr = subprocess.run(["tesseract", page, "stdout", "-l", "ara+eng", "--psm", "6"],
+                                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=45, check=False)
+                        if ocr.returncode == 0:
+                            chunks.append(ocr.stdout.decode("utf-8", "replace"))
+                    body = "\\n".join(chunks)
+                    if body.strip():
+                        extraction_method = "tesseract_ara_eng"
+        if not extraction_method:
+            return {"url": url, "status": "pdf_downloaded_text_unavailable", "bytes": len(raw),
+                    "note": "PDF downloaded but neither readable embedded text nor OCR output was available."}
         body = body.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789"))
         words = re.compile(r"آخر موعد|موعد الإيداع|موعد تقديم|تقديم العروض|إيداع العروض|deadline|closing|تمديد", re.I)
-        snippets = [body[max(0,m.start()-160):m.start()+420] for m in list(words.finditer(body))[:12]]
-        dates = sorted(set(re.findall(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}", body)))
-        return {"url": url, "status": "extracted", "bytes": len(raw), "text_chars": len(body), "dates_found": dates, "deadline_snippets": snippets}
+        snippets = [body[max(0,m.start()-180):m.start()+520] for m in list(words.finditer(body))[:12]]
+        dates = sorted(set(re.findall(r"\\d{1,2}[/-]\\d{1,2}[/-]20\\d{2}|20\\d{2}[/-]\\d{1,2}[/-]\\d{1,2}", body)))
+        return {"url": url, "status": "extracted", "extraction_method": extraction_method,
+                "bytes": len(raw), "text_chars": len(body), "dates_found": dates, "deadline_snippets": snippets}
     except Exception as exc:
         return {"url": url, "status": "pdf_error", "error": type(exc).__name__ + ": " + str(exc)[:180]}
 def inspect_post(link):
