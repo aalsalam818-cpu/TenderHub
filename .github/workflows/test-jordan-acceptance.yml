@@ -60,5 +60,5 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-ara
       - name: Audit Aqaba Water official tender announcements (read-only)
         run: python3 probes/probe_aqaba_water.py
-      - name: Audit individual JONEPS links for known fallback records (read-only)
+      - name: Probe JONEPS official listing (read-only; runner network warning is non-blocking)
         run: python3 probes/probe_joneps_detail_links.py
