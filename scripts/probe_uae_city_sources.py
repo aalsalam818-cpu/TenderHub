@@ -153,10 +153,16 @@ def inspect_assets():
                     r"""(?i)(?:https?://[^\"'\\s<>]+|/[^\"'\\s<>]*(?:api|tender|opportunit|search|rfq|graphql)[^\"'\\s<>]*)""",
                     text_body
                 )))
+                interesting = []
+                for line_number, line in enumerate(text_body.splitlines(), 1):
+                    if re.search(r"(?i)AlMaqtaa|fetch\\(|axios|\\.post\\(|\\.get\\(|endpoint|tender-li|tenderlist|apiurl|baseurl|limit|offset|method:", line):
+                        interesting.append({"line": line_number, "text": line[:1000]})
+                sample_limit = 30000 if name == "ADGPG tender-list JavaScript" else 10000 if name == "ADGPG shared store JavaScript" else 1200
                 output.append({"name": name, "url": url, "status": response.status,
                                "bytes": len(raw), "content_type": response.headers.get("Content-Type"),
                                "endpoint_candidates": candidates[:160],
-                               "text_sample": text_body[:1200]})
+                               "interesting_lines": interesting[:180],
+                               "text_sample": text_body[:sample_limit]})
         except Exception as exc:
             output.append({"name": name, "url": url, "error": type(exc).__name__,
                            "message": str(exc)[:400]})
