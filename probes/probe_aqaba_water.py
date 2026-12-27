@@ -85,7 +85,7 @@ def inspect_pdf(url):
                         or re.search(r"[٠-٩۰-۹]{1,2}[/-][٠-٩۰-۹]{1,2}[/-]20[٠-٩۰-۹]{2}", body)):
                     extraction_method = "pdftotext"
         # Aqaba Water notices may be image PDFs or use a font encoding that
-        # pdftotext cannot map. OCR the first five pages rather than silently
+        # pdftotext cannot map. OCR the first two pages rather than silently
         # treating a downloaded-but-unreadable notice as an audited deadline.
         if not extraction_method and shutil.which("pdftoppm") and shutil.which("tesseract"):
             with tempfile.TemporaryDirectory() as tmp:
@@ -112,7 +112,7 @@ def inspect_pdf(url):
         words = re.compile(r"آخر موعد|موعد الإيداع|موعد تقديم|تقديم العروض|إيداع العروض|deadline|closing|تمديد", re.I)
         snippets = [body[max(0,m.start()-180):m.start()+520] for m in list(words.finditer(body))[:12]]
         if not snippets:
-            date_pattern = re.compile(r"\\d{1,2}[/-]\\d{1,2}[/-]20\\d{2}|20\\d{2}[/-]\\d{1,2}[/-]\\d{1,2}")
+            date_pattern = re.compile(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}")
             snippets = [body[max(0,m.start()-140):m.start()+220] for m in list(date_pattern.finditer(body))[:12]]
         dates = sorted(set(re.findall(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}", body)))
         return {"url": url, "status": "extracted", "extraction_method": extraction_method,
