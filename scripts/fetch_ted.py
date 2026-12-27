@@ -1208,6 +1208,35 @@ class GAMPage(HTMLParser):
                 self.links.append(self.anchor)
             self.anchor = None
 
+def gam_extract_update_panels(delta):
+    """Extract HTML payloads from ASP.NET AJAX length-prefixed delta responses."""
+    panels = []
+    position = 0
+    while position < len(delta):
+        length_end = delta.find("|", position)
+        if length_end < 0:
+            break
+        length_text = delta[position:length_end]
+        if not length_text.isdigit():
+            break
+        content_length = int(length_text)
+        type_end = delta.find("|", length_end + 1)
+        if type_end < 0:
+            break
+        item_type = delta[length_end + 1:type_end]
+        id_end = delta.find("|", type_end + 1)
+        if id_end < 0:
+            break
+        content_start = id_end + 1
+        content_end = content_start + content_length
+        if content_end > len(delta):
+            break
+        content = delta[content_start:content_end]
+        if item_type == "updatePanel":
+            panels.append(content)
+        position = content_end + 1
+    return "\\n".join(panels) if panels else delta
+
 def gam_sector(title):
     value = (title or "").lower()
     if any(word in value for word in ("ذرة", "حبوب", "بذور", "أعلاف")):
@@ -1293,6 +1322,7 @@ def greater_ammam():
         fields.update({"__EVENTTARGET": card["target"], "__EVENTARGUMENT": card["argument"]})
         detail_request_url = urllib.parse.urljoin(final_url, page.form_action) if page.form_action else final_url
         detail_url, detail_html = request(detail_request_url, fields, async_target=card["target"])
+        detail_html = gam_extract_update_panels(detail_html)
         detail = GAMPage()
         detail.feed(detail_html)
         body_text = normalize_arabic_digits(" ".join(detail.text))
