@@ -41,12 +41,12 @@ check(len(ids) == len(set(ids)), "Duplicate Jordan record IDs")
 # and are deliberately not treated as unique tender identities.
 def normalized_identity(value):
     value = unicodedata.normalize("NFKC", str(value or "")).casefold()
-    return re.sub(r"[\\W_]+", "", value, flags=re.UNICODE)
+    return re.sub(r"[\W_]+", "", value, flags=re.UNICODE)
 
 identity_groups = {}
 for item in jordan:
     buyer = normalized_identity(item.get("b"))
-    number = normalized_identity(re.sub(r"^IFB\\s*", "", str(item.get("n") or ""), flags=re.I))
+    number = normalized_identity(re.sub(r"^IFB\s*", "", str(item.get("n") or ""), flags=re.I))
     if buyer and number:
         identity_groups.setdefault((buyer, number), []).append(item)
 for identity, records in identity_groups.items():
