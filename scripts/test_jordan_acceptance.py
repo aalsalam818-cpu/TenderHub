@@ -88,15 +88,19 @@ for item in jordan:
         from urllib.parse import urlsplit, parse_qs
         parsed_url = urlsplit(str(item.get("u", "")))
         query = parse_qs(parsed_url.query)
-        check(parsed_url.scheme == "https" and parsed_url.netloc == "www.joneps.gov.jo"
-              and parsed_url.path == "/ep/invt/GoodsDetails.do",
-              f"{ident}: not a JONEPS-domain detail URL")
+        check(parsed_url.scheme == "https" and parsed_url.netloc == "www.joneps.gov.jo",
+              f"{ident}: not an HTTPS JONEPS-domain URL")
         if item.get("s") == "joneps-index":
+            check(parsed_url.path == "/ep/invt/GoodsDetails.do",
+                  f"{ident}: secondary-index record must use its JONEPS detail URL")
             parts = number.split("-")
             check(query.get("tendNo") == [parts[0]] and query.get("tendSeq") == [parts[1]],
                   f"{ident}: JONEPS detail URL does not match tender number")
-        if item.get("s") == "joneps-index":
             check(ident == "JONEPS-" + number, f"{ident}: ID does not match tender number")
+        elif item.get("s") == "jo":
+            check(parsed_url.path == "/ep/invt/selectListTendInvitAL.do"
+                  and query.get("menuId") == ["EP03000000"] and query.get("noneMn") == ["Y"],
+                  f"{ident}: curated JONEPS record must link to the known official listing, not an invented detail URL")
 
 ywc = [item for item in jordan if item.get("s") == "ywc"]
 check(len(ywc) == 1, "Expected one curated Yarmouk Water tender record")
