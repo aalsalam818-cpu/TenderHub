@@ -107,6 +107,17 @@ def get(url, timeout=8):
         return response.geturl(), response.status, response.headers.get("Content-Type", ""), raw
 
 def inspect_pdf(url):
+    # Aqaba Water's official announcement pages may expose attachment buttons
+    # through Gmail's private attachment viewer rather than a public PDF URL.
+    # Do not waste retries or mistake the HTML viewer for a tender document.
+    attachment_host = (urlsplit(url).hostname or "").lower()
+    if attachment_host == "mail.google.com":
+        return {
+            "url": url,
+            "status": "external_mail_attachment_not_publicly_fetchable",
+            "host": attachment_host,
+            "note": "Official announcement links to a Gmail attachment viewer; no public PDF bytes were obtained, so its deadline remains unverified."
+        }
     try:
         last_error = None
         for attempt in range(2):
@@ -318,6 +329,9 @@ def submission_deadline_dates(post):
 
 
 def _deadline_parser_self_test():
+    gmail_attachment = inspect_pdf("https://mail.google.com/mail/u/0?attid=0.1&disp=inline")
+    assert gmail_attachment.get("status") == "external_mail_attachment_not_publicly_fetchable", "Gmail attachment viewer was treated as a public PDF"
+
     sale_only = {"deadline_snippets": [
         "أخر موعد بيع وثيقة العطاء هو يوم الخميس الموافق 2026/7/9"
     ]}
