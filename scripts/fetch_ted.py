@@ -1368,6 +1368,7 @@ def greater_ammam():
     final_url, html = request(GAM_URL)
     page = GAMPage()
     page.feed(html)
+    async_config = gam_async_postback_config(html)
     # Submit WebForms postbacks to the actual form action, not merely the
     # navigation URL; the official portal may redirect its listing page.
     postback_url = urllib.parse.urljoin(final_url, page.form_action) if page.form_action else final_url
@@ -1410,10 +1411,14 @@ def greater_ammam():
     for card in candidates:
         fields = dict(page.fields)
         fields.update({"__EVENTTARGET": card["target"], "__EVENTARGUMENT": card["argument"]})
-        # Match the previously passing production path: submit the original
-        # WebForms form back to the page that rendered the detail LinkButton.
-        # Do not force an UpdatePanel request when the portal serves classic postbacks.
-        detail_url, detail_html = request(postback_url, fields, referer=final_url)
+        # Use the page's own ScriptManager/UpdatePanel contract when present.
+        # A raw ASP.NET AJAX delta is protocol data, not the rendered detail page.
+        detail_url, detail_html = request(
+            postback_url, fields, async_target=card["target"] if async_config else None,
+            referer=final_url, async_config=async_config,
+        )
+        if async_config and "|updatePanel|" not in detail_html:
+            raise RuntimeError("GAM AJAX detail response contained no updatePanel for " + card["number"])
         detail_html = gam_extract_update_panels(detail_html)
         detail = GAMPage()
         detail.feed(detail_html)
