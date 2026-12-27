@@ -271,15 +271,26 @@ def main():
         "read_only": True, "listing_url": URL, "listing_pages": listing_results,
         "listing_page_count": len(listing_results), "candidate_post_count": len(candidates),
         "post_count": len(results), "audited_post_limit": 40, "posts": results,
+        "deadline_verified_count": sum(1 for post in results if has_submission_deadline_evidence(post)),
+        "excluded_unverified_count": sum(1 for post in results if not has_submission_deadline_evidence(post)),
         "unverified_posts": [
             {"title": post.get("title", ""), "url": post.get("url", ""),
-             "reason": "no explicit submission-deadline date found in readable post text or extracted PDF"}
+             "reason": (
+                 "post fetch failed: " + post.get("error", "") if post.get("error") else
+                 "PDF extraction failed: " + "; ".join(
+                     audit.get("error", audit.get("status", "unreadable PDF"))
+                     for audit in post.get("pdf_audit", []) if audit.get("status") != "extracted"
+                 ) if any(audit.get("status") != "extracted" for audit in post.get("pdf_audit", [])) else
+                 "no explicit submission-deadline date found in readable post text or extracted PDF"
+             )}
             for post in results if not has_submission_deadline_evidence(post)
         ],
         "source_audit_status": (
             "listing_unavailable_or_unparsed" if not candidates
-            else "partial_unverified" if any(not has_submission_deadline_evidence(post) for post in results)
-            or len(results) < len(candidates) else "complete_deadline_evidence"
+            else "partial_inventory" if len(results) < len(candidates)
+            else "complete_inventory_with_exclusions" if any(
+                not has_submission_deadline_evidence(post) for post in results
+            ) else "complete_deadline_evidence"
         ),
     }
     if not candidates:
