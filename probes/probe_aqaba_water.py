@@ -222,6 +222,7 @@ def main():
                 candidates.append({"text": label, "url": href})
         page_index += 1
     results = []
+    # Bound the live audit so one slow notice cannot hold Jordan acceptance indefinitely.
     with ThreadPoolExecutor(max_workers=8) as pool:
         futures = [pool.submit(inspect_post, x) for x in candidates[:24]]
         for future in as_completed(futures):
