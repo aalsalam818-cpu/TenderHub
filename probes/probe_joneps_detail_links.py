@@ -9,7 +9,7 @@ from urllib.parse import urljoin
 from datetime import datetime, timezone
 import json
 
-URL = "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?currentPageNo=1&recordCountPerPage=50"
+URL = "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?searchTendStatusCd=Opened&currentPageNo=1&recordCountPerPage=50"
 TARGETS = {"2026005156-00", "2026005120-00", "2026005146-00", "2026004729-01"}
 
 class Parser(HTMLParser):
