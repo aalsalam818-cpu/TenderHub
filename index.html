@@ -140,6 +140,11 @@ function tenderIsCurrent(t){
  const parsed=new Date(raw+"T00:00:00Z");
  if(Number.isNaN(parsed.getTime())||parsed.toISOString().slice(0,10)!==raw)return false;
  const now=new Date(),zone=COUNTRY_TIMEZONES[t.c];if(!zone)return false;const today=dateInZone(now,zone);
+ if(t.c==="الأردن"&&["gam","ywc"].includes(t.s)&&t.q){
+  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(t.q)))return false;
+  const purchaseDate=new Date(String(t.q)+"T00:00:00Z");
+  if(Number.isNaN(purchaseDate.getTime())||purchaseDate.toISOString().slice(0,10)!==t.q||t.q<=today)return false;
+ }
  if(raw<today)return false;
  if(raw===today&&t.c==="الأردن"&&!t.ct)return false;
  if(raw===today&&t.c==="الأردن"&&t.ct){
