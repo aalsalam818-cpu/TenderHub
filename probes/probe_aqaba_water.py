@@ -99,7 +99,7 @@ def get(url):
         "Accept-Language": "ar,en-US;q=0.8,en;q=0.7",
         "Referer": "https://aw.jo/",
     })
-    with urlopen(req, timeout=20) as response:
+    with urlopen(req, timeout=12) as response:
         raw = response.read(15_000_000)
         return response.geturl(), response.status, response.headers.get("Content-Type", ""), raw
 
@@ -111,7 +111,7 @@ def inspect_pdf(url):
         body = ""
         extraction_method = ""
         if shutil.which("pdftotext"):
-            proc = subprocess.run(["pdftotext", "-layout", "-", "-"], input=raw, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=25, check=False)
+            proc = subprocess.run(["pdftotext", "-layout", "-", "-"], input=raw, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=12, check=False)
             if proc.returncode == 0:
                 body = normalize_digits(proc.stdout.decode("utf-8", "replace"))
                 deadline_terms = re.search(r"آخر موعد|موعد الإيداع|موعد تقديم|تقديم العروض|إيداع العروض|deadline|closing", body, re.I)
@@ -136,21 +136,21 @@ def inspect_pdf(url):
                 pdf_path = os.path.join(tmp, "notice.pdf")
                 with open(pdf_path, "wb") as handle:
                     handle.write(raw)
-                render = subprocess.run(["pdftoppm", "-f", "1", "-l", "2", "-r", "120", "-png", pdf_path, os.path.join(tmp, "page")],
-                                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=18, check=False)
+                render = subprocess.run(["pdftoppm", "-f", "1", "-l", "2", "-r", "110", "-png", pdf_path, os.path.join(tmp, "page")],
+                                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=8, check=False)
                 if render.returncode == 0:
                     pages = sorted(os.path.join(tmp, name) for name in os.listdir(tmp) if name.endswith(".png"))
                     chunks = []
                     for page in pages:
                         ocr = subprocess.run(["tesseract", page, "stdout", "-l", "ara+eng", "--psm", "11"],
-                                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=22, check=False)
+                                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=10, check=False)
                         if ocr.returncode == 0:
                             chunks.append(ocr.stdout.decode("utf-8", "replace"))
                     ocr_body = normalize_digits("\n".join(chunks))
                     if ocr_body.strip():
                         # Merge both channels: pdftotext may recover the date while
                         # OCR recovers the Arabic deadline wording, or vice versa.
-                        body = (body + "\\n" + ocr_body).strip()
+                        body = (body + "\n" + ocr_body).strip()
                         extraction_method = (
                             "pdftotext+tesseract_ara_eng"
                             if extraction_method == "pdftotext" else "tesseract_ara_eng"
