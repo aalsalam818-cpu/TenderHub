@@ -9,7 +9,7 @@ on:
     types: [completed]
     branches: [main]
   push:
-    branches: [main, audit/jordan-final-closure-20261227]
+    branches: [main]
     paths:
       - "data.json"
       - "status.json"
@@ -41,7 +41,9 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: jordan-acceptance-final-v4
+  # Keep push, pull_request, and workflow_run checks from cancelling one another.
+  # The audit branch is validated by its PR; only main data refreshes use push.
+  group: jordan-acceptance-final-v5-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   jordan-acceptance:
