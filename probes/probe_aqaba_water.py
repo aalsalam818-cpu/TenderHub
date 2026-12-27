@@ -373,6 +373,11 @@ def main():
             if urlsplit(urljoin(final, a["href"])).netloc.lower() in {"aw.jo", "www.aw.jo"}
         ][:30]
     print(json.dumps(report, ensure_ascii=False, indent=2))
+    if report["source_audit_status"] == "partial_inventory":
+        raise RuntimeError(
+            "Aqaba Water source inventory is partial: listing errors, anti-bot challenge, "
+            "or one or more announcement fetch failures; source coverage is not closed."
+        )
     if not candidates:
         raise RuntimeError("Aqaba Water listing returned zero tender announcement links; source coverage is unverified.")
 
