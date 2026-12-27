@@ -7,7 +7,7 @@ from http.cookiejar import CookieJar
 from urllib.parse import urljoin, unquote, urlsplit, urlunsplit, quote
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
-import json, re, shutil, html, subprocess, tempfile, os, time
+import json, re, shutil, html, subprocess, tempfile, os, time, hashlib
 
 URL = "https://aw.jo/العطاءات/"
 CATEGORY_URL = "https://aw.jo/category/العطاءات/"
@@ -133,6 +133,16 @@ def inspect_pdf(url):
             raise last_error
         if b"%PDF" not in raw[:1024]:
             return {"url": url, "status": "blocked_or_not_pdf", "http_status": status, "content_type": ctype}
+        # Optional audit artifact: retain only publicly downloadable 2026 official
+        # Aqaba Water PDFs so visually ambiguous OCR can be checked against the
+        # original document without publishing or altering tender records.
+        if os.getenv("TENDERHUB_SAVE_AQABA_PDFS") == "1" and "/2026/" in url:
+            os.makedirs("aqaba-documents", exist_ok=True)
+            digest = hashlib.sha256(url.encode("utf-8")).hexdigest()[:16]
+            with open(os.path.join("aqaba-documents", digest + ".pdf"), "wb") as handle:
+                handle.write(raw)
+            with open(os.path.join("aqaba-documents", digest + ".url.txt"), "w", encoding="utf-8") as handle:
+                handle.write(url)
         body = ""
         extraction_method = ""
         ocr_errors = []
@@ -220,7 +230,7 @@ def inspect_pdf(url):
                     advanced_chunks = []
                     pages = sorted(os.path.join(tmp, name) for name in os.listdir(tmp) if name.endswith(".png"))
                     for page in pages:
-                        for psm in ("4", "11"):
+                        for psm in ("4", "6", "11"):
                             try:
                                 ocr = subprocess.run(
                                     ["tesseract", page, "stdout", "-l", "ara+eng", "--oem", "1", "--psm", psm,
