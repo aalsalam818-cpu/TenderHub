@@ -80,6 +80,8 @@ check([x["id"] for x in reused] == ["current"], "Source fallback must reuse only
 index_html = (ROOT / "index.html").read_text(encoding="utf-8")
 check('if(raw===today&&t.c==="الأردن"&&!t.ct)return false;' in index_html,
       "Browser must hide same-day Jordan notices without a verified cutoff")
+check('if(t.c==="الأردن"&&["gam","ywc"].includes(t.s)&&t.q){' in index_html,
+      "Browser must hide Jordan notices after document-purchase cutoff")
 fetch_source = (ROOT / "scripts/fetch_ted.py").read_text(encoding="utf-8")
 check("if datetime.date.fromisoformat(deadline) <= today:" in fetch_source,
       "APC source must exclude same-day date-only deadlines")
