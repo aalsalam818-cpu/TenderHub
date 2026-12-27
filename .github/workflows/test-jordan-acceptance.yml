@@ -24,6 +24,7 @@ on:
       - "probes/probe_gam_pagination.py"
       - "probes/probe_aqaba_water.py"
       - "probes/probe_joneps_detail_links.py"
+      - "probes/probe_nepco_live.py"
       - ".github/workflows/test-jordan-acceptance.yml"
   pull_request:
     branches: [main]
@@ -132,6 +133,33 @@ jobs:
         if: always()
         timeout-minutes: 5
         run: python3 scripts/test_joneps_index.py
+      - name: Probe NEPCO official listing and detail pages (read-only; alternate JONEPS cross-check)
+        id: nepco_live
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 4
+        run: timeout 210s python3 probes/probe_nepco_live.py > nepco-live.json
+      - name: Report NEPCO official-source cross-check
+        if: always()
+        env:
+          NEPCO_OUTCOME: ${{ steps.nepco_live.outcome }}
+        run: |
+          if [ -s nepco-live.json ]; then
+            cat nepco-live.json
+            python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          with open("nepco-live.json", encoding="utf-8") as f:
+              report = json.load(f)
+          print("## NEPCO official-source cross-check")
+          print(f"- Status: **{report.get('status', 'unknown')}**")
+          print(f"- Current records independently checked: {report.get('current_record_count', 0)}")
+          print(f"- JONEPS secondary-index references corroborated by NEPCO: {report.get('joneps_secondary_index_crosschecks', 0)}")
+          print("- These cross-checks corroborate NEPCO-issued notices only; they do not verify the full JONEPS inventory.")
+          PY
+          else
+            echo "## NEPCO status: live cross-check unavailable" >> "$GITHUB_STEP_SUMMARY"
+            echo "Probe outcome: $NEPCO_OUTCOME" >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Probe direct JONEPS official listing (read-only; status reported separately)
         id: joneps_live
         if: always()
