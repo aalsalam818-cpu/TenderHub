@@ -222,8 +222,15 @@ def main():
         detail_fields.update({"__EVENTTARGET": target, "__EVENTARGUMENT": argument})
         try:
             detail_page, _, detail_html, detail_response_url = fetch(
-                detail_fields, request_url=postback_url, referer=first_url
+                detail_fields, request_url=postback_url, referer=first_url,
+                async_target=(target if async_config else None), async_config=async_config,
             )
+            if async_config:
+                if "|updatePanel|" not in detail_html:
+                    raise RuntimeError("GAM AJAX detail response contained no UpdatePanel")
+                detail_html = module.gam_extract_update_panels(detail_html)
+                detail_page = Page()
+                detail_page.feed(detail_html)
             detail_text = " ".join(detail_page.text)
             normalized = detail_text.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789"))
             pos = normalized.find(item["number"])
@@ -257,7 +264,7 @@ def main():
         "grid_detail_rows": len(grid_audit),
         "grid_rows_matched_to_live_adapter": len(grid_audit) - len(opening_result_grid) - len(unresolved_grid),
         "grid_rows_found_in_opening_results": len(opening_result_grid),
-        "grid_details_verified": len(live_by_number),
+        "grid_details_verified": sum(1 for x in grid_audit if x["status"] == "verified_by_live_production_adapter"),
         "grid_details_unresolved": len(unresolved_grid),
         "live_adapter_record_count": len(live_records),
         "active_grid_numbers": sorted(active_grid),
