@@ -162,16 +162,16 @@ def main():
             delta_at = detail_html.find(delta_marker)
             delta_sample = detail_html[delta_at:delta_at + 12000] if delta_at >= 0 else ""
             body = " ".join(detail.text)
-            number_match = re.search(r"رقم المناقصة\\s*[:：]?\\s*(\\d{1,4}/\\d{1,4}/20\\d{2})", body)
+            number_match = re.search(r"رقم المناقصة\s*[:：]?\s*(\d{1,4}/\d{1,4}/20\d{2})", body)
             detail_text = body
             if number_match:
                 number_pos = body.rfind(number_match.group(1))
                 detail_text = body[number_pos:number_pos + 5000]
             deadline_match = re.search(
-                r"آخر موعد لإيداع العروض\\s*[:：]?\\s*(\\d{1,2}/\\d{1,2}/\\d{4})(?:\\s*الساعة\\s*(\\d{1,2}:\\d{2}:\\d{2}))?",
+                r"آخر موعد لإيداع العروض\s*[:：]?\s*(\d{1,2}/\d{1,2}/\d{4})(?:\s*الساعة\s*(\d{1,2}:\d{2}:\d{2}))?",
                 detail_text,
             )
-            purchase_match = re.search(r"آخر موعد لبيع النسخ\\s*[:：]?\\s*(\\d{1,2}/\\d{1,2}/\\d{4})", detail_text)
+            purchase_match = re.search(r"آخر موعد لبيع النسخ\s*[:：]?\s*(\d{1,2}/\d{1,2}/\d{4})", detail_text)
             if not number_match or not deadline_match:
                 grid_audit.append({"number": row["number"], "status": "detail_fields_unresolved",
                                    "detail_number_found": bool(number_match),
