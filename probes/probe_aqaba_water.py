@@ -243,7 +243,7 @@ def has_submission_deadline_evidence(post):
     )
     date_pattern = re.compile(
         r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}|"
-        r"\d{1,2}\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\\s*[،,]?\\s*20\\d{2}",
+        r"\d{1,2}\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\s*[،,]?\s*20\d{2}",
         re.I,
     )
     def linked_valid_date(snippets):
@@ -396,7 +396,7 @@ def main():
     print(json.dumps(report, ensure_ascii=False, indent=2))
     if report["source_audit_status"] == "partial_inventory":
         raise RuntimeError(
-            "Aqaba Water source inventory is partial: listing errors, anti-bot challenge, "
+            "Aqaba Water source inventory is partial: listing errors, pagination cap, candidate audit cap, anti-bot challenge, "
             "or one or more announcement fetch failures; source coverage is not closed."
         )
     if not candidates:
