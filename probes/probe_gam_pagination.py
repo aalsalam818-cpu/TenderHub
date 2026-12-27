@@ -202,6 +202,8 @@ def main():
                 "number": number, "status": "unresolved",
                 "note": "Not returned by the live production adapter and not found in the official opening-results list; deadline/status remains unverified."
             })
+    active_grid = set(live_by_number)
+    unresolved_grid = [x for x in grid_audit if x["status"] == "unresolved"]
     # Resolve grid-only rows through their own official WebForms detail postback.
     # The grid's document-sale date is not a submission deadline.
     unresolved_details = []
@@ -241,8 +243,6 @@ def main():
         except Exception as exc:
             unresolved_details.append({"number": item["number"], "status": "detail_postback_failed",
                                        "error": type(exc).__name__ + ": " + str(exc)[:250]})
-    active_grid = set(live_by_number)
-    unresolved_grid = [x for x in grid_audit if x["status"] == "unresolved"]
     opening_result_grid = [x for x in grid_audit if x["status"] == "present_in_official_opening_results"]
     missing_active = sorted(active_grid - published_numbers)
     if missing_active:
