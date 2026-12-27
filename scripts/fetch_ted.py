@@ -1261,7 +1261,7 @@ def greater_ammam():
         target, argument = match.group(1), match.group(2)
         # GAM's local grid uses targets such as GVtenders$ctl12$lnkdetails;
         # the previous localtender-only filter silently skipped those rows.
-        is_detail_target = bool(re.search(r"(?:localtender|gvtenders|tender.*(?:detail|lnk))", target, re.I))
+        is_detail_target = ("localtender" in target.lower() or bool(re.fullmatch(r"GVtenders\$ctl\d+\$lnkdetails", target, re.I)))
         is_pager = bool(re.fullmatch(r"Page\$\d+", argument, re.I))
         if is_detail_target and not is_pager and target not in seen_targets:
             seen_targets.add(target)
@@ -1284,9 +1284,10 @@ def greater_ammam():
         detail = GAMPage()
         detail.feed(detail_html)
         body_text = normalize_arabic_digits(" ".join(detail.text))
-        number_match = re.search(r"رقم المناقصة\s*[:：]\s*(\d{1,4}/\d{1,4}/\d{4})", body_text)
+        number_match = re.search(r"رقم\s*(?:المناقصة|العطاء)\s*[:：]?\s*(\d{1,4}/\d{1,4}/\d{4})", body_text)
         if not number_match:
-            raise RuntimeError("GAM tender number missing from detail: " + card["title"][:120])
+            diagnostic = body_text[:900].replace("\\n", " ")
+            raise RuntimeError("GAM tender number missing from detail; target=" + target + "; title=" + card["title"][:100] + "; detail_text=" + diagnostic)
         number = number_match.group(1)
         number_pos = body_text.rfind(number)
         if number_pos < 0:
