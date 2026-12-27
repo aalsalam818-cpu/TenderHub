@@ -1247,13 +1247,23 @@ def greater_ammam():
     page = GAMPage()
     page.feed(html)
     candidates = []
+    seen_targets = set()
     for link in page.links:
-        match = re.search(r"__doPostBack\('([^']+)','([^']*)'\)", link["href"])
-        if match and "localtender" in match.group(1).lower():
+        postback = link.get("href", "") or link.get("onclick", "")
+        match = re.search(r"__doPostBack\('([^']+)','([^']*)'\)", postback)
+        if not match:
+            continue
+        target, argument = match.group(1), match.group(2)
+        # GAM's local grid uses targets such as GVtenders$ctl12$lnkdetails;
+        # the previous localtender-only filter silently skipped those rows.
+        is_detail_target = bool(re.search(r"(?:localtender|gvtenders|tender.*(?:detail|lnk))", target, re.I))
+        is_pager = bool(re.fullmatch(r"Page\$\d+", argument, re.I))
+        if is_detail_target and not is_pager and target not in seen_targets:
+            seen_targets.add(target)
             candidates.append({
-                "target": match.group(1),
-                "argument": match.group(2),
-                "title": link["text"].strip(),
+                "target": target,
+                "argument": argument,
+                "title": link.get("text", "").strip(),
             })
     if not candidates:
         raise RuntimeError("GAM local tender detail links missing")
