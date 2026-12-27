@@ -41,6 +41,8 @@ for item in jordan:
     # Apply verified cutoff metadata from the maintained Jordan source pack
     # even when an automatic source returns the same tender without its time.
     cutoff = str(item.get("ct") or CURATED_CUTOFFS.get(ident, "")).strip()
+    if item.get("e") == TODAY and not cutoff:
+        errors.append(f"{ident}: closing date is today but exact cutoff is unverified; cannot publish as active")
     if cutoff:
         try:
             cutoff_time = datetime.strptime(cutoff, "%H:%M").time()
