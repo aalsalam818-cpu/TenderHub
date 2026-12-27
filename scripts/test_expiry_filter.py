@@ -71,6 +71,8 @@ check([x["id"] for x in reused] == ["current"], "Source fallback must reuse only
 
 # A valid empty feed is still authoritative: it must not fall back to demo/sample records.
 index_html = (ROOT / "index.html").read_text(encoding="utf-8")
+check('if(raw===today&&t.s==="joneps-index"&&!t.ct)return false;' in index_html,
+      "Browser must hide same-day JONEPS notices without a verified cutoff")
 check(r"if(!/^\d{4}-\d{2}-\d{2}$/.test(raw))" in index_html,
       "Browser deadline validation must use digit classes, not escaped literal backslashes")
 check(r"if(!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(String(t.ct)))" in index_html,
