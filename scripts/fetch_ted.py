@@ -1186,8 +1186,11 @@ class GAMPage(HTMLParser):
         self.links = []
         self.anchor = None
         self.text = []
+        self.form_action = ""
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "form":
+            self.form_action = a.get("action", "")
         if tag == "input" and a.get("name"):
             self.fields[a["name"]] = a.get("value", "")
         if tag == "a":
@@ -1227,11 +1230,19 @@ def greater_ammam():
         "Accept-Language": "ar,en-US;q=0.8,en;q=0.7",
         "Referer": GAM_URL,
     }
-    def request(url, fields=None):
-        body = urllib.parse.urlencode(fields).encode("utf-8") if fields is not None else None
+    def request(url, fields=None, async_target=None):
         h = dict(headers)
+        body = urllib.parse.urlencode(fields).encode("utf-8") if fields is not None else None
         if body is not None:
             h["Content-Type"] = "application/x-www-form-urlencoded"
+        if async_target:
+            fields = dict(fields or {})
+            fields["ScriptManager1"] = "tUpdatePanel1|" + async_target
+            fields["__ASYNCPOST"] = "true"
+            body = urllib.parse.urlencode(fields).encode("utf-8")
+            h["X-MicrosoftAjax"] = "Delta=true"
+            h["X-Requested-With"] = "XMLHttpRequest"
+            h["Accept"] = "*/*"
         req = urllib.request.Request(url, data=body, headers=h)
         last_error = None
         for attempt in range(1, 3):
@@ -1280,14 +1291,15 @@ def greater_ammam():
     for card in candidates:
         fields = dict(page.fields)
         fields.update({"__EVENTTARGET": card["target"], "__EVENTARGUMENT": card["argument"]})
-        detail_url, detail_html = request(final_url, fields)
+        detail_request_url = urllib.parse.urljoin(final_url, page.form_action) if page.form_action else final_url
+        detail_url, detail_html = request(detail_request_url, fields, async_target=card["target"])
         detail = GAMPage()
         detail.feed(detail_html)
         body_text = normalize_arabic_digits(" ".join(detail.text))
         number_match = re.search(r"رقم\s*(?:المناقصة|العطاء)\s*[:：]?\s*(\d{1,4}/\d{1,4}/\d{4})", body_text)
         if not number_match:
             diagnostic = body_text[:900].replace("\\n", " ")
-            field_summary = {key: (len(value) if key in {"__VIEWSTATE", "__VIEWSTATEGENERATOR", "__EVENTVALIDATION"} else value[:100]) for key, value in page.fields.items()}
+            field_summary = {key: (len(value) if key in {"__VIEWSTATE", "__VIEWSTATEGENERATOR", "__EVENTVALIDATION"} else value[:100]) for key, value in fields.items()}
             raise RuntimeError("GAM tender number missing from detail; target=" + card["target"] + "; argument=" + card["argument"] + "; title=" + card["title"][:100] + "; response_url=" + detail_url + "; form_fields=" + json.dumps(field_summary, ensure_ascii=False)[:1200] + "; detail_text=" + diagnostic)
         number = number_match.group(1)
         number_pos = body_text.rfind(number)
