@@ -85,7 +85,17 @@ jobs:
         if: always()
         continue-on-error: true
         timeout-minutes: 10
+        env:
+          TENDERHUB_SAVE_AQABA_PDFS: "1"
         run: python3 probes/probe_aqaba_water.py > aqaba-audit.json
+      - name: Upload official Aqaba Water PDFs for visual deadline verification
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aqaba-water-2026-official-pdfs
+          path: aqaba-documents/
+          if-no-files-found: ignore
+          retention-days: 1
       - name: Report Aqaba Water source status and evidence counts
         if: always()
         env:
