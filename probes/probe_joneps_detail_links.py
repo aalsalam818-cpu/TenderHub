@@ -49,19 +49,21 @@ def main():
     last_error = None
     final = ""
     body = ""
-    bootstrap = {"url":"https://www.joneps.gov.jo/","status":"not_attempted"}
-    try:
-        with opener.open(Request(bootstrap["url"],headers=headers),timeout=8) as response:
-            bootstrap.update({"status":response.status,"final_url":response.geturl()})
-            response.read(256_000)
-    except Exception as exc:
-        bootstrap.update({"status":"failed","error_type":type(exc).__name__,"error":str(exc)[:250]})
-        last_error = exc
-    request_urls = [URL, "https://joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y"]
+    # Do not make the homepage a prerequisite: the previous live probe timed out
+    # before creating a session. Try the official listing route directly on both
+    # canonical hostnames, with and without its menu query parameters.
+    bootstrap = {"url":"https://www.joneps.gov.jo/","status":"skipped",
+                 "reason":"direct official listing endpoints are probed independently"}
+    request_urls = [
+        URL,
+        FALLBACK_URL,
+        "https://joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y",
+        "https://joneps.gov.jo/ep/invt/selectListTendInvitAL.do",
+    ]
     for candidate_url in request_urls:
-        req=Request(candidate_url,headers={**headers,"Referer":bootstrap.get("final_url","https://www.joneps.gov.jo/")})
+        req=Request(candidate_url,headers={**headers,"Referer":"https://www.joneps.gov.jo/"})
         try:
-            with opener.open(req,timeout=8) as response:
+            with opener.open(req,timeout=6) as response:
                 if response.status!=200:
                     raise RuntimeError("JONEPS HTTP "+str(response.status))
                 final=response.geturl()
