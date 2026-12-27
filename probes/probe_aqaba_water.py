@@ -270,7 +270,7 @@ def main():
             path = unquote(urlsplit(href).path).lower()
             label = (a.get("title", "") + " " + a["text"]).strip()
             if (urlsplit(href).netloc.lower() in {"aw.jo", "www.aw.jo"}
-                    and "/category/" in path and re.search(r"/page/\d+/?$", path)
+                    and re.search(r"/page/\d+/?$", path)
                     and href not in listing_pages and len(listing_pages) < 5):
                 listing_pages.append(href)
             # Accept only WordPress announcement slugs, never navigation, category,
