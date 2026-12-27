@@ -1192,7 +1192,12 @@ class GAMPage(HTMLParser):
         if tag == "form":
             self.form_action = a.get("action", "")
         if tag == "input" and a.get("name"):
-            self.fields[a["name"]] = a.get("value", "")
+            # A browser submits only the activated submit control. Sending every
+            # submit input alongside __EVENTTARGET can make ASP.NET dispatch the
+            # search/reset button instead of the requested GridView LinkButton.
+            input_type = (a.get("type") or "text").lower()
+            if input_type not in {"submit", "button", "reset", "image"}:
+                self.fields[a["name"]] = a.get("value", "")
         if tag == "a":
             self.anchor = {"href": a.get("href", ""), "onclick": a.get("onclick", ""), "text": ""}
     def handle_data(self, data):
