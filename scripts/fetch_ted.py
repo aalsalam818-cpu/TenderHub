@@ -1375,26 +1375,26 @@ def greater_ammam():
     seen_targets = set()
     for row in page.rows:
         cells = row.get("cells", [])
-        if not cells or not re.fullmatch(r"\\d{1,4}/\\d{1,4}/20\\d{2}", cells[0].strip()):
+        if not cells or not re.fullmatch(r"\d{1,4}/\d{1,4}/20\d{2}", cells[0].strip()):
             continue
         number = cells[0].strip()
         title = cells[1].strip() if len(cells) > 1 else ""
         detail_link = next((link for link in row.get("links", [])
-                            if re.search(r"GVtenders(?:\\$|_)ctl\\d+(?:\\$|_)lnkdetails", link.get("id", ""), re.I)), None)
+                            if re.search(r"GVtenders(?:\$|_)ctl\d+(?:\$|_)lnkdetails", link.get("id", ""), re.I)), None)
         if not detail_link:
             detail_link = next((link for link in row.get("links", [])
-                                if re.search(r"__doPostBack\\('GVtenders(?:\\$|_)ctl\\d+(?:\\$|_)lnkdetails','[^']*'\\)",
+                                if re.search(r"__doPostBack\('GVtenders(?:\$|_)ctl\d+(?:\$|_)lnkdetails','[^']*'\)",
                                              link.get("href", "") or link.get("onclick", ""), re.I)), None)
         if not detail_link:
             raise RuntimeError("GAM detail control missing for tender " + number)
         postback = detail_link.get("href", "") or detail_link.get("onclick", "")
-        match = re.search(r"__doPostBack\\('([^']+)','([^']*)'\\)", postback)
+        match = re.search(r"__doPostBack\('([^']+)','([^']*)'\)", postback)
         if match:
             target, argument = match.group(1), match.group(2)
         else:
             target = detail_link.get("id", "").replace("_", "$")
             argument = ""
-        if not re.fullmatch(r"GVtenders\\$ctl\\d+\\$lnkdetails", target, re.I):
+        if not re.fullmatch(r"GVtenders\$ctl\d+\$lnkdetails", target, re.I):
             raise RuntimeError("Unexpected GAM detail target for " + number + ": " + target)
         if target not in seen_targets:
             seen_targets.add(target)
