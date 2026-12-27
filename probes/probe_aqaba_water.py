@@ -160,7 +160,18 @@ def inspect_pdf(url):
         return {"url": url, "status": "pdf_error", "error": type(exc).__name__ + ": " + str(exc)[:180]}
 def inspect_post(link):
     try:
-        final, status, ctype, raw = get(link["url"])
+        last_error = None
+        for attempt in range(2):
+            try:
+                final, status, ctype, raw = get(link["url"])
+                last_error = None
+                break
+            except Exception as exc:
+                last_error = exc
+                if attempt == 0:
+                    time.sleep(1)
+        if last_error:
+            raise last_error
         p = Parser()
         p.feed(raw.decode("utf-8", "replace"))
         body = " ".join(p.text)
@@ -275,7 +286,7 @@ def main():
     results = []
     # Bound the live audit so one slow notice cannot hold Jordan acceptance indefinitely.
     # HTML deadline evidence is accepted only when a submission phrase and date are both present.
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    with ThreadPoolExecutor(max_workers=3) as pool:
         futures = [pool.submit(inspect_post, x) for x in candidates[:40]]
         for future in as_completed(futures):
             results.append(future.result())
