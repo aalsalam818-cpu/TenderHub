@@ -120,16 +120,24 @@ def inspect_pdf(url):
                 # Deadline semantics are checked later; lack of a deadline is not an OCR failure.
                 if len(body.strip()) >= 80:
                     extraction_method = "pdftotext"
-        # Aqaba Water notices may be image PDFs or use a font encoding that
-        # pdftotext cannot map. OCR the first two pages rather than silently
-        # treating a downloaded-but-unreadable notice as an audited deadline.
-        if not extraction_method and shutil.which("pdftoppm") and shutil.which("tesseract"):
+        # pdftotext can return many characters while silently losing Arabic glyphs and dates.
+        # OCR the first two pages whenever embedded text lacks both a date and submission wording.
+        date_signal = re.compile(
+            r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}|"
+            r"\d{1,2}\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\s*[،,]?\s*20\d{2}"
+        )
+        submission_signal = re.compile(
+            r"آخر موعد|أخر موعد|اخر موعد|موعد.{0,60}(?:الإيداع|الايداع|إيداع|ايداع|إليداع|اليـداع|تقديم|تسليم)|"
+            r"(?:الإيداع|الايداع|إيداع|ايداع|إليداع|اليـداع|تقديم|تسليم)\s+العروض|submission deadline|closing",
+            re.I,
+        )
+        if (not date_signal.search(body) or not submission_signal.search(body)) and shutil.which("pdftoppm") and shutil.which("tesseract"):
             with tempfile.TemporaryDirectory() as tmp:
                 pdf_path = os.path.join(tmp, "notice.pdf")
                 with open(pdf_path, "wb") as handle:
                     handle.write(raw)
-                render = subprocess.run(["pdftoppm", "-f", "1", "-l", "1", "-r", "110", "-png", pdf_path, os.path.join(tmp, "page")],
-                                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=12, check=False)
+                render = subprocess.run(["pdftoppm", "-f", "1", "-l", "2", "-r", "120", "-png", pdf_path, os.path.join(tmp, "page")],
+                                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=18, check=False)
                 if render.returncode == 0:
                     pages = sorted(os.path.join(tmp, name) for name in os.listdir(tmp) if name.endswith(".png"))
                     chunks = []
@@ -138,9 +146,12 @@ def inspect_pdf(url):
                                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=22, check=False)
                         if ocr.returncode == 0:
                             chunks.append(ocr.stdout.decode("utf-8", "replace"))
-                    body = "\n".join(chunks)
-                    if body.strip():
-                        extraction_method = "tesseract_ara_eng"
+                    ocr_body = normalize_digits("\n".join(chunks))
+                    if ocr_body.strip():
+                        if ((date_signal.search(ocr_body) and submission_signal.search(ocr_body))
+                                or not body.strip()):
+                            body = ocr_body
+                            extraction_method = "tesseract_ara_eng"
         if not extraction_method:
             return {"url": url, "status": "pdf_downloaded_text_unavailable", "bytes": len(raw),
                     "note": "PDF downloaded but neither readable embedded text nor OCR output was available."}
