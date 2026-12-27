@@ -154,26 +154,28 @@ def main():
         fields = dict(first.fields)
         fields.update({"__EVENTTARGET": target_match.group(1), "__EVENTARGUMENT": target_match.group(2)})
         try:
-            detail, _, detail_html, _ = fetch(fields, request_url=postback_url, referer=first_url, async_target=target_match.group(1))
-            delta_marker = "|updatePanel|"
-            delta_panel_at = detail_html.find(delta_marker)
-            delta_panel_sample = detail_html[delta_panel_at:delta_panel_at + 9000] if delta_panel_at >= 0 else ""
+            # Use the same ordinary ASP.NET form postback as the production adapter.
+            # The asynchronous UpdatePanel request returned hidden-field deltas without
+            # the requested panel, so it cannot verify the tender detail content.
+            detail, _, _, _ = fetch(fields, request_url=postback_url, referer=first_url)
             body = " ".join(detail.text)
-            body = re.sub(r"^\d+\|updatePanel\|[^|]*\|", "", body)
-            number_match = re.search(r"رقم المناقصة\s*[:：]?\s*(\d{1,4}/\d{1,4}/20\d{2})", body)
+            number_match = re.search(r"رقم المناقصة\\s*[:：]\\s*(\\d{1,4}/\\d{1,4}/20\\d{2})", body)
+            detail_text = body
+            if number_match:
+                number_pos = body.rfind(number_match.group(1))
+                detail_text = body[number_pos:number_pos + 3000]
             deadline_match = re.search(
-                r"آخر موعد لإيداع العروض\s*[:：]?\s*(\d{1,2}/\d{1,2}/\d{4})(?:\s*الساعة\s*(\d{1,2}:\d{2}:\d{2}))?",
-                body,
+                r"آخر موعد لإيداع العروض\\s*[:：]?\\s*(\\d{1,2}/\\d{1,2}/\\d{4})(?:\\s*الساعة\\s*(\\d{1,2}:\\d{2}:\\d{2}))?",
+                detail_text,
             )
-            purchase_match = re.search(r"آخر موعد لبيع النسخ\s*[:：]?\s*(\d{1,2}/\d{1,2}/\d{4})", body)
+            purchase_match = re.search(r"آخر موعد لبيع النسخ\\s*[:：]?\\s*(\\d{1,2}/\\d{1,2}/\\d{4})", detail_text)
             if not number_match or not deadline_match:
                 grid_audit.append({"number": row["number"], "status": "detail_fields_unresolved",
                                    "detail_number_found": bool(number_match),
                                    "submission_deadline_found": bool(deadline_match),
                                    "purchase_deadline_found": bool(purchase_match),
-                                   "detail_text_sample": body[:12000],
-                                   "delta_update_panel_found": delta_panel_at >= 0,
-                                   "delta_update_panel_sample": delta_panel_sample[:9000]})
+                                   "detail_text_sample": detail_text[:12000],
+                                   "detail_request_mode": "ordinary_form_postback"})
                 continue
             closing = datetime.strptime(deadline_match.group(1), "%d/%m/%Y").date()
             purchase = datetime.strptime(purchase_match.group(1), "%d/%m/%Y").date() if purchase_match else None
