@@ -493,13 +493,14 @@ def main():
                 seen.add(href)
                 candidates.append({"text": label, "url": href})
         page_index += 1
-    rest_candidates, rest_audit = [], {"attempted": False, "complete_inventory": False}
-    if not candidates or any(page.get("challenge_detected") for page in listing_results):
-        rest_candidates, rest_audit = fetch_wordpress_rest_candidates()
-        for candidate in rest_candidates:
-            if candidate["url"] not in seen:
-                seen.add(candidate["url"])
-                candidates.append(candidate)
+    # Always cross-check the public official WordPress REST API, even when
+    # HTML pagination returned posts. The HTML listing can be stale or incomplete
+    # while still returning HTTP 200; REST is an independent discovery path.
+    rest_candidates, rest_audit = fetch_wordpress_rest_candidates()
+    for candidate in rest_candidates:
+        if candidate["url"] not in seen:
+            seen.add(candidate["url"])
+            candidates.append(candidate)
     results = []
     # Bound the live audit so one slow notice cannot hold Jordan acceptance indefinitely.
     # HTML deadline evidence is accepted only when a submission phrase and date are both present.
