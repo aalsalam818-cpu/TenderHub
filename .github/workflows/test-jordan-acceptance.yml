@@ -33,6 +33,7 @@ on:
       - "data.json"
       - "status.json"
       - "scripts/test_jordan_acceptance.py"
+      - "scripts/test_nepco_precedence.py"
       - "scripts/test_expiry_filter.py"
       - "scripts/fetch_ted.py"
       - "scripts/test_joneps_index.py"
