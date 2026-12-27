@@ -23,11 +23,18 @@ def main():
 
     data = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
     jordan = json.loads((ROOT / "jordan-data.json").read_text(encoding="utf-8"))
-    secondary_refs = {
-        str(item.get("n", "")).split("-")[0]
-        for item in list(data.get("items", [])) + list(jordan.get("items", []))
-        if item.get("s") == "joneps-index" and item.get("n")
-    }
+    secondary_refs = set()
+    for indexed in list(data.get("items", [])) + list(jordan.get("items", [])):
+        if indexed.get("s") != "joneps-index":
+            continue
+        # JONEPS index IDs are formatted as 2026005116-00; splitting on
+        # the first hyphen incorrectly produced "2026005116" only for the
+        # current format by accident in some IDs. Extract the 10-digit
+        # tender reference explicitly and also accept an exact stored ref.
+        for candidate in (indexed.get("n"), indexed.get("id")):
+            match = __import__("re").search(r"(20\\d{8})", str(candidate or ""))
+            if match:
+                secondary_refs.add(match.group(1))
     overlaps = [
         {
             "nepco_id": item.get("id"),
