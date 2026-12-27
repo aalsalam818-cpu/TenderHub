@@ -4,7 +4,9 @@
 import json
 import re
 from collections import Counter
-from datetime import datetime, timedelta, timezone
+import unicodedata
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,7 +15,7 @@ STATUS = json.loads((ROOT / "status.json").read_text(encoding="utf-8"))
 CURATED = json.loads((ROOT / "jordan-data.json").read_text(encoding="utf-8")).get("items", [])
 CURATED_CUTOFFS = {str(item.get("id")): str(item.get("ct")) for item in CURATED if item.get("id") and item.get("ct")}
 ITEMS = DATA.get("items", [])
-NOW_AMMAN = datetime.now(timezone.utc) + timedelta(hours=3)
+NOW_AMMAN = datetime.now(timezone.utc).astimezone(ZoneInfo("Asia/Amman"))
 TODAY = NOW_AMMAN.date().isoformat()
 
 jordan = [item for item in ITEMS if item.get("c") == "الأردن"]
@@ -23,16 +25,40 @@ def check(condition, message):
     if not condition:
         errors.append(message)
 
+def valid_iso_date(value):
+    try:
+        return bool(re.fullmatch(r"20\d{2}-\d{2}-\d{2}", str(value))) and datetime.strptime(str(value), "%Y-%m-%d").date().isoformat() == str(value)
+    except ValueError:
+        return False
+
 check(bool(jordan), "No Jordan records found in data.json")
 ids = [item.get("id") for item in jordan]
 check(all(ids), "A Jordan record has no ID")
 check(len(ids) == len(set(ids)), "Duplicate Jordan record IDs")
 
+# Catch the same official tender imported from different feeds under different IDs.
+# Use issuing buyer + tender number; listing-page URLs are shared by many tenders
+# and are deliberately not treated as unique tender identities.
+def normalized_identity(value):
+    value = unicodedata.normalize("NFKC", str(value or "")).casefold()
+    return re.sub(r"[\W_]+", "", value, flags=re.UNICODE)
+
+identity_groups = {}
+for item in jordan:
+    buyer = normalized_identity(item.get("b"))
+    number = normalized_identity(re.sub(r"^IFB\s*", "", str(item.get("n") or ""), flags=re.I))
+    if buyer and number:
+        identity_groups.setdefault((buyer, number), []).append(item)
+for identity, records in identity_groups.items():
+    if len(records) > 1:
+        labels = ", ".join(str(record.get("id")) for record in records)
+        check(False, f"Duplicate Jordan buyer/number identity {identity}: {labels}")
+
 for item in jordan:
     ident = item.get("id", "<missing-id>")
     check(bool(item.get("t") or item.get("a")), f"{ident}: missing title")
     check(bool(item.get("b")), f"{ident}: missing buyer")
-    check(bool(item.get("e")) and bool(re.fullmatch(r"20\d{2}-\d{2}-\d{2}", str(item.get("e", "")))),
+    check(valid_iso_date(item.get("e")),
           f"{ident}: missing or invalid closing date")
     check(bool(item.get("u")) and str(item.get("u", "")).startswith("https://"),
           f"{ident}: missing or non-HTTPS original URL")
@@ -41,8 +67,12 @@ for item in jordan:
     # Apply verified cutoff metadata from the maintained Jordan source pack
     # even when an automatic source returns the same tender without its time.
     cutoff = str(item.get("ct") or CURATED_CUTOFFS.get(ident, "")).strip()
+    if item.get("e") == TODAY and not cutoff:
+        errors.append(f"{ident}: closing date is today but exact cutoff is unverified; cannot publish as active")
     if cutoff:
         try:
+            if not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", cutoff):
+                raise ValueError("cutoff must be HH:MM")
             cutoff_time = datetime.strptime(cutoff, "%H:%M").time()
             if item.get("e") == TODAY and NOW_AMMAN.time() >= cutoff_time:
                 errors.append(f"{ident}: passed closing cutoff {cutoff} Amman time")
@@ -94,11 +124,20 @@ for item in gam_items:
     ident = item.get("id", "<missing-id>")
     check(bool(re.fullmatch(r"\d{1,4}/\d{1,4}/20\d{2}", str(item.get("n", "")))),
           f"{ident}: invalid Greater Amman tender number")
-    check(bool(re.fullmatch(r"20\d{2}-\d{2}-\d{2}", str(item.get("q", "")))),
+    check(valid_iso_date(item.get("q")),
           f"{ident}: missing or invalid document-sale deadline")
     if item.get("q") and item.get("e"):
         check(str(item["q"]) <= str(item["e"]),
               f"{ident}: document-sale deadline follows submission deadline")
+
+# The previously unresolved GAM row was opened through its official detail
+# postback. Keep its verified submission deadline in the draft snapshot.
+gam_1292 = next((item for item in gam_items if item.get("n") == "1292/2/2026"), None)
+check(gam_1292 is not None, "GAM 1292/2/2026 missing from published local tenders")
+if gam_1292:
+    check(gam_1292.get("e") == "2026-12-30", "GAM 1292/2/2026 submission deadline changed")
+    check(gam_1292.get("q") == "2026-12-14", "GAM 1292/2/2026 document-sale deadline changed")
+    check(gam_1292.get("ct") == "12:00", "GAM 1292/2/2026 submission cutoff changed")
 
 joneps_index_count = source_counts.get("joneps-index", 0)
 joneps_curated_count = source_counts.get("jo", 0)

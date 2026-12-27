@@ -19,6 +19,8 @@ def check(condition, message):
 
 check(tender_is_current({"e": "2026-12-26"}, today=TODAY), "Future deadline must remain visible")
 check(tender_is_current({"e": "2026-12-25"}, today=TODAY), "Date-only deadline must remain visible through its date")
+check(not tender_is_current({"c": "الأردن", "s": "joneps-index", "e": "2026-12-25"}, today=TODAY), "Same-day JONEPS notice without exact cutoff must fail closed")
+check(tender_expiry_reason({"c": "الأردن", "s": "joneps-index", "e": "2026-12-25"}, today=TODAY) == "unverified_same_day_cutoff", "Same-day JONEPS cutoff warning reason missing")
 check(not tender_is_current({"e": "2026-12-24"}, today=TODAY), "Past deadline must be hidden")
 check(tender_expiry_reason({"e": ""}, today=TODAY) == "missing_deadline", "Missing deadline must fail closed")
 check(tender_expiry_reason({"e": None}, today=TODAY) == "missing_deadline", "Null deadline must fail closed")
@@ -69,6 +71,8 @@ check([x["id"] for x in reused] == ["current"], "Source fallback must reuse only
 
 # A valid empty feed is still authoritative: it must not fall back to demo/sample records.
 index_html = (ROOT / "index.html").read_text(encoding="utf-8")
+check('if(raw===today&&t.s==="joneps-index"&&!t.ct)return false;' in index_html,
+      "Browser must hide same-day JONEPS notices without a verified cutoff")
 check(r"if(!/^\d{4}-\d{2}-\d{2}$/.test(raw))" in index_html,
       "Browser deadline validation must use digit classes, not escaped literal backslashes")
 check(r"if(!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(String(t.ct)))" in index_html,

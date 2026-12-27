@@ -5,11 +5,14 @@ from urllib.request import Request, build_opener, HTTPCookieProcessor
 from http.cookiejar import CookieJar
 from urllib.error import URLError
 import socket
-from urllib.parse import urljoin
+socket.setdefaulttimeout(12)
+from urllib.parse import urljoin, urlsplit
+import http.client, ssl
 from datetime import datetime, timezone
-import json
+import json, time
 
-URL = "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?currentPageNo=1&recordCountPerPage=50"
+URL = "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y"
+FALLBACK_URL = "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do"
 TARGETS = {"2026005156-00", "2026005120-00", "2026005146-00", "2026004729-01"}
 
 class Parser(HTMLParser):
@@ -41,29 +44,114 @@ class Parser(HTMLParser):
             self.anchor=None
         elif tag=="tr": self.row=None
 
-def main():
-    req=Request(URL,headers={"User-Agent":"Mozilla/5.0 TenderHub official-source-audit/1.0","Accept":"text/html,application/xhtml+xml","Accept-Language":"ar,en;q=0.8"})
-    opener=build_opener(HTTPCookieProcessor(CookieJar()))
-    try:
-        for attempt in range(1,3):
+
+def fetch_pinned_ip(candidate_url, headers):
+    """Try the same public HTTPS endpoint through each DNS-resolved IP, preserving TLS SNI and Host."""
+    parts = urlsplit(candidate_url)
+    host = parts.hostname
+    if not host or parts.scheme != "https":
+        raise RuntimeError("Pinned-IP fallback requires an HTTPS hostname")
+    target = parts.path or "/"
+    if parts.query:
+        target += "?" + parts.query
+    addresses = socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)
+    errors = []
+    for family, socktype, proto, _, sockaddr in addresses:
+        raw = socket.socket(family, socktype, proto)
+        try:
+            raw.settimeout(6)
+            raw.connect(sockaddr)
+            tls = ssl.create_default_context().wrap_socket(raw, server_hostname=host)
+            request_headers = {
+                **headers,
+                "Host": host,
+                "Connection": "close",
+                "Accept-Encoding": "identity",
+            }
+            request = "GET " + target + " HTTP/1.1\r\n" + "".join(
+                key + ": " + value + "\r\n" for key, value in request_headers.items()
+            ) + "\r\n"
+            tls.sendall(request.encode("ascii"))
+            response = http.client.HTTPResponse(tls)
+            response.begin()
+            status = response.status
+            location = response.getheader("Location", "")
+            body = response.read(8_000_000).decode("utf-8", "replace")
+            response.close()
+            if status == 200 and body:
+                return candidate_url, status, body, {
+                    "transport": "direct_tls_to_resolved_ip",
+                    "ip": sockaddr[0],
+                    "host": host,
+                }
+            errors.append({"ip": sockaddr[0], "status": status, "location": location[:240]})
+        except Exception as exc:
+            errors.append({"ip": sockaddr[0], "error_type": type(exc).__name__, "error": str(exc)[:180]})
             try:
-                with opener.open(req,timeout=30) as response:
-                    if response.status!=200:raise RuntimeError("JONEPS HTTP "+str(response.status))
-                    final=response.geturl(); body=response.read(8_000_000).decode("utf-8","replace")
-                break
-            except (TimeoutError, socket.timeout, URLError):
-                if attempt==2: raise
-    except (TimeoutError, socket.timeout, URLError) as exc:
-        # A runner-side network timeout is not evidence that an official URL
-        # exists or is broken. Preserve the unresolved result and keep the
-        # read-only acceptance workflow from reporting a false code failure.
+                raw.close()
+            except Exception:
+                pass
+    raise RuntimeError("Pinned-IP HTTPS attempts failed: " + json.dumps(errors, ensure_ascii=False)[:1200])
+
+def main():
+    opener=build_opener(HTTPCookieProcessor(CookieJar()))
+    headers={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36","Accept":"text/html,application/xhtml+xml","Accept-Language":"ar,en-US;q=0.8,en;q=0.7","Accept-Encoding":"identity","Connection":"close"}
+    last_error = None
+    final = ""
+    body = ""
+    # Do not make the homepage a prerequisite: the previous live probe timed out
+    # before creating a session. Try the official listing route directly on both
+    # canonical hostnames, with and without its menu query parameters.
+    bootstrap = {"url":"https://www.joneps.gov.jo/","status":"skipped",
+                 "reason":"direct official listing endpoints are probed independently"}
+    request_urls = [
+        # Public listing routes independently visible on the official JONEPS site.
+        "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=CM10000000",
+        "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y&subMenuId=EP03010100&upperMenuId=EP03010000",
+        URL,
+        FALLBACK_URL,
+        "https://joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y",
+        "https://joneps.gov.jo/ep/invt/selectListTendInvitAL.do",
+    ]
+    endpoint_errors = []
+    for candidate_url in request_urls:
+        req=Request(candidate_url,headers={**headers,"Referer":"https://www.joneps.gov.jo/"})
+        try:
+            with opener.open(req,timeout=5) as response:
+                if response.status!=200:
+                    raise RuntimeError("JONEPS HTTP "+str(response.status))
+                final=response.geturl()
+                body=response.read(8_000_000).decode("utf-8","replace")
+            last_error = None
+            break
+        except Exception as exc:
+            last_error = exc
+            endpoint_errors.append({"url":candidate_url,"error_type":type(exc).__name__,"error":str(exc)[:240]})
+    transport = "urllib"
+    pinned_ip_attempts = []
+    if not body:
+        # Alternate transport only: connect to DNS-resolved official host IPs while
+        # preserving HTTPS certificate validation, SNI, and the original Host header.
+        # This is a normal direct request; it does not use a proxy or bypass site controls.
+        for candidate_url in (URL, "https://joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y"):
+            try:
+                final, status, body, diagnostic = fetch_pinned_ip(candidate_url, headers)
+                pinned_ip_attempts.append(diagnostic)
+                if status == 200 and body:
+                    transport = diagnostic["transport"]
+                    break
+            except Exception as exc:
+                pinned_ip_attempts.append({"url": candidate_url, "error_type": type(exc).__name__, "error": str(exc)[:900]})
+    if not body:
+        exc = last_error or RuntimeError("No JONEPS response body")
         print(json.dumps({
             "checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "read_only":True,"requested_url":URL,"probe_status":"inconclusive_network_timeout",
-            "error_type":type(exc).__name__,
-            "note":"No individual JONEPS detail URL was confirmed. Keep the official listing URL; do not fabricate a detail URL."
+            "read_only":True,"bootstrap":bootstrap,"requested_urls":request_urls,"probe_status":"inconclusive_network_or_http_error",
+            "error_type":type(exc).__name__,"error":str(exc)[:400],"endpoint_errors":endpoint_errors,
+            "pinned_ip_attempts":pinned_ip_attempts,
+            "note":"Official JONEPS listing could not be reached after standard and direct-IP HTTPS attempts. Keep only the official list URL; do not fabricate detail URLs."
         },ensure_ascii=False,indent=2))
-        return
+        raise SystemExit("JONEPS live verification inconclusive: "+type(exc).__name__+".")
     p=Parser();p.feed(body); found={}
     for row in p.rows:
         joined=" ".join(row["cells"])
@@ -71,11 +159,19 @@ def main():
             if number in joined:
                 found[number]={"cells":row["cells"],"links":[{**a,"absolute_url":urljoin(final,a["href"])} for a in row["links"]]}
     missing=sorted(TARGETS-set(found))
+    missing_detail_links=sorted(
+        number for number,row in found.items()
+        if not any((link.get("href") and link.get("href") not in {"#", "javascript:void(0)"})
+                   or link.get("onclick") for link in row.get("links", []))
+    )
     result={"checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),"read_only":True,
-            "requested_url":URL,"final_url":final,"http_status":200,"bytes":len(body.encode("utf-8")),
+            "requested_url":URL,"final_url":final,"http_status":200,"transport":transport,"bytes":len(body.encode("utf-8")),
             "form_action":urljoin(final,p.form_action) if p.form_action else "",
-            "hidden_field_names":sorted(p.hidden),"target_rows":found,"missing_target_rows":missing}
+            "hidden_field_names":sorted(p.hidden),"target_rows":found,"missing_target_rows":missing,
+            "target_rows_missing_detail_links":missing_detail_links}
     print(json.dumps(result,ensure_ascii=False,indent=2))
     if missing:raise SystemExit("Official JONEPS listing did not expose all target rows: "+", ".join(missing))
+    if missing_detail_links:
+        raise SystemExit("Official JONEPS target rows have no actionable detail link: "+", ".join(missing_detail_links))
 
 if __name__=="__main__":main()

@@ -2,6 +2,11 @@
 import json, re, sys, time, datetime, urllib.request, urllib.error, urllib.parse
 from html.parser import HTMLParser
 
+ARABIC_DIGIT_TRANSLATION = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
+
+def normalize_arabic_digits(value):
+    return str(value).translate(ARABIC_DIGIT_TRANSLATION)
+
 def tender_expiry_reason(item, today=None, amman_now=None, now_utc=None):
     """Return why a tender must be hidden, or an empty string while still current.
 
@@ -44,6 +49,8 @@ def tender_expiry_reason(item, today=None, amman_now=None, now_utc=None):
         return "invalid_deadline"
     if deadline < today:
         return "expired"
+    if item.get("s") == "joneps-index" and deadline == today and not str(item.get("ct") or "").strip():
+        return "unverified_same_day_cutoff"
 
     cutoff = str(item.get("ct") or "").strip()
     if deadline == today and item.get("c") == "الأردن" and cutoff:
@@ -576,7 +583,7 @@ def joneps_index():
         deadline=td_date(after("Deadline"))
         published=td_date(after("Published")) or str(schema.get("datePublished",""))[:10]
         if not deadline:raise RuntimeError("Missing JONEPS deadline for "+number)
-        if deadline<today:continue  # retain notices closing today, but flag the unverified cutoff time
+        if deadline<=today:continue  # no exact cutoff is published; do not list a same-day notice as open
         headings=detail.headings
         arabic=next((x["text"] for x in headings if x["tag"]=="h1"),str(schema.get("name") or "")).strip()
         english=next((x["text"] for x in headings if x["tag"]=="h2"),"").strip()
@@ -1172,33 +1179,135 @@ def jordan_phosphate():
 
 # Greater Amman Municipality local tenders. Detail deadlines are read through
 # the portal's ASP.NET postback; never confuse document-sale dates with bid deadlines.
-GAM_URL = "https://www.gamtenders.gov.jo/default.aspx"
+GAM_URL = "https://www.gamtenders.gov.jo/adlocaltenders.aspx"
+
+def gam_async_postback_config(html):
+    """Read the actual ScriptManager and UpdatePanel unique IDs emitted by WebForms."""
+    match = re.search(
+        r"""(?:Sys\.)?WebForms\.PageRequestManager\._initialize\(\s*['"]([^'"]+)['"]\s*,\s*['"]([^'"]+)['"]""",
+        html,
+        re.S,
+    )
+    if not match:
+        # The current GAM listing may use ordinary WebForms postbacks without
+        # an ASP.NET AJAX UpdatePanel. In that case callers must submit the
+        # original __EVENTTARGET/__EVENTARGUMENT as a full form postback.
+        return None
+    manager_id = match.group(1)
+    init_tail = html[match.end():match.end() + 12000]
+    panel_match = re.search(r"""['"]t([^'"]*UpdatePanel[^'"]*)['"]""", init_tail, re.I)
+    if not panel_match:
+        return None
+    return manager_id, panel_match.group(1)
 
 class GAMPage(HTMLParser):
     def __init__(self):
         super().__init__()
         self.fields = {}
         self.links = []
+        self.rows = []
+        self.row = None
+        self.row_links = None
+        self.cell = None
         self.anchor = None
         self.text = []
+        self.form_action = ""
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "form":
+            self.form_action = a.get("action", "")
         if tag == "input" and a.get("name"):
-            self.fields[a["name"]] = a.get("value", "")
+            # A browser submits only the activated submit control. Sending every
+            # submit input alongside __EVENTTARGET can make ASP.NET dispatch the
+            # search/reset button instead of the requested GridView LinkButton.
+            input_type = (a.get("type") or "text").lower()
+            if input_type not in {"submit", "button", "reset", "image"}:
+                self.fields[a["name"]] = a.get("value", "")
+        if tag == "tr":
+            self.row = []
+            self.row_links = []
+        if tag in ("td", "th") and self.row is not None:
+            self.cell = ""
         if tag == "a":
-            self.anchor = {"href": a.get("href", ""), "text": ""}
+            self.anchor = {"href": a.get("href", ""), "onclick": a.get("onclick", ""),
+                           "id": a.get("id", ""), "text": ""}
     def handle_data(self, data):
         value = " ".join(data.split())
         if not value:
             return
         self.text.append(value)
+        if self.cell is not None:
+            self.cell = (self.cell + " " + value).strip()
         if self.anchor is not None:
             self.anchor["text"] = (self.anchor["text"] + " " + value).strip()
     def handle_endtag(self, tag):
+        if tag in ("td", "th") and self.cell is not None and self.row is not None:
+            self.row.append(self.cell)
+            self.cell = None
         if tag == "a" and self.anchor is not None:
-            if self.anchor["href"]:
+            if self.anchor["href"] or self.anchor["onclick"]:
                 self.links.append(self.anchor)
+                if self.row_links is not None:
+                    self.row_links.append(self.anchor)
             self.anchor = None
+        if tag == "tr" and self.row is not None:
+            if self.row:
+                self.rows.append({"cells": self.row, "links": self.row_links or []})
+            self.row = None
+            self.row_links = None
+
+def gam_delta_summary(delta):
+    tokens = []
+    position = 0
+    for _ in range(40):
+        length_end = delta.find("|", position)
+        if length_end < 0 or not delta[position:length_end].isdigit():
+            break
+        length = int(delta[position:length_end])
+        type_end = delta.find("|", length_end + 1)
+        id_end = delta.find("|", type_end + 1) if type_end >= 0 else -1
+        if type_end < 0 or id_end < 0:
+            break
+        item_type = delta[length_end + 1:type_end]
+        item_id = delta[type_end + 1:id_end]
+        content_start = id_end + 1
+        content_end = content_start + length
+        tokens.append({"type": item_type, "id": item_id, "length": length})
+        if content_end > len(delta):
+            tokens.append({"error": "content_length_exceeds_response", "remaining": len(delta) - content_start})
+            break
+        position = content_end + 1
+    return {"tokens": tokens, "parsed_chars": position, "response_chars": len(delta),
+            "has_update_panel_marker": "|updatePanel|" in delta}
+
+def gam_extract_update_panels(delta):
+    """Extract HTML payloads from ASP.NET AJAX length-prefixed delta responses."""
+    panels = []
+    position = 0
+    while position < len(delta):
+        length_end = delta.find("|", position)
+        if length_end < 0:
+            break
+        length_text = delta[position:length_end]
+        if not length_text.isdigit():
+            break
+        content_length = int(length_text)
+        type_end = delta.find("|", length_end + 1)
+        if type_end < 0:
+            break
+        item_type = delta[length_end + 1:type_end]
+        id_end = delta.find("|", type_end + 1)
+        if id_end < 0:
+            break
+        content_start = id_end + 1
+        content_end = content_start + content_length
+        if content_end > len(delta):
+            break
+        content = delta[content_start:content_end]
+        if item_type == "updatePanel":
+            panels.append(content)
+        position = content_end + 1
+    return "\n".join(panels) if panels else delta
 
 def gam_sector(title):
     value = (title or "").lower()
@@ -1222,11 +1331,26 @@ def greater_ammam():
         "Accept-Language": "ar,en-US;q=0.8,en;q=0.7",
         "Referer": GAM_URL,
     }
-    def request(url, fields=None):
-        body = urllib.parse.urlencode(fields).encode("utf-8") if fields is not None else None
+    def request(url, fields=None, async_target=None, referer=None, async_config=None):
         h = dict(headers)
+        # ASP.NET postbacks must identify the page actually displayed after
+        # redirects, not merely the original navigation URL.
+        if referer:
+            h["Referer"] = referer
+        body = urllib.parse.urlencode(fields).encode("utf-8") if fields is not None else None
         if body is not None:
             h["Content-Type"] = "application/x-www-form-urlencoded"
+        if async_target:
+            fields = dict(fields or {})
+            if not async_config:
+                raise RuntimeError("GAM async postback configuration unavailable")
+            manager_id, panel_id = async_config
+            fields[manager_id] = panel_id + "|" + async_target
+            fields["__ASYNCPOST"] = "true"
+            body = urllib.parse.urlencode(fields).encode("utf-8")
+            h["X-MicrosoftAjax"] = "Delta=true"
+            h["X-Requested-With"] = "XMLHttpRequest"
+            h["Accept"] = "*/*"
         req = urllib.request.Request(url, data=body, headers=h)
         last_error = None
         for attempt in range(1, 3):
@@ -1246,17 +1370,41 @@ def greater_ammam():
     final_url, html = request(GAM_URL)
     page = GAMPage()
     page.feed(html)
+    async_config = gam_async_postback_config(html)
+    # Submit WebForms postbacks to the actual form action, not merely the
+    # navigation URL; the official portal may redirect its listing page.
+    postback_url = urllib.parse.urljoin(final_url, page.form_action) if page.form_action else final_url
     candidates = []
-    for link in page.links:
-        match = re.search(r"__doPostBack\('([^']+)','([^']*)'\)", link["href"])
-        if match and "localtender" in match.group(1).lower():
-            candidates.append({
-                "target": match.group(1),
-                "argument": match.group(2),
-                "title": link["text"].strip(),
-            })
+    seen_targets = set()
+    for row in page.rows:
+        cells = row.get("cells", [])
+        if not cells or not re.fullmatch(r"\d{1,4}/\d{1,4}/20\d{2}", cells[0].strip()):
+            continue
+        number = cells[0].strip()
+        title = cells[1].strip() if len(cells) > 1 else ""
+        detail_link = next((link for link in row.get("links", [])
+                            if re.search(r"GVtenders(?:\$|_)ctl\d+(?:\$|_)lnkdetails", link.get("id", ""), re.I)), None)
+        if not detail_link:
+            detail_link = next((link for link in row.get("links", [])
+                                if re.search(r"__doPostBack\('GVtenders(?:\$|_)ctl\d+(?:\$|_)lnkdetails','[^']*'\)",
+                                             link.get("href", "") or link.get("onclick", ""), re.I)), None)
+        if not detail_link:
+            raise RuntimeError("GAM detail control missing for tender " + number)
+        postback = detail_link.get("href", "") or detail_link.get("onclick", "")
+        match = re.search(r"__doPostBack\('([^']+)','([^']*)'\)", postback)
+        if match:
+            target, argument = match.group(1), match.group(2)
+        else:
+            target = detail_link.get("id", "").replace("_", "$")
+            argument = ""
+        if not re.fullmatch(r"GVtenders\$ctl\d+\$lnkdetails", target, re.I):
+            raise RuntimeError("Unexpected GAM detail target for " + number + ": " + target)
+        if target not in seen_targets:
+            seen_targets.add(target)
+            candidates.append({"target": target, "argument": argument,
+                               "number": number, "title": title})
     if not candidates:
-        raise RuntimeError("GAM local tender detail links missing")
+        raise RuntimeError("GAM local tender detail rows missing")
     if len(candidates) > 30:
         raise RuntimeError("Unexpected GAM local tender card count: " + str(len(candidates)))
     from zoneinfo import ZoneInfo
@@ -1265,14 +1413,27 @@ def greater_ammam():
     for card in candidates:
         fields = dict(page.fields)
         fields.update({"__EVENTTARGET": card["target"], "__EVENTARGUMENT": card["argument"]})
-        _, detail_html = request(final_url, fields)
+        # Use the page's own ScriptManager/UpdatePanel contract when present.
+        # A raw ASP.NET AJAX delta is protocol data, not the rendered detail page.
+        detail_url, detail_html = request(
+            postback_url, fields, async_target=card["target"] if async_config else None,
+            referer=final_url, async_config=async_config,
+        )
+        if async_config and "|updatePanel|" not in detail_html:
+            raise RuntimeError("GAM AJAX detail response contained no updatePanel for " + card["number"])
+        detail_html = gam_extract_update_panels(detail_html)
         detail = GAMPage()
         detail.feed(detail_html)
-        body_text = " ".join(detail.text)
-        number_match = re.search(r"رقم المناقصة\s*[:：]\s*(\d{1,4}/\d{1,4}/\d{4})", body_text)
+        body_text = normalize_arabic_digits(" ".join(detail.text))
+        number_match = re.search(r"رقم\s*(?:المناقصة|العطاء)\s*[:：]?\s*(\d{1,4}/\d{1,4}/\d{4})", body_text)
         if not number_match:
-            raise RuntimeError("GAM tender number missing from detail: " + card["title"][:120])
+            diagnostic = body_text[:900].replace("\\n", " ")
+            delta_summary = gam_delta_summary(detail_html)
+            field_summary = {key: (len(value) if key in {"__VIEWSTATE", "__VIEWSTATEGENERATOR", "__EVENTVALIDATION"} else value[:100]) for key, value in fields.items()}
+            raise RuntimeError("GAM tender number missing from detail; target=" + card["target"] + "; argument=" + card["argument"] + "; title=" + card["title"][:100] + "; response_url=" + detail_url + "; form_fields=" + json.dumps(field_summary, ensure_ascii=False)[:1200] + "; delta_summary=" + json.dumps(delta_summary, ensure_ascii=False)[:1800] + "; detail_text=" + diagnostic)
         number = number_match.group(1)
+        if number != card["number"]:
+            raise RuntimeError("GAM detail number mismatch: requested " + card["number"] + " but received " + number)
         number_pos = body_text.rfind(number)
         if number_pos < 0:
             raise RuntimeError("GAM tender number missing from detail text for " + number)
@@ -1290,8 +1451,8 @@ def greater_ammam():
         if closing < today:
             continue
         title = card["title"]
-        if not title or len(title) < 5:
-            raise RuntimeError("GAM tender title missing for " + number)
+        if not title or len(title) < 5 or title == "التفاصيل...":
+            raise RuntimeError("GAM tender row title missing for " + number)
         key = "GAM-" + number.replace("/", "-")
         deadline_time = deadline_match.group(2)
         deadline_note = ("آخر موعد لإيداع العروض الساعة " + deadline_time +
