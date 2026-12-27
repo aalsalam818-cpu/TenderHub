@@ -462,6 +462,13 @@ def submission_deadline_dates(post):
 
 
 def _deadline_parser_self_test():
+    assert len(MANUALLY_REVIEWED_PDF_DEADLINES) == 14, "unexpected Aqaba manual-review manifest size"
+    for reviewed_url, reviewed in MANUALLY_REVIEWED_PDF_DEADLINES.items():
+        assert re.fullmatch(r"[0-9a-f]{64}", reviewed.get("sha256", "")), "manual PDF review requires a SHA-256 digest"
+        valid_dates, invalid_dates = validate_date_candidates([reviewed.get("deadline", "")])
+        assert valid_dates and not invalid_dates, "manual PDF review contains an invalid deadline"
+    manual_sample = {"deadline_snippets": [], "pdf_audit": [{"manual_review_deadline": "2026-11-17"}]}
+    assert submission_deadline_dates(manual_sample) == ["2026-11-17"], "SHA-verified manual PDF deadline was not included"
     gmail_attachment = inspect_pdf("https://mail.google.com/mail/u/0?attid=0.1&disp=inline")
     assert gmail_attachment.get("status") == "external_mail_attachment_not_publicly_fetchable", "Gmail attachment viewer was treated as a public PDF"
 
