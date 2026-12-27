@@ -227,15 +227,38 @@ def inspect_post(link):
             snippets.append(body[max(0, m.start()-140):m.start()+340])
             if len(snippets) >= 18:
                 break
-        pdfs = list(dict.fromkeys(urljoin(final, a["href"]) for a in p.links
-                if urlsplit(urljoin(final, a["href"])).netloc.lower() in {"aw.jo", "www.aw.jo"}
-                and ".pdf" in a["href"].lower()))
-        pdf_audit = [inspect_pdf(pdf_url) for pdf_url in pdfs[:12]]
+        attachment_label = re.compile(
+            r"إعلان العطاء|اعلان العطاء|شروط العطاء|جدول الكميات|المواصفات|الوثائق|المرفقات|"
+            r"تنزيل|تحميل|Tender Notice|Tender Addendum|Bill of Quantities|Specifications|Supplier Registration|\\bTOR\\b|\\bDownload\\b",
+            re.I,
+        )
+        pdfs, attachment_links = [], []
+        for anchor in p.links:
+            href = anchor.get("href", "").strip()
+            if not href:
+                continue
+            document_url = urljoin(final, href)
+            parts = urlsplit(document_url)
+            if parts.scheme != "https" or not parts.netloc:
+                continue
+            if ".pdf" in parts.path.lower():
+                pdfs.append(document_url)
+                attachment_links.append(document_url)
+            elif attachment_label.search(anchor.get("text", "") + " " + anchor.get("title", "")):
+                # Official tender pages may link to files hosted off-domain or
+                # through attachment IDs without a .pdf suffix. Follow only
+                # HTTPS links explicitly labelled as tender documents; inspect_pdf
+                # verifies the actual PDF signature before OCR.
+                attachment_links.append(document_url)
+        pdfs = list(dict.fromkeys(pdfs))
+        attachment_links = list(dict.fromkeys(attachment_links))
+        pdf_audit = [inspect_pdf(document_url) for document_url in attachment_links[:12]]
         return {
             "title": p.title.removesuffix(" – Aqaba Water").strip() or link["text"],
             "listing_title": link["text"], "url": link["url"], "final_url": final,
             "http_status": status, "content_type": ctype, "bytes": len(raw),
-            "page_title": p.title, "pdf_links": pdfs[:12], "pdf_audit": pdf_audit,
+            "page_title": p.title, "pdf_links": pdfs[:12],
+            "attachment_links": attachment_links[:12], "pdf_audit": pdf_audit,
             "deadline_snippets": snippets,
             "dates_found": sorted(set(re.findall(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}", normalized_body))),
             "arabic_date_words": sorted(set(re.findall(r"\d{1,2}\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\s*[،,]?\s*20\d{2}", normalized_body))),
