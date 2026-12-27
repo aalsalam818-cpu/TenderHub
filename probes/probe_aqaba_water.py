@@ -6,7 +6,7 @@ from urllib.request import Request, urlopen
 from urllib.parse import urljoin, unquote, urlsplit, urlunsplit, quote
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
-import json, re, shutil, subprocess, tempfile, os, time
+import json, re, shutil, html, subprocess, tempfile, os, time
 
 URL = "https://aw.jo/العطاءات/"
 CATEGORY_URL = "https://aw.jo/category/العطاءات/"
@@ -191,20 +191,26 @@ def inspect_pdf(url):
         return {"url": url, "status": "pdf_error", "error": type(exc).__name__ + ": " + str(exc)[:180]}
 def inspect_post(link):
     try:
-        last_error = None
-        for attempt in range(2):
-            try:
-                final, status, ctype, raw = get(link["url"])
-                last_error = None
-                break
-            except Exception as exc:
-                last_error = exc
-                if attempt == 0:
-                    time.sleep(1)
-        if last_error:
-            raise last_error
-        p = Parser()
-        p.feed(raw.decode("utf-8", "replace"))
+        if link.get("rest_content") is not None:
+            final, status, ctype = link["url"], 200, "application/json; WordPress REST content"
+            raw = link["rest_content"].encode("utf-8")
+            p = Parser()
+            p.feed(link["rest_content"])
+        else:
+            last_error = None
+            for attempt in range(2):
+                try:
+                    final, status, ctype, raw = get(link["url"])
+                    last_error = None
+                    break
+                except Exception as exc:
+                    last_error = exc
+                    if attempt == 0:
+                        time.sleep(1)
+            if last_error:
+                raise last_error
+            p = Parser()
+            p.feed(raw.decode("utf-8", "replace"))
         body = " ".join(p.text)
         normalized_body = body.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789"))
         keywords = re.compile(
@@ -265,6 +271,100 @@ def has_submission_deadline_evidence(post):
         if audit.get("status") == "extracted" and linked_valid_date(audit.get("deadline_snippets", [])):
             return True
     return False
+
+def fetch_wordpress_rest_candidates():
+    """Try public official WordPress REST endpoints; never bypass anti-bot controls."""
+    diagnostics = {"attempted": True, "category_endpoints": [], "post_pages": [],
+                   "category_ids": [], "complete_inventory": False}
+    category_urls = [
+        "https://aw.jo/wp-json/wp/v2/categories?search=%D8%A7%D9%84%D8%B9%D8%B7%D8%A7%D8%A1%D8%A7%D8%AA&per_page=100",
+        "https://aw.jo/?rest_route=%2Fwp%2Fv2%2Fcategories&search=%D8%A7%D9%84%D8%B9%D8%B7%D8%A7%D8%A1%D8%A7%D8%AA&per_page=100",
+    ]
+    category_ids = []
+    for endpoint in category_urls:
+        try:
+            final, status, ctype, raw = get(endpoint)
+            decoded = raw.decode("utf-8", "replace")
+            challenge = any(term in decoded.casefold() for term in (
+                "please wait while your request is being verified",
+                "checking your browser", "cf-chl-", "cloudflare",
+                "لحظة واحدة من فضلك", "window.location.reload"
+            ))
+            diagnostics["category_endpoints"].append({
+                "url": endpoint, "final_url": final, "http_status": status,
+                "content_type": ctype, "bytes": len(raw), "challenge_detected": challenge
+            })
+            if challenge:
+                continue
+            payload = json.loads(decoded)
+            if isinstance(payload, list):
+                category_ids = [str(item.get("id")) for item in payload
+                                if "العطاءات" in html.unescape(str(item.get("name", "")))
+                                or "tender" in str(item.get("slug", "")).casefold()]
+                if category_ids:
+                    break
+        except Exception as exc:
+            diagnostics["category_endpoints"].append({
+                "url": endpoint, "error": type(exc).__name__ + ": " + str(exc)[:180]
+            })
+    diagnostics["category_ids"] = category_ids
+    candidates, seen_urls = [], set()
+    if category_ids:
+        query_base = "categories=" + ",".join(category_ids)
+    else:
+        query_base = "search=%D8%B9%D8%B7%D8%A7%D8%A1"
+    exhausted = False
+    for page_no in range(1, 11):
+        endpoint = ("https://aw.jo/wp-json/wp/v2/posts?" + query_base
+                    + "&per_page=100&page=" + str(page_no))
+        try:
+            final, status, ctype, raw = get(endpoint)
+            decoded = raw.decode("utf-8", "replace")
+            challenge = any(term in decoded.casefold() for term in (
+                "please wait while your request is being verified",
+                "checking your browser", "cf-chl-", "cloudflare",
+                "لحظة واحدة من فضلك", "window.location.reload"
+            ))
+            if challenge:
+                diagnostics["post_pages"].append({"page": page_no, "url": endpoint,
+                    "http_status": status, "challenge_detected": True})
+                break
+            payload = json.loads(decoded)
+            if not isinstance(payload, list):
+                diagnostics["post_pages"].append({"page": page_no, "url": endpoint,
+                    "http_status": status, "error": "REST response was not a JSON list"})
+                break
+            diagnostics["post_pages"].append({"page": page_no, "url": endpoint,
+                "http_status": status, "post_count": len(payload)})
+            if not payload:
+                exhausted = True
+                break
+            for post in payload:
+                title_html = str((post.get("title") or {}).get("rendered", ""))
+                title_parser = Parser()
+                title_parser.feed(title_html)
+                title = html.unescape(" ".join(title_parser.text)).strip()
+                if not re.search(r"عطاء|مناقصة|طرح|إعلان|اعلان|tender", title, re.I):
+                    continue
+                post_url = str(post.get("link", ""))
+                if urlsplit(post_url).netloc.lower() not in {"aw.jo", "www.aw.jo"}:
+                    continue
+                if post_url in seen_urls:
+                    continue
+                seen_urls.add(post_url)
+                content = str((post.get("content") or {}).get("rendered", ""))
+                candidates.append({"text": title, "url": post_url, "rest_content": content})
+            if len(payload) < 100:
+                exhausted = True
+                break
+        except Exception as exc:
+            diagnostics["post_pages"].append({"page": page_no, "url": endpoint,
+                "error": type(exc).__name__ + ": " + str(exc)[:180]})
+            break
+    diagnostics["complete_inventory"] = bool(category_ids and exhausted)
+    diagnostics["pagination_exhausted"] = exhausted
+    diagnostics["candidate_count"] = len(candidates)
+    return candidates, diagnostics
 
 def canonical_listing_key(url):
     parts = urlsplit(url)
@@ -351,6 +451,13 @@ def main():
                 seen.add(href)
                 candidates.append({"text": label, "url": href})
         page_index += 1
+    rest_candidates, rest_audit = [], {"attempted": False, "complete_inventory": False}
+    if not candidates or any(page.get("challenge_detected") for page in listing_results):
+        rest_candidates, rest_audit = fetch_wordpress_rest_candidates()
+        for candidate in rest_candidates:
+            if candidate["url"] not in seen:
+                seen.add(candidate["url"])
+                candidates.append(candidate)
     results = []
     # Bound the live audit so one slow notice cannot hold Jordan acceptance indefinitely.
     # HTML deadline evidence is accepted only when a submission phrase and date are both present.
@@ -363,6 +470,7 @@ def main():
         "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "read_only": True, "listing_url": URL, "listing_pages": listing_results,
         "listing_fetch_errors": listing_fetch_errors,
+        "rest_fallback_audit": rest_audit,
         "listing_page_count": len(listing_results), "pagination_truncated_at_page_limit": pagination_truncated,
         "candidate_post_count": len(candidates),
         "post_count": len(results), "audited_post_limit": 80, "posts": results,
@@ -384,7 +492,7 @@ def main():
         "source_audit_status": (
             "listing_unavailable_or_unparsed" if not candidates
             else "partial_inventory" if listing_fetch_errors or pagination_truncated or len(results) < len(candidates)
-            or any(page.get("challenge_detected") for page in listing_results)
+            or (any(page.get("challenge_detected") for page in listing_results) and not rest_audit.get("complete_inventory"))
             or any(post.get("error") for post in results)
             else "complete_inventory_with_exclusions" if any(
                 not has_submission_deadline_evidence(post) for post in results
