@@ -154,8 +154,11 @@ def inspect_assets():
                     text_body
                 )))
                 interesting = []
+                markers = ("almaqt", "fetch(", "axios", ".post(", ".get(", "endpoint",
+                           "tender-li", "tenderlist", "apiurl", "baseurl", "limit",
+                           "offset", "method:")
                 for line_number, line in enumerate(text_body.splitlines(), 1):
-                    if re.search(r"(?i)AlMaqtaa|fetch\\(|axios|\\.post\\(|\\.get\\(|endpoint|tender-li|tenderlist|apiurl|baseurl|limit|offset|method:", line):
+                    if any(marker in line.lower() for marker in markers):
                         interesting.append({"line": line_number, "text": line[:1000]})
                 sample_limit = 30000 if name == "ADGPG tender-list JavaScript" else 10000 if name == "ADGPG shared store JavaScript" else 1200
                 output.append({"name": name, "url": url, "status": response.status,
