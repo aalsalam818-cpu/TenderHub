@@ -37,7 +37,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: jordan-acceptance-final-v2
+  group: jordan-acceptance-final-v3
   cancel-in-progress: false
 jobs:
   jordan-acceptance:
