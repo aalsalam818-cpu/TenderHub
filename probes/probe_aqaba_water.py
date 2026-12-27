@@ -27,7 +27,7 @@ class Parser(HTMLParser):
             self.heading = ""
             self.in_heading = True
         if tag == "a":
-            self.anchor = {"href": a.get("href", ""), "text": "", "title": self.last_heading}
+            self.anchor = {"href": a.get("href", ""), "text": "", "title": a.get("title", "")}
     def handle_data(self, data):
         if self.ignored:
             return
@@ -81,7 +81,7 @@ def inspect_pdf(url):
             if proc.returncode == 0:
                 body = proc.stdout.decode("utf-8", "replace")
                 deadline_terms = re.search(r"آخر موعد|موعد الإيداع|موعد تقديم|تقديم العروض|إيداع العروض|deadline|closing", body, re.I)
-                date_terms = re.search(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}|[٠-٩۰-۹]{1,2}[/-][٠-٩۰-۹]{1,2}[/-]20[٠-٩۰-۹]{2}", body)
+                date_terms = re.search(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}|[٠-٩۰-۹]{1,2}[/-][٠-٩۰-۹]{1,2}[/-]20[٠-٩۰-۹]{2}|[٠-٩۰-۹0-9]{1,2}\\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\\s*[،,]?\\s*20[٠-٩۰-۹0-9]{2}", body, re.I)
                 if len(re.findall(r"[\u0600-\u06FF]", body)) >= 30 and deadline_terms and date_terms:
                     extraction_method = "pdftotext"
         # Aqaba Water notices may be image PDFs or use a font encoding that
@@ -99,7 +99,7 @@ def inspect_pdf(url):
                     chunks = []
                     for page in pages:
                         ocr = subprocess.run(["tesseract", page, "stdout", "-l", "ara+eng", "--psm", "11"],
-                                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=10, check=False)
+                                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=25, check=False)
                         if ocr.returncode == 0:
                             chunks.append(ocr.stdout.decode("utf-8", "replace"))
                     body = "\n".join(chunks)
@@ -116,7 +116,7 @@ def inspect_pdf(url):
             snippets = [body[max(0,m.start()-140):m.start()+220] for m in list(date_pattern.finditer(body))[:12]]
         dates = sorted(set(re.findall(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}", body)))
         return {"url": url, "status": "extracted", "extraction_method": extraction_method,
-                "bytes": len(raw), "text_chars": len(body), "dates_found": dates, "deadline_snippets": snippets}
+                "bytes": len(raw), "text_chars": len(body), "dates_found": sorted(set(dates + re.findall(r"[0-9]{1,2}\\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\\s*[،,]?\\s*20[0-9]{2}", body, re.I))), "deadline_snippets": snippets}
     except Exception as exc:
         return {"url": url, "status": "pdf_error", "error": type(exc).__name__ + ": " + str(exc)[:180]}
 def inspect_post(link):
@@ -187,7 +187,7 @@ def main():
                 candidates.append({"text": label, "url": href})
         page_index += 1
     results = []
-    with ThreadPoolExecutor(max_workers=5) as pool:
+    with ThreadPoolExecutor(max_workers=2) as pool:
         futures = [pool.submit(inspect_post, x) for x in candidates[:10]]
         for future in as_completed(futures):
             results.append(future.result())
