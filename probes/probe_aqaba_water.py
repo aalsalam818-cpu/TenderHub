@@ -284,9 +284,13 @@ def inspect_post(link):
 
 def submission_deadline_dates(post):
     """Return only calendar dates close to explicit bid-submission wording."""
+    # Require wording that explicitly identifies bid submission. Generic
+    # "آخر موعد" is unsafe because it also appears beside document-sale dates.
     deadline_terms = re.compile(
-        r"آخر موعد|أخر موعد|اخر موعد|موعد.{0,50}(?:الإيداع|الايداع|إيداع|ايداع|تقديم|تسليم)|"
-        r"(?:الإيداع|الايداع|إيداع|ايداع|تقديم|تسليم)\s+العروض|submission deadline|closing",
+        r"(?:آخر|أخر|اخر)\s+موعد\s+ل?\s*(?:إيداع|ايداع|إليداع|اليـداع|تقديم|تسليم)\s+(?:العروض|العطاءات)|"
+        r"موعد\s+(?:إيداع|ايداع|إليداع|اليـداع|تقديم|تسليم)\s+(?:العروض|العطاءات)|"
+        r"(?:إيداع|ايداع|إليداع|اليـداع|تقديم|تسليم)\s+العروض|"
+        r"(?:bid\s+submission|submission\s+deadline|closing\s+date)",
         re.I,
     )
     date_pattern = re.compile(
@@ -311,6 +315,17 @@ def submission_deadline_dates(post):
             valid_dates, _ = validate_date_candidates([date_match.group(0)])
             found.update(valid_dates)
     return sorted(found)
+
+
+def _deadline_parser_self_test():
+    sale_only = {"deadline_snippets": [
+        "أخر موعد بيع وثيقة العطاء هو يوم الخميس الموافق 2026/7/9"
+    ]}
+    submission = {"deadline_snippets": [
+        "أخر موعد إليداع العروض الساعة الثانية ظهراً يوم الأحد الموافق 2026/7/12"
+    ]}
+    assert not submission_deadline_dates(sale_only), "Document-sale deadline was misclassified as bid submission"
+    assert submission_deadline_dates(submission) == ["2026-07-12"], "Explicit bid-submission deadline was not detected"
 
 
 def has_submission_deadline_evidence(post):
@@ -445,6 +460,7 @@ def canonical_listing_key(url):
     return parts.netloc.lower(), path.casefold()
 
 def main():
+    _deadline_parser_self_test()
     # Start from the canonical paginated category; avoid counting the dedicated page and /page/1/ twice.
     max_listing_pages = 12
     listing_pages = [CATEGORY_URL]
