@@ -80,9 +80,9 @@ def inspect_pdf(url):
             proc = subprocess.run(["pdftotext", "-layout", "-", "-"], input=raw, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=25, check=False)
             if proc.returncode == 0:
                 body = proc.stdout.decode("utf-8", "replace")
-                if (len(re.findall(r"[\u0600-\u06FF]", body)) >= 30
-                        or re.search(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}", body)
-                        or re.search(r"[٠-٩۰-۹]{1,2}[/-][٠-٩۰-۹]{1,2}[/-]20[٠-٩۰-۹]{2}", body)):
+                deadline_terms = re.search(r"آخر موعد|موعد الإيداع|موعد تقديم|تقديم العروض|إيداع العروض|deadline|closing", body, re.I)
+                date_terms = re.search(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}|[٠-٩۰-۹]{1,2}[/-][٠-٩۰-۹]{1,2}[/-]20[٠-٩۰-۹]{2}", body)
+                if len(re.findall(r"[\u0600-\u06FF]", body)) >= 30 and deadline_terms and date_terms:
                     extraction_method = "pdftotext"
         # Aqaba Water notices may be image PDFs or use a font encoding that
         # pdftotext cannot map. OCR the first two pages rather than silently
