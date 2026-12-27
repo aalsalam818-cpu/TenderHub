@@ -80,9 +80,10 @@ jobs:
           else
             sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-ara
           fi
-      - name: Audit Aqaba Water official tender announcements (read-only; HTML plus REST cross-check)
+      - name: Audit Aqaba Water official tender announcements (read-only; report source blockers without failing code checks)
         id: aqaba_audit
         if: always()
+        continue-on-error: true
         timeout-minutes: 10
         run: python3 probes/probe_aqaba_water.py > aqaba-audit.json
       - name: Report Aqaba Water source status and evidence counts
@@ -98,6 +99,8 @@ jobs:
               report = json.load(f)
           print("## Aqaba Water official-source audit")
           print(f"- Inventory status: **{report.get('source_audit_status', 'unknown')}**")
+          if report.get("listing_blocker"):
+              print(f"- Source status: **DEGRADED** — {report.get('listing_blocker')}; no completeness claim is made.")
           print(f"- Official listing pages: {report.get('listing_page_count', 0)}")
           print(f"- Candidate announcements: {report.get('candidate_post_count', 0)}")
           print(f"- Announcements with verified submission-deadline evidence: {report.get('deadline_verified_count', 0)}")
