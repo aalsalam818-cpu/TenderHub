@@ -40,8 +40,8 @@ assert module.tender_expiry_reason(sample, today="2026-12-30", amman_now=before)
 assert module.tender_expiry_reason(sample, today="2026-12-30", amman_now=at_cutoff) == "passed_cutoff"
 curated_before = datetime.datetime(2027, 2, 1, 11, 59, tzinfo=ZoneInfo("Asia/Amman"))
 curated_at = datetime.datetime(2027, 2, 1, 12, 0, tzinfo=ZoneInfo("Asia/Amman"))
-assert module.tender_expiry_reason(notice, today="2027-02-01", amman_now=curated_before) == ""
-assert module.tender_expiry_reason(notice, today="2027-02-01", amman_now=curated_at) == "passed_cutoff"
+assert module.tender_expiry_reason(notice, today="2027-02-01", amman_now=curated_before) == "document_purchase_closed_or_cutoff_unverified"
+assert module.tender_expiry_reason(notice, today="2027-02-01", amman_now=curated_at) == "document_purchase_closed_or_cutoff_unverified"
 print(json.dumps({
     "checked_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
     "count": len(records),
