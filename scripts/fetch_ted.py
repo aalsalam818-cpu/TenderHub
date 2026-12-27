@@ -1203,6 +1203,10 @@ class GAMPage(HTMLParser):
         super().__init__()
         self.fields = {}
         self.links = []
+        self.rows = []
+        self.row = None
+        self.row_links = None
+        self.cell = None
         self.anchor = None
         self.text = []
         self.form_action = ""
@@ -1217,20 +1221,38 @@ class GAMPage(HTMLParser):
             input_type = (a.get("type") or "text").lower()
             if input_type not in {"submit", "button", "reset", "image"}:
                 self.fields[a["name"]] = a.get("value", "")
+        if tag == "tr":
+            self.row = []
+            self.row_links = []
+        if tag in ("td", "th") and self.row is not None:
+            self.cell = ""
         if tag == "a":
-            self.anchor = {"href": a.get("href", ""), "onclick": a.get("onclick", ""), "text": ""}
+            self.anchor = {"href": a.get("href", ""), "onclick": a.get("onclick", ""),
+                           "id": a.get("id", ""), "text": ""}
     def handle_data(self, data):
         value = " ".join(data.split())
         if not value:
             return
         self.text.append(value)
+        if self.cell is not None:
+            self.cell = (self.cell + " " + value).strip()
         if self.anchor is not None:
             self.anchor["text"] = (self.anchor["text"] + " " + value).strip()
     def handle_endtag(self, tag):
+        if tag in ("td", "th") and self.cell is not None and self.row is not None:
+            self.row.append(self.cell)
+            self.cell = None
         if tag == "a" and self.anchor is not None:
             if self.anchor["href"] or self.anchor["onclick"]:
                 self.links.append(self.anchor)
+                if self.row_links is not None:
+                    self.row_links.append(self.anchor)
             self.anchor = None
+        if tag == "tr" and self.row is not None:
+            if self.row:
+                self.rows.append({"cells": self.row, "links": self.row_links or []})
+            self.row = None
+            self.row_links = None
 
 def gam_delta_summary(delta):
     tokens = []
@@ -1351,28 +1373,35 @@ def greater_ammam():
     postback_url = urllib.parse.urljoin(final_url, page.form_action) if page.form_action else final_url
     candidates = []
     seen_targets = set()
-    for link in page.links:
-        postback = link.get("href", "") or link.get("onclick", "")
-        match = re.search(r"__doPostBack\('([^']+)','([^']*)'\)", postback)
-        if not match:
+    for row in page.rows:
+        cells = row.get("cells", [])
+        if not cells or not re.fullmatch(r"\\d{1,4}/\\d{1,4}/20\\d{2}", cells[0].strip()):
             continue
-        target, argument = match.group(1), match.group(2)
-        # The rendered GAM grid uses underscore IDs in its HTML, while
-        # ASP.NET postbacks require the equivalent dollar-separated target.
-        is_gam_detail = bool(re.fullmatch(r"GVtenders(?:\$|_)ctl\d+(?:\$|_)lnkdetails", target, re.I))
-        is_detail_target = ("localtender" in target.lower() or is_gam_detail)
-        if is_gam_detail and "_" in target:
-            target = target.replace("_", "$")
-        is_pager = bool(re.fullmatch(r"Page\$\d+", argument, re.I))
-        if is_detail_target and not is_pager and target not in seen_targets:
+        number = cells[0].strip()
+        title = cells[1].strip() if len(cells) > 1 else ""
+        detail_link = next((link for link in row.get("links", [])
+                            if re.search(r"GVtenders(?:\\$|_)ctl\\d+(?:\\$|_)lnkdetails", link.get("id", ""), re.I)), None)
+        if not detail_link:
+            detail_link = next((link for link in row.get("links", [])
+                                if re.search(r"__doPostBack\\('GVtenders(?:\\$|_)ctl\\d+(?:\\$|_)lnkdetails','[^']*'\\)",
+                                             link.get("href", "") or link.get("onclick", ""), re.I)), None)
+        if not detail_link:
+            raise RuntimeError("GAM detail control missing for tender " + number)
+        postback = detail_link.get("href", "") or detail_link.get("onclick", "")
+        match = re.search(r"__doPostBack\\('([^']+)','([^']*)'\\)", postback)
+        if match:
+            target, argument = match.group(1), match.group(2)
+        else:
+            target = detail_link.get("id", "").replace("_", "$")
+            argument = ""
+        if not re.fullmatch(r"GVtenders\\$ctl\\d+\\$lnkdetails", target, re.I):
+            raise RuntimeError("Unexpected GAM detail target for " + number + ": " + target)
+        if target not in seen_targets:
             seen_targets.add(target)
-            candidates.append({
-                "target": target,
-                "argument": argument,
-                "title": link.get("text", "").strip(),
-            })
+            candidates.append({"target": target, "argument": argument,
+                               "number": number, "title": title})
     if not candidates:
-        raise RuntimeError("GAM local tender detail links missing")
+        raise RuntimeError("GAM local tender detail rows missing")
     if len(candidates) > 30:
         raise RuntimeError("Unexpected GAM local tender card count: " + str(len(candidates)))
     from zoneinfo import ZoneInfo
@@ -1396,6 +1425,8 @@ def greater_ammam():
             field_summary = {key: (len(value) if key in {"__VIEWSTATE", "__VIEWSTATEGENERATOR", "__EVENTVALIDATION"} else value[:100]) for key, value in fields.items()}
             raise RuntimeError("GAM tender number missing from detail; target=" + card["target"] + "; argument=" + card["argument"] + "; title=" + card["title"][:100] + "; response_url=" + detail_url + "; form_fields=" + json.dumps(field_summary, ensure_ascii=False)[:1200] + "; delta_summary=" + json.dumps(delta_summary, ensure_ascii=False)[:1800] + "; detail_text=" + diagnostic)
         number = number_match.group(1)
+        if number != card["number"]:
+            raise RuntimeError("GAM detail number mismatch: requested " + card["number"] + " but received " + number)
         number_pos = body_text.rfind(number)
         if number_pos < 0:
             raise RuntimeError("GAM tender number missing from detail text for " + number)
@@ -1413,8 +1444,8 @@ def greater_ammam():
         if closing < today:
             continue
         title = card["title"]
-        if not title or len(title) < 5:
-            raise RuntimeError("GAM tender title missing for " + number)
+        if not title or len(title) < 5 or title == "التفاصيل...":
+            raise RuntimeError("GAM tender row title missing for " + number)
         key = "GAM-" + number.replace("/", "-")
         deadline_time = deadline_match.group(2)
         deadline_note = ("آخر موعد لإيداع العروض الساعة " + deadline_time +
