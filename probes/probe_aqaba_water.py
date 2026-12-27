@@ -99,7 +99,7 @@ def get(url):
         "Accept-Language": "ar,en-US;q=0.8,en;q=0.7",
         "Referer": "https://aw.jo/",
     })
-    with urlopen(req, timeout=12) as response:
+    with urlopen(req, timeout=20) as response:
         raw = response.read(15_000_000)
         return response.geturl(), response.status, response.headers.get("Content-Type", ""), raw
 
@@ -206,21 +206,35 @@ def has_submission_deadline_evidence(post):
 def main():
     listing_pages = [URL]
     listing_results = []
+    listing_fetch_errors = []
     candidates, seen = [], set()
     page_index = 0
     while page_index < len(listing_pages) and page_index < 5:
         listing_url = listing_pages[page_index]
         p = Parser()
         final, status, ctype, raw = "", 0, "", b""
-        for attempt in range(3):
-            final, status, ctype, raw = get(listing_url)
-            p = Parser()
-            decoded = raw.decode("utf-8", "replace")
-            p.feed(decoded)
-            if p.links:
-                break
-            if attempt < 2:
+        decoded = ""
+        fetch_error = ""
+        for attempt in range(2):
+            try:
+                final, status, ctype, raw = get(listing_url)
+                fetch_error = ""
+                p = Parser()
+                decoded = raw.decode("utf-8", "replace")
+                p.feed(decoded)
+                if p.links:
+                    break
+                fetch_error = "HTTP response contained no parseable links"
+            except Exception as exc:
+                fetch_error = type(exc).__name__ + ": " + str(exc)[:180]
+            if attempt == 0:
                 time.sleep(2)
+        if fetch_error and not raw:
+            listing_fetch_errors.append({"url": listing_url, "error": fetch_error})
+            listing_results.append({"url": listing_url, "final_url": final, "http_status": status,
+                                    "content_type": ctype, "bytes": 0, "link_count": 0,
+                                    "page_title": "", "fetch_error": fetch_error})
+            break
         lower_body = decoded.casefold()
         challenge = any(term in lower_body for term in (
             "please wait while your request is being verified",
@@ -269,6 +283,7 @@ def main():
     report = {
         "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "read_only": True, "listing_url": URL, "listing_pages": listing_results,
+        "listing_fetch_errors": listing_fetch_errors,
         "listing_page_count": len(listing_results), "candidate_post_count": len(candidates),
         "post_count": len(results), "audited_post_limit": 40, "posts": results,
         "deadline_verified_count": sum(1 for post in results if has_submission_deadline_evidence(post)),
@@ -287,7 +302,7 @@ def main():
         ],
         "source_audit_status": (
             "listing_unavailable_or_unparsed" if not candidates
-            else "partial_inventory" if len(results) < len(candidates)
+            else "partial_inventory" if listing_fetch_errors or len(results) < len(candidates)
             else "complete_inventory_with_exclusions" if any(
                 not has_submission_deadline_evidence(post) for post in results
             ) else "complete_deadline_evidence"
@@ -296,7 +311,8 @@ def main():
     if not candidates:
         report["diagnostic_link_count"] = len(p.links)
         report["listing_blocker"] = (
-            "anti_bot_challenge" if listing_results and listing_results[-1].get("challenge_detected")
+            "listing_network_or_read_timeout" if listing_fetch_errors
+            else "anti_bot_challenge" if listing_results and listing_results[-1].get("challenge_detected")
             else "zero_announcement_links_on_official_listing"
         )
         report["sample_internal_links"] = [
