@@ -8,9 +8,10 @@ import socket
 socket.setdefaulttimeout(12)
 from urllib.parse import urljoin
 from datetime import datetime, timezone
-import json
+import json, time
 
-URL = "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y"\nFALLBACK_URL = "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do"
+URL = "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y"
+FALLBACK_URL = "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do"
 TARGETS = {"2026005156-00", "2026005120-00", "2026005146-00", "2026004729-01"}
 
 class Parser(HTMLParser):
