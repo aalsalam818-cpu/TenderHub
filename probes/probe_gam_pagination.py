@@ -46,7 +46,11 @@ class Page(HTMLParser):
         if tag == "form":
             self.form_action = a.get("action", "")
         if tag == "input" and a.get("name"):
-            self.fields[a["name"]] = a.get("value", "")
+            # Match browser form submission: do not submit every inactive
+            # submit/button/reset/image control with the GridView postback.
+            input_type = (a.get("type") or "text").lower()
+            if input_type not in {"submit", "button", "reset", "image"}:
+                self.fields[a["name"]] = a.get("value", "")
         if tag == "a":
             self.anchor = {"href": a.get("href", ""), "onclick": a.get("onclick", ""),
                            "id": a.get("id", ""), "text": ""}
