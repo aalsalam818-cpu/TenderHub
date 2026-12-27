@@ -25,7 +25,7 @@ def check(condition, message):
 
 def valid_iso_date(value):
     try:
-        return bool(re.fullmatch(r"20\\d{2}-\\d{2}-\\d{2}", str(value))) and datetime.strptime(str(value), "%Y-%m-%d").date().isoformat() == str(value)
+        return bool(re.fullmatch(r"20\d{2}-\d{2}-\d{2}", str(value))) and datetime.strptime(str(value), "%Y-%m-%d").date().isoformat() == str(value)
     except ValueError:
         return False
 
@@ -38,7 +38,7 @@ for item in jordan:
     ident = item.get("id", "<missing-id>")
     check(bool(item.get("t") or item.get("a")), f"{ident}: missing title")
     check(bool(item.get("b")), f"{ident}: missing buyer")
-    check(bool(item.get("e")) and bool(re.fullmatch(r"20\d{2}-\d{2}-\d{2}", str(item.get("e", "")))),
+    check(valid_iso_date(item.get("e")),
           f"{ident}: missing or invalid closing date")
     check(bool(item.get("u")) and str(item.get("u", "")).startswith("https://"),
           f"{ident}: missing or non-HTTPS original URL")
@@ -100,7 +100,7 @@ for item in gam_items:
     ident = item.get("id", "<missing-id>")
     check(bool(re.fullmatch(r"\d{1,4}/\d{1,4}/20\d{2}", str(item.get("n", "")))),
           f"{ident}: invalid Greater Amman tender number")
-    check(bool(re.fullmatch(r"20\d{2}-\d{2}-\d{2}", str(item.get("q", "")))),
+    check(valid_iso_date(item.get("q")),
           f"{ident}: missing or invalid document-sale deadline")
     if item.get("q") and item.get("e"):
         check(str(item["q"]) <= str(item["e"]),
