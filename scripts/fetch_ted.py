@@ -2,6 +2,11 @@
 import json, re, sys, time, datetime, urllib.request, urllib.error, urllib.parse
 from html.parser import HTMLParser
 
+ARABIC_DIGIT_TRANSLATION = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
+
+def normalize_arabic_digits(value):
+    return str(value).translate(ARABIC_DIGIT_TRANSLATION)
+
 def tender_expiry_reason(item, today=None, amman_now=None, now_utc=None):
     """Return why a tender must be hidden, or an empty string while still current.
 
@@ -1278,7 +1283,7 @@ def greater_ammam():
         _, detail_html = request(final_url, fields)
         detail = GAMPage()
         detail.feed(detail_html)
-        body_text = " ".join(detail.text)
+        body_text = normalize_arabic_digits(" ".join(detail.text))
         number_match = re.search(r"رقم المناقصة\s*[:：]\s*(\d{1,4}/\d{1,4}/\d{4})", body_text)
         if not number_match:
             raise RuntimeError("GAM tender number missing from detail: " + card["title"][:120])
