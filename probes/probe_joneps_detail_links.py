@@ -55,15 +55,19 @@ def main():
     bootstrap = {"url":"https://www.joneps.gov.jo/","status":"skipped",
                  "reason":"direct official listing endpoints are probed independently"}
     request_urls = [
+        # Public listing routes independently visible on the official JONEPS site.
+        "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=CM10000000",
+        "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y&subMenuId=EP03010100&upperMenuId=EP03010000",
         URL,
         FALLBACK_URL,
         "https://joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y",
         "https://joneps.gov.jo/ep/invt/selectListTendInvitAL.do",
     ]
+    endpoint_errors = []
     for candidate_url in request_urls:
         req=Request(candidate_url,headers={**headers,"Referer":"https://www.joneps.gov.jo/"})
         try:
-            with opener.open(req,timeout=6) as response:
+            with opener.open(req,timeout=5) as response:
                 if response.status!=200:
                     raise RuntimeError("JONEPS HTTP "+str(response.status))
                 final=response.geturl()
@@ -72,12 +76,13 @@ def main():
             break
         except Exception as exc:
             last_error = exc
+            endpoint_errors.append({"url":candidate_url,"error_type":type(exc).__name__,"error":str(exc)[:240]})
     if not body:
         exc = last_error or RuntimeError("No JONEPS response body")
         print(json.dumps({
             "checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "read_only":True,"bootstrap":bootstrap,"requested_urls":request_urls,"probe_status":"inconclusive_network_or_http_error",
-            "error_type":type(exc).__name__,"error":str(exc)[:400],
+            "error_type":type(exc).__name__,"error":str(exc)[:400],"endpoint_errors":endpoint_errors,
             "note":"Official JONEPS listing could not be reached after bounded retries. Keep only the official list URL; do not fabricate detail URLs."
         },ensure_ascii=False,indent=2))
         raise SystemExit("JONEPS live verification inconclusive: "+type(exc).__name__+".")
