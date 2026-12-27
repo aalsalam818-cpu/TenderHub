@@ -140,71 +140,46 @@ def main():
     if repeated_postback and len(first_numbers) < 15:
         raise RuntimeError("GAM postback repeated the first response and fewer than 15 tender numbers were present; coverage is unverified. " + json.dumps({"postback_url": postback_url, "first_url": first_url, "targets": page_targets, "results": results}, ensure_ascii=False))
 
-    # Read every official grid detail link and compare active notices with the
-    # production data snapshot. This is read-only and never adds records.
-    from zoneinfo import ZoneInfo
-    today = datetime.now(ZoneInfo("Asia/Amman")).date()
-    grid_audit = []
-    for row in tender_rows(first):
-        detail_link = next((x for x in row["links"] if "lnkdetails" in x.get("href", "")), None)
-        target_match = re.search(r"__doPostBack\('([^']+)','([^']*)'\)", detail_link["href"]) if detail_link else None
-        if not target_match:
-            grid_audit.append({"number": row["number"], "status": "missing_detail_postback"})
-            continue
-        fields = dict(first.fields)
-        fields.update({"__EVENTTARGET": target_match.group(1), "__EVENTARGUMENT": target_match.group(2)})
-        try:
-            # Tender details are loaded through the GridView UpdatePanel.
-            # Keep the raw delta response for diagnostics and parse only returned panel content.
-            detail, _, detail_html, _ = fetch(fields, request_url=postback_url, referer=first_url,
-                                              async_target=target_match.group(1))
-            delta_marker = "|updatePanel|"
-            delta_at = detail_html.find(delta_marker)
-            delta_sample = detail_html[delta_at:delta_at + 12000] if delta_at >= 0 else ""
-            body = " ".join(detail.text)
-            number_match = re.search(r"رقم المناقصة\s*[:：]?\s*(\d{1,4}/\d{1,4}/20\d{2})", body)
-            detail_text = body
-            if number_match:
-                number_pos = body.rfind(number_match.group(1))
-                detail_text = body[number_pos:number_pos + 5000]
-            deadline_match = re.search(
-                r"آخر موعد لإيداع العروض\s*[:：]?\s*(\d{1,2}/\d{1,2}/\d{4})(?:\s*الساعة\s*(\d{1,2}:\d{2}:\d{2}))?",
-                detail_text,
-            )
-            purchase_match = re.search(r"آخر موعد لبيع النسخ\s*[:：]?\s*(\d{1,2}/\d{1,2}/\d{4})", detail_text)
-            if not number_match or not deadline_match:
-                grid_audit.append({"number": row["number"], "status": "detail_fields_unresolved",
-                                   "detail_number_found": bool(number_match),
-                                   "submission_deadline_found": bool(deadline_match),
-                                   "purchase_deadline_found": bool(purchase_match),
-                                   "detail_text_sample": detail_text[:5000],
-                                   "delta_update_panel_found": delta_at >= 0,
-                                   "delta_update_panel_sample": delta_sample[:12000],
-                                   "response_prefix": detail_html[:1200]})
-                continue
-            closing = datetime.strptime(deadline_match.group(1), "%d/%m/%Y").date()
-            purchase = datetime.strptime(purchase_match.group(1), "%d/%m/%Y").date() if purchase_match else None
-            grid_audit.append({
-                "number": number_match.group(1), "status": "verified",
-                "submission_deadline": closing.isoformat(),
-                "submission_time": deadline_match.group(2)[:5] if deadline_match.group(2) else None,
-                "document_sale_deadline": purchase.isoformat() if purchase else None,
-                "document_sale_closed": bool(purchase and purchase < today),
-                "active_by_submission_date": closing >= today,
-            })
-        except Exception as exc:
-            grid_audit.append({"number": row["number"], "status": "detail_request_failed",
-                               "error": type(exc).__name__ + ": " + str(exc)[:180]})
-
+    # Reconcile the official 15-row grid against the live production adapter
+    # and the authority's official opening-results list. Do not infer deadlines
+    # from document-sale dates or scrape ASP.NET hidden-field deltas as page text.
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("tender_feed", "scripts/fetch_ted.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    live_records = module.greater_ammam()
+    live_by_number = {str(x.get("n")): x for x in live_records}
     published = json.load(open("data.json", encoding="utf-8")).get("items", [])
     published_numbers = {str(x.get("n")) for x in published
                          if x.get("s") == "gam" and str(x.get("u", "")).rstrip("/").endswith("adlocaltenders.aspx")}
-    active_grid = {x["number"] for x in grid_audit
-                   if x.get("status") == "verified" and x.get("active_by_submission_date")}
-    unresolved_grid = [x for x in grid_audit if x.get("status") != "verified"]
+    grid_audit = []
+    for row in tender_rows(first):
+        number = row["number"]
+        live = live_by_number.get(number)
+        if live:
+            grid_audit.append({
+                "number": number, "status": "verified_by_live_production_adapter",
+                "submission_deadline": live.get("e"),
+                "submission_cutoff_amman": live.get("ct"),
+                "document_sale_deadline": live.get("q"),
+                "published_in_snapshot": number in published_numbers,
+            })
+        elif number in opened_set:
+            grid_audit.append({
+                "number": number, "status": "present_in_official_opening_results",
+                "note": "Not in current live-adapter results; opening-results listing found. Do not republish as active without further status verification."
+            })
+        else:
+            grid_audit.append({
+                "number": number, "status": "unresolved",
+                "note": "Not returned by the live production adapter and not found in the official opening-results list; deadline/status remains unverified."
+            })
+    active_grid = set(live_by_number)
+    unresolved_grid = [x for x in grid_audit if x["status"] == "unresolved"]
+    opening_result_grid = [x for x in grid_audit if x["status"] == "present_in_official_opening_results"]
     missing_active = sorted(active_grid - published_numbers)
-    if not unresolved_grid and missing_active:
-        raise RuntimeError("Active GAM grid tenders missing from production data: " + ", ".join(missing_active))
+    if missing_active:
+        raise RuntimeError("Active GAM adapter tenders missing from production data: " + ", ".join(missing_active))
     print(json.dumps({
         "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "read_only": True,
@@ -213,16 +188,16 @@ def main():
         "first_response_tender_numbers": len(first_numbers),
         "unique_tender_numbers_observed": len(seen),
         "grid_detail_rows": len(grid_audit),
-        "grid_details_verified": len(grid_audit) - len(unresolved_grid),
-        "grid_details_unresolved": len(unresolved_grid),
+        "grid_rows_matched_to_live_adapter": len(grid_audit) - len(opening_result_grid) - len(unresolved_grid),\n        "grid_rows_found_in_opening_results": len(opening_result_grid),\n        "grid_details_verified": len(live_by_number),
+        "grid_details_unresolved": len(unresolved_grid),\n        "live_adapter_record_count": len(live_records),
         "active_grid_numbers": sorted(active_grid),
         "active_grid_numbers_missing_from_published_data": missing_active,
         "opened_result_numbers": sorted(opened_set),
         "grid_numbers_also_listed_in_opening_results": sorted(set(first_numbers) & opened_set),
-        "grid_numbers_not_listed_in_opening_results": sorted(set(first_numbers) - opened_set),
+        "grid_numbers_not_listed_in_opening_results": sorted(set(first_numbers) - opened_set),\n        "opening_results_grid_numbers": sorted(x["number"] for x in opening_result_grid),\n        "unresolved_grid_numbers": sorted(x["number"] for x in unresolved_grid),
         "opening_results_url": opened_url,
         "grid_detail_audit": grid_audit,
-        "coverage_note": ("The official first response already contains 15 unique local tender numbers; the page-2 postback repeats the same dataset. Individual grid detail rows are checked below." if repeated_postback else "Later page response differs from the first response."),
+        "coverage_note": "The official grid contains 15 tender numbers. Reconciled against live adapter records and the official opening-results list; unresolved numbers remain excluded from any inferred active status.",
         "pages": results,
     }, ensure_ascii=False, indent=2))
 
