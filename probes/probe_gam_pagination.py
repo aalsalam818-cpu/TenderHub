@@ -211,11 +211,11 @@ def main():
     for item in unresolved_grid:
         row = row_by_number.get(item["number"], {})
         detail_link = next((link for link in row.get("links", [])
-                            if re.search(r"GVtenders\\$ctl\\d+\\$lnkdetails", link.get("id", ""))), None)
+                            if re.search(r"GVtenders\$ctl\d+\$lnkdetails", link.get("id", ""))), None)
         if not detail_link:
             unresolved_details.append({"number": item["number"], "status": "detail_link_missing"})
             continue
-        target_match = re.search(r"__doPostBack\\('([^']+)','([^']*)'\\)", detail_link.get("href", ""))
+        target_match = re.search(r"__doPostBack\('([^']+)','([^']*)'\)", detail_link.get("href", ""))
         target = target_match.group(1) if target_match else detail_link.get("id", "").replace("_", "$")
         argument = target_match.group(2) if target_match else ""
         detail_fields = dict(first.fields)
@@ -229,7 +229,7 @@ def main():
             pos = normalized.find(item["number"])
             excerpt = normalized[max(0, pos-250):pos+2600] if pos >= 0 else normalized[:1800]
             deadline = re.search(
-                r"آخر\\s*موعد\\s*لإيداع\\s*العروض\\s*[:：]?\\s*(\\d{1,2}/\\d{1,2}/20\\d{2})(?:\\s*الساعة\\s*(\\d{1,2}:\\d{2}(?::\\d{2})?))?",
+                r"آخر\s*موعد\s*لإيداع\s*العروض\s*[:：]?\s*(\d{1,2}/\d{1,2}/20\d{2})(?:\s*الساعة\s*(\d{1,2}:\d{2}(?::\d{2})?))?",
                 normalized,
             )
             unresolved_details.append({
