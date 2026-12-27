@@ -1,4 +1,5 @@
 import json
+import re
 import sys
 import urllib.request
 
@@ -28,7 +29,8 @@ request = urllib.request.Request(
 with urllib.request.urlopen(request, timeout=30) as response:
     assert response.status == 200
     page = response.read(1_000_000).decode("utf-8", "replace")
-    assert "Tender Details" in page or "Tender Details" in page.title() if hasattr(page, "title") else True
+    title = re.search(r"<title[^>]*>(.*?)</title>", page, re.I | re.S)
+    assert title and "Tender Details" in title.group(1), "Official tender detail page did not load"
 
 print(json.dumps({
     "status": "PASS",
