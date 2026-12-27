@@ -40,7 +40,7 @@ permissions:
   contents: read
 concurrency:
   group: jordan-acceptance-final-v4
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   jordan-acceptance:
     runs-on: ubuntu-latest
@@ -74,6 +74,7 @@ jobs:
           fi
       - name: Audit Aqaba Water official tender announcements (read-only; incomplete inventory blocks acceptance)
         if: always()
+        timeout-minutes: 3
         # Unverified individual deadlines remain excluded from live data; an incomplete
         # listing inventory or failed announcement fetch must fail acceptance.
         run: python3 probes/probe_aqaba_water.py
