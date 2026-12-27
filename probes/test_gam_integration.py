@@ -21,6 +21,11 @@ assert notice.get("u") == "https://www.gamtenders.gov.jo/internationaltenders.as
 today = datetime.date.today().isoformat()
 ids = [x.get("id") for x in records]
 assert len(ids) == len(set(ids)), "duplicate GAM IDs"
+by_number = {str(x.get("n")): x for x in records}
+assert "1292/2/2026" in by_number, "GAM active local tender 1292/2/2026 missing from live adapter"
+assert by_number["1292/2/2026"].get("e") == "2026-12-30", "GAM 1292 submission deadline mismatch"
+assert by_number["1292/2/2026"].get("q") == "2026-12-14", "GAM 1292 document-sale deadline mismatch"
+assert by_number["1292/2/2026"].get("ct") == "12:00", "GAM 1292 submission cutoff mismatch"
 for item in records:
     assert item.get("s") == "gam" and item.get("c") == "الأردن"
     assert item.get("n") and item.get("u", "").startswith("https://www.gamtenders.gov.jo/")
