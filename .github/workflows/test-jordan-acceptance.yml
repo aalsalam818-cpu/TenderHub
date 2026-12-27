@@ -9,7 +9,7 @@ on:
     types: [completed]
     branches: [main]
   push:
-    branches: [main]
+    branches: [main, audit/jordan-final-closure-20261227]
     paths:
       - "data.json"
       - "status.json"
