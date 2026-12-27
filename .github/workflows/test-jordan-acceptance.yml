@@ -55,12 +55,16 @@ jobs:
       - name: Probe live Greater Amman tenders
         run: python3 probes/test_gam_integration.py
       - name: Verify Greater Amman tender pagination (read-only)
+        if: always()
         run: python3 probes/probe_gam_pagination.py
       - name: Install PDF text and Arabic OCR tools
+        if: always()
         run: sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-ara
       - name: Audit Aqaba Water official tender announcements (read-only)
+        if: always()
         run: python3 probes/probe_aqaba_water.py
       - name: Probe JONEPS official listing (read-only; runner network warning is non-blocking)
+        if: always()
         continue-on-error: true
         timeout-minutes: 1
         run: |
