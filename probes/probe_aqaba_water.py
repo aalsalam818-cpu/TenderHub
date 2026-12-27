@@ -9,7 +9,8 @@ from datetime import datetime, timezone
 import json, re, shutil, subprocess, tempfile, os, time
 
 URL = "https://aw.jo/العطاءات/"
-# Use the dedicated tenders page; the old category endpoint is challenged by the runner.
+CATEGORY_URL = "https://aw.jo/category/العطاءات/"
+# Audit both the dedicated tenders page and the official paginated WordPress category.
 
 DIGIT_TRANSLATION = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
 
@@ -110,6 +111,7 @@ def inspect_pdf(url):
             return {"url": url, "status": "blocked_or_not_pdf", "http_status": status, "content_type": ctype}
         body = ""
         extraction_method = ""
+        ocr_errors = []
         if shutil.which("pdftotext"):
             proc = subprocess.run(["pdftotext", "-layout", "-", "-"], input=raw, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=12, check=False)
             if proc.returncode == 0:
@@ -136,14 +138,17 @@ def inspect_pdf(url):
                 pdf_path = os.path.join(tmp, "notice.pdf")
                 with open(pdf_path, "wb") as handle:
                     handle.write(raw)
-                render = subprocess.run(["pdftoppm", "-f", "1", "-l", "2", "-r", "110", "-png", pdf_path, os.path.join(tmp, "page")],
+                render = subprocess.run(["pdftoppm", "-f", "1", "-l", "2", "-r", "90", "-png", pdf_path, os.path.join(tmp, "page")],
                                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=8, check=False)
                 if render.returncode == 0:
                     pages = sorted(os.path.join(tmp, name) for name in os.listdir(tmp) if name.endswith(".png"))
                     chunks = []
                     for page in pages:
-                        ocr = subprocess.run(["tesseract", page, "stdout", "-l", "ara+eng", "--psm", "11"],
-                                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=10, check=False)
+                        ocr = subprocess.run(["tesseract", page, "stdout", "-l", "ara+eng", "--psm", "6"],
+                                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=8, check=False)
+                        except subprocess.TimeoutExpired:
+                            ocr_errors.append("tesseract_timeout:" + os.path.basename(page))
+                            continue
                         if ocr.returncode == 0:
                             chunks.append(ocr.stdout.decode("utf-8", "replace"))
                     ocr_body = normalize_digits("\n".join(chunks))
@@ -157,6 +162,7 @@ def inspect_pdf(url):
                         )
         if not extraction_method:
             return {"url": url, "status": "pdf_downloaded_text_unavailable", "bytes": len(raw),
+                    "ocr_errors": ocr_errors,
                     "note": "PDF downloaded but neither readable embedded text nor OCR output was available."}
         body = normalize_digits(body)
         words = re.compile(
@@ -171,7 +177,7 @@ def inspect_pdf(url):
         date_candidates = sorted(set(re.findall(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}|\d{1,2}\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\s*[،,]?\s*20\d{2}", body, re.I)))
         dates, invalid_dates = validate_date_candidates(date_candidates)
         return {"url": url, "status": "extracted", "extraction_method": extraction_method,
-                "bytes": len(raw), "text_chars": len(body), "dates_found": dates,
+                "bytes": len(raw), "text_chars": len(body), "ocr_errors": ocr_errors, "dates_found": dates,
                 "date_candidates": date_candidates, "invalid_date_candidates": invalid_dates,
                 "deadline_snippets": snippets}
     except Exception as exc:
@@ -238,12 +244,12 @@ def has_submission_deadline_evidence(post):
     return False
 
 def main():
-    listing_pages = [URL]
+    listing_pages = [URL, CATEGORY_URL]
     listing_results = []
     listing_fetch_errors = []
     candidates, seen = [], set()
     page_index = 0
-    while page_index < len(listing_pages) and page_index < 5:
+    while page_index < len(listing_pages) and page_index < 6:
         listing_url = listing_pages[page_index]
         p = Parser()
         final, status, ctype, raw = "", 0, "", b""
@@ -285,7 +291,7 @@ def main():
             label = (a.get("title", "") + " " + a["text"]).strip()
             if (urlsplit(href).netloc.lower() in {"aw.jo", "www.aw.jo"}
                     and re.search(r"/page/\d+/?$", path)
-                    and href not in listing_pages and len(listing_pages) < 5):
+                    and href not in listing_pages and len(listing_pages) < 6):
                 listing_pages.append(href)
             # Accept only WordPress announcement slugs, never navigation, category,
             # homepage, or informational pages that inherit a stale heading label.
@@ -311,7 +317,7 @@ def main():
     # Bound the live audit so one slow notice cannot hold Jordan acceptance indefinitely.
     # HTML deadline evidence is accepted only when a submission phrase and date are both present.
     with ThreadPoolExecutor(max_workers=3) as pool:
-        futures = [pool.submit(inspect_post, x) for x in candidates[:40]]
+        futures = [pool.submit(inspect_post, x) for x in candidates[:80]]
         for future in as_completed(futures):
             results.append(future.result())
     results.sort(key=lambda x: x.get("url", ""))
@@ -320,7 +326,7 @@ def main():
         "read_only": True, "listing_url": URL, "listing_pages": listing_results,
         "listing_fetch_errors": listing_fetch_errors,
         "listing_page_count": len(listing_results), "candidate_post_count": len(candidates),
-        "post_count": len(results), "audited_post_limit": 40, "posts": results,
+        "post_count": len(results), "audited_post_limit": 80, "posts": results,
         "post_fetch_failure_count": sum(1 for post in results if post.get("error")),
         "deadline_verified_count": sum(1 for post in results if has_submission_deadline_evidence(post)),
         "excluded_unverified_count": sum(1 for post in results if not has_submission_deadline_evidence(post)),
@@ -339,6 +345,7 @@ def main():
         "source_audit_status": (
             "listing_unavailable_or_unparsed" if not candidates
             else "partial_inventory" if listing_fetch_errors or len(results) < len(candidates)
+            or any(page.get("challenge_detected") for page in listing_results)
             or any(post.get("error") for post in results)
             else "complete_inventory_with_exclusions" if any(
                 not has_submission_deadline_evidence(post) for post in results
