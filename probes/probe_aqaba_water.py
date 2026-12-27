@@ -92,7 +92,7 @@ class Parser(HTMLParser):
                 self.links.append(self.anchor)
             self.anchor = None
 
-def get(url):
+def get(url, timeout=8):
     # urllib requires non-ASCII URL path characters to be percent-encoded.
     parts = urlsplit(url)
     safe_url = urlunsplit((parts.scheme, parts.netloc, quote(parts.path, safe="/%:@"), parts.query, parts.fragment))
@@ -102,13 +102,24 @@ def get(url):
         "Accept-Language": "ar,en-US;q=0.8,en;q=0.7",
         "Referer": "https://aw.jo/",
     })
-    with OPENER.open(req, timeout=8) as response:
+    with OPENER.open(req, timeout=timeout) as response:
         raw = response.read(15_000_000)
         return response.geturl(), response.status, response.headers.get("Content-Type", ""), raw
 
 def inspect_pdf(url):
     try:
-        final, status, ctype, raw = get(url)
+        last_error = None
+        for attempt in range(2):
+            try:
+                final, status, ctype, raw = get(url, timeout=20)
+                last_error = None
+                break
+            except Exception as exc:
+                last_error = exc
+                if attempt == 0:
+                    time.sleep(2)
+        if last_error:
+            raise last_error
         if b"%PDF" not in raw[:1024]:
             return {"url": url, "status": "blocked_or_not_pdf", "http_status": status, "content_type": ctype}
         body = ""
@@ -241,10 +252,14 @@ def inspect_post(link):
             parts = urlsplit(document_url)
             if parts.scheme != "https" or not parts.netloc:
                 continue
-            if ".pdf" in parts.path.lower():
+            label = anchor.get("text", "") + " " + anchor.get("title", "")
+            if ".pdf" in parts.path.lower() and (
+                parts.netloc.lower() in {"aw.jo", "www.aw.jo"} or attachment_label.search(label)
+            ):
+                # Ignore unrelated third-party PDF links injected by site-wide footers.
                 pdfs.append(document_url)
                 attachment_links.append(document_url)
-            elif attachment_label.search(anchor.get("text", "") + " " + anchor.get("title", "")):
+            elif attachment_label.search(label):
                 # Official tender pages may link to files hosted off-domain or
                 # through attachment IDs without a .pdf suffix. Follow only
                 # HTTPS links explicitly labelled as tender documents; inspect_pdf
