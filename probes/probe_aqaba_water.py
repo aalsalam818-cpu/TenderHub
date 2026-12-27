@@ -148,10 +148,13 @@ def inspect_pdf(url):
                             chunks.append(ocr.stdout.decode("utf-8", "replace"))
                     ocr_body = normalize_digits("\n".join(chunks))
                     if ocr_body.strip():
-                        if ((date_signal.search(ocr_body) and submission_signal.search(ocr_body))
-                                or not body.strip()):
-                            body = ocr_body
-                            extraction_method = "tesseract_ara_eng"
+                        # Merge both channels: pdftotext may recover the date while
+                        # OCR recovers the Arabic deadline wording, or vice versa.
+                        body = (body + "\\n" + ocr_body).strip()
+                        extraction_method = (
+                            "pdftotext+tesseract_ara_eng"
+                            if extraction_method == "pdftotext" else "tesseract_ara_eng"
+                        )
         if not extraction_method:
             return {"url": url, "status": "pdf_downloaded_text_unavailable", "bytes": len(raw),
                     "note": "PDF downloaded but neither readable embedded text nor OCR output was available."}
