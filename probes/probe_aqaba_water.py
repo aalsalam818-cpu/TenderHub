@@ -267,37 +267,39 @@ def inspect_post(link):
         return {"title": link["text"], "url": link["url"],
                 "error": type(exc).__name__ + ": " + str(exc)[:220]}
 
-def has_submission_deadline_evidence(post):
-    """Require a valid calendar date close to explicit bid-submission wording."""
+def submission_deadline_dates(post):
+    """Return only calendar dates close to explicit bid-submission wording."""
     deadline_terms = re.compile(
         r"آخر موعد|أخر موعد|اخر موعد|موعد.{0,50}(?:الإيداع|الايداع|إيداع|ايداع|تقديم|تسليم)|"
-        r"(?:الإيداع|الايداع|إيداع|ايداع|تقديم|تسليم)\s+العروض|submission deadline|closing",
+        r"(?:الإيداع|الايداع|إيداع|ايداع|تقديم|تسليم)\\s+العروض|submission deadline|closing",
         re.I,
     )
     date_pattern = re.compile(
-        r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}|"
-        r"\d{1,2}\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\s*[،,]?\s*20\d{2}",
+        r"\\d{1,2}[/-]\\d{1,2}[/-]20\\d{2}|20\\d{2}[/-]\\d{1,2}[/-]\\d{1,2}|"
+        r"\\d{1,2}\\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\\s*[،,]?\\s*20\\d{2}",
         re.I,
     )
-    def linked_valid_date(snippets):
-        for snippet in snippets:
-            normalized = normalize_digits(snippet)
-            deadlines = list(deadline_terms.finditer(normalized))
-            dates = list(date_pattern.finditer(normalized))
-            if not deadlines or not dates:
-                continue
-            for date_match in dates:
-                valid_dates, _ = validate_date_candidates([date_match.group(0)])
-                if valid_dates and any(abs(date_match.start() - term.start()) <= 120 for term in deadlines):
-                    return True
-        return False
-
-    if linked_valid_date(post.get("deadline_snippets", [])):
-        return True
+    found = set()
+    snippets = list(post.get("deadline_snippets", []))
     for audit in post.get("pdf_audit", []):
-        if audit.get("status") == "extracted" and linked_valid_date(audit.get("deadline_snippets", [])):
-            return True
-    return False
+        if audit.get("status") == "extracted":
+            snippets.extend(audit.get("deadline_snippets", []))
+    for snippet in snippets:
+        normalized = normalize_digits(snippet)
+        deadlines = list(deadline_terms.finditer(normalized))
+        dates = list(date_pattern.finditer(normalized))
+        if not deadlines:
+            continue
+        for date_match in dates:
+            if not any(abs(date_match.start() - term.start()) <= 120 for term in deadlines):
+                continue
+            valid_dates, _ = validate_date_candidates([date_match.group(0)])
+            found.update(valid_dates)
+    return sorted(found)
+
+
+def has_submission_deadline_evidence(post):
+    return bool(submission_deadline_dates(post))
 
 def fetch_wordpress_rest_candidates():
     """Try public official WordPress REST endpoints; never bypass anti-bot controls."""
@@ -520,6 +522,31 @@ def main():
         "post_fetch_failure_count": sum(1 for post in results if post.get("error")),
         "deadline_verified_count": sum(1 for post in results if has_submission_deadline_evidence(post)),
         "excluded_unverified_count": sum(1 for post in results if not has_submission_deadline_evidence(post)),
+        "verified_deadline_records": [
+            {"title": post.get("title", ""), "url": post.get("url", ""),
+             "dates": submission_deadline_dates(post),
+             "deadline_status": (
+                 "expired" if max(submission_deadline_dates(post)) < datetime.now(timezone.utc).date().isoformat()
+                 else "same_day_requires_cutoff_time" if max(submission_deadline_dates(post)) == datetime.now(timezone.utc).date().isoformat()
+                 else "future_deadline"
+             )}
+            for post in results if has_submission_deadline_evidence(post)
+        ],
+        "currently_open_deadline_count": sum(
+            1 for post in results
+            if submission_deadline_dates(post)
+            and max(submission_deadline_dates(post)) > datetime.now(timezone.utc).date().isoformat()
+        ),
+        "expired_verified_deadline_count": sum(
+            1 for post in results
+            if submission_deadline_dates(post)
+            and max(submission_deadline_dates(post)) < datetime.now(timezone.utc).date().isoformat()
+        ),
+        "same_day_deadline_count": sum(
+            1 for post in results
+            if submission_deadline_dates(post)
+            and max(submission_deadline_dates(post)) == datetime.now(timezone.utc).date().isoformat()
+        ),
         "unverified_posts": [
             {"title": post.get("title", ""), "url": post.get("url", ""),
              "reason": (
