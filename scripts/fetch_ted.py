@@ -491,6 +491,7 @@ def adgpg():
     }
     output = {}
     seen_ids = set()
+    number_to_ids = {}
     page_report = []
     expected_count = None
     missing_deadline = 0
@@ -539,6 +540,7 @@ def adgpg():
             number = " ".join(str(raw.get("TenderNumber") or "").split())
             if not title or not entity or not number:
                 raise RuntimeError("Incomplete ADGPG tender identity: " + str(tender_id))
+            number_to_ids.setdefault(number, []).append(tender_id)
             deadline = adgpg_iso_date(raw.get("DueDate"), "DueDate")
             if not deadline:
                 # No deadline means no publication; never infer one from DueDays.
@@ -564,6 +566,7 @@ def adgpg():
         "unique_ids": len(seen_ids), "pages": len(page_report),
         "missing_deadline": missing_deadline, "page_report": page_report,
         "records_with_deadline": len(output),
+        "duplicate_tender_numbers": {number: ids for number, ids in number_to_ids.items() if len(ids) > 1},
     })
     print("[source] ADGPG pagination audit: " + json.dumps(ADGPG_LAST_AUDIT, ensure_ascii=False), flush=True)
     return list(output.values())
