@@ -8,6 +8,24 @@ import json, re, html as html_lib
 
 URL = "https://www.gamtenders.gov.jo/adlocaltenders.aspx"
 OPEN_URL = "https://www.gamtenders.gov.jo/adopenloctenders.aspx"
+
+def async_postback_config(html):
+    match = re.search(
+        r"""(?:Sys\.)?WebForms\.PageRequestManager\._initialize\(\s*['"]([^'"]+)['"]\s*,\s*['"]([^'"]+)['"]""",
+        html,
+        re.S,
+    )
+    if not match:
+        # GAM can render a classic WebForms form with no UpdatePanel.
+        # Return None so pagination uses a normal __EVENTTARGET postback.
+        return None
+    manager_id = match.group(1)
+    init_tail = html[match.end():match.end() + 12000]
+    panel_match = re.search(r"""['"]t([^'"]*UpdatePanel[^'"]*)['"]""", init_tail, re.I)
+    if not panel_match:
+        return None
+    return manager_id, panel_match.group(1)
+
 OPENER = build_opener(HTTPCookieProcessor(CookieJar()))
 
 class Page(HTMLParser):
@@ -28,7 +46,11 @@ class Page(HTMLParser):
         if tag == "form":
             self.form_action = a.get("action", "")
         if tag == "input" and a.get("name"):
-            self.fields[a["name"]] = a.get("value", "")
+            # Match browser form submission: do not submit every inactive
+            # submit/button/reset/image control with the GridView postback.
+            input_type = (a.get("type") or "text").lower()
+            if input_type not in {"submit", "button", "reset", "image"}:
+                self.fields[a["name"]] = a.get("value", "")
         if tag == "a":
             self.anchor = {"href": a.get("href", ""), "onclick": a.get("onclick", ""),
                            "id": a.get("id", ""), "text": ""}
@@ -62,7 +84,7 @@ class Page(HTMLParser):
             self.row = None
             self.row_links = None
 
-def fetch(fields=None, request_url=URL, referer=URL, async_target=None):
+def fetch(fields=None, request_url=URL, referer=URL, async_target=None, async_config=None):
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36",
         "Accept": "text/html,application/xhtml+xml,*/*",
@@ -74,10 +96,15 @@ def fetch(fields=None, request_url=URL, referer=URL, async_target=None):
         headers["Content-Type"] = "application/x-www-form-urlencoded"
     if async_target:
         fields = dict(fields or {})
-        fields["ScriptManager1"] = "tUpdatePanel1|" + async_target
+        if not async_config:
+            raise RuntimeError("GAM pagination: async postback configuration unavailable")
+        manager_id, panel_id = async_config
+        fields[manager_id] = panel_id + "|" + async_target
         fields["__ASYNCPOST"] = "true"
         body = urlencode(fields).encode("utf-8")
         headers["X-MicrosoftAjax"] = "Delta=true"
+        headers["X-Requested-With"] = "XMLHttpRequest"
+        headers["Accept"] = "*/*"
     req = Request(request_url, data=body, headers=headers)
     last_error = None
     for attempt in range(1, 4):
@@ -105,6 +132,7 @@ def fetch(fields=None, request_url=URL, referer=URL, async_target=None):
 
 def main():
     first, first_numbers, first_html, first_url = fetch()
+    async_config = async_postback_config(first_html)
     opened_page, opened_numbers, _, opened_url = fetch(request_url=OPEN_URL)
     opened_set = set(opened_numbers)
     page_targets = {}
@@ -128,7 +156,7 @@ def main():
         target, argument = page_targets[page_no]
         fields = dict(first.fields)
         fields.update({"__EVENTTARGET": target, "__EVENTARGUMENT": "Page$" + argument})
-        parsed, numbers, _, response_url = fetch(fields, request_url=postback_url, referer=first_url)
+        parsed, numbers, _, response_url = fetch(fields, request_url=postback_url, referer=first_url, async_target=(target if async_config else None), async_config=async_config)
         overlap = sorted(seen.intersection(numbers))
         results.append({"page": page_no, "url": response_url, "numbers": numbers, "count": len(numbers),
                         "overlap_with_previous_pages": overlap, "tender_rows": tender_rows(parsed)})
@@ -137,62 +165,88 @@ def main():
     if not later_pages or not any(x["count"] for x in later_pages):
         raise RuntimeError("GAM pagination controls did not return tender records on later pages")
     repeated_postback = bool(later_pages) and all(x["numbers"] == first_numbers for x in later_pages)
-    if repeated_postback and len(first_numbers) < 15:
-        raise RuntimeError("GAM postback repeated the first response and fewer than 15 tender numbers were present; coverage is unverified. " + json.dumps({"postback_url": postback_url, "first_url": first_url, "targets": page_targets, "results": results}, ensure_ascii=False))
+    if repeated_postback:
+        raise RuntimeError("GAM pagination postback repeated the first page; later-page coverage is unverified. " + json.dumps({"postback_url": postback_url, "first_url": first_url, "targets": page_targets, "results": results}, ensure_ascii=False))
 
-    # Read every official grid detail link and compare active notices with the
-    # production data snapshot. This is read-only and never adds records.
-    from zoneinfo import ZoneInfo
-    today = datetime.now(ZoneInfo("Asia/Amman")).date()
-    grid_audit = []
-    for row in tender_rows(first):
-        detail_link = next((x for x in row["links"] if "lnkdetails" in x.get("href", "")), None)
-        target_match = re.search(r"__doPostBack\('([^']+)','([^']*)'\)", detail_link["href"]) if detail_link else None
-        if not target_match:
-            grid_audit.append({"number": row["number"], "status": "missing_detail_postback"})
-            continue
-        fields = dict(first.fields)
-        fields.update({"__EVENTTARGET": target_match.group(1), "__EVENTARGUMENT": target_match.group(2)})
-        try:
-            detail, _, _, _ = fetch(fields, request_url=postback_url, referer=first_url, async_target=target_match.group(1))
-            body = " ".join(detail.text)
-            body = re.sub(r"^\d+\|updatePanel\|[^|]*\|", "", body)
-            number_match = re.search(r"رقم المناقصة\s*[:：]?\s*(\d{1,4}/\d{1,4}/20\d{2})", body)
-            deadline_match = re.search(
-                r"آخر موعد لإيداع العروض\s*[:：]?\s*(\d{1,2}/\d{1,2}/\d{4})(?:\s*الساعة\s*(\d{1,2}:\d{2}:\d{2}))?",
-                body,
-            )
-            purchase_match = re.search(r"آخر موعد لبيع النسخ\s*[:：]?\s*(\d{1,2}/\d{1,2}/\d{4})", body)
-            if not number_match or not deadline_match:
-                grid_audit.append({"number": row["number"], "status": "detail_fields_unresolved",
-                                   "detail_number_found": bool(number_match),
-                                   "submission_deadline_found": bool(deadline_match),
-                                   "purchase_deadline_found": bool(purchase_match),
-                                   "detail_text_sample": body[:12000]})
-                continue
-            closing = datetime.strptime(deadline_match.group(1), "%d/%m/%Y").date()
-            purchase = datetime.strptime(purchase_match.group(1), "%d/%m/%Y").date() if purchase_match else None
-            grid_audit.append({
-                "number": number_match.group(1), "status": "verified",
-                "submission_deadline": closing.isoformat(),
-                "submission_time": deadline_match.group(2)[:5] if deadline_match.group(2) else None,
-                "document_sale_deadline": purchase.isoformat() if purchase else None,
-                "document_sale_closed": bool(purchase and purchase < today),
-                "active_by_submission_date": closing >= today,
-            })
-        except Exception as exc:
-            grid_audit.append({"number": row["number"], "status": "detail_request_failed",
-                               "error": type(exc).__name__ + ": " + str(exc)[:180]})
-
+    # Reconcile the official 15-row grid against the live production adapter
+    # and the authority's official opening-results list. Do not infer deadlines
+    # from document-sale dates or scrape ASP.NET hidden-field deltas as page text.
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("tender_feed", "scripts/fetch_ted.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    live_records = module.greater_ammam()
+    live_by_number = {str(x.get("n")): x for x in live_records}
     published = json.load(open("data.json", encoding="utf-8")).get("items", [])
     published_numbers = {str(x.get("n")) for x in published
                          if x.get("s") == "gam" and str(x.get("u", "")).rstrip("/").endswith("adlocaltenders.aspx")}
-    active_grid = {x["number"] for x in grid_audit
-                   if x.get("status") == "verified" and x.get("active_by_submission_date")}
-    unresolved_grid = [x for x in grid_audit if x.get("status") != "verified"]
+    grid_audit = []
+    for row in tender_rows(first):
+        number = row["number"]
+        live = live_by_number.get(number)
+        if live:
+            grid_audit.append({
+                "number": number, "status": "verified_by_live_production_adapter",
+                "submission_deadline": live.get("e"),
+                "submission_cutoff_amman": live.get("ct"),
+                "document_sale_deadline": live.get("q"),
+                "published_in_snapshot": number in published_numbers,
+            })
+        elif number in opened_set:
+            grid_audit.append({
+                "number": number, "status": "present_in_official_opening_results",
+                "note": "Not in current live-adapter results; opening-results listing found. Do not republish as active without further status verification."
+            })
+        else:
+            grid_audit.append({
+                "number": number, "status": "unresolved",
+                "note": "Not returned by the live production adapter and not found in the official opening-results list; deadline/status remains unverified."
+            })
+    active_grid = set(live_by_number)
+    unresolved_grid = [x for x in grid_audit if x["status"] == "unresolved"]
+    # Resolve grid-only rows through their own official WebForms detail postback.
+    # The grid's document-sale date is not a submission deadline.
+    unresolved_details = []
+    row_by_number = {row["number"]: row for row in tender_rows(first)}
+    for item in unresolved_grid:
+        row = row_by_number.get(item["number"], {})
+        detail_link = next((link for link in row.get("links", [])
+                            if re.search(r"GVtenders(?:\$|_)ctl\d+(?:\$|_)lnkdetails", link.get("id", ""))), None)
+        if not detail_link:
+            unresolved_details.append({"number": item["number"], "status": "detail_link_missing"})
+            continue
+        target_match = re.search(r"__doPostBack\('([^']+)','([^']*)'\)", detail_link.get("href", ""))
+        target = target_match.group(1) if target_match else detail_link.get("id", "").replace("_", "$")
+        argument = target_match.group(2) if target_match else ""
+        detail_fields = dict(first.fields)
+        detail_fields.update({"__EVENTTARGET": target, "__EVENTARGUMENT": argument})
+        try:
+            detail_page, _, detail_html, detail_response_url = fetch(
+                detail_fields, request_url=postback_url, referer=first_url
+            )
+            detail_text = " ".join(detail_page.text)
+            normalized = detail_text.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789"))
+            pos = normalized.find(item["number"])
+            excerpt = normalized[max(0, pos-250):pos+2600] if pos >= 0 else normalized[:1800]
+            deadline = re.search(
+                r"آخر\s*موعد\s*لإيداع\s*العروض\s*[:：]?\s*(\d{1,2}/\d{1,2}/20\d{2})(?:\s*الساعة\s*(\d{1,2}:\d{2}(?::\d{2})?))?",
+                normalized,
+            )
+            unresolved_details.append({
+                "number": item["number"],
+                "status": "official_submission_deadline_verified" if deadline and pos >= 0 else "official_detail_opened_deadline_unverified",
+                "response_url": detail_response_url,
+                "submission_deadline": deadline.group(1) if deadline else None,
+                "submission_time": deadline.group(2) if deadline else None,
+                "detail_excerpt": excerpt[:2200],
+            })
+        except Exception as exc:
+            unresolved_details.append({"number": item["number"], "status": "detail_postback_failed",
+                                       "error": type(exc).__name__ + ": " + str(exc)[:250]})
+    opening_result_grid = [x for x in grid_audit if x["status"] == "present_in_official_opening_results"]
     missing_active = sorted(active_grid - published_numbers)
-    if not unresolved_grid and missing_active:
-        raise RuntimeError("Active GAM grid tenders missing from production data: " + ", ".join(missing_active))
+    if missing_active:
+        raise RuntimeError("Active GAM adapter tenders missing from production data: " + ", ".join(missing_active))
     print(json.dumps({
         "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "read_only": True,
@@ -201,16 +255,22 @@ def main():
         "first_response_tender_numbers": len(first_numbers),
         "unique_tender_numbers_observed": len(seen),
         "grid_detail_rows": len(grid_audit),
-        "grid_details_verified": len(grid_audit) - len(unresolved_grid),
+        "grid_rows_matched_to_live_adapter": len(grid_audit) - len(opening_result_grid) - len(unresolved_grid),
+        "grid_rows_found_in_opening_results": len(opening_result_grid),
+        "grid_details_verified": len(live_by_number),
         "grid_details_unresolved": len(unresolved_grid),
+        "live_adapter_record_count": len(live_records),
         "active_grid_numbers": sorted(active_grid),
         "active_grid_numbers_missing_from_published_data": missing_active,
         "opened_result_numbers": sorted(opened_set),
         "grid_numbers_also_listed_in_opening_results": sorted(set(first_numbers) & opened_set),
         "grid_numbers_not_listed_in_opening_results": sorted(set(first_numbers) - opened_set),
+        "opening_results_grid_numbers": sorted(x["number"] for x in opening_result_grid),
+        "unresolved_grid_numbers": sorted(x["number"] for x in unresolved_grid),
         "opening_results_url": opened_url,
         "grid_detail_audit": grid_audit,
-        "coverage_note": ("The official first response already contains 15 unique local tender numbers; the page-2 postback repeats the same dataset. Individual grid detail rows are checked below." if repeated_postback else "Later page response differs from the first response."),
+        "unresolved_detail_postbacks": unresolved_details,
+        "coverage_note": "The official grid contains 15 tender numbers. Reconciled against live adapter records and the official opening-results list; unresolved numbers remain excluded from any inferred active status.",
         "pages": results,
     }, ensure_ascii=False, indent=2))
 

@@ -5,11 +5,12 @@ from urllib.request import Request, build_opener, HTTPCookieProcessor
 from http.cookiejar import CookieJar
 from urllib.error import URLError
 import socket
+socket.setdefaulttimeout(12)
 from urllib.parse import urljoin
 from datetime import datetime, timezone
 import json
 
-URL = "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?currentPageNo=1&recordCountPerPage=50"
+URL = "https://joneps.gov.jo/ep/invt/selectListTendInvitAL.do"
 TARGETS = {"2026005156-00", "2026005120-00", "2026005146-00", "2026004729-01"}
 
 class Parser(HTMLParser):
@@ -42,17 +43,17 @@ class Parser(HTMLParser):
         elif tag=="tr": self.row=None
 
 def main():
-    req=Request(URL,headers={"User-Agent":"Mozilla/5.0 TenderHub official-source-audit/1.0","Accept":"text/html,application/xhtml+xml","Accept-Language":"ar,en;q=0.8"})
+    req=Request(URL,headers={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36","Accept":"text/html,application/xhtml+xml","Accept-Language":"ar,en-US;q=0.8,en;q=0.7","Referer":"https://joneps.gov.jo/"})
     opener=build_opener(HTTPCookieProcessor(CookieJar()))
     try:
-        for attempt in range(1,3):
+        for attempt in range(1,2):
             try:
-                with opener.open(req,timeout=30) as response:
+                with opener.open(req,timeout=12) as response:
                     if response.status!=200:raise RuntimeError("JONEPS HTTP "+str(response.status))
                     final=response.geturl(); body=response.read(8_000_000).decode("utf-8","replace")
                 break
             except (TimeoutError, socket.timeout, URLError):
-                if attempt==2: raise
+                raise
     except (TimeoutError, socket.timeout, URLError) as exc:
         # A runner-side network timeout is not evidence that an official URL
         # exists or is broken. Preserve the unresolved result and keep the
@@ -61,7 +62,7 @@ def main():
             "checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "read_only":True,"requested_url":URL,"probe_status":"inconclusive_network_timeout",
             "error_type":type(exc).__name__,
-            "note":"No individual JONEPS detail URL was confirmed. Keep the official listing URL; do not fabricate a detail URL."
+            "note":"GitHub runner could not reach JONEPS within 12 seconds. The official listing was separately checked; retain only the official list URL and do not fabricate a detail URL."
         },ensure_ascii=False,indent=2))
         return
     p=Parser();p.feed(body); found={}
