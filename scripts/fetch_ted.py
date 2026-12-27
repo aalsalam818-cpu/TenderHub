@@ -1179,6 +1179,22 @@ def jordan_phosphate():
 # the portal's ASP.NET postback; never confuse document-sale dates with bid deadlines.
 GAM_URL = "https://www.gamtenders.gov.jo/adlocaltenders.aspx"
 
+def gam_async_postback_config(html):
+    """Read the actual ScriptManager and UpdatePanel unique IDs emitted by WebForms."""
+    match = re.search(
+        r"""(?:Sys\.)?WebForms\.PageRequestManager\._initialize\(\s*['"]([^'"]+)['"]\s*,\s*['"]([^'"]+)['"]""",
+        html,
+        re.S,
+    )
+    if not match:
+        raise RuntimeError("GAM ASP.NET AJAX PageRequestManager initialization missing; cannot safely form async postback")
+    manager_id = match.group(1)
+    init_tail = html[match.end():match.end() + 12000]
+    panel_match = re.search(r"""['"]t([^'"]*UpdatePanel[^'"]*)['"]""", init_tail, re.I)
+    if not panel_match:
+        raise RuntimeError("GAM ASP.NET UpdatePanel unique ID missing from PageRequestManager initialization")
+    return manager_id, panel_match.group(1)
+
 class GAMPage(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -1288,7 +1304,7 @@ def greater_ammam():
         "Accept-Language": "ar,en-US;q=0.8,en;q=0.7",
         "Referer": GAM_URL,
     }
-    def request(url, fields=None, async_target=None, referer=None):
+    def request(url, fields=None, async_target=None, referer=None, async_config=None):
         h = dict(headers)
         # ASP.NET postbacks must identify the page actually displayed after
         # redirects, not merely the original navigation URL.
@@ -1299,7 +1315,10 @@ def greater_ammam():
             h["Content-Type"] = "application/x-www-form-urlencoded"
         if async_target:
             fields = dict(fields or {})
-            fields["ScriptManager1"] = "tUpdatePanel1|" + async_target
+            if not async_config:
+                raise RuntimeError("GAM async postback configuration unavailable")
+            manager_id, panel_id = async_config
+            fields[manager_id] = panel_id + "|" + async_target
             fields["__ASYNCPOST"] = "true"
             body = urllib.parse.urlencode(fields).encode("utf-8")
             h["X-MicrosoftAjax"] = "Delta=true"
@@ -1324,6 +1343,7 @@ def greater_ammam():
     final_url, html = request(GAM_URL)
     page = GAMPage()
     page.feed(html)
+    async_config = gam_async_postback_config(html)
     candidates = []
     seen_targets = set()
     for link in page.links:
@@ -1354,7 +1374,7 @@ def greater_ammam():
         fields = dict(page.fields)
         fields.update({"__EVENTTARGET": card["target"], "__EVENTARGUMENT": card["argument"]})
         detail_request_url = urllib.parse.urljoin(final_url, page.form_action) if page.form_action else final_url
-        detail_url, detail_html = request(detail_request_url, fields, async_target=card["target"], referer=final_url)
+        detail_url, detail_html = request(detail_request_url, fields, async_target=card["target"], referer=final_url, async_config=async_config)
         detail_html = gam_extract_update_panels(detail_html)
         detail = GAMPage()
         detail.feed(detail_html)
