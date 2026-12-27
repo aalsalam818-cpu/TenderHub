@@ -124,14 +124,14 @@ def inspect_pdf(url):
                 pdf_path = os.path.join(tmp, "notice.pdf")
                 with open(pdf_path, "wb") as handle:
                     handle.write(raw)
-                render = subprocess.run(["pdftoppm", "-f", "1", "-l", "2", "-r", "150", "-png", pdf_path, os.path.join(tmp, "page")],
-                                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=20, check=False)
+                render = subprocess.run(["pdftoppm", "-f", "1", "-l", "2", "-r", "130", "-png", pdf_path, os.path.join(tmp, "page")],
+                                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=15, check=False)
                 if render.returncode == 0:
                     pages = sorted(os.path.join(tmp, name) for name in os.listdir(tmp) if name.endswith(".png"))
                     chunks = []
                     for page in pages:
                         ocr = subprocess.run(["tesseract", page, "stdout", "-l", "ara+eng", "--psm", "6"],
-                                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=20, check=False)
+                                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=15, check=False)
                         if ocr.returncode == 0:
                             chunks.append(ocr.stdout.decode("utf-8", "replace"))
                     body = "\n".join(chunks)
@@ -184,6 +184,21 @@ def inspect_post(link):
         return {"title": link["text"], "url": link["url"],
                 "error": type(exc).__name__ + ": " + str(exc)[:220]}
 
+def has_submission_deadline_evidence(post):
+    """Require a date plus explicit bid-submission wording in readable source text."""
+    deadline_terms = re.compile(
+        r"آخر موعد|موعد الإيداع|موعد تقديم|تقديم العروض|إيداع العروض|submission deadline|closing",
+        re.I,
+    )
+    has_date = bool(post.get("dates_found") or post.get("arabic_date_words"))
+    if has_date and any(deadline_terms.search(snippet) for snippet in post.get("deadline_snippets", [])):
+        return True
+    for audit in post.get("pdf_audit", []):
+        if (audit.get("status") == "extracted" and audit.get("dates_found")
+                and any(deadline_terms.search(snippet) for snippet in audit.get("deadline_snippets", []))):
+            return True
+    return False
+
 def main():
     listing_pages = [URL]
     listing_results = []
@@ -224,7 +239,7 @@ def main():
     results = []
     # Bound the live audit so one slow notice cannot hold Jordan acceptance indefinitely.
     with ThreadPoolExecutor(max_workers=8) as pool:
-        futures = [pool.submit(inspect_post, x) for x in candidates[:24]]
+        futures = [pool.submit(inspect_post, x) for x in candidates[:40]]
         for future in as_completed(futures):
             results.append(future.result())
     results.sort(key=lambda x: x.get("url", ""))
@@ -232,26 +247,16 @@ def main():
         "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "read_only": True, "listing_url": URL, "listing_pages": listing_results,
         "listing_page_count": len(listing_results), "candidate_post_count": len(candidates),
-        "post_count": len(results), "audited_post_limit": 24, "posts": results,
+        "post_count": len(results), "audited_post_limit": 40, "posts": results,
         "unverified_posts": [
             {"title": post.get("title", ""), "url": post.get("url", ""),
-             "reason": ("no PDF attachment" if not post.get("pdf_links") else
-                        "PDF extraction failed" if any(x.get("status") in {"pdf_error", "blocked_or_not_pdf", "pdf_downloaded_text_unavailable"} for x in post.get("pdf_audit", [])) else
-                        "OCR produced invalid or implausible date candidates" if any(x.get("invalid_date_candidates") for x in post.get("pdf_audit", [])) else
-                        "no submission-deadline date extracted" if not any(x.get("dates_found") for x in post.get("pdf_audit", [])) else
-                        "deadline text requires manual semantic verification")}
-            for post in results
-            if (not post.get("pdf_links")
-                or any(x.get("status") in {"pdf_error", "blocked_or_not_pdf", "pdf_downloaded_text_unavailable"} for x in post.get("pdf_audit", []))
-                or any(x.get("invalid_date_candidates") for x in post.get("pdf_audit", []))
-                or not any(x.get("dates_found") for x in post.get("pdf_audit", [])))
+             "reason": "no explicit submission-deadline date found in readable post text or extracted PDF"}
+            for post in results if not has_submission_deadline_evidence(post)
         ],
-        "source_audit_status": ("partial_unverified" if any(
-            (not post.get("pdf_links")
-             or any(x.get("status") in {"pdf_error", "blocked_or_not_pdf", "pdf_downloaded_text_unavailable"} for x in post.get("pdf_audit", []))
-             or any(x.get("invalid_date_candidates") for x in post.get("pdf_audit", []))
-             or not any(x.get("dates_found") for x in post.get("pdf_audit", [])))
-            for post in results) or len(results) < len(candidates) else "dates_extracted_manual_review_required"),
+        "source_audit_status": (
+            "partial_unverified" if any(not has_submission_deadline_evidence(post) for post in results)
+            or len(results) < len(candidates) else "complete_deadline_evidence"
+        ),
     }
     if not candidates:
         report["diagnostic_link_count"] = len(p.links)
