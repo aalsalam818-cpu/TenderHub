@@ -238,6 +238,7 @@ def main():
         page_index += 1
     results = []
     # Bound the live audit so one slow notice cannot hold Jordan acceptance indefinitely.
+    # HTML deadline evidence is accepted only when a submission phrase and date are both present.
     with ThreadPoolExecutor(max_workers=8) as pool:
         futures = [pool.submit(inspect_post, x) for x in candidates[:40]]
         for future in as_completed(futures):
