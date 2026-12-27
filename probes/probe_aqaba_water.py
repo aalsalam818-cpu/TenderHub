@@ -193,7 +193,7 @@ def inspect_post(link):
         pdfs = list(dict.fromkeys(urljoin(final, a["href"]) for a in p.links
                 if urlsplit(urljoin(final, a["href"])).netloc.lower() in {"aw.jo", "www.aw.jo"}
                 and ".pdf" in a["href"].lower()))
-        pdf_audit = [inspect_pdf(pdf_url) for pdf_url in pdfs[:1]]
+        pdf_audit = [inspect_pdf(pdf_url) for pdf_url in pdfs[:12]]
         return {
             "title": p.title.removesuffix(" – Aqaba Water").strip() or link["text"],
             "listing_title": link["text"], "url": link["url"], "final_url": final,
