@@ -1208,6 +1208,30 @@ class GAMPage(HTMLParser):
                 self.links.append(self.anchor)
             self.anchor = None
 
+def gam_delta_summary(delta):
+    tokens = []
+    position = 0
+    for _ in range(40):
+        length_end = delta.find("|", position)
+        if length_end < 0 or not delta[position:length_end].isdigit():
+            break
+        length = int(delta[position:length_end])
+        type_end = delta.find("|", length_end + 1)
+        id_end = delta.find("|", type_end + 1) if type_end >= 0 else -1
+        if type_end < 0 or id_end < 0:
+            break
+        item_type = delta[length_end + 1:type_end]
+        item_id = delta[type_end + 1:id_end]
+        content_start = id_end + 1
+        content_end = content_start + length
+        tokens.append({"type": item_type, "id": item_id, "length": length})
+        if content_end > len(delta):
+            tokens.append({"error": "content_length_exceeds_response", "remaining": len(delta) - content_start})
+            break
+        position = content_end + 1
+    return {"tokens": tokens, "parsed_chars": position, "response_chars": len(delta),
+            "has_update_panel_marker": "|updatePanel|" in delta}
+
 def gam_extract_update_panels(delta):
     """Extract HTML payloads from ASP.NET AJAX length-prefixed delta responses."""
     panels = []
@@ -1329,8 +1353,9 @@ def greater_ammam():
         number_match = re.search(r"رقم\s*(?:المناقصة|العطاء)\s*[:：]?\s*(\d{1,4}/\d{1,4}/\d{4})", body_text)
         if not number_match:
             diagnostic = body_text[:900].replace("\\n", " ")
+            delta_summary = gam_delta_summary(detail_html)
             field_summary = {key: (len(value) if key in {"__VIEWSTATE", "__VIEWSTATEGENERATOR", "__EVENTVALIDATION"} else value[:100]) for key, value in fields.items()}
-            raise RuntimeError("GAM tender number missing from detail; target=" + card["target"] + "; argument=" + card["argument"] + "; title=" + card["title"][:100] + "; response_url=" + detail_url + "; form_fields=" + json.dumps(field_summary, ensure_ascii=False)[:1200] + "; detail_text=" + diagnostic)
+            raise RuntimeError("GAM tender number missing from detail; target=" + card["target"] + "; argument=" + card["argument"] + "; title=" + card["title"][:100] + "; response_url=" + detail_url + "; form_fields=" + json.dumps(field_summary, ensure_ascii=False)[:1200] + "; delta_summary=" + json.dumps(delta_summary, ensure_ascii=False)[:1800] + "; detail_text=" + diagnostic)
         number = number_match.group(1)
         number_pos = body_text.rfind(number)
         if number_pos < 0:
