@@ -49,6 +49,8 @@ def tender_expiry_reason(item, today=None, amman_now=None, now_utc=None):
         return "invalid_deadline"
     if deadline < today:
         return "expired"
+    if item.get("s") == "joneps-index" and deadline == today and not str(item.get("ct") or "").strip():
+        return "unverified_same_day_cutoff"
 
     cutoff = str(item.get("ct") or "").strip()
     if deadline == today and item.get("c") == "الأردن" and cutoff:
@@ -581,7 +583,7 @@ def joneps_index():
         deadline=td_date(after("Deadline"))
         published=td_date(after("Published")) or str(schema.get("datePublished",""))[:10]
         if not deadline:raise RuntimeError("Missing JONEPS deadline for "+number)
-        if deadline<today:continue  # retain notices closing today, but flag the unverified cutoff time
+        if deadline<=today:continue  # no exact cutoff is published; do not list a same-day notice as open
         headings=detail.headings
         arabic=next((x["text"] for x in headings if x["tag"]=="h1"),str(schema.get("name") or "")).strip()
         english=next((x["text"] for x in headings if x["tag"]=="h2"),"").strip()
