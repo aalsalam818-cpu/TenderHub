@@ -5,6 +5,7 @@ from urllib.request import Request, build_opener, HTTPCookieProcessor
 from http.cookiejar import CookieJar
 from urllib.error import URLError
 import socket
+socket.setdefaulttimeout(12)
 from urllib.parse import urljoin
 from datetime import datetime, timezone
 import json
@@ -52,7 +53,7 @@ def main():
                     final=response.geturl(); body=response.read(8_000_000).decode("utf-8","replace")
                 break
             except (TimeoutError, socket.timeout, URLError):
-                if attempt==2: raise
+                raise
     except (TimeoutError, socket.timeout, URLError) as exc:
         # A runner-side network timeout is not evidence that an official URL
         # exists or is broken. Preserve the unresolved result and keep the
