@@ -100,7 +100,7 @@ def inspect_pdf(url):
                                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=45, check=False)
                         if ocr.returncode == 0:
                             chunks.append(ocr.stdout.decode("utf-8", "replace"))
-                    body = "\\n".join(chunks)
+                    body = "\n".join(chunks)
                     if body.strip():
                         extraction_method = "tesseract_ara_eng"
         if not extraction_method:
