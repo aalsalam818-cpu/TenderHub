@@ -7,7 +7,8 @@ from datetime import datetime, timezone
 from html.parser import HTMLParser
 from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin
-from urllib.request import Request, urlopen
+from urllib.request import Request, urlopen, build_opener, HTTPCookieProcessor
+from http.cookiejar import CookieJar
 
 SOURCES = [
     ("Abu Dhabi Government Procurement Gate tenders",
@@ -84,11 +85,23 @@ def inspect(name, url):
         "Accept": "text/html,application/xhtml+xml"
     })
     try:
-        with urlopen(request, timeout=30) as response:
-            raw = response.read(5_000_000)
-            final_url = response.geturl()
-            status = response.status
-            body = raw.decode("utf-8", "replace")
+        if name == "Dubai Government eSupply public current opportunities":
+            # Establish the public guest session from the official portal first.
+            opener = build_opener(HTTPCookieProcessor(CookieJar()))
+            home = Request("https://esupply.dubai.gov.ae/esupply/web/index.html",
+                           headers={"User-Agent": request.get_header("User-agent")})
+            with opener.open(home, timeout=30) as home_response:
+                home_response.read(1_000_000)
+            with opener.open(request, timeout=30) as response:
+                raw = response.read(5_000_000)
+                final_url = response.geturl()
+                status = response.status
+        else:
+            with urlopen(request, timeout=30) as response:
+                raw = response.read(5_000_000)
+                final_url = response.geturl()
+                status = response.status
+        body = raw.decode("utf-8", "replace")
         parser = ProbeParser(final_url)
         parser.anchor = None
         parser.feed(body)
@@ -119,9 +132,40 @@ def inspect(name, url):
             "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")
         }
 
+def inspect_assets():
+    assets = {
+        "ADGPG tender-list JavaScript": "https://supplier.adgpg.gov.ae/assets/js/page.tenderlist.js",
+        "ADGPG shared store JavaScript": "https://supplier.adgpg.gov.ae/assets/js/common.store.js",
+        "ADGPG helper JavaScript": "https://supplier.adgpg.gov.ae/assets/js/helper.js",
+        "Dubai eSupply guest script include": "https://esupply.dubai.gov.ae/esop/guest/jai/mfe?part=scriptInclude",
+        "Dubai eSupply guest JS module": "https://esupply.dubai.gov.ae/esop/guest/jai/mfe?part=jsModule",
+        "Dubai eSupply main JavaScript": "https://esupply.dubai.gov.ae/esupply/js/main.js",
+        "DEWA JavaScript bundle": "https://www.dewa.gov.ae/bundles/js?v=ii8mhO1iagDz6pOrW55-LFP0_UnUpfHgDQVv9y4QgWg1"
+    }
+    output = []
+    for name, url in assets.items():
+        try:
+            req = Request(url, headers={"User-Agent": "Mozilla/5.0 TenderHub public-source probe"})
+            with urlopen(req, timeout=30) as response:
+                raw = response.read(4_000_000)
+                text_body = raw.decode("utf-8", "replace")
+                candidates = sorted(set(re.findall(
+                    r"""(?i)(?:https?://[^\"'\\s<>]+|/[^\"'\\s<>]*(?:api|tender|opportunit|search|rfq|graphql)[^\"'\\s<>]*)""",
+                    text_body
+                )))
+                output.append({"name": name, "url": url, "status": response.status,
+                               "bytes": len(raw), "content_type": response.headers.get("Content-Type"),
+                               "endpoint_candidates": candidates[:160],
+                               "text_sample": text_body[:1200]})
+        except Exception as exc:
+            output.append({"name": name, "url": url, "error": type(exc).__name__,
+                           "message": str(exc)[:400]})
+    return output
+
 def main():
     results = [inspect(name, url) for name, url in SOURCES]
-    print(json.dumps({"results": results}, ensure_ascii=False, indent=2))
+    assets = inspect_assets()
+    print(json.dumps({"results": results, "assets": assets}, ensure_ascii=False, indent=2))
     successes = sum(1 for item in results if "http_status" in item and item["http_status"] == 200)
     print("UAE_CITY_PROBE_FINISHED successful_pages=", successes, "of", len(results))
 
