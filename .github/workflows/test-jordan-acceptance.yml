@@ -39,6 +39,7 @@ on:
       - "probes/probe_aqaba_water.py"
       - "probes/probe_joneps_detail_links.py"
       - "jordan-data.json"
+      - "index.html"
       - ".github/workflows/test-jordan-acceptance.yml"
 permissions:
   contents: read
@@ -68,6 +69,7 @@ jobs:
         run: python3 probes/test_gam_integration.py
       - name: Verify Greater Amman tender pagination (read-only)
         if: always()
+        timeout-minutes: 3
         run: python3 probes/probe_gam_pagination.py
       - name: Install PDF text and Arabic OCR tools
         if: always()
