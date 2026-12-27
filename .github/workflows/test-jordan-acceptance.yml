@@ -39,6 +39,7 @@ on:
       - "probes/probe_gam_pagination.py"
       - "probes/probe_aqaba_water.py"
       - "probes/probe_joneps_detail_links.py"
+      - "probes/probe_nepco_live.py"
       - "jordan-data.json"
       - "index.html"
       - ".github/workflows/test-jordan-acceptance.yml"
@@ -85,10 +86,10 @@ jobs:
         id: aqaba_audit
         if: always()
         continue-on-error: true
-        timeout-minutes: 10
+        timeout-minutes: 5
         env:
           TENDERHUB_SAVE_AQABA_PDFS: "1"
-        run: python3 probes/probe_aqaba_water.py > aqaba-audit.json
+        run: timeout 270s python3 probes/probe_aqaba_water.py > aqaba-audit.json
       - name: Upload official Aqaba Water PDFs for visual deadline verification
         if: always()
         uses: actions/upload-artifact@v4
