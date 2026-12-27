@@ -23,6 +23,12 @@ def check(condition, message):
     if not condition:
         errors.append(message)
 
+def valid_iso_date(value):
+    try:
+        return bool(re.fullmatch(r"20\\d{2}-\\d{2}-\\d{2}", str(value))) and datetime.strptime(str(value), "%Y-%m-%d").date().isoformat() == str(value)
+    except ValueError:
+        return False
+
 check(bool(jordan), "No Jordan records found in data.json")
 ids = [item.get("id") for item in jordan]
 check(all(ids), "A Jordan record has no ID")
