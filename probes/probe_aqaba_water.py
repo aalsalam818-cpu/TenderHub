@@ -63,7 +63,7 @@ def get(url):
         "Accept-Language": "ar,en;q=0.8",
     })
     with urlopen(req, timeout=18) as response:
-        raw = response.read(5_000_000)
+        raw = response.read(15_000_000)
         return response.geturl(), response.status, response.headers.get("Content-Type", ""), raw
 
 def inspect_pdf(url):
