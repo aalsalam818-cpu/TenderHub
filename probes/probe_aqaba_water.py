@@ -144,8 +144,9 @@ def inspect_pdf(url):
                     pages = sorted(os.path.join(tmp, name) for name in os.listdir(tmp) if name.endswith(".png"))
                     chunks = []
                     for page in pages:
-                        ocr = subprocess.run(["tesseract", page, "stdout", "-l", "ara+eng", "--psm", "6"],
-                                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=8, check=False)
+                        try:
+                            ocr = subprocess.run(["tesseract", page, "stdout", "-l", "ara+eng", "--psm", "6"],
+                                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=8, check=False)
                         except subprocess.TimeoutExpired:
                             ocr_errors.append("tesseract_timeout:" + os.path.basename(page))
                             continue
