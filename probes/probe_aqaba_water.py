@@ -2,7 +2,8 @@
 #!/usr/bin/env python3
 """Read-only audit of Aqaba Water's official tender posts and linked notices."""
 from html.parser import HTMLParser
-from urllib.request import Request, urlopen
+from urllib.request import Request, build_opener, HTTPCookieProcessor
+from http.cookiejar import CookieJar
 from urllib.parse import urljoin, unquote, urlsplit, urlunsplit, quote
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
@@ -13,6 +14,7 @@ CATEGORY_URL = "https://aw.jo/category/العطاءات/"
 # Audit both the dedicated tenders page and the official paginated WordPress category.
 
 DIGIT_TRANSLATION = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
+OPENER = build_opener(HTTPCookieProcessor(CookieJar()))
 
 def normalize_digits(value):
     return value.translate(DIGIT_TRANSLATION)
@@ -100,7 +102,7 @@ def get(url):
         "Accept-Language": "ar,en-US;q=0.8,en;q=0.7",
         "Referer": "https://aw.jo/",
     })
-    with urlopen(req, timeout=5) as response:
+    with OPENER.open(req, timeout=8) as response:
         raw = response.read(15_000_000)
         return response.geturl(), response.status, response.headers.get("Content-Type", ""), raw
 
@@ -397,7 +399,22 @@ def main():
                 p.feed(decoded)
                 if p.links:
                     break
-                fetch_error = "HTTP response contained no parseable links"
+                lower_response = decoded.casefold()
+                is_js_reload_challenge = (
+                    "لحظة واحدة من فضلك" in decoded
+                    and "window.location.reload" in lower_response
+                )
+                if is_js_reload_challenge and attempt == 0:
+                    # Mirror the official page's own five-second browser reload.
+                    # Keep cookies from the first response; do not solve or bypass
+                    # any CAPTCHA/anti-bot challenge.
+                    time.sleep(6)
+                    continue
+                fetch_error = (
+                    "official site returned its JavaScript reload challenge"
+                    if is_js_reload_challenge else
+                    "HTTP response contained no parseable links"
+                )
             except Exception as exc:
                 fetch_error = type(exc).__name__ + ": " + str(exc)[:180]
             if attempt == 0:
