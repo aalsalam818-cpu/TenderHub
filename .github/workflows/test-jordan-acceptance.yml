@@ -15,6 +15,7 @@ on:
       - "status.json"
       - "jordan-data.json"
       - "scripts/test_jordan_acceptance.py"
+      - "scripts/test_expiry_filter.py"
       - "scripts/fetch_ted.py"
       - "probes/test_gam_integration.py"
       - "probes/probe_gam_pagination.py"
@@ -38,12 +39,16 @@ permissions:
   contents: read
 concurrency:
   group: jordan-acceptance-final-v4
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   jordan-acceptance:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - name: Download repository
         run: git clone --depth 1 --branch "${GITHUB_HEAD_REF:-${GITHUB_REF_NAME}}" "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
         env:
