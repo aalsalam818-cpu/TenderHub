@@ -297,6 +297,7 @@ def main():
         "listing_fetch_errors": listing_fetch_errors,
         "listing_page_count": len(listing_results), "candidate_post_count": len(candidates),
         "post_count": len(results), "audited_post_limit": 40, "posts": results,
+        "post_fetch_failure_count": sum(1 for post in results if post.get("error")),
         "deadline_verified_count": sum(1 for post in results if has_submission_deadline_evidence(post)),
         "excluded_unverified_count": sum(1 for post in results if not has_submission_deadline_evidence(post)),
         "unverified_posts": [
@@ -314,6 +315,7 @@ def main():
         "source_audit_status": (
             "listing_unavailable_or_unparsed" if not candidates
             else "partial_inventory" if listing_fetch_errors or len(results) < len(candidates)
+            or any(post.get("error") for post in results)
             else "complete_inventory_with_exclusions" if any(
                 not has_submission_deadline_evidence(post) for post in results
             ) else "complete_deadline_evidence"
