@@ -191,8 +191,8 @@ def probe_adgpg_api():
             request = Request(list_url, data=body.encode("utf-8"), headers=headers, method="POST")
             with urlopen(request, timeout=30) as response:
                 parsed = json.loads(response.read(4_000_000).decode("utf-8", "replace"))
-                if response.status != 200 or parsed.get("ResponseStatus") not in (None, 0, "Success", True):
-                    raise RuntimeError("Unexpected ADGPG response status: " + repr(parsed.get("ResponseStatus")))
+                if response.status != 200 or not isinstance(parsed.get("TenderList"), list):
+                    raise RuntimeError("Unexpected ADGPG list response: " + repr(parsed.get("ResponseStatus")))
             if expected_count is None:
                 expected_count = int(parsed.get("TenderCount") or 0)
             elif int(parsed.get("TenderCount") or 0) != expected_count:
@@ -226,12 +226,28 @@ def probe_adgpg_api():
             except Exception as exc:
                 details.append({"tender_id": tender_id, "error": type(exc).__name__,
                                 "message": str(exc)[:400]})
+        public_detail = {}
+        if all_items:
+            tender_id = all_items[0].get("TenderID")
+            public_url = "https://supplier.adgpg.gov.ae/pages/tender-detail.html?tenderid=" + str(tender_id)
+            try:
+                req = Request(public_url, headers={"User-Agent": headers["User-Agent"], "Accept": "text/html"})
+                with urlopen(req, timeout=30) as response:
+                    raw = response.read(1_000_000).decode("utf-8", "replace")
+                    title = re.search(r"<title[^>]*>(.*?)</title>", raw, re.I | re.S)
+                    public_detail = {"url": public_url, "status": response.status,
+                                     "final_url": response.geturl(),
+                                     "title": re.sub(r"\\s+", " ", title.group(1)).strip() if title else ""}
+            except Exception as exc:
+                public_detail = {"url": public_url, "error": type(exc).__name__,
+                                 "message": str(exc)[:400]}
         return {
             "list_url": list_url, "http_status": 200,
             "reported_tender_count": expected_count,
             "collected_count": len(all_items), "unique_ids": len(set(ids)),
             "page_report": page_report,
             "sample": all_items[:5], "detail_samples": details,
+            "public_detail_page": public_detail,
             "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")
         }
     except Exception as exc:
