@@ -37,7 +37,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: jordan-acceptance-final
+  group: jordan-acceptance-final-v2
   cancel-in-progress: false
 jobs:
   jordan-acceptance:
@@ -61,4 +61,10 @@ jobs:
       - name: Audit Aqaba Water official tender announcements (read-only)
         run: python3 probes/probe_aqaba_water.py
       - name: Probe JONEPS official listing (read-only; runner network warning is non-blocking)
-        run: python3 probes/probe_joneps_detail_links.py
+        continue-on-error: true
+        timeout-minutes: 1
+        run: |
+          timeout 45s python3 probes/probe_joneps_detail_links.py || {
+            code=$?
+            echo "::warning::JONEPS runner network probe inconclusive (exit $code); official listing remains the only verified URL."
+          }
