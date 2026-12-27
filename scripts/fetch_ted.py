@@ -1280,14 +1280,15 @@ def greater_ammam():
     for card in candidates:
         fields = dict(page.fields)
         fields.update({"__EVENTTARGET": card["target"], "__EVENTARGUMENT": card["argument"]})
-        _, detail_html = request(final_url, fields)
+        detail_url, detail_html = request(final_url, fields)
         detail = GAMPage()
         detail.feed(detail_html)
         body_text = normalize_arabic_digits(" ".join(detail.text))
         number_match = re.search(r"رقم\s*(?:المناقصة|العطاء)\s*[:：]?\s*(\d{1,4}/\d{1,4}/\d{4})", body_text)
         if not number_match:
             diagnostic = body_text[:900].replace("\\n", " ")
-            raise RuntimeError("GAM tender number missing from detail; target=" + target + "; title=" + card["title"][:100] + "; detail_text=" + diagnostic)
+            field_summary = {key: (len(value) if key in {"__VIEWSTATE", "__VIEWSTATEGENERATOR", "__EVENTVALIDATION"} else value[:100]) for key, value in page.fields.items()}
+            raise RuntimeError("GAM tender number missing from detail; target=" + card["target"] + "; argument=" + card["argument"] + "; title=" + card["title"][:100] + "; response_url=" + detail_url + "; form_fields=" + json.dumps(field_summary, ensure_ascii=False)[:1200] + "; detail_text=" + diagnostic)
         number = number_match.group(1)
         number_pos = body_text.rfind(number)
         if number_pos < 0:
