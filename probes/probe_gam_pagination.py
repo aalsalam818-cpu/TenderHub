@@ -16,12 +16,14 @@ def async_postback_config(html):
         re.S,
     )
     if not match:
-        raise RuntimeError("GAM pagination: ASP.NET AJAX PageRequestManager initialization missing")
+        # GAM can render a classic WebForms form with no UpdatePanel.
+        # Return None so pagination uses a normal __EVENTTARGET postback.
+        return None
     manager_id = match.group(1)
     init_tail = html[match.end():match.end() + 12000]
     panel_match = re.search(r"""['"]t([^'"]*UpdatePanel[^'"]*)['"]""", init_tail, re.I)
     if not panel_match:
-        raise RuntimeError("GAM pagination: UpdatePanel unique ID missing from initialization")
+        return None
     return manager_id, panel_match.group(1)
 
 OPENER = build_opener(HTTPCookieProcessor(CookieJar()))
@@ -150,7 +152,7 @@ def main():
         target, argument = page_targets[page_no]
         fields = dict(first.fields)
         fields.update({"__EVENTTARGET": target, "__EVENTARGUMENT": "Page$" + argument})
-        parsed, numbers, _, response_url = fetch(fields, request_url=postback_url, referer=first_url, async_target=target, async_config=async_config)
+        parsed, numbers, _, response_url = fetch(fields, request_url=postback_url, referer=first_url, async_target=(target if async_config else None), async_config=async_config)
         overlap = sorted(seen.intersection(numbers))
         results.append({"page": page_no, "url": response_url, "numbers": numbers, "count": len(numbers),
                         "overlap_with_previous_pages": overlap, "tender_rows": tender_rows(parsed)})
