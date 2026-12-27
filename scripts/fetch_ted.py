@@ -1500,6 +1500,30 @@ def greater_ammam():
     return list(output.values())
 
 
+
+def prefer_official_nepco_records(items):
+    """Keep NEPCO's official notice when a secondary JONEPS index has the same ref."""
+    official_refs = {
+        str(item.get("j")).strip()
+        for item in items
+        if item.get("s") == "nepco" and item.get("j")
+    }
+
+    def indexed_reference(item):
+        for value in (item.get("n"), item.get("id")):
+            match = re.search(r"(?<!\\d)(20\\d{8})(?!\\d)", str(value or ""))
+            if match:
+                return match.group(1)
+        return ""
+
+    return [
+        item for item in items
+        if not (
+            item.get("s") == "joneps-index"
+            and indexed_reference(item) in official_refs
+        )
+    ]
+
 def main():
     now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes")
     try:
@@ -1536,9 +1560,10 @@ def main():
     # represented by JONEPS, so curated snapshots are replaced as well.
     nepco_all_ids = {x.get("id") for x in items if x.get("s") == "nepco"}
     nepco_all_numbers = {x.get("n") for x in items if x.get("s") == "nepco" and x.get("n")}
-    # If NEPCO itself says a notice is on JONEPS and that reference is already
-    # imported from JONEPS, keep the JONEPS copy only.
-    items = [x for x in items if not (x.get("s") == "nepco" and x.get("j") in joneps_numbers)]
+    # NEPCO's own listing and detail page are authoritative for NEPCO notices.
+    # When the same reference also appears in the unverified JONEPS secondary
+    # index, keep the official NEPCO record and drop only that secondary copy.
+    items = prefer_official_nepco_records(items)
     status["nepco"] = sum(1 for x in items if x.get("s") == "nepco")
     apc_ids = {x.get("id") for x in items if x.get("s") == "apc"}
     apc_numbers = {str(x.get("n", "")).replace("IFB ", "") for x in items if x.get("s") == "apc"}
