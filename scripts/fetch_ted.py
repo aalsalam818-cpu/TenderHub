@@ -47,6 +47,17 @@ def tender_expiry_reason(item, today=None, amman_now=None, now_utc=None):
         return "invalid_deadline"
     if deadline.isoformat() != raw_deadline:
         return "invalid_deadline"
+    if item.get("c") == "الأردن" and item.get("s") in {"gam", "ywc"}:
+        raw_purchase_deadline = str(item.get("q") or "").strip()
+        if raw_purchase_deadline:
+            try:
+                purchase_deadline = datetime.date.fromisoformat(raw_purchase_deadline)
+            except ValueError:
+                return "invalid_document_purchase_deadline"
+            if purchase_deadline.isoformat() != raw_purchase_deadline:
+                return "invalid_document_purchase_deadline"
+            if purchase_deadline <= today:
+                return "document_purchase_closed_or_cutoff_unverified"
     if deadline < today:
         return "expired"
     if item.get("c") == "الأردن" and deadline == today and not str(item.get("ct") or "").strip():
