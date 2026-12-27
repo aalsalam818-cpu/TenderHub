@@ -23,6 +23,10 @@ check(not tender_is_current({"c": "الأردن", "s": "apc", "e": "2026-12-25"}
 check(tender_expiry_reason({"c": "الأردن", "s": "apc", "e": "2026-12-25"}, today=TODAY) == "unverified_same_day_cutoff", "Same-day Jordan cutoff warning reason missing")
 check(not tender_is_current({"c": "الأردن", "s": "joneps-index", "e": "2026-12-25"}, today=TODAY), "Same-day JONEPS notice without exact cutoff must fail closed")
 check(not tender_is_current({"e": "2026-12-24"}, today=TODAY), "Past deadline must be hidden")
+check(not tender_is_current({"c": "الأردن", "s": "gam", "e": "2026-12-30", "q": "2026-12-20"}, today=TODAY), "GAM tender with expired document-purchase deadline must be hidden")
+check(tender_expiry_reason({"c": "الأردن", "s": "ywc", "e": "2026-12-30", "q": "2026-12-20"}, today=TODAY) == "document_purchase_closed_or_cutoff_unverified", "YWC document-purchase cutoff reason missing")
+check(not tender_is_current({"c": "الأردن", "s": "gam", "e": "2026-12-30", "q": "2026-12-25"}, today=TODAY), "Same-day document-purchase deadline without exact cutoff must fail closed")
+check(tender_is_current({"c": "الأردن", "s": "gam", "e": "2026-12-30", "q": "2026-12-26"}, today=TODAY), "Future document-purchase deadline must remain eligible")
 check(tender_expiry_reason({"e": ""}, today=TODAY) == "missing_deadline", "Missing deadline must fail closed")
 check(tender_expiry_reason({"e": None}, today=TODAY) == "missing_deadline", "Null deadline must fail closed")
 check(tender_expiry_reason({"e": "2026-02-31"}, today=TODAY) == "invalid_deadline", "Impossible date must fail closed")
@@ -76,6 +80,8 @@ check([x["id"] for x in reused] == ["current"], "Source fallback must reuse only
 index_html = (ROOT / "index.html").read_text(encoding="utf-8")
 check('if(raw===today&&t.c==="الأردن"&&!t.ct)return false;' in index_html,
       "Browser must hide same-day Jordan notices without a verified cutoff")
+check('if(t.c==="الأردن"&&["gam","ywc"].includes(t.s)&&t.q){' in index_html,
+      "Browser must hide Jordan notices after document-purchase cutoff")
 fetch_source = (ROOT / "scripts/fetch_ted.py").read_text(encoding="utf-8")
 check("if datetime.date.fromisoformat(deadline) <= today:" in fetch_source,
       "APC source must exclude same-day date-only deadlines")
@@ -85,6 +91,10 @@ check(r"if(!/^\d{4}-\d{2}-\d{2}$/.test(raw))" in index_html,
       "Browser deadline validation must use digit classes, not escaped literal backslashes")
 check(r"if(!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(String(t.ct)))" in index_html,
       "Browser Jordan cutoff validation must use digit classes")
+check('T=REAL.items.filter(t=>!["jo","joneps-index"].includes(t.s)' in index_html,
+      "JONEPS records must stay out of the live feed until current official status and notice links are independently verified")
+check('.sort((a,b)=>String(b.p||"").localeCompare(String(a.p||""))||String(a.id||"").localeCompare(String(b.id||"")))' in index_html,
+      "Live feed must sort by source publication date newest-first; undated records stay after dated records")
 check('if(d&&Array.isArray(d.items))' in index_html,
       "A valid empty data.json must be loaded as the real feed")
 check('if(d&&d.items&&d.items.length)' not in index_html,

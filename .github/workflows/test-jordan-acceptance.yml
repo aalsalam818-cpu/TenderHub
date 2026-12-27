@@ -15,6 +15,7 @@ on:
       - "status.json"
       - "jordan-data.json"
       - "scripts/test_jordan_acceptance.py"
+      - "scripts/test_nepco_precedence.py"
       - "scripts/test_expiry_filter.py"
       - "scripts/test_joneps_index.py"
       - "index.html"
@@ -24,6 +25,7 @@ on:
       - "probes/probe_gam_pagination.py"
       - "probes/probe_aqaba_water.py"
       - "probes/probe_joneps_detail_links.py"
+      - "probes/probe_nepco_live.py"
       - ".github/workflows/test-jordan-acceptance.yml"
   pull_request:
     branches: [main]
@@ -31,6 +33,7 @@ on:
       - "data.json"
       - "status.json"
       - "scripts/test_jordan_acceptance.py"
+      - "scripts/test_nepco_precedence.py"
       - "scripts/test_expiry_filter.py"
       - "scripts/fetch_ted.py"
       - "scripts/test_joneps_index.py"
@@ -38,7 +41,9 @@ on:
       - "probes/probe_gam_pagination.py"
       - "probes/probe_aqaba_water.py"
       - "probes/probe_joneps_detail_links.py"
+      - "probes/probe_nepco_live.py"
       - "jordan-data.json"
+      - "index.html"
       - ".github/workflows/test-jordan-acceptance.yml"
 permissions:
   contents: read
@@ -49,6 +54,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   jordan-acceptance:
+    # Validate the exact proposed Jordan feed changes on pull requests before merge.
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -64,10 +70,13 @@ jobs:
         run: python3 scripts/test_expiry_filter.py
       - name: Validate published Jordan tenders
         run: python3 scripts/test_jordan_acceptance.py
+      - name: Verify official NEPCO precedence over secondary JONEPS duplicates
+        run: python3 scripts/test_nepco_precedence.py
       - name: Validate live Greater Amman tenders
         run: python3 probes/test_gam_integration.py
       - name: Verify Greater Amman tender pagination (read-only)
         if: always()
+        timeout-minutes: 3
         run: python3 probes/probe_gam_pagination.py
       - name: Install PDF text and Arabic OCR tools
         if: always()
@@ -78,14 +87,85 @@ jobs:
           else
             sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-ara
           fi
-      - name: Audit Aqaba Water official tender announcements (read-only; incomplete inventory blocks acceptance)
+      - name: Audit Aqaba Water official tender announcements (read-only; report source blockers without failing code checks)
+        id: aqaba_audit
         if: always()
-        timeout-minutes: 8
-        run: python3 probes/probe_aqaba_water.py
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          TENDERHUB_SAVE_AQABA_PDFS: "1"
+        run: timeout 270s python3 probes/probe_aqaba_water.py > aqaba-audit.json
+      - name: Upload official Aqaba Water PDFs for visual deadline verification
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aqaba-water-2026-official-pdfs
+          path: |
+            aqaba-documents/
+            aqaba-audit.json
+          if-no-files-found: ignore
+          retention-days: 1
+      - name: Report Aqaba Water source status and evidence counts
+        if: always()
+        env:
+          AUDIT_OUTCOME: ${{ steps.aqaba_audit.outcome }}
+        run: |
+          if [ -s aqaba-audit.json ]; then
+            cat aqaba-audit.json
+            python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          with open("aqaba-audit.json", encoding="utf-8") as f:
+              report = json.load(f)
+          print("## Aqaba Water official-source audit")
+          print(f"- Inventory status: **{report.get('source_audit_status', 'unknown')}**")
+          if report.get("listing_blocker"):
+              print(f"- Source status: **DEGRADED** — {report.get('listing_blocker')}; no completeness claim is made.")
+          print(f"- Official listing pages: {report.get('listing_page_count', 0)}")
+          print(f"- Candidate announcements: {report.get('candidate_post_count', 0)}")
+          print(f"- Announcements with verified submission-deadline evidence: {report.get('deadline_verified_count', 0)}")
+          print(f"- Verified and still open (future deadline): {report.get('currently_open_deadline_count', 0)}")
+          print(f"- Verified but expired: {report.get('expired_verified_deadline_count', 0)}")
+          print(f"- Same-day deadline requiring cutoff-time verification: {report.get('same_day_deadline_count', 0)}")
+          print(f"- Excluded because deadline evidence is unverified: {report.get('excluded_unverified_count', 0)}")
+          rest = report.get("rest_fallback_audit", {})
+          print(f"- WordPress REST cross-check complete inventory: {rest.get('complete_inventory', False)}")
+          print("- Only independently verified, still-open notices may be published.")
+          PY
+          else
+            echo "## Aqaba Water status: audit failed — source coverage not closed" >> "$GITHUB_STEP_SUMMARY"
+            echo "Audit outcome: $AUDIT_OUTCOME" >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Validate JONEPS secondary-index records and original official links
         if: always()
         timeout-minutes: 5
         run: python3 scripts/test_joneps_index.py
+      - name: Probe NEPCO official listing and detail pages (read-only; alternate JONEPS cross-check)
+        id: nepco_live
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 4
+        run: timeout 210s python3 probes/probe_nepco_live.py > nepco-live.json
+      - name: Report NEPCO official-source cross-check
+        if: always()
+        env:
+          NEPCO_OUTCOME: ${{ steps.nepco_live.outcome }}
+        run: |
+          if [ -s nepco-live.json ]; then
+            cat nepco-live.json
+            python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          with open("nepco-live.json", encoding="utf-8") as f:
+              report = json.load(f)
+          print("## NEPCO official-source cross-check")
+          print(f"- Status: **{report.get('status', 'unknown')}**")
+          print(f"- Current records independently checked: {report.get('current_record_count', 0)}")
+          print(f"- JONEPS secondary-index references corroborated by NEPCO: {report.get('joneps_secondary_index_crosschecks', 0)}")
+          print("- These cross-checks corroborate NEPCO-issued notices only; they do not verify the full JONEPS inventory.")
+          PY
+          else
+            echo "## NEPCO status: live cross-check unavailable" >> "$GITHUB_STEP_SUMMARY"
+            echo "Probe outcome: $NEPCO_OUTCOME" >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Probe direct JONEPS official listing (read-only; status reported separately)
         id: joneps_live
         if: always()

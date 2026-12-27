@@ -5,7 +5,7 @@ from urllib.request import Request, build_opener, HTTPCookieProcessor
 from http.cookiejar import CookieJar
 from urllib.error import URLError
 import socket
-socket.setdefaulttimeout(12)
+socket.setdefaulttimeout(3)
 from urllib.parse import urljoin, urlsplit
 import http.client, ssl
 from datetime import datetime, timezone
@@ -56,10 +56,10 @@ def fetch_pinned_ip(candidate_url, headers):
         target += "?" + parts.query
     addresses = socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)
     errors = []
-    for family, socktype, proto, _, sockaddr in addresses:
+    for family, socktype, proto, _, sockaddr in addresses[:2]:
         raw = socket.socket(family, socktype, proto)
         try:
-            raw.settimeout(6)
+            raw.settimeout(2)
             raw.connect(sockaddr)
             tls = ssl.create_default_context().wrap_socket(raw, server_hostname=host)
             request_headers = {
@@ -99,16 +99,28 @@ def main():
     last_error = None
     final = ""
     body = ""
-    # Do not make the homepage a prerequisite: the previous live probe timed out
-    # before creating a session. Try the official listing route directly on both
-    # canonical hostnames, with and without its menu query parameters.
-    bootstrap = {"url":"https://www.joneps.gov.jo/","status":"skipped",
-                 "reason":"direct official listing endpoints are probed independently"}
+    # Some JONEPS routes establish a session before the tender list can be read.
+    # Bootstrap is best-effort only: a failed homepage must not block direct list probes.
+    bootstrap = {"status":"not_attempted"}
+    bootstrap_errors = []
+    for bootstrap_url in ("https://www.joneps.gov.jo/pt/main.do", "https://www.joneps.gov.jo/"):
+        try:
+            req=Request(bootstrap_url,headers={**headers,"Referer":"https://www.joneps.gov.jo/"})
+            with opener.open(req,timeout=2) as response:
+                bootstrap={"url":bootstrap_url,"status":response.status,"final_url":response.geturl(),
+                           "content_type":response.headers.get("Content-Type","")}
+                response.read(256_000)
+            break
+        except Exception as exc:
+            bootstrap_errors.append({"url":bootstrap_url,"error_type":type(exc).__name__,"error":str(exc)[:180]})
+    if bootstrap_errors:
+        bootstrap["attempt_errors"]=bootstrap_errors
     request_urls = [
         # Public listing routes independently visible on the official JONEPS site.
         "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=CM10000000",
         "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y&subMenuId=EP03010100&upperMenuId=EP03010000",
         URL,
+        "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?currentPageNo=1&recordCountPerPage=50",
         FALLBACK_URL,
         "https://joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y",
         "https://joneps.gov.jo/ep/invt/selectListTendInvitAL.do",
@@ -117,7 +129,7 @@ def main():
     for candidate_url in request_urls:
         req=Request(candidate_url,headers={**headers,"Referer":"https://www.joneps.gov.jo/"})
         try:
-            with opener.open(req,timeout=5) as response:
+            with opener.open(req,timeout=2) as response:
                 if response.status!=200:
                     raise RuntimeError("JONEPS HTTP "+str(response.status))
                 final=response.geturl()
@@ -150,7 +162,7 @@ def main():
             "error_type":type(exc).__name__,"error":str(exc)[:400],"endpoint_errors":endpoint_errors,
             "pinned_ip_attempts":pinned_ip_attempts,
             "note":"Official JONEPS listing could not be reached after standard and direct-IP HTTPS attempts. Keep only the official list URL; do not fabricate detail URLs."
-        },ensure_ascii=False,indent=2))
+        },ensure_ascii=False,indent=2), flush=True)
         raise SystemExit("JONEPS live verification inconclusive: "+type(exc).__name__+".")
     p=Parser();p.feed(body); found={}
     for row in p.rows:

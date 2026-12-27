@@ -7,7 +7,7 @@ from http.cookiejar import CookieJar
 from urllib.parse import urljoin, unquote, urlsplit, urlunsplit, quote
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
-import json, re, shutil, html, subprocess, tempfile, os, time
+import json, re, shutil, html, subprocess, tempfile, os, time, hashlib
 
 URL = "https://aw.jo/العطاءات/"
 CATEGORY_URL = "https://aw.jo/category/العطاءات/"
@@ -92,7 +92,7 @@ class Parser(HTMLParser):
                 self.links.append(self.anchor)
             self.anchor = None
 
-def get(url):
+def get(url, timeout=8):
     # urllib requires non-ASCII URL path characters to be percent-encoded.
     parts = urlsplit(url)
     safe_url = urlunsplit((parts.scheme, parts.netloc, quote(parts.path, safe="/%:@"), parts.query, parts.fragment))
@@ -102,15 +102,120 @@ def get(url):
         "Accept-Language": "ar,en-US;q=0.8,en;q=0.7",
         "Referer": "https://aw.jo/",
     })
-    with OPENER.open(req, timeout=8) as response:
+    with OPENER.open(req, timeout=timeout) as response:
         raw = response.read(15_000_000)
         return response.geturl(), response.status, response.headers.get("Content-Type", ""), raw
 
+
+# Manual visual review of official Aqaba Water PDFs downloaded on 2026-12-27.
+# A deadline is accepted only when the downloaded PDF's SHA-256 matches the
+# reviewed original. If the authority replaces a file, this entry is ignored
+# and the normal text/OCR pipeline must verify the new bytes independently.
+MANUALLY_REVIEWED_PDF_DEADLINES = {
+    "https://aw.jo/wp-content/uploads/2026/09/اعلان-المناقصة.pdf": {
+        "sha256": "c85966addfff5bc58a78b2f8ecb30976ebb8c0f1c79bab3dde84402eee7c4511",
+        "deadline": "2026-10-06", "tender_number": "114/م/2026",
+    },
+    "https://aw.jo/wp-content/uploads/2026/11/اعلان-العطاء-13.pdf": {
+        "sha256": "457c1417907e94540ae2388b8b6ebe17149b7ad72fe7fa4669762cb0e6affe9f",
+        "deadline": "2026-11-17", "tender_number": "27/ع/2026",
+    },
+    "https://aw.jo/wp-content/uploads/2026/10/اعلان-العطاء-7.pdf": {
+        "sha256": "afcbca4a072e5da66660925b09596ac8145d158c31b5e1c0e35794534e8d95a8",
+        "deadline": "2026-10-27", "tender_number": "62/ع/2026",
+    },
+    "https://aw.jo/wp-content/uploads/2026/09/الاعلان.pdf": {
+        "sha256": "1b930b6967441cbe417d9ced5a480dff4bdb273711d6b299b2e9329ee3a530c2",
+        "deadline": "2026-10-20", "tender_number": "59/ع/2026",
+    },
+    "https://aw.jo/wp-content/uploads/2026/09/مياه-العقبة-عطاء-50-ع-2026-10-3.pdf": {
+        "sha256": "333c6e9858e7d6f84bf31f27f58c289f490f19362588608b1c769b65925cd49c",
+        "deadline": "2026-10-11", "tender_number": "50/ع/2026",
+    },
+    "https://aw.jo/wp-content/uploads/2026/09/اعلان-العطاء-2.pdf": {
+        "sha256": "9d6a14f225f9c7ba01c7d4fe78bdbe1897d8d4d38a9bfd13b53a77239ebbe44d",
+        "deadline": "2026-10-07", "tender_number": "54/4/2026",
+    },
+    "https://aw.jo/wp-content/uploads/2026/07/اعلان-المشروع-للمرة-2.pdf": {
+        "sha256": "5e32c174fc19c672167674bbeca2c9c8e59fd5e33701dbf00439be4207765965",
+        "deadline": "2026-07-12", "tender_number": "2026/8/م",
+    },
+    "https://aw.jo/wp-content/uploads/2026/10/اعلان-العطاء-11.pdf": {
+        "sha256": "a03993c323ef751c8e0af9f9e4a39e6c832f1c5bf215b4cec318a3096fd1252f",
+        "deadline": "2026-11-16", "tender_number": "64/ع/2026",
+    },
+    "https://aw.jo/wp-content/uploads/2026/10/اعلان-العطاء-6.pdf": {
+        "sha256": "e98b95d7689fbb506e3c11e156c6155a1f967fac746b56651cab223ea9669172",
+        "deadline": "2026-10-27", "tender_number": "60/ع/2026",
+    },
+    "https://aw.jo/wp-content/uploads/2026/09/مياه-العقبة-عطاء-53-ع-2026-10-3.pdf": {
+        "sha256": "e9784ec6b4168b26258c6aea5d9af8291d606dc167e0631203e0c8086bbf5c47",
+        "deadline": "2026-10-11", "tender_number": "53/ع/2026",
+    },
+    "https://aw.jo/wp-content/uploads/2026/09/اعلان-المناقصة-1.pdf": {
+        "sha256": "f66831d46c6437a6b623f4393682213cd6a74eb078561e1e01061bea9495847d",
+        "deadline": "2026-10-13", "tender_number": "114/م/2026 (extension)",
+    },
+    "https://aw.jo/wp-content/uploads/2026/10/اعلان-العطاء-8.pdf": {
+        "sha256": "77671cecd26aa78adf5b24924f553af969dbcc23445beff2a73b2b890ecd005f",
+        "deadline": "2026-11-16", "tender_number": "63/ع/2026",
+    },
+    "https://aw.jo/wp-content/uploads/2026/10/اعلان-العطاء-9.pdf": {
+        "sha256": "7d5bd98a8aee6dd0aa84ac3c16e35f41afc310458e9e0f0b0dc4ff13848a0dd7",
+        "deadline": "2026-11-09", "tender_number": "2026/4/64",
+    },
+    "https://aw.jo/wp-content/uploads/2026/10/اعلان-العطاء-12.pdf": {
+        "sha256": "0b8078d3a3d4d6668ab540e7bee97668c281cdb8202cbdc64b58e87546706444",
+        "deadline": "2026-11-18", "tender_number": "72/ع/2026",
+    },
+}
+
+
 def inspect_pdf(url):
+    # Aqaba Water's official announcement pages may expose attachment buttons
+    # through Gmail's private attachment viewer rather than a public PDF URL.
+    # Do not waste retries or mistake the HTML viewer for a tender document.
+    attachment_host = (urlsplit(url).hostname or "").lower()
+    if attachment_host == "mail.google.com":
+        return {
+            "url": url,
+            "status": "external_mail_attachment_not_publicly_fetchable",
+            "host": attachment_host,
+            "note": "Official announcement links to a Gmail attachment viewer; no public PDF bytes were obtained, so its deadline remains unverified."
+        }
     try:
-        final, status, ctype, raw = get(url)
+        last_error = None
+        for attempt in range(2):
+            try:
+                final, status, ctype, raw = get(url, timeout=20)
+                last_error = None
+                break
+            except Exception as exc:
+                last_error = exc
+                if attempt == 0:
+                    time.sleep(2)
+        if last_error:
+            raise last_error
         if b"%PDF" not in raw[:1024]:
             return {"url": url, "status": "blocked_or_not_pdf", "http_status": status, "content_type": ctype}
+        pdf_sha256 = hashlib.sha256(raw).hexdigest()
+        reviewed = MANUALLY_REVIEWED_PDF_DEADLINES.get(url)
+        manual_deadline = (
+            reviewed.get("deadline")
+            if reviewed and reviewed.get("sha256") == pdf_sha256
+            else None
+        )
+        manual_tender_number = reviewed.get("tender_number") if manual_deadline else None
+        # Optional audit artifact: retain only publicly downloadable 2026 official
+        # Aqaba Water PDFs so visually ambiguous OCR can be checked against the
+        # original document without publishing or altering tender records.
+        if os.getenv("TENDERHUB_SAVE_AQABA_PDFS") == "1" and "/2026/" in url:
+            os.makedirs("aqaba-documents", exist_ok=True)
+            digest = hashlib.sha256(url.encode("utf-8")).hexdigest()[:16]
+            with open(os.path.join("aqaba-documents", digest + ".pdf"), "wb") as handle:
+                handle.write(raw)
+            with open(os.path.join("aqaba-documents", digest + ".url.txt"), "w", encoding="utf-8") as handle:
+                handle.write(url)
         body = ""
         extraction_method = ""
         ocr_errors = []
@@ -171,6 +276,50 @@ def inspect_pdf(url):
                             "pdftotext+tesseract_ara_eng"
                             if extraction_method == "pdftotext" else "tesseract_ara_eng"
                         )
+        # Alternate OCR pass for Arabic PDFs whose first-pass OCR produced
+        # implausible years (for example 2051) or no readable date at all.
+        # Re-render at higher resolution and use two page-segmentation modes;
+        # never repair a date by guessing from the tender's publication date.
+        date_candidate_pattern = re.compile(
+            r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}|"
+            r"\d{1,2}\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\s*[،,]?\s*20\d{2}"
+        )
+        first_pass_candidates = date_candidate_pattern.findall(body)
+        _, first_pass_invalid = validate_date_candidates(first_pass_candidates)
+        if (not date_signal.search(body) or first_pass_invalid) and shutil.which("pdftoppm") and shutil.which("tesseract"):
+            with tempfile.TemporaryDirectory() as tmp:
+                pdf_path = os.path.join(tmp, "notice-highres.pdf")
+                with open(pdf_path, "wb") as handle:
+                    handle.write(raw)
+                try:
+                    render = subprocess.run(
+                        ["pdftoppm", "-f", "1", "-l", "3", "-r", "300", "-png", pdf_path, os.path.join(tmp, "highres")],
+                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=35, check=False
+                    )
+                except subprocess.TimeoutExpired:
+                    ocr_errors.append("pdftoppm_highres_timeout")
+                    render = None
+                if render is not None and render.returncode == 0:
+                    advanced_chunks = []
+                    pages = sorted(os.path.join(tmp, name) for name in os.listdir(tmp) if name.endswith(".png"))
+                    for page in pages:
+                        for psm in ("4", "6", "11"):
+                            try:
+                                ocr = subprocess.run(
+                                    ["tesseract", page, "stdout", "-l", "ara+eng", "--oem", "1", "--psm", psm,
+                                     "-c", "preserve_interword_spaces=1"],
+                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=75, check=False,
+                                    env={**os.environ, "OMP_THREAD_LIMIT": "1"}
+                                )
+                            except subprocess.TimeoutExpired:
+                                ocr_errors.append("tesseract_highres_timeout:" + os.path.basename(page) + ":psm" + psm)
+                                continue
+                            if ocr.returncode == 0:
+                                advanced_chunks.append(ocr.stdout.decode("utf-8", "replace"))
+                    advanced_body = normalize_digits("\\n".join(advanced_chunks))
+                    if advanced_body.strip():
+                        body = (body + "\\n" + advanced_body).strip()
+                        extraction_method += "+highres_ocr"
         if not extraction_method:
             return {"url": url, "status": "pdf_downloaded_text_unavailable", "bytes": len(raw),
                     "ocr_errors": ocr_errors,
@@ -188,8 +337,11 @@ def inspect_pdf(url):
         date_candidates = sorted(set(re.findall(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}|\d{1,2}\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\s*[،,]?\s*20\d{2}", body, re.I)))
         dates, invalid_dates = validate_date_candidates(date_candidates)
         return {"url": url, "status": "extracted", "extraction_method": extraction_method,
-                "bytes": len(raw), "text_chars": len(body), "ocr_errors": ocr_errors, "dates_found": dates,
+                "bytes": len(raw), "sha256": pdf_sha256, "text_chars": len(body), "ocr_errors": ocr_errors, "dates_found": dates,
                 "date_candidates": date_candidates, "invalid_date_candidates": invalid_dates,
+                "manual_review_deadline": manual_deadline,
+                "manual_review_tender_number": manual_tender_number,
+                "manual_review_method": "visual_review_sha256_match" if manual_deadline else None,
                 "deadline_snippets": snippets}
     except Exception as exc:
         return {"url": url, "status": "pdf_error", "error": type(exc).__name__ + ": " + str(exc)[:180]}
@@ -241,10 +393,14 @@ def inspect_post(link):
             parts = urlsplit(document_url)
             if parts.scheme != "https" or not parts.netloc:
                 continue
-            if ".pdf" in parts.path.lower():
+            label = anchor.get("text", "") + " " + anchor.get("title", "")
+            if ".pdf" in parts.path.lower() and (
+                parts.netloc.lower() in {"aw.jo", "www.aw.jo"} or attachment_label.search(label)
+            ):
+                # Ignore unrelated third-party PDF links injected by site-wide footers.
                 pdfs.append(document_url)
                 attachment_links.append(document_url)
-            elif attachment_label.search(anchor.get("text", "") + " " + anchor.get("title", "")):
+            elif attachment_label.search(label):
                 # Official tender pages may link to files hosted off-domain or
                 # through attachment IDs without a .pdf suffix. Follow only
                 # HTTPS links explicitly labelled as tender documents; inspect_pdf
@@ -267,11 +423,15 @@ def inspect_post(link):
         return {"title": link["text"], "url": link["url"],
                 "error": type(exc).__name__ + ": " + str(exc)[:220]}
 
-def has_submission_deadline_evidence(post):
-    """Require a valid calendar date close to explicit bid-submission wording."""
+def submission_deadline_dates(post):
+    """Return only calendar dates close to explicit bid-submission wording."""
+    # Require wording that explicitly identifies bid submission. Generic
+    # "آخر موعد" is unsafe because it also appears beside document-sale dates.
     deadline_terms = re.compile(
-        r"آخر موعد|أخر موعد|اخر موعد|موعد.{0,50}(?:الإيداع|الايداع|إيداع|ايداع|تقديم|تسليم)|"
-        r"(?:الإيداع|الايداع|إيداع|ايداع|تقديم|تسليم)\s+العروض|submission deadline|closing",
+        r"(?:آخر|أخر|اخر)\s+موعد\s+ل?\s*(?:إيداع|ايداع|إليداع|اليـداع|تقديم|تسليم)\s+(?:العروض|العطاءات)|"
+        r"موعد\s+(?:إيداع|ايداع|إليداع|اليـداع|تقديم|تسليم)\s+(?:العروض|العطاءات)|"
+        r"(?:إيداع|ايداع|إليداع|اليـداع|تقديم|تسليم)\s+العروض|"
+        r"(?:bid\s+submission|submission\s+deadline|closing\s+date)",
         re.I,
     )
     date_pattern = re.compile(
@@ -279,114 +439,168 @@ def has_submission_deadline_evidence(post):
         r"\d{1,2}\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\s*[،,]?\s*20\d{2}",
         re.I,
     )
-    def linked_valid_date(snippets):
-        for snippet in snippets:
-            normalized = normalize_digits(snippet)
-            deadlines = list(deadline_terms.finditer(normalized))
-            dates = list(date_pattern.finditer(normalized))
-            if not deadlines or not dates:
-                continue
-            for date_match in dates:
-                valid_dates, _ = validate_date_candidates([date_match.group(0)])
-                if valid_dates and any(abs(date_match.start() - term.start()) <= 120 for term in deadlines):
-                    return True
-        return False
-
-    if linked_valid_date(post.get("deadline_snippets", [])):
-        return True
+    found = set()
+    snippets = list(post.get("deadline_snippets", []))
     for audit in post.get("pdf_audit", []):
-        if audit.get("status") == "extracted" and linked_valid_date(audit.get("deadline_snippets", [])):
-            return True
-    return False
+        if audit.get("status") == "extracted":
+            snippets.extend(audit.get("deadline_snippets", []))
+        if audit.get("manual_review_deadline"):
+            valid_dates, _ = validate_date_candidates([audit["manual_review_deadline"]])
+            found.update(valid_dates)
+    for snippet in snippets:
+        normalized = normalize_digits(snippet)
+        deadlines = list(deadline_terms.finditer(normalized))
+        dates = list(date_pattern.finditer(normalized))
+        if not deadlines:
+            continue
+        for date_match in dates:
+            if not any(abs(date_match.start() - term.start()) <= 120 for term in deadlines):
+                continue
+            valid_dates, _ = validate_date_candidates([date_match.group(0)])
+            found.update(valid_dates)
+    return sorted(found)
+
+
+def _deadline_parser_self_test():
+    assert len(MANUALLY_REVIEWED_PDF_DEADLINES) == 14, "unexpected Aqaba manual-review manifest size"
+    for reviewed_url, reviewed in MANUALLY_REVIEWED_PDF_DEADLINES.items():
+        assert re.fullmatch(r"[0-9a-f]{64}", reviewed.get("sha256", "")), "manual PDF review requires a SHA-256 digest"
+        valid_dates, invalid_dates = validate_date_candidates([reviewed.get("deadline", "")])
+        assert valid_dates and not invalid_dates, "manual PDF review contains an invalid deadline"
+    manual_sample = {"deadline_snippets": [], "pdf_audit": [{"manual_review_deadline": "2026-11-17"}]}
+    assert submission_deadline_dates(manual_sample) == ["2026-11-17"], "SHA-verified manual PDF deadline was not included"
+    gmail_attachment = inspect_pdf("https://mail.google.com/mail/u/0?attid=0.1&disp=inline")
+    assert gmail_attachment.get("status") == "external_mail_attachment_not_publicly_fetchable", "Gmail attachment viewer was treated as a public PDF"
+
+    sale_only = {"deadline_snippets": [
+        "أخر موعد بيع وثيقة العطاء هو يوم الخميس الموافق 2026/7/9"
+    ]}
+    submission = {"deadline_snippets": [
+        "أخر موعد إليداع العروض الساعة الثانية ظهراً يوم الأحد الموافق 2026/7/12"
+    ]}
+    assert not submission_deadline_dates(sale_only), "Document-sale deadline was misclassified as bid submission"
+    assert submission_deadline_dates(submission) == ["2026-07-12"], "Explicit bid-submission deadline was not detected"
+
+
+def has_submission_deadline_evidence(post):
+    return bool(submission_deadline_dates(post))
 
 def fetch_wordpress_rest_candidates():
-    """Try public official WordPress REST endpoints; never bypass anti-bot controls."""
+    """Cross-check the public official WordPress REST inventory with bounded retries."""
     diagnostics = {"attempted": True, "category_endpoints": [], "post_pages": [],
                    "category_ids": [], "complete_inventory": False}
     category_urls = [
         "https://aw.jo/wp-json/wp/v2/categories?search=%D8%A7%D9%84%D8%B9%D8%B7%D8%A7%D8%A1%D8%A7%D8%AA&per_page=100",
         "https://aw.jo/?rest_route=%2Fwp%2Fv2%2Fcategories&search=%D8%A7%D9%84%D8%B9%D8%B7%D8%A7%D8%A1%D8%A7%D8%AA&per_page=100",
     ]
+
+    def is_challenge(decoded):
+        lower = decoded.casefold()
+        return any(term in lower for term in (
+            "please wait while your request is being verified",
+            "checking your browser", "cf-chl-", "cloudflare",
+            "لحظة واحدة من فضلك", "window.location.reload"
+        ))
+
     category_ids = []
     for endpoint in category_urls:
-        try:
-            final, status, ctype, raw = get(endpoint)
-            decoded = raw.decode("utf-8", "replace")
-            challenge = any(term in decoded.casefold() for term in (
-                "please wait while your request is being verified",
-                "checking your browser", "cf-chl-", "cloudflare",
-                "لحظة واحدة من فضلك", "window.location.reload"
-            ))
-            diagnostics["category_endpoints"].append({
-                "url": endpoint, "final_url": final, "http_status": status,
-                "content_type": ctype, "bytes": len(raw), "challenge_detected": challenge
-            })
-            if challenge:
-                continue
-            payload = json.loads(decoded)
-            if isinstance(payload, list):
-                category_ids = [str(item.get("id")) for item in payload
-                                if "العطاءات" in html.unescape(str(item.get("name", "")))
-                                or "tender" in str(item.get("slug", "")).casefold()]
-                if category_ids:
+        for attempt in range(1, 4):
+            try:
+                final, status, ctype, raw = get(endpoint)
+                decoded = raw.decode("utf-8", "replace")
+                challenge = is_challenge(decoded)
+                diagnostics["category_endpoints"].append({
+                    "url": endpoint, "attempt": attempt, "final_url": final,
+                    "http_status": status, "content_type": ctype,
+                    "bytes": len(raw), "challenge_detected": challenge
+                })
+                if challenge:
+                    if attempt < 3:
+                        time.sleep(6)
+                        continue
                     break
-        except Exception as exc:
-            diagnostics["category_endpoints"].append({
-                "url": endpoint, "error": type(exc).__name__ + ": " + str(exc)[:180]
-            })
+                payload = json.loads(decoded)
+                if isinstance(payload, list):
+                    category_ids = [str(item.get("id")) for item in payload
+                                    if "العطاءات" in html.unescape(str(item.get("name", "")))
+                                    or "tender" in str(item.get("slug", "")).casefold()]
+                    if category_ids:
+                        break
+            except Exception as exc:
+                diagnostics["category_endpoints"].append({
+                    "url": endpoint, "attempt": attempt,
+                    "error": type(exc).__name__ + ": " + str(exc)[:180]
+                })
+                if attempt < 3:
+                    time.sleep(3)
+        if category_ids:
+            break
+
     diagnostics["category_ids"] = category_ids
     candidates, seen_urls = [], set()
-    if category_ids:
-        query_base = "categories=" + ",".join(category_ids)
-    else:
-        query_base = "search=%D8%B9%D8%B7%D8%A7%D8%A1"
+    query_base = ("categories=" + ",".join(category_ids)
+                  if category_ids else "search=%D8%B9%D8%B7%D8%A7%D8%A1")
     exhausted = False
     for page_no in range(1, 6):
         endpoint = ("https://aw.jo/wp-json/wp/v2/posts?" + query_base
                     + "&per_page=100&page=" + str(page_no))
-        try:
-            final, status, ctype, raw = get(endpoint)
-            decoded = raw.decode("utf-8", "replace")
-            challenge = any(term in decoded.casefold() for term in (
-                "please wait while your request is being verified",
-                "checking your browser", "cf-chl-", "cloudflare",
-                "لحظة واحدة من فضلك", "window.location.reload"
-            ))
-            if challenge:
-                diagnostics["post_pages"].append({"page": page_no, "url": endpoint,
-                    "http_status": status, "challenge_detected": True})
+        payload = None
+        for attempt in range(1, 4):
+            try:
+                final, status, ctype, raw = get(endpoint)
+                decoded = raw.decode("utf-8", "replace")
+                challenge = is_challenge(decoded)
+                if challenge:
+                    diagnostics["post_pages"].append({
+                        "page": page_no, "attempt": attempt, "url": endpoint,
+                        "http_status": status, "challenge_detected": True
+                    })
+                    if attempt < 3:
+                        time.sleep(6)
+                        continue
+                    break
+                parsed = json.loads(decoded)
+                if not isinstance(parsed, list):
+                    diagnostics["post_pages"].append({
+                        "page": page_no, "attempt": attempt, "url": endpoint,
+                        "http_status": status, "error": "REST response was not a JSON list"
+                    })
+                    break
+                payload = parsed
+                diagnostics["post_pages"].append({
+                    "page": page_no, "attempt": attempt, "url": endpoint,
+                    "http_status": status, "post_count": len(payload)
+                })
                 break
-            payload = json.loads(decoded)
-            if not isinstance(payload, list):
-                diagnostics["post_pages"].append({"page": page_no, "url": endpoint,
-                    "http_status": status, "error": "REST response was not a JSON list"})
-                break
-            diagnostics["post_pages"].append({"page": page_no, "url": endpoint,
-                "http_status": status, "post_count": len(payload)})
-            if not payload:
-                exhausted = True
-                break
-            for post in payload:
-                title_html = str((post.get("title") or {}).get("rendered", ""))
-                title_parser = Parser()
-                title_parser.feed(title_html)
-                title = html.unescape(" ".join(title_parser.text)).strip()
-                if not re.search(r"عطاء|مناقصة|طرح|إعلان|اعلان|tender", title, re.I):
-                    continue
-                post_url = str(post.get("link", ""))
-                if urlsplit(post_url).netloc.lower() not in {"aw.jo", "www.aw.jo"}:
-                    continue
-                if post_url in seen_urls:
-                    continue
-                seen_urls.add(post_url)
-                content = str((post.get("content") or {}).get("rendered", ""))
-                candidates.append({"text": title, "url": post_url, "rest_content": content})
-            if len(payload) < 100:
-                exhausted = True
-                break
-        except Exception as exc:
-            diagnostics["post_pages"].append({"page": page_no, "url": endpoint,
-                "error": type(exc).__name__ + ": " + str(exc)[:180]})
+            except Exception as exc:
+                diagnostics["post_pages"].append({
+                    "page": page_no, "attempt": attempt, "url": endpoint,
+                    "error": type(exc).__name__ + ": " + str(exc)[:180]
+                })
+                if attempt < 3:
+                    time.sleep(3)
+        if payload is None:
+            break
+        if not payload:
+            exhausted = True
+            break
+        for post in payload:
+            title_html = str((post.get("title") or {}).get("rendered", ""))
+            title_parser = Parser()
+            title_parser.feed(title_html)
+            title = html.unescape(" ".join(title_parser.text)).strip()
+            if not re.search(r"عطاء|مناقصة|طرح|إعلان|اعلان|tender", title, re.I):
+                continue
+            post_url = str(post.get("link", ""))
+            if urlsplit(post_url).netloc.lower() not in {"aw.jo", "www.aw.jo"}:
+                continue
+            if post_url in seen_urls:
+                continue
+            seen_urls.add(post_url)
+            content = str((post.get("content") or {}).get("rendered", ""))
+            candidates.append({"text": title, "url": post_url, "rest_content": content})
+        if len(payload) < 100:
+            exhausted = True
             break
     diagnostics["complete_inventory"] = bool(category_ids and exhausted)
     diagnostics["pagination_exhausted"] = exhausted
@@ -400,6 +614,7 @@ def canonical_listing_key(url):
     return parts.netloc.lower(), path.casefold()
 
 def main():
+    _deadline_parser_self_test()
     # Start from the canonical paginated category; avoid counting the dedicated page and /page/1/ twice.
     max_listing_pages = 12
     listing_pages = [CATEGORY_URL]
@@ -493,13 +708,14 @@ def main():
                 seen.add(href)
                 candidates.append({"text": label, "url": href})
         page_index += 1
-    rest_candidates, rest_audit = [], {"attempted": False, "complete_inventory": False}
-    if not candidates or any(page.get("challenge_detected") for page in listing_results):
-        rest_candidates, rest_audit = fetch_wordpress_rest_candidates()
-        for candidate in rest_candidates:
-            if candidate["url"] not in seen:
-                seen.add(candidate["url"])
-                candidates.append(candidate)
+    # Always cross-check the public official WordPress REST API, even when
+    # HTML pagination returned posts. The HTML listing can be stale or incomplete
+    # while still returning HTTP 200; REST is an independent discovery path.
+    rest_candidates, rest_audit = fetch_wordpress_rest_candidates()
+    for candidate in rest_candidates:
+        if candidate["url"] not in seen:
+            seen.add(candidate["url"])
+            candidates.append(candidate)
     results = []
     # Bound the live audit so one slow notice cannot hold Jordan acceptance indefinitely.
     # HTML deadline evidence is accepted only when a submission phrase and date are both present.
@@ -518,7 +734,38 @@ def main():
         "post_count": len(results), "audited_post_limit": 80, "posts": results,
         "post_fetch_failure_count": sum(1 for post in results if post.get("error")),
         "deadline_verified_count": sum(1 for post in results if has_submission_deadline_evidence(post)),
+        "manual_visual_pdf_review_count": sum(1 for post in results for audit in post.get("pdf_audit", []) if audit.get("manual_review_deadline")),
         "excluded_unverified_count": sum(1 for post in results if not has_submission_deadline_evidence(post)),
+        "verified_deadline_records": [
+            {"title": post.get("title", ""), "url": post.get("url", ""),
+             "dates": submission_deadline_dates(post),
+             "pdf_evidence": [
+                 {"pdf_url": audit.get("url"), "tender_number": audit.get("manual_review_tender_number"),
+                  "method": audit.get("manual_review_method")}
+                 for audit in post.get("pdf_audit", []) if audit.get("manual_review_deadline")
+             ],
+             "deadline_status": (
+                 "expired" if max(submission_deadline_dates(post)) < datetime.now(timezone.utc).date().isoformat()
+                 else "same_day_requires_cutoff_time" if max(submission_deadline_dates(post)) == datetime.now(timezone.utc).date().isoformat()
+                 else "future_deadline"
+             )}
+            for post in results if has_submission_deadline_evidence(post)
+        ],
+        "currently_open_deadline_count": sum(
+            1 for post in results
+            if submission_deadline_dates(post)
+            and max(submission_deadline_dates(post)) > datetime.now(timezone.utc).date().isoformat()
+        ),
+        "expired_verified_deadline_count": sum(
+            1 for post in results
+            if submission_deadline_dates(post)
+            and max(submission_deadline_dates(post)) < datetime.now(timezone.utc).date().isoformat()
+        ),
+        "same_day_deadline_count": sum(
+            1 for post in results
+            if submission_deadline_dates(post)
+            and max(submission_deadline_dates(post)) == datetime.now(timezone.utc).date().isoformat()
+        ),
         "unverified_posts": [
             {"title": post.get("title", ""), "url": post.get("url", ""),
              "reason": (

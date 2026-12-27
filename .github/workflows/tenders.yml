@@ -4,12 +4,12 @@ on:
     - cron: "17 0,6,12,18 * * *"
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, fix/joneps-fallback-label-20261227]
     paths: ["scripts/**", ".github/workflows/tenders.yml"]
 permissions:
   contents: write
 concurrency:
-  group: tender-data-update
+  group: tender-data-update-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   update:
@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 20
     steps:
       # This repository uses SHA-256 objects, which actions/checkout cannot fetch.
-      - run: git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+      - run: git clone --depth 1 --branch "$GITHUB_REF_NAME" "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
         env:
           TOKEN: ${{ github.token }}
       - run: python3 scripts/fetch_ted.py
@@ -32,9 +32,9 @@ jobs:
           fi
           git commit -m "Update tenders"
           for attempt in 1 2 3 4 5; do
-            git fetch origin main
-            git rebase FETCH_HEAD
-            if git push; then
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME"
+            if git push origin HEAD:"$GITHUB_REF_NAME"; then
               echo "Tender data update pushed successfully."
               exit 0
             fi
