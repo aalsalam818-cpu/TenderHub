@@ -97,7 +97,7 @@ def get(url):
         "Accept": "text/html,application/xhtml+xml,application/pdf,*/*",
         "Accept-Language": "ar,en;q=0.8",
     })
-    with urlopen(req, timeout=18) as response:
+    with urlopen(req, timeout=12) as response:
         raw = response.read(15_000_000)
         return response.geturl(), response.status, response.headers.get("Content-Type", ""), raw
 
@@ -125,13 +125,13 @@ def inspect_pdf(url):
                 with open(pdf_path, "wb") as handle:
                     handle.write(raw)
                 render = subprocess.run(["pdftoppm", "-f", "1", "-l", "2", "-r", "150", "-png", pdf_path, os.path.join(tmp, "page")],
-                                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30, check=False)
+                                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=20, check=False)
                 if render.returncode == 0:
                     pages = sorted(os.path.join(tmp, name) for name in os.listdir(tmp) if name.endswith(".png"))
                     chunks = []
                     for page in pages:
                         ocr = subprocess.run(["tesseract", page, "stdout", "-l", "ara+eng", "--psm", "6"],
-                                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=35, check=False)
+                                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=20, check=False)
                         if ocr.returncode == 0:
                             chunks.append(ocr.stdout.decode("utf-8", "replace"))
                     body = "\n".join(chunks)
@@ -222,8 +222,8 @@ def main():
                 candidates.append({"text": label, "url": href})
         page_index += 1
     results = []
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        futures = [pool.submit(inspect_post, x) for x in candidates[:40]]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futures = [pool.submit(inspect_post, x) for x in candidates[:24]]
         for future in as_completed(futures):
             results.append(future.result())
     results.sort(key=lambda x: x.get("url", ""))
@@ -231,7 +231,7 @@ def main():
         "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "read_only": True, "listing_url": URL, "listing_pages": listing_results,
         "listing_page_count": len(listing_results), "candidate_post_count": len(candidates),
-        "post_count": len(results), "audited_post_limit": 40, "posts": results,
+        "post_count": len(results), "audited_post_limit": 24, "posts": results,
         "unverified_posts": [
             {"title": post.get("title", ""), "url": post.get("url", ""),
              "reason": ("no PDF attachment" if not post.get("pdf_links") else
