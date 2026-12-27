@@ -106,6 +106,71 @@ def get(url, timeout=8):
         raw = response.read(15_000_000)
         return response.geturl(), response.status, response.headers.get("Content-Type", ""), raw
 
+
+# Manual visual review of official Aqaba Water PDFs downloaded on 2026-12-27.
+# A deadline is accepted only when the downloaded PDF's SHA-256 matches the
+# reviewed original. If the authority replaces a file, this entry is ignored
+# and the normal text/OCR pipeline must verify the new bytes independently.
+MANUALLY_REVIEWED_PDF_DEADLINES = {
+    "https://aw.jo/wp-content/uploads/2026/09/اعلان-المناقصة.pdf": {
+        "sha256": "c85966addfff5bc58a78b2f8ecb30976ebb8c0f1c79bab3dde84402eee7c4511",
+        "deadline": "2026-10-06", "tender_number": "114/م/2026",
+    },
+    "https://aw.jo/wp-content/uploads/2026/11/اعلان-العطاء-13.pdf": {
+        "sha256": "457c1417907e94540ae2388b8b6ebe17149b7ad72fe7fa4669762cb0e6affe9f",
+        "deadline": "2026-11-17", "tender_number": "27/ع/2026",
+    },
+    "https://aw.jo/wp-content/uploads/2026/10/اعلان-العطاء-7.pdf": {
+        "sha256": "afcbca4a072e5da66660925b09596ac8145d158c31b5e1c0e35794534e8d95a8",
+        "deadline": "2026-10-27", "tender_number": "62/ع/2026",
+    },
+    "https://aw.jo/wp-content/uploads/2026/09/الاعلان.pdf": {
+        "sha256": "1b930b6967441cbe417d9ced5a480dff4bdb273711d6b299b2e9329ee3a530c2",
+        "deadline": "2026-10-20", "tender_number": "59/ع/2026",
+    },
+    "https://aw.jo/wp-content/uploads/2026/09/مياه-العقبة-عطاء-50-ع-2026-10-3.pdf": {
+        "sha256": "333c6e9858e7d6f84bf31f27f58c289f490f19362588608b1c769b65925cd49c",
+        "deadline": "2026-10-11", "tender_number": "50/ع/2026",
+    },
+    "https://aw.jo/wp-content/uploads/2026/09/اعلان-العطاء-2.pdf": {
+        "sha256": "9d6a14f225f9c7ba01c7d4fe78bdbe1897d8d4d38a9bfd13b53a77239ebbe44d",
+        "deadline": "2026-10-07", "tender_number": "54/4/2026",
+    },
+    "https://aw.jo/wp-content/uploads/2026/07/اعلان-المشروع-للمرة-2.pdf": {
+        "sha256": "5e32c174fc19c672167674bbeca2c9c8e59fd5e33701dbf00439be4207765965",
+        "deadline": "2026-07-12", "tender_number": "2026/8/م",
+    },
+    "https://aw.jo/wp-content/uploads/2026/10/اعلان-العطاء-11.pdf": {
+        "sha256": "a03993c323ef751c8e0af9f9e4a39e6c832f1c5bf215b4cec318a3096fd1252f",
+        "deadline": "2026-11-16", "tender_number": "64/ع/2026",
+    },
+    "https://aw.jo/wp-content/uploads/2026/10/اعلان-العطاء-6.pdf": {
+        "sha256": "e98b95d7689fbb506e3c11e156c6155a1f967fac746b56651cab223ea9669172",
+        "deadline": "2026-10-27", "tender_number": "60/ع/2026",
+    },
+    "https://aw.jo/wp-content/uploads/2026/09/مياه-العقبة-عطاء-53-ع-2026-10-3.pdf": {
+        "sha256": "e9784ec6b4168b26258c6aea5d9af8291d606dc167e0631203e0c8086bbf5c47",
+        "deadline": "2026-10-11", "tender_number": "53/ع/2026",
+    },
+    "https://aw.jo/wp-content/uploads/2026/09/اعلان-المناقصة-1.pdf": {
+        "sha256": "f66831d46c6437a6b623f4393682213cd6a74eb078561e1e01061bea9495847d",
+        "deadline": "2026-10-13", "tender_number": "114/م/2026 (extension)",
+    },
+    "https://aw.jo/wp-content/uploads/2026/10/اعلان-العطاء-8.pdf": {
+        "sha256": "77671cecd26aa78adf5b24924f553af969dbcc23445beff2a73b2b890ecd005f",
+        "deadline": "2026-11-16", "tender_number": "63/ع/2026",
+    },
+    "https://aw.jo/wp-content/uploads/2026/10/اعلان-العطاء-9.pdf": {
+        "sha256": "7d5bd98a8aee6dd0aa84ac3c16e35f41afc310458e9e0f0b0dc4ff13848a0dd7",
+        "deadline": "2026-11-09", "tender_number": "2026/4/64",
+    },
+    "https://aw.jo/wp-content/uploads/2026/10/اعلان-العطاء-12.pdf": {
+        "sha256": "0b8078d3a3d4d6668ab540e7bee97668c281cdb8202cbdc64b58e87546706444",
+        "deadline": "2026-11-18", "tender_number": "72/ع/2026",
+    },
+}
+
+
 def inspect_pdf(url):
     # Aqaba Water's official announcement pages may expose attachment buttons
     # through Gmail's private attachment viewer rather than a public PDF URL.
@@ -133,6 +198,14 @@ def inspect_pdf(url):
             raise last_error
         if b"%PDF" not in raw[:1024]:
             return {"url": url, "status": "blocked_or_not_pdf", "http_status": status, "content_type": ctype}
+        pdf_sha256 = hashlib.sha256(raw).hexdigest()
+        reviewed = MANUALLY_REVIEWED_PDF_DEADLINES.get(url)
+        manual_deadline = (
+            reviewed.get("deadline")
+            if reviewed and reviewed.get("sha256") == pdf_sha256
+            else None
+        )
+        manual_tender_number = reviewed.get("tender_number") if manual_deadline else None
         # Optional audit artifact: retain only publicly downloadable 2026 official
         # Aqaba Water PDFs so visually ambiguous OCR can be checked against the
         # original document without publishing or altering tender records.
@@ -264,8 +337,11 @@ def inspect_pdf(url):
         date_candidates = sorted(set(re.findall(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}|\d{1,2}\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\s*[،,]?\s*20\d{2}", body, re.I)))
         dates, invalid_dates = validate_date_candidates(date_candidates)
         return {"url": url, "status": "extracted", "extraction_method": extraction_method,
-                "bytes": len(raw), "text_chars": len(body), "ocr_errors": ocr_errors, "dates_found": dates,
+                "bytes": len(raw), "sha256": pdf_sha256, "text_chars": len(body), "ocr_errors": ocr_errors, "dates_found": dates,
                 "date_candidates": date_candidates, "invalid_date_candidates": invalid_dates,
+                "manual_review_deadline": manual_deadline,
+                "manual_review_tender_number": manual_tender_number,
+                "manual_review_method": "visual_review_sha256_match" if manual_deadline else None,
                 "deadline_snippets": snippets}
     except Exception as exc:
         return {"url": url, "status": "pdf_error", "error": type(exc).__name__ + ": " + str(exc)[:180]}
@@ -368,6 +444,9 @@ def submission_deadline_dates(post):
     for audit in post.get("pdf_audit", []):
         if audit.get("status") == "extracted":
             snippets.extend(audit.get("deadline_snippets", []))
+        if audit.get("manual_review_deadline"):
+            valid_dates, _ = validate_date_candidates([audit["manual_review_deadline"]])
+            found.update(valid_dates)
     for snippet in snippets:
         normalized = normalize_digits(snippet)
         deadlines = list(deadline_terms.finditer(normalized))
@@ -648,10 +727,16 @@ def main():
         "post_count": len(results), "audited_post_limit": 80, "posts": results,
         "post_fetch_failure_count": sum(1 for post in results if post.get("error")),
         "deadline_verified_count": sum(1 for post in results if has_submission_deadline_evidence(post)),
+        "manual_visual_pdf_review_count": sum(1 for post in results for audit in post.get("pdf_audit", []) if audit.get("manual_review_deadline")),
         "excluded_unverified_count": sum(1 for post in results if not has_submission_deadline_evidence(post)),
         "verified_deadline_records": [
             {"title": post.get("title", ""), "url": post.get("url", ""),
              "dates": submission_deadline_dates(post),
+             "pdf_evidence": [
+                 {"pdf_url": audit.get("url"), "tender_number": audit.get("manual_review_tender_number"),
+                  "method": audit.get("manual_review_method")}
+                 for audit in post.get("pdf_audit", []) if audit.get("manual_review_deadline")
+             ],
              "deadline_status": (
                  "expired" if max(submission_deadline_dates(post)) < datetime.now(timezone.utc).date().isoformat()
                  else "same_day_requires_cutoff_time" if max(submission_deadline_dates(post)) == datetime.now(timezone.utc).date().isoformat()
