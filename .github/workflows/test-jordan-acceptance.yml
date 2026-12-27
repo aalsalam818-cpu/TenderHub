@@ -54,6 +54,9 @@ concurrency:
   cancel-in-progress: true
 jobs:
   jordan-acceptance:
+    # Jordan is intentionally excluded from the public feed for this release.
+    # Keep scheduled/main source diagnostics, but do not block this PR on a suspended country.
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
