@@ -193,6 +193,50 @@ def inspect_pdf(url):
                             "pdftotext+tesseract_ara_eng"
                             if extraction_method == "pdftotext" else "tesseract_ara_eng"
                         )
+        # Alternate OCR pass for Arabic PDFs whose first-pass OCR produced
+        # implausible years (for example 2051) or no readable date at all.
+        # Re-render at higher resolution and use two page-segmentation modes;
+        # never repair a date by guessing from the tender's publication date.
+        date_candidate_pattern = re.compile(
+            r"\\d{1,2}[/-]\\d{1,2}[/-]20\\d{2}|20\\d{2}[/-]\\d{1,2}[/-]\\d{1,2}|"
+            r"\\d{1,2}\\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\\s*[،,]?\\s*20\\d{2}"
+        )
+        first_pass_candidates = date_candidate_pattern.findall(body)
+        _, first_pass_invalid = validate_date_candidates(first_pass_candidates)
+        if (not date_signal.search(body) or first_pass_invalid) and shutil.which("pdftoppm") and shutil.which("tesseract"):
+            with tempfile.TemporaryDirectory() as tmp:
+                pdf_path = os.path.join(tmp, "notice-highres.pdf")
+                with open(pdf_path, "wb") as handle:
+                    handle.write(raw)
+                try:
+                    render = subprocess.run(
+                        ["pdftoppm", "-f", "1", "-l", "3", "-r", "300", "-png", pdf_path, os.path.join(tmp, "highres")],
+                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=35, check=False
+                    )
+                except subprocess.TimeoutExpired:
+                    ocr_errors.append("pdftoppm_highres_timeout")
+                    render = None
+                if render is not None and render.returncode == 0:
+                    advanced_chunks = []
+                    pages = sorted(os.path.join(tmp, name) for name in os.listdir(tmp) if name.endswith(".png"))
+                    for page in pages:
+                        for psm in ("4", "11"):
+                            try:
+                                ocr = subprocess.run(
+                                    ["tesseract", page, "stdout", "-l", "ara+eng", "--oem", "1", "--psm", psm,
+                                     "-c", "preserve_interword_spaces=1"],
+                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=75, check=False,
+                                    env={**os.environ, "OMP_THREAD_LIMIT": "1"}
+                                )
+                            except subprocess.TimeoutExpired:
+                                ocr_errors.append("tesseract_highres_timeout:" + os.path.basename(page) + ":psm" + psm)
+                                continue
+                            if ocr.returncode == 0:
+                                advanced_chunks.append(ocr.stdout.decode("utf-8", "replace"))
+                    advanced_body = normalize_digits("\\n".join(advanced_chunks))
+                    if advanced_body.strip():
+                        body = (body + "\\n" + advanced_body).strip()
+                        extraction_method += "+highres_ocr"
         if not extraction_method:
             return {"url": url, "status": "pdf_downloaded_text_unavailable", "bytes": len(raw),
                     "ocr_errors": ocr_errors,
