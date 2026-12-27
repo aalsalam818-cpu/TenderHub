@@ -8,6 +8,22 @@ import json, re, html as html_lib
 
 URL = "https://www.gamtenders.gov.jo/adlocaltenders.aspx"
 OPEN_URL = "https://www.gamtenders.gov.jo/adopenloctenders.aspx"
+
+def async_postback_config(html):
+    match = re.search(
+        r"""(?:Sys\.)?WebForms\.PageRequestManager\._initialize\(\s*['"]([^'"]+)['"]\s*,\s*['"]([^'"]+)['"]""",
+        html,
+        re.S,
+    )
+    if not match:
+        raise RuntimeError("GAM pagination: ASP.NET AJAX PageRequestManager initialization missing")
+    manager_id = match.group(1)
+    init_tail = html[match.end():match.end() + 12000]
+    panel_match = re.search(r"""['"]t([^'"]*UpdatePanel[^'"]*)['"]""", init_tail, re.I)
+    if not panel_match:
+        raise RuntimeError("GAM pagination: UpdatePanel unique ID missing from initialization")
+    return manager_id, panel_match.group(1)
+
 OPENER = build_opener(HTTPCookieProcessor(CookieJar()))
 
 class Page(HTMLParser):
@@ -62,7 +78,7 @@ class Page(HTMLParser):
             self.row = None
             self.row_links = None
 
-def fetch(fields=None, request_url=URL, referer=URL, async_target=None):
+def fetch(fields=None, request_url=URL, referer=URL, async_target=None, async_config=None):
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36",
         "Accept": "text/html,application/xhtml+xml,*/*",
@@ -74,10 +90,15 @@ def fetch(fields=None, request_url=URL, referer=URL, async_target=None):
         headers["Content-Type"] = "application/x-www-form-urlencoded"
     if async_target:
         fields = dict(fields or {})
-        fields["ScriptManager1"] = "tUpdatePanel1|" + async_target
+        if not async_config:
+            raise RuntimeError("GAM pagination: async postback configuration unavailable")
+        manager_id, panel_id = async_config
+        fields[manager_id] = panel_id + "|" + async_target
         fields["__ASYNCPOST"] = "true"
         body = urlencode(fields).encode("utf-8")
         headers["X-MicrosoftAjax"] = "Delta=true"
+        headers["X-Requested-With"] = "XMLHttpRequest"
+        headers["Accept"] = "*/*"
     req = Request(request_url, data=body, headers=headers)
     last_error = None
     for attempt in range(1, 4):
@@ -105,6 +126,7 @@ def fetch(fields=None, request_url=URL, referer=URL, async_target=None):
 
 def main():
     first, first_numbers, first_html, first_url = fetch()
+    async_config = async_postback_config(first_html)
     opened_page, opened_numbers, _, opened_url = fetch(request_url=OPEN_URL)
     opened_set = set(opened_numbers)
     page_targets = {}
@@ -128,7 +150,7 @@ def main():
         target, argument = page_targets[page_no]
         fields = dict(first.fields)
         fields.update({"__EVENTTARGET": target, "__EVENTARGUMENT": "Page$" + argument})
-        parsed, numbers, _, response_url = fetch(fields, request_url=postback_url, referer=first_url, async_target=target)
+        parsed, numbers, _, response_url = fetch(fields, request_url=postback_url, referer=first_url, async_target=target, async_config=async_config)
         overlap = sorted(seen.intersection(numbers))
         results.append({"page": page_no, "url": response_url, "numbers": numbers, "count": len(numbers),
                         "overlap_with_previous_pages": overlap, "tender_rows": tender_rows(parsed)})
