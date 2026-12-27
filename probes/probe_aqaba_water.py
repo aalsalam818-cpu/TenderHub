@@ -235,18 +235,39 @@ def inspect_post(link):
                 "error": type(exc).__name__ + ": " + str(exc)[:220]}
 
 def has_submission_deadline_evidence(post):
-    """Require a date plus explicit bid-submission wording in readable source text."""
+    """Require a valid calendar date close to explicit bid-submission wording."""
     deadline_terms = re.compile(
         r"آخر موعد|أخر موعد|اخر موعد|موعد.{0,50}(?:الإيداع|الايداع|إيداع|ايداع|تقديم|تسليم)|"
-        r"(?:الإيداع|الايداع|إيداع|ايداع|تقديم|تسليم)\s+العروض|submission deadline|closing",
+        r"(?:الإيداع|الايداع|إيداع|ايداع|تقديم|تسليم)\\s+العروض|submission deadline|closing",
         re.I,
     )
-    has_date = bool(post.get("dates_found") or post.get("arabic_date_words"))
-    if has_date and any(deadline_terms.search(snippet) for snippet in post.get("deadline_snippets", [])):
+    date_pattern = re.compile(
+        r"\\d{1,2}[/-]\\d{1,2}[/-]20\\d{2}|20\\d{2}[/-]\\d{1,2}[/-]\\d{1,2}|"
+        r"\\d{1,2}\\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\\s*[،,]?\\s*20\\d{2}",
+        re.I,
+    )
+    def linked_valid_date(snippets):
+        for snippet in snippets:
+            normalized = normalize_digits(snippet)
+            deadlines = list(deadline_terms.finditer(normalized))
+            dates = list(date_pattern.finditer(normalized))
+            if not deadlines or not dates:
+                continue
+            candidates = [match.group(0) for match in dates]
+            valid_dates, _ = validate_date_candidates(candidates)
+            if not valid_dates:
+                continue
+            for date_match in dates:
+                if date_match.group(0) not in candidates:
+                    continue
+                if any(abs(date_match.start() - term.start()) <= 120 for term in deadlines):
+                    return True
+        return False
+
+    if linked_valid_date(post.get("deadline_snippets", [])):
         return True
     for audit in post.get("pdf_audit", []):
-        if (audit.get("status") == "extracted" and audit.get("dates_found")
-                and any(deadline_terms.search(snippet) for snippet in audit.get("deadline_snippets", []))):
+        if audit.get("status") == "extracted" and linked_valid_date(audit.get("deadline_snippets", [])):
             return True
     return False
 
