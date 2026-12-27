@@ -17,6 +17,9 @@ def normalize_digits(value):
 
 def validate_date_candidates(values):
     valid, invalid = [], []
+    months = {"يناير": 1, "فبراير": 2, "مارس": 3, "أبريل": 4, "ابريل": 4,
+              "مايو": 5, "يونيو": 6, "يوليو": 7, "أغسطس": 8, "اغسطس": 8,
+              "سبتمبر": 9, "أكتوبر": 10, "اكتوبر": 10, "نوفمبر": 11, "ديسمبر": 12}
     for value in values:
         candidate = normalize_digits(value.strip())
         parsed = None
@@ -26,6 +29,13 @@ def validate_date_candidates(values):
                 break
             except ValueError:
                 continue
+        if parsed is None:
+            month_match = re.fullmatch(r"(\d{1,2})\s+(يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\s*[،,]?\s*(\d{4})", candidate)
+            if month_match:
+                try:
+                    parsed = datetime(int(month_match.group(3)), months[month_match.group(2)], int(month_match.group(1))).date()
+                except ValueError:
+                    parsed = None
         if parsed is None or not 2025 <= parsed.year <= 2028:
             invalid.append(value)
         else:
@@ -136,7 +146,7 @@ def inspect_pdf(url):
         if not snippets:
             date_pattern = re.compile(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}")
             snippets = [body[max(0,m.start()-140):m.start()+220] for m in list(date_pattern.finditer(body))[:12]]
-        date_candidates = sorted(set(re.findall(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}", body)))
+        date_candidates = sorted(set(re.findall(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}|\d{1,2}\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\s*[،,]?\s*20\d{2}", body, re.I)))
         dates, invalid_dates = validate_date_candidates(date_candidates)
         return {"url": url, "status": "extracted", "extraction_method": extraction_method,
                 "bytes": len(raw), "text_chars": len(body), "dates_found": dates,
