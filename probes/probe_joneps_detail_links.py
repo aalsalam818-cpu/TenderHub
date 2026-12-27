@@ -55,16 +55,15 @@ def main():
             except (TimeoutError, socket.timeout, URLError):
                 raise
     except (TimeoutError, socket.timeout, URLError) as exc:
-        # A runner-side network timeout is not evidence that an official URL
-        # exists or is broken. Preserve the unresolved result and keep the
-        # read-only acceptance workflow from reporting a false code failure.
+        # An unreachable source is unresolved, not a successful verification.
+        # Emit the diagnostic and fail so acceptance cannot turn green falsely.
         print(json.dumps({
             "checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "read_only":True,"requested_url":URL,"probe_status":"inconclusive_network_timeout",
             "error_type":type(exc).__name__,
-            "note":"GitHub runner could not reach JONEPS within 12 seconds. The official listing was separately checked; retain only the official list URL and do not fabricate a detail URL."
+            "note":"GitHub runner could not reach JONEPS within 12 seconds. Keep only the official list URL; do not fabricate detail URLs."
         },ensure_ascii=False,indent=2))
-        return
+        raise SystemExit("JONEPS live verification inconclusive: network timeout.")
     p=Parser();p.feed(body); found={}
     for row in p.rows:
         joined=" ".join(row["cells"])
