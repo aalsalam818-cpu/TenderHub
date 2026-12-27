@@ -66,8 +66,11 @@ jobs:
           else
             sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-ara
           fi
-      - name: Audit Aqaba Water official tender announcements (read-only)
+      - name: Audit Aqaba Water official tender announcements (read-only; excluded from live data if blocked)
         if: always()
+        # Aqaba Water is not currently in data.json. Keep its audit visible but non-blocking
+        # when the official site serves an anti-bot interstitial to automated clients.
+        continue-on-error: true
         run: python3 probes/probe_aqaba_water.py
       - name: Probe JONEPS official listing (read-only; runner network warning is non-blocking)
         if: always()
