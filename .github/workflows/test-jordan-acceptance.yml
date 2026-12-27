@@ -78,23 +78,34 @@ jobs:
           else
             sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-ara
           fi
-      - name: Audit Aqaba Water official tender announcements (read-only; unavailable source is excluded)
+      - name: Audit Aqaba Water official tender announcements (read-only; HTML plus REST cross-check)
         id: aqaba_audit
         if: always()
-        continue-on-error: true
-        timeout-minutes: 8
-        run: python3 probes/probe_aqaba_water.py
-      - name: Report Aqaba Water source status without publishing unverified notices
+        timeout-minutes: 10
+        run: python3 probes/probe_aqaba_water.py > aqaba-audit.json
+      - name: Report Aqaba Water source status and evidence counts
         if: always()
         env:
           AUDIT_OUTCOME: ${{ steps.aqaba_audit.outcome }}
         run: |
-          if [ "$AUDIT_OUTCOME" = "success" ]; then
-            echo "## Aqaba Water status: audit completed" >> "$GITHUB_STEP_SUMMARY"
-            echo "Only notices with verifiable official submission-deadline evidence may be considered for publication." >> "$GITHUB_STEP_SUMMARY"
+          if [ -s aqaba-audit.json ]; then
+            cat aqaba-audit.json
+            python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          with open("aqaba-audit.json", encoding="utf-8") as f:
+              report = json.load(f)
+          print("## Aqaba Water official-source audit")
+          print(f"- Inventory status: **{report.get('source_audit_status', 'unknown')}**")
+          print(f"- Official listing pages: {report.get('listing_page_count', 0)}")
+          print(f"- Candidate announcements: {report.get('candidate_post_count', 0)}")
+          print(f"- Announcements with verified submission-deadline evidence: {report.get('deadline_verified_count', 0)}")
+          print(f"- Excluded because deadline evidence is unverified: {report.get('excluded_unverified_count', 0)}")
+          rest = report.get("rest_fallback_audit", {})
+          print(f"- WordPress REST cross-check complete inventory: {rest.get('complete_inventory', False)}")
+          print("- Only independently verified, still-open notices may be published.")
+          PY
           else
-            echo "## Aqaba Water status: DEGRADED — not included in automatic tender feed" >> "$GITHUB_STEP_SUMMARY"
-            echo "The official listing could not be completely audited from this runner (including anti-bot challenge responses). No unverified Aqaba Water notices are published. This source limitation is reported separately and does not invalidate the other independently checked Jordan sources." >> "$GITHUB_STEP_SUMMARY"
+            echo "## Aqaba Water status: audit failed — source coverage not closed" >> "$GITHUB_STEP_SUMMARY"
             echo "Audit outcome: $AUDIT_OUTCOME" >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Validate JONEPS secondary-index records and original official links
