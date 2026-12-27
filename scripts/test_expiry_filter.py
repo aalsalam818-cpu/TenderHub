@@ -37,8 +37,10 @@ check(tender_is_current({"c": "البحرين", "e": "2026-12-25", "ct": "09:00"
 # Date-only notices expire on the source country's local calendar date.
 utc_before_jordan_midnight = datetime.datetime(2026, 12, 24, 21, 0, tzinfo=datetime.timezone.utc)
 utc_after_jordan_midnight = datetime.datetime(2026, 12, 25, 21, 0, tzinfo=datetime.timezone.utc)
-check(tender_is_current({"c": "الأردن", "e": "2026-12-25"}, now_utc=utc_before_jordan_midnight),
-      "Jordan notice must remain visible until Jordan's closing date ends")
+check(not tender_is_current({"c": "الأردن", "e": "2026-12-25"}, now_utc=utc_before_jordan_midnight),
+      "Jordan date-only notice without an exact cutoff must fail closed on its closing day")
+check(tender_expiry_reason({"c": "الأردن", "e": "2026-12-25"}, now_utc=utc_before_jordan_midnight) == "unverified_same_day_cutoff",
+      "Jordan same-day missing cutoff reason must be explicit")
 check(not tender_is_current({"c": "الأردن", "e": "2026-12-25"}, now_utc=utc_after_jordan_midnight),
       "Jordan notice must disappear immediately after Jordan's closing date ends")
 
