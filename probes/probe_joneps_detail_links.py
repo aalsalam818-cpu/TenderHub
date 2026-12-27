@@ -63,7 +63,7 @@ def main():
             "error_type":type(exc).__name__,
             "note":"No individual JONEPS detail URL was confirmed. Keep the official listing URL; do not fabricate a detail URL."
         },ensure_ascii=False,indent=2))
-        return
+        raise SystemExit("JONEPS live verification inconclusive: network timeout; do not treat as a passed source audit.")
     p=Parser();p.feed(body); found={}
     for row in p.rows:
         joined=" ".join(row["cells"])
