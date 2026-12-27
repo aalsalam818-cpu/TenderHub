@@ -431,7 +431,7 @@ def uae():
     # relying on the separate admin-ajax endpoint, whose later-page TLS requests
     # have been failing in GitHub Actions.
     first=get_page(1)
-    page_numbers=[int(value) for value in re.findall(r'mof-dpp-page=(\\d+)',first)]
+    page_numbers=[int(value) for value in re.findall(r'mof-dpp-page=(\d+)',first)]
     last_page=max(page_numbers or [1])
     if last_page<1 or last_page>20: raise RuntimeError('Unexpected UAE tender page count: '+str(last_page))
     output={}; page_counts=[]; skipped_unverifiable=0
@@ -444,7 +444,7 @@ def uae():
             number=card['number'].strip(); title=card['title'].strip(); entity=card['entity'].strip()
             opened=uae_date(card['open']); closed=uae_date(card['close'])
             url=card['url'].strip()
-            if not (re.fullmatch(r'\\d{4,8}',number) and title and entity and opened and url.startswith(UAE_DETAIL_PREFIX.rstrip('/')) and url.rstrip('/').endswith(number)):
+            if not (re.fullmatch(r'\d{4,8}',number) and title and entity and opened and url.startswith(UAE_DETAIL_PREFIX.rstrip('/')) and url.rstrip('/').endswith(number)):
                 raise RuntimeError('Incomplete UAE tender card on page '+str(page)+': '+json.dumps(card,ensure_ascii=False)[:900])
             open_day=datetime.date.fromisoformat(opened)
             close_day=datetime.date.fromisoformat(closed) if closed else None
@@ -1511,7 +1511,7 @@ def prefer_official_nepco_records(items):
 
     def indexed_reference(item):
         for value in (item.get("n"), item.get("id")):
-            match = re.search(r"(?<!\\d)(20\\d{8})(?!\\d)", str(value or ""))
+            match = re.search(r"(?<!\d)(20\d{8})(?!\d)", str(value or ""))
             if match:
                 return match.group(1)
         return ""
