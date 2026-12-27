@@ -85,8 +85,16 @@ for item in jordan:
         number = str(item.get("n", ""))
         check(bool(re.fullmatch(r"[0-9]{10}-[0-9]{2}", number)),
               f"{ident}: invalid original JONEPS tender number")
-        check(str(item.get("u", "")).startswith("https://www.joneps.gov.jo/"),
-              f"{ident}: not an original JONEPS URL")
+        from urllib.parse import urlsplit, parse_qs
+        parsed_url = urlsplit(str(item.get("u", "")))
+        query = parse_qs(parsed_url.query)
+        check(parsed_url.scheme == "https" and parsed_url.netloc == "www.joneps.gov.jo"
+              and parsed_url.path == "/ep/invt/GoodsDetails.do",
+              f"{ident}: not a JONEPS-domain detail URL")
+        if item.get("s") == "joneps-index":
+            parts = number.split("-")
+            check(query.get("tendNo") == [parts[0]] and query.get("tendSeq") == [parts[1]],
+                  f"{ident}: JONEPS detail URL does not match tender number")
         if item.get("s") == "joneps-index":
             check(ident == "JONEPS-" + number, f"{ident}: ID does not match tender number")
 
