@@ -1345,7 +1345,7 @@ def greater_ammam():
         fields = dict(page.fields)
         fields.update({"__EVENTTARGET": card["target"], "__EVENTARGUMENT": card["argument"]})
         detail_request_url = urllib.parse.urljoin(final_url, page.form_action) if page.form_action else final_url
-        detail_url, detail_html = request(detail_request_url, fields, async_target=card["target"])
+        detail_url, detail_html = request(detail_request_url, fields)
         detail_html = gam_extract_update_panels(detail_html)
         detail = GAMPage()
         detail.feed(detail_html)
