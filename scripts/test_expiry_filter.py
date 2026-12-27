@@ -92,6 +92,8 @@ check(r"if(!/^\d{4}-\d{2}-\d{2}$/.test(raw))" in index_html,
 check(r"if(!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(String(t.ct)))" in index_html,
       "Browser Jordan cutoff validation must use digit classes")
 check('T=REAL.items.filter(t=>!["jo","joneps-index"].includes(t.s)' in index_html,
+check('.sort((a,b)=>String(b.p||"").localeCompare(String(a.p||""))||String(a.id||"").localeCompare(String(b.id||"")))' in index_html,
+      "Live feed must sort by source publication date newest-first; undated records stay after dated records")
       "JONEPS records must stay out of the live feed until current official status and notice links are independently verified")
 check('if(d&&Array.isArray(d.items))' in index_html,
       "A valid empty data.json must be loaded as the real feed")
