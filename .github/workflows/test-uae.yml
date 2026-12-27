@@ -15,7 +15,7 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - name: Fetch exact triggering revision using its SHA-256 Git object format
@@ -26,6 +26,10 @@ jobs:
           git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git -c protocol.version=2 fetch --no-tags --depth=1 origin "${GITHUB_REF}"
           git checkout -B tested FETCH_HEAD
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Install trusted CA bundle for HTTPS source checks
         run: |
           python3 -m pip install --disable-pip-version-check certifi
