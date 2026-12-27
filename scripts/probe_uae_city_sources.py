@@ -171,10 +171,38 @@ def inspect_assets():
                            "message": str(exc)[:400]})
     return output
 
+def probe_adgpg_api():
+    url = "https://www.adgpg.gov.ae/SCAPI/ADGEs/AlMaqtaa/Tender/List"
+    body = "status=OPEN&offset=0&limit=10&Category=&Entity=&Sorting=LAST_CREATED&DueDate=&Name="
+    request = Request(url, data=body.encode("utf-8"), headers={
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "application/json, text/plain, */*",
+        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+        "Origin": "https://supplier.adgpg.gov.ae",
+        "Referer": "https://supplier.adgpg.gov.ae/pages/tender-list.html"
+    }, method="POST")
+    try:
+        with urlopen(request, timeout=30) as response:
+            raw = response.read(4_000_000)
+            parsed = json.loads(raw.decode("utf-8", "replace"))
+            items = parsed.get("TenderList") or []
+            return {
+                "url": url, "http_status": response.status,
+                "top_level_keys": sorted(parsed.keys()),
+                "tender_count": parsed.get("TenderCount"),
+                "returned_count": len(items),
+                "sample": items[:3],
+                "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")
+            }
+    except Exception as exc:
+        return {"url": url, "error": type(exc).__name__,
+                "message": str(exc)[:500]}
+
 def main():
     results = [inspect(name, url) for name, url in SOURCES]
     assets = inspect_assets()
-    print(json.dumps({"results": results, "assets": assets}, ensure_ascii=False, indent=2))
+    adgpg_api = probe_adgpg_api()
+    print(json.dumps({"results": results, "assets": assets, "adgpg_api": adgpg_api}, ensure_ascii=False, indent=2))
     successes = sum(1 for item in results if "http_status" in item and item["http_status"] == 200)
     print("UAE_CITY_PROBE_FINISHED successful_pages=", successes, "of", len(results))
 
