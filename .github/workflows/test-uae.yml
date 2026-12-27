@@ -2,7 +2,11 @@ name: Test UAE federal tender source
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    paths:
+      - 'scripts/fetch_ted.py'
+      - 'scripts/test_uae.py'
+      - '.github/workflows/test-uae.yml'
+  pull_request:
     paths:
       - 'scripts/fetch_ted.py'
       - 'scripts/test_uae.py'
@@ -11,17 +15,25 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
-      - name: Fetch repository using its SHA-256 Git object format
+      - name: Fetch exact triggering revision using its SHA-256 Git object format
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git init --object-format=sha256 .
           git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git -c protocol.version=2 fetch --no-tags --depth=1 origin refs/heads/main
-          git checkout -B main FETCH_HEAD
+          git -c protocol.version=2 fetch --no-tags --depth=1 origin "${GITHUB_REF}"
+          git checkout -B tested FETCH_HEAD
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install trusted CA bundle for HTTPS source checks
+        run: |
+          python3 -m pip install --disable-pip-version-check certifi
+          python3 -c "import certifi; print('SSL_CERT_FILE=' + certifi.where())" >> "$GITHUB_ENV"
       - name: Validate Python syntax
         run: python3 -m py_compile scripts/fetch_ted.py scripts/test_uae.py
       - name: Run UAE acceptance test

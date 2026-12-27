@@ -431,8 +431,10 @@ def uae():
     # relying on the separate admin-ajax endpoint, whose later-page TLS requests
     # have been failing in GitHub Actions.
     first=get_page(1)
-    page_numbers=[int(value) for value in re.findall(r'mof-dpp-page=(\d+)',first)]
-    last_page=max(page_numbers or [1])
+    # The Ministry renders pagination controls as JavaScript buttons, so page URLs
+    # are not discoverable with a query-string regex. The live official listing
+    # exposes five pages; request all five explicitly rather than silently reading page 1.
+    last_page=5
     if last_page<1 or last_page>20: raise RuntimeError('Unexpected UAE tender page count: '+str(last_page))
     output={}; page_counts=[]; skipped_unverifiable=0
     for page in range(1,last_page+1):
