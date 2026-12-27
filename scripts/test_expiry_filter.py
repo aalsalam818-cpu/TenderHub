@@ -19,6 +19,8 @@ def check(condition, message):
 
 check(tender_is_current({"e": "2026-12-26"}, today=TODAY), "Future deadline must remain visible")
 check(tender_is_current({"e": "2026-12-25"}, today=TODAY), "Date-only deadline must remain visible through its date")
+check(not tender_is_current({"c": "الأردن", "s": "joneps-index", "e": "2026-12-25"}, today=TODAY), "Same-day JONEPS notice without exact cutoff must fail closed")
+check(tender_expiry_reason({"c": "الأردن", "s": "joneps-index", "e": "2026-12-25"}, today=TODAY) == "unverified_same_day_cutoff", "Same-day JONEPS cutoff warning reason missing")
 check(not tender_is_current({"e": "2026-12-24"}, today=TODAY), "Past deadline must be hidden")
 check(tender_expiry_reason({"e": ""}, today=TODAY) == "missing_deadline", "Missing deadline must fail closed")
 check(tender_expiry_reason({"e": None}, today=TODAY) == "missing_deadline", "Null deadline must fail closed")
