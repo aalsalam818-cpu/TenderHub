@@ -154,7 +154,9 @@ def inspect_pdf(url):
                     for page in pages:
                         try:
                             ocr = subprocess.run(["tesseract", page, "stdout", "-l", "ara+eng", "--psm", "6"],
-                                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=25, check=False)
+                                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                                 timeout=60, check=False,
+                                                 env={**os.environ, "OMP_THREAD_LIMIT": "1"})
                         except subprocess.TimeoutExpired:
                             ocr_errors.append("tesseract_timeout:" + os.path.basename(page))
                             continue
