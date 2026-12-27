@@ -1187,12 +1187,15 @@ def gam_async_postback_config(html):
         re.S,
     )
     if not match:
-        raise RuntimeError("GAM ASP.NET AJAX PageRequestManager initialization missing; cannot safely form async postback")
+        # The current GAM listing may use ordinary WebForms postbacks without
+        # an ASP.NET AJAX UpdatePanel. In that case callers must submit the
+        # original __EVENTTARGET/__EVENTARGUMENT as a full form postback.
+        return None
     manager_id = match.group(1)
     init_tail = html[match.end():match.end() + 12000]
     panel_match = re.search(r"""['"]t([^'"]*UpdatePanel[^'"]*)['"]""", init_tail, re.I)
     if not panel_match:
-        raise RuntimeError("GAM ASP.NET UpdatePanel unique ID missing from PageRequestManager initialization")
+        return None
     return manager_id, panel_match.group(1)
 
 class GAMPage(HTMLParser):
@@ -1374,7 +1377,7 @@ def greater_ammam():
         fields = dict(page.fields)
         fields.update({"__EVENTTARGET": card["target"], "__EVENTARGUMENT": card["argument"]})
         detail_request_url = urllib.parse.urljoin(final_url, page.form_action) if page.form_action else final_url
-        detail_url, detail_html = request(detail_request_url, fields, async_target=card["target"], referer=final_url, async_config=async_config)
+        detail_url, detail_html = request(detail_request_url, fields, async_target=(card["target"] if async_config else None), referer=final_url, async_config=async_config)
         detail_html = gam_extract_update_panels(detail_html)
         detail = GAMPage()
         detail.feed(detail_html)
