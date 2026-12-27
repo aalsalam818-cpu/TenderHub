@@ -202,6 +202,45 @@ def main():
                 "number": number, "status": "unresolved",
                 "note": "Not returned by the live production adapter and not found in the official opening-results list; deadline/status remains unverified."
             })
+    # Resolve grid-only rows through their own official WebForms detail postback.
+    # The grid's document-sale date is not a submission deadline.
+    unresolved_details = []
+    row_by_number = {row["number"]: row for row in tender_rows(first)}
+    for item in unresolved_grid:
+        row = row_by_number.get(item["number"], {})
+        detail_link = next((link for link in row.get("links", [])
+                            if re.search(r"GVtenders\\$ctl\\d+\\$lnkdetails", link.get("id", ""))), None)
+        if not detail_link:
+            unresolved_details.append({"number": item["number"], "status": "detail_link_missing"})
+            continue
+        target_match = re.search(r"__doPostBack\\('([^']+)','([^']*)'\\)", detail_link.get("href", ""))
+        target = target_match.group(1) if target_match else detail_link.get("id", "").replace("_", "$")
+        argument = target_match.group(2) if target_match else ""
+        detail_fields = dict(first.fields)
+        detail_fields.update({"__EVENTTARGET": target, "__EVENTARGUMENT": argument})
+        try:
+            detail_page, _, detail_html, detail_response_url = fetch(
+                detail_fields, request_url=postback_url, referer=first_url
+            )
+            detail_text = " ".join(detail_page.text)
+            normalized = detail_text.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789"))
+            pos = normalized.find(item["number"])
+            excerpt = normalized[max(0, pos-250):pos+2600] if pos >= 0 else normalized[:1800]
+            deadline = re.search(
+                r"آخر\\s*موعد\\s*لإيداع\\s*العروض\\s*[:：]?\\s*(\\d{1,2}/\\d{1,2}/20\\d{2})(?:\\s*الساعة\\s*(\\d{1,2}:\\d{2}(?::\\d{2})?))?",
+                normalized,
+            )
+            unresolved_details.append({
+                "number": item["number"],
+                "status": "official_submission_deadline_verified" if deadline and pos >= 0 else "official_detail_opened_deadline_unverified",
+                "response_url": detail_response_url,
+                "submission_deadline": deadline.group(1) if deadline else None,
+                "submission_time": deadline.group(2) if deadline else None,
+                "detail_excerpt": excerpt[:2200],
+            })
+        except Exception as exc:
+            unresolved_details.append({"number": item["number"], "status": "detail_postback_failed",
+                                       "error": type(exc).__name__ + ": " + str(exc)[:250]})
     active_grid = set(live_by_number)
     unresolved_grid = [x for x in grid_audit if x["status"] == "unresolved"]
     opening_result_grid = [x for x in grid_audit if x["status"] == "present_in_official_opening_results"]
@@ -230,6 +269,7 @@ def main():
         "unresolved_grid_numbers": sorted(x["number"] for x in unresolved_grid),
         "opening_results_url": opened_url,
         "grid_detail_audit": grid_audit,
+        "unresolved_detail_postbacks": unresolved_details,
         "coverage_note": "The official grid contains 15 tender numbers. Reconciled against live adapter records and the official opening-results list; unresolved numbers remain excluded from any inferred active status.",
         "pages": results,
     }, ensure_ascii=False, indent=2))
