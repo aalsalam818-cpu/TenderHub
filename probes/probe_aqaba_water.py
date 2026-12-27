@@ -15,6 +15,23 @@ DIGIT_TRANSLATION = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "0
 def normalize_digits(value):
     return value.translate(DIGIT_TRANSLATION)
 
+def validate_date_candidates(values):
+    valid, invalid = [], []
+    for value in values:
+        candidate = normalize_digits(value.strip())
+        parsed = None
+        for fmt in ("%d/%m/%Y", "%d-%m-%Y", "%Y/%m/%d", "%Y-%m-%d"):
+            try:
+                parsed = datetime.strptime(candidate, fmt).date()
+                break
+            except ValueError:
+                continue
+        if parsed is None or not 2025 <= parsed.year <= 2028:
+            invalid.append(value)
+        else:
+            valid.append(parsed.isoformat())
+    return sorted(set(valid)), sorted(set(invalid))
+
 class Parser(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -97,8 +114,8 @@ def inspect_pdf(url):
                 pdf_path = os.path.join(tmp, "notice.pdf")
                 with open(pdf_path, "wb") as handle:
                     handle.write(raw)
-                render = subprocess.run(["pdftoppm", "-f", "1", "-l", "2", "-r", "100", "-png", pdf_path, os.path.join(tmp, "page")],
-                                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=20, check=False)
+                render = subprocess.run(["pdftoppm", "-f", "1", "-l", "2", "-r", "150", "-png", pdf_path, os.path.join(tmp, "page")],
+                                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30, check=False)
                 if render.returncode == 0:
                     pages = sorted(os.path.join(tmp, name) for name in os.listdir(tmp) if name.endswith(".png"))
                     chunks = []
@@ -119,9 +136,12 @@ def inspect_pdf(url):
         if not snippets:
             date_pattern = re.compile(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}")
             snippets = [body[max(0,m.start()-140):m.start()+220] for m in list(date_pattern.finditer(body))[:12]]
-        dates = sorted(set(re.findall(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}", body)))
+        date_candidates = sorted(set(re.findall(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}", body)))
+        dates, invalid_dates = validate_date_candidates(date_candidates)
         return {"url": url, "status": "extracted", "extraction_method": extraction_method,
-                "bytes": len(raw), "text_chars": len(body), "dates_found": sorted(set(dates + re.findall(r"[0-9]{1,2}\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\s*[،,]?\s*20[0-9]{2}", body, re.I))), "deadline_snippets": snippets}
+                "bytes": len(raw), "text_chars": len(body), "dates_found": dates,
+                "date_candidates": date_candidates, "invalid_date_candidates": invalid_dates,
+                "deadline_snippets": snippets}
     except Exception as exc:
         return {"url": url, "status": "pdf_error", "error": type(exc).__name__ + ": " + str(exc)[:180]}
 def inspect_post(link):
@@ -206,16 +226,19 @@ def main():
             {"title": post.get("title", ""), "url": post.get("url", ""),
              "reason": ("no PDF attachment" if not post.get("pdf_links") else
                         "PDF extraction failed" if any(x.get("status") in {"pdf_error", "blocked_or_not_pdf", "pdf_downloaded_text_unavailable"} for x in post.get("pdf_audit", [])) else
+                        "OCR produced invalid or implausible date candidates" if any(x.get("invalid_date_candidates") for x in post.get("pdf_audit", [])) else
                         "no submission-deadline date extracted" if not any(x.get("dates_found") for x in post.get("pdf_audit", [])) else
                         "deadline text requires manual semantic verification")}
             for post in results
             if (not post.get("pdf_links")
                 or any(x.get("status") in {"pdf_error", "blocked_or_not_pdf", "pdf_downloaded_text_unavailable"} for x in post.get("pdf_audit", []))
+                or any(x.get("invalid_date_candidates") for x in post.get("pdf_audit", []))
                 or not any(x.get("dates_found") for x in post.get("pdf_audit", [])))
         ],
         "source_audit_status": ("partial_unverified" if any(
             (not post.get("pdf_links")
              or any(x.get("status") in {"pdf_error", "blocked_or_not_pdf", "pdf_downloaded_text_unavailable"} for x in post.get("pdf_audit", []))
+             or any(x.get("invalid_date_candidates") for x in post.get("pdf_audit", []))
              or not any(x.get("dates_found") for x in post.get("pdf_audit", [])))
             for post in results) or len(results) < len(candidates) else "dates_extracted_manual_review_required"),
     }
