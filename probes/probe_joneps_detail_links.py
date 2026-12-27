@@ -45,32 +45,36 @@ class Parser(HTMLParser):
 
 def main():
     opener=build_opener(HTTPCookieProcessor(CookieJar()))
-    request_urls = [URL, "https://joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y", FALLBACK_URL, "http://joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y"]
+    headers={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36","Accept":"text/html,application/xhtml+xml","Accept-Language":"ar,en-US;q=0.8,en;q=0.7","Accept-Encoding":"identity","Connection":"close"}
     last_error = None
     final = ""
     body = ""
+    bootstrap = {"url":"https://www.joneps.gov.jo/","status":"not_attempted"}
+    try:
+        with opener.open(Request(bootstrap["url"],headers=headers),timeout=8) as response:
+            bootstrap.update({"status":response.status,"final_url":response.geturl()})
+            response.read(256_000)
+    except Exception as exc:
+        bootstrap.update({"status":"failed","error_type":type(exc).__name__,"error":str(exc)[:250]})
+        last_error = exc
+    request_urls = [URL, "https://joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y"]
     for candidate_url in request_urls:
-        for attempt in range(1, 2):
-            req=Request(candidate_url,headers={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36","Accept":"text/html,application/xhtml+xml","Accept-Language":"ar,en-US;q=0.8,en;q=0.7","Referer":"https://www.joneps.gov.jo/"})
-            try:
-                with opener.open(req,timeout=6) as response:
-                    if response.status!=200:
-                        raise RuntimeError("JONEPS HTTP "+str(response.status))
-                    final=response.geturl()
-                    body=response.read(8_000_000).decode("utf-8","replace")
-                last_error = None
-                break
-            except Exception as exc:
-                last_error = exc
-                if attempt < 2:
-                    time.sleep(1)
-        if body:
+        req=Request(candidate_url,headers={**headers,"Referer":bootstrap.get("final_url","https://www.joneps.gov.jo/")})
+        try:
+            with opener.open(req,timeout=8) as response:
+                if response.status!=200:
+                    raise RuntimeError("JONEPS HTTP "+str(response.status))
+                final=response.geturl()
+                body=response.read(8_000_000).decode("utf-8","replace")
+            last_error = None
             break
+        except Exception as exc:
+            last_error = exc
     if not body:
         exc = last_error or RuntimeError("No JONEPS response body")
         print(json.dumps({
             "checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "read_only":True,"requested_urls":request_urls,"probe_status":"inconclusive_network_or_http_error",
+            "read_only":True,"bootstrap":bootstrap,"requested_urls":request_urls,"probe_status":"inconclusive_network_or_http_error",
             "error_type":type(exc).__name__,"error":str(exc)[:400],
             "note":"Official JONEPS listing could not be reached after bounded retries. Keep only the official list URL; do not fabricate detail URLs."
         },ensure_ascii=False,indent=2))
