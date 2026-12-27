@@ -100,6 +100,15 @@ for item in gam_items:
         check(str(item["q"]) <= str(item["e"]),
               f"{ident}: document-sale deadline follows submission deadline")
 
+# The previously unresolved GAM row was opened through its official detail
+# postback. Keep its verified submission deadline in the draft snapshot.
+gam_1292 = next((item for item in gam_items if item.get("n") == "1292/2/2026"), None)
+check(gam_1292 is not None, "GAM 1292/2/2026 missing from published local tenders")
+if gam_1292:
+    check(gam_1292.get("e") == "2026-12-30", "GAM 1292/2/2026 submission deadline changed")
+    check(gam_1292.get("q") == "2026-12-14", "GAM 1292/2/2026 document-sale deadline changed")
+    check(gam_1292.get("ct") == "12:00", "GAM 1292/2/2026 submission cutoff changed")
+
 joneps_index_count = source_counts.get("joneps-index", 0)
 joneps_curated_count = source_counts.get("jo", 0)
 joneps_crosslink_items = [item for item in jordan if item.get("j")]
