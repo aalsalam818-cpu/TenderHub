@@ -68,9 +68,9 @@ def fetch_pinned_ip(candidate_url, headers):
                 "Connection": "close",
                 "Accept-Encoding": "identity",
             }
-            request = "GET " + target + " HTTP/1.1\\r\\n" + "".join(
-                key + ": " + value + "\\r\\n" for key, value in request_headers.items()
-            ) + "\\r\\n"
+            request = "GET " + target + " HTTP/1.1\r\n" + "".join(
+                key + ": " + value + "\r\n" for key, value in request_headers.items()
+            ) + "\r\n"
             tls.sendall(request.encode("ascii"))
             response = http.client.HTTPResponse(tls)
             response.begin()
