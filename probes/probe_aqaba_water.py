@@ -198,8 +198,8 @@ def inspect_pdf(url):
         # Re-render at higher resolution and use two page-segmentation modes;
         # never repair a date by guessing from the tender's publication date.
         date_candidate_pattern = re.compile(
-            r"\\d{1,2}[/-]\\d{1,2}[/-]20\\d{2}|20\\d{2}[/-]\\d{1,2}[/-]\\d{1,2}|"
-            r"\\d{1,2}\\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\\s*[،,]?\\s*20\\d{2}"
+            r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}|"
+            r"\d{1,2}\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\s*[،,]?\s*20\d{2}"
         )
         first_pass_candidates = date_candidate_pattern.findall(body)
         _, first_pass_invalid = validate_date_candidates(first_pass_candidates)
