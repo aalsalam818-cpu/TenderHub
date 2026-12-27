@@ -19,8 +19,9 @@ def check(condition, message):
 
 check(tender_is_current({"e": "2026-12-26"}, today=TODAY), "Future deadline must remain visible")
 check(tender_is_current({"e": "2026-12-25"}, today=TODAY), "Date-only deadline must remain visible through its date")
+check(not tender_is_current({"c": "الأردن", "s": "apc", "e": "2026-12-25"}, today=TODAY), "Same-day Jordan notice without exact cutoff must fail closed for APC")
+check(tender_expiry_reason({"c": "الأردن", "s": "apc", "e": "2026-12-25"}, today=TODAY) == "unverified_same_day_cutoff", "Same-day Jordan cutoff warning reason missing")
 check(not tender_is_current({"c": "الأردن", "s": "joneps-index", "e": "2026-12-25"}, today=TODAY), "Same-day JONEPS notice without exact cutoff must fail closed")
-check(tender_expiry_reason({"c": "الأردن", "s": "joneps-index", "e": "2026-12-25"}, today=TODAY) == "unverified_same_day_cutoff", "Same-day JONEPS cutoff warning reason missing")
 check(not tender_is_current({"e": "2026-12-24"}, today=TODAY), "Past deadline must be hidden")
 check(tender_expiry_reason({"e": ""}, today=TODAY) == "missing_deadline", "Missing deadline must fail closed")
 check(tender_expiry_reason({"e": None}, today=TODAY) == "missing_deadline", "Null deadline must fail closed")
@@ -71,8 +72,13 @@ check([x["id"] for x in reused] == ["current"], "Source fallback must reuse only
 
 # A valid empty feed is still authoritative: it must not fall back to demo/sample records.
 index_html = (ROOT / "index.html").read_text(encoding="utf-8")
-check('if(raw===today&&t.s==="joneps-index"&&!t.ct)return false;' in index_html,
-      "Browser must hide same-day JONEPS notices without a verified cutoff")
+check('if(raw===today&&t.c==="الأردن"&&!t.ct)return false;' in index_html,
+      "Browser must hide same-day Jordan notices without a verified cutoff")
+fetch_source = (ROOT / "scripts/fetch_ted.py").read_text(encoding="utf-8")
+check("if datetime.date.fromisoformat(deadline) <= today:" in fetch_source,
+      "APC source must exclude same-day date-only deadlines")
+check("items = [x for x in items if tender_is_current(x, amman_now=amman_now, now_utc=now_utc)]" in fetch_source,
+      "Final publication expiry gate must filter fresh source records")
 check(r"if(!/^\d{4}-\d{2}-\d{2}$/.test(raw))" in index_html,
       "Browser deadline validation must use digit classes, not escaped literal backslashes")
 check(r"if(!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(String(t.ct)))" in index_html,
