@@ -80,7 +80,7 @@ def inspect_pdf(url):
             proc = subprocess.run(["pdftotext", "-layout", "-", "-"], input=raw, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=25, check=False)
             if proc.returncode == 0:
                 body = proc.stdout.decode("utf-8", "replace")
-                if len(re.findall(r"[\\u0600-\\u06FF]", body)) >= 30:
+                if len(re.findall(r"[\u0600-\u06FF]", body)) >= 30:
                     extraction_method = "pdftotext"
         # Aqaba Water notices may be image PDFs or use a font encoding that
         # pdftotext cannot map. OCR the first five pages rather than silently
@@ -109,7 +109,7 @@ def inspect_pdf(url):
         body = body.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789"))
         words = re.compile(r"آخر موعد|موعد الإيداع|موعد تقديم|تقديم العروض|إيداع العروض|deadline|closing|تمديد", re.I)
         snippets = [body[max(0,m.start()-180):m.start()+520] for m in list(words.finditer(body))[:12]]
-        dates = sorted(set(re.findall(r"\\d{1,2}[/-]\\d{1,2}[/-]20\\d{2}|20\\d{2}[/-]\\d{1,2}[/-]\\d{1,2}", body)))
+        dates = sorted(set(re.findall(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}", body)))
         return {"url": url, "status": "extracted", "extraction_method": extraction_method,
                 "bytes": len(raw), "text_chars": len(body), "dates_found": dates, "deadline_snippets": snippets}
     except Exception as exc:
