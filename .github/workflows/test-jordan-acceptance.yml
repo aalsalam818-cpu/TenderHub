@@ -16,6 +16,8 @@ on:
       - "jordan-data.json"
       - "scripts/test_jordan_acceptance.py"
       - "scripts/test_expiry_filter.py"
+      - "scripts/test_joneps_index.py"
+      - "index.html"
       - "scripts/fetch_ted.py"
       - "scripts/test_joneps_index.py"
       - "probes/test_gam_integration.py"
