@@ -76,7 +76,7 @@ jobs:
           fi
       - name: Audit Aqaba Water official tender announcements (read-only; incomplete inventory blocks acceptance)
         if: always()
-        timeout-minutes: 3
+        timeout-minutes: 8
         run: python3 probes/probe_aqaba_water.py
       - name: Validate JONEPS secondary-index records and original official links
         if: always()
