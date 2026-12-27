@@ -211,7 +211,7 @@ def main():
     for item in unresolved_grid:
         row = row_by_number.get(item["number"], {})
         detail_link = next((link for link in row.get("links", [])
-                            if re.search(r"GVtenders\$ctl\d+\$lnkdetails", link.get("id", ""))), None)
+                            if re.search(r"GVtenders(?:\$|_)ctl\d+(?:\$|_)lnkdetails", link.get("id", ""))), None)
         if not detail_link:
             unresolved_details.append({"number": item["number"], "status": "detail_link_missing"})
             continue
