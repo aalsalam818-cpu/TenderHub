@@ -99,16 +99,28 @@ def main():
     last_error = None
     final = ""
     body = ""
-    # Do not make the homepage a prerequisite: the previous live probe timed out
-    # before creating a session. Try the official listing route directly on both
-    # canonical hostnames, with and without its menu query parameters.
-    bootstrap = {"url":"https://www.joneps.gov.jo/","status":"skipped",
-                 "reason":"direct official listing endpoints are probed independently"}
+    # Some JONEPS routes establish a session before the tender list can be read.
+    # Bootstrap is best-effort only: a failed homepage must not block direct list probes.
+    bootstrap = {"status":"not_attempted"}
+    bootstrap_errors = []
+    for bootstrap_url in ("https://www.joneps.gov.jo/pt/main.do", "https://www.joneps.gov.jo/"):
+        try:
+            req=Request(bootstrap_url,headers={**headers,"Referer":"https://www.joneps.gov.jo/"})
+            with opener.open(req,timeout=5) as response:
+                bootstrap={"url":bootstrap_url,"status":response.status,"final_url":response.geturl(),
+                           "content_type":response.headers.get("Content-Type","")}
+                response.read(256_000)
+            break
+        except Exception as exc:
+            bootstrap_errors.append({"url":bootstrap_url,"error_type":type(exc).__name__,"error":str(exc)[:180]})
+    if bootstrap_errors:
+        bootstrap["attempt_errors"]=bootstrap_errors
     request_urls = [
         # Public listing routes independently visible on the official JONEPS site.
         "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=CM10000000",
         "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y&subMenuId=EP03010100&upperMenuId=EP03010000",
         URL,
+        "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?currentPageNo=1&recordCountPerPage=50",
         FALLBACK_URL,
         "https://joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y",
         "https://joneps.gov.jo/ep/invt/selectListTendInvitAL.do",
