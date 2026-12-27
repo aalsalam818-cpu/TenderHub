@@ -254,7 +254,7 @@ def main():
     missing_active = sorted(active_grid - published_numbers)
     if missing_active:
         raise RuntimeError("Active GAM adapter tenders missing from production data: " + ", ".join(missing_active))
-    print(json.dumps({
+    audit_report = {
         "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "read_only": True,
         "pagination_control_detected": True,
@@ -279,7 +279,14 @@ def main():
         "unresolved_detail_postbacks": unresolved_details,
         "coverage_note": "The official grid contains 15 tender numbers. Reconciled against live adapter records and the official opening-results list; unresolved numbers remain excluded from any inferred active status.",
         "pages": results,
-    }, ensure_ascii=False, indent=2))
+    }
+    print(json.dumps(audit_report, ensure_ascii=False, indent=2))
+    if unresolved_grid or unresolved_details:
+        raise RuntimeError(
+            "GAM pagination acceptance blocked: grid rows remain outside the verified live adapter "
+            "or official opening-results reconciliation; unresolved detail outcomes: "
+            + json.dumps(unresolved_details, ensure_ascii=False)
+        )
 
 if __name__ == "__main__":
     main()
