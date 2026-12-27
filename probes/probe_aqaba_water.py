@@ -80,7 +80,9 @@ def inspect_pdf(url):
             proc = subprocess.run(["pdftotext", "-layout", "-", "-"], input=raw, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=25, check=False)
             if proc.returncode == 0:
                 body = proc.stdout.decode("utf-8", "replace")
-                if len(re.findall(r"[\u0600-\u06FF]", body)) >= 30:
+                if (len(re.findall(r"[\u0600-\u06FF]", body)) >= 30
+                        or re.search(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}", body)
+                        or re.search(r"[٠-٩۰-۹]{1,2}[/-][٠-٩۰-۹]{1,2}[/-]20[٠-٩۰-۹]{2}", body)):
                     extraction_method = "pdftotext"
         # Aqaba Water notices may be image PDFs or use a font encoding that
         # pdftotext cannot map. OCR the first five pages rather than silently
@@ -90,14 +92,14 @@ def inspect_pdf(url):
                 pdf_path = os.path.join(tmp, "notice.pdf")
                 with open(pdf_path, "wb") as handle:
                     handle.write(raw)
-                render = subprocess.run(["pdftoppm", "-f", "1", "-l", "3", "-r", "220", "-png", pdf_path, os.path.join(tmp, "page")],
+                render = subprocess.run(["pdftoppm", "-f", "1", "-l", "2", "-r", "130", "-png", pdf_path, os.path.join(tmp, "page")],
                                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=45, check=False)
                 if render.returncode == 0:
                     pages = sorted(os.path.join(tmp, name) for name in os.listdir(tmp) if name.endswith(".png"))
                     chunks = []
                     for page in pages:
-                        ocr = subprocess.run(["tesseract", page, "stdout", "-l", "ara+eng", "--psm", "6"],
-                                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=45, check=False)
+                        ocr = subprocess.run(["tesseract", page, "stdout", "-l", "ara+eng", "--psm", "11"],
+                                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=20, check=False)
                         if ocr.returncode == 0:
                             chunks.append(ocr.stdout.decode("utf-8", "replace"))
                     body = "\n".join(chunks)
@@ -109,6 +111,9 @@ def inspect_pdf(url):
         body = body.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789"))
         words = re.compile(r"آخر موعد|موعد الإيداع|موعد تقديم|تقديم العروض|إيداع العروض|deadline|closing|تمديد", re.I)
         snippets = [body[max(0,m.start()-180):m.start()+520] for m in list(words.finditer(body))[:12]]
+        if not snippets:
+            date_pattern = re.compile(r"\\d{1,2}[/-]\\d{1,2}[/-]20\\d{2}|20\\d{2}[/-]\\d{1,2}[/-]\\d{1,2}")
+            snippets = [body[max(0,m.start()-140):m.start()+220] for m in list(date_pattern.finditer(body))[:12]]
         dates = sorted(set(re.findall(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}", body)))
         return {"url": url, "status": "extracted", "extraction_method": extraction_method,
                 "bytes": len(raw), "text_chars": len(body), "dates_found": dates, "deadline_snippets": snippets}
@@ -132,7 +137,8 @@ def inspect_post(link):
                 and ".pdf" in a["href"].lower()))
         pdf_audit = [inspect_pdf(pdf_url) for pdf_url in pdfs[:1]]
         return {
-            "title": link["text"], "url": link["url"], "final_url": final,
+            "title": p.title.removesuffix(" – Aqaba Water").strip() or link["text"],
+            "listing_title": link["text"], "url": link["url"], "final_url": final,
             "http_status": status, "content_type": ctype, "bytes": len(raw),
             "page_title": p.title, "pdf_links": pdfs[:12], "pdf_audit": pdf_audit,
             "deadline_snippets": snippets,
