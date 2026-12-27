@@ -100,7 +100,7 @@ def get(url):
         "Accept-Language": "ar,en-US;q=0.8,en;q=0.7",
         "Referer": "https://aw.jo/",
     })
-    with urlopen(req, timeout=12) as response:
+    with urlopen(req, timeout=5) as response:
         raw = response.read(15_000_000)
         return response.geturl(), response.status, response.headers.get("Content-Type", ""), raw
 
@@ -314,7 +314,7 @@ def fetch_wordpress_rest_candidates():
     else:
         query_base = "search=%D8%B9%D8%B7%D8%A7%D8%A1"
     exhausted = False
-    for page_no in range(1, 11):
+    for page_no in range(1, 6):
         endpoint = ("https://aw.jo/wp-json/wp/v2/posts?" + query_base
                     + "&per_page=100&page=" + str(page_no))
         try:
