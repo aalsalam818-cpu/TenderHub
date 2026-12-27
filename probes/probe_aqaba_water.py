@@ -90,7 +90,7 @@ def inspect_pdf(url):
                 pdf_path = os.path.join(tmp, "notice.pdf")
                 with open(pdf_path, "wb") as handle:
                     handle.write(raw)
-                render = subprocess.run(["pdftoppm", "-f", "1", "-l", "5", "-r", "250", "-png", pdf_path, os.path.join(tmp, "page")],
+                render = subprocess.run(["pdftoppm", "-f", "1", "-l", "3", "-r", "220", "-png", pdf_path, os.path.join(tmp, "page")],
                                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=45, check=False)
                 if render.returncode == 0:
                     pages = sorted(os.path.join(tmp, name) for name in os.listdir(tmp) if name.endswith(".png"))
@@ -130,7 +130,7 @@ def inspect_post(link):
         pdfs = list(dict.fromkeys(urljoin(final, a["href"]) for a in p.links
                 if urlsplit(urljoin(final, a["href"])).netloc.lower() in {"aw.jo", "www.aw.jo"}
                 and ".pdf" in a["href"].lower()))
-        pdf_audit = [inspect_pdf(pdf_url) for pdf_url in pdfs[:3]]
+        pdf_audit = [inspect_pdf(pdf_url) for pdf_url in pdfs[:1]]
         return {
             "title": link["text"], "url": link["url"], "final_url": final,
             "http_status": status, "content_type": ctype, "bytes": len(raw),
@@ -183,7 +183,7 @@ def main():
         page_index += 1
     results = []
     with ThreadPoolExecutor(max_workers=5) as pool:
-        futures = [pool.submit(inspect_post, x) for x in candidates[:40]]
+        futures = [pool.submit(inspect_post, x) for x in candidates[:15]]
         for future in as_completed(futures):
             results.append(future.result())
     results.sort(key=lambda x: x.get("url", ""))
@@ -191,7 +191,7 @@ def main():
         "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "read_only": True, "listing_url": URL, "listing_pages": listing_results,
         "listing_page_count": len(listing_results), "candidate_post_count": len(candidates),
-        "post_count": len(results), "posts": results,
+        "post_count": len(results), "audited_post_limit": 15, "posts": results,
     }
     if not candidates:
         report["diagnostic_link_count"] = len(p.links)
