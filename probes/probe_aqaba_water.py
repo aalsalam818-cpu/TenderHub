@@ -6,7 +6,7 @@ from urllib.request import Request, urlopen
 from urllib.parse import urljoin, unquote, urlsplit
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
-import json, re
+import json, re, shutil, subprocess
 
 URL = "https://aw.jo/category/%D8%A7%D9%84%D8%B9%D8%B7%D8%A7%D8%A1%D8%A7%D8%AA/"
 
@@ -66,6 +66,24 @@ def get(url):
         raw = response.read(5_000_000)
         return response.geturl(), response.status, response.headers.get("Content-Type", ""), raw
 
+def inspect_pdf(url):
+    try:
+        final, status, ctype, raw = get(url)
+        if b"%PDF" not in raw[:1024]:
+            return {"url": url, "status": "blocked_or_not_pdf", "http_status": status, "content_type": ctype}
+        if not shutil.which("pdftotext"):
+            return {"url": url, "status": "pdf_downloaded_no_pdftotext", "bytes": len(raw)}
+        proc = subprocess.run(["pdftotext", "-layout", "-", "-"], input=raw, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=25, check=False)
+        if proc.returncode != 0:
+            return {"url": url, "status": "pdf_text_extraction_failed", "error": proc.stderr.decode("utf-8", "replace")[:200]}
+        body = proc.stdout.decode("utf-8", "replace")
+        body = body.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789"))
+        words = re.compile(r"آخر موعد|موعد الإيداع|موعد تقديم|تقديم العروض|إيداع العروض|deadline|closing|تمديد", re.I)
+        snippets = [body[max(0,m.start()-160):m.start()+420] for m in list(words.finditer(body))[:12]]
+        dates = sorted(set(re.findall(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}", body)))
+        return {"url": url, "status": "extracted", "bytes": len(raw), "text_chars": len(body), "dates_found": dates, "deadline_snippets": snippets}
+    except Exception as exc:
+        return {"url": url, "status": "pdf_error", "error": type(exc).__name__ + ": " + str(exc)[:180]}
 def inspect_post(link):
     try:
         final, status, ctype, raw = get(link["url"])
@@ -79,13 +97,14 @@ def inspect_post(link):
             snippets.append(body[max(0, m.start()-140):m.start()+340])
             if len(snippets) >= 18:
                 break
-        pdfs = [urljoin(final, a["href"]) for a in p.links
+        pdfs = list(dict.fromkeys(urljoin(final, a["href"]) for a in p.links
                 if urlsplit(urljoin(final, a["href"])).netloc.lower() in {"aw.jo", "www.aw.jo"}
-                and ".pdf" in a["href"].lower()]
+                and ".pdf" in a["href"].lower()))
+        pdf_audit = [inspect_pdf(pdf_url) for pdf_url in pdfs[:3]]
         return {
             "title": link["text"], "url": link["url"], "final_url": final,
             "http_status": status, "content_type": ctype, "bytes": len(raw),
-            "page_title": p.title, "pdf_links": pdfs[:12],
+            "page_title": p.title, "pdf_links": pdfs[:12], "pdf_audit": pdf_audit,
             "deadline_snippets": snippets,
             "dates_found": sorted(set(re.findall(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}", normalized_body))),
             "arabic_date_words": sorted(set(re.findall(r"\d{1,2}\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\s*[،,]?\s*20\d{2}", normalized_body))),
