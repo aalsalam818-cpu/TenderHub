@@ -1186,7 +1186,7 @@ class GAMPage(HTMLParser):
         if tag == "input" and a.get("name"):
             self.fields[a["name"]] = a.get("value", "")
         if tag == "a":
-            self.anchor = {"href": a.get("href", ""), "text": ""}
+            self.anchor = {"href": a.get("href", ""), "onclick": a.get("onclick", ""), "text": ""}
     def handle_data(self, data):
         value = " ".join(data.split())
         if not value:
@@ -1196,7 +1196,7 @@ class GAMPage(HTMLParser):
             self.anchor["text"] = (self.anchor["text"] + " " + value).strip()
     def handle_endtag(self, tag):
         if tag == "a" and self.anchor is not None:
-            if self.anchor["href"]:
+            if self.anchor["href"] or self.anchor["onclick"]:
                 self.links.append(self.anchor)
             self.anchor = None
 
