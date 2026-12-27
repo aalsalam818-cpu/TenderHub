@@ -28,6 +28,7 @@ on:
       - "data.json"
       - "status.json"
       - "scripts/test_jordan_acceptance.py"
+      - "scripts/test_expiry_filter.py"
       - "scripts/fetch_ted.py"
       - "probes/test_gam_integration.py"
       - "probes/probe_gam_pagination.py"
