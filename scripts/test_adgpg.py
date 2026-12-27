@@ -40,6 +40,7 @@ print(json.dumps({
     "pages": audit["pages"],
     "records_with_deadlines": audit["records_with_deadline"],
     "missing_deadline_not_published": audit["missing_deadline"],
+    "duplicate_tender_numbers": audit["duplicate_tender_numbers"],
     "currently_publishable": len(items),
     "sample": items[:3],
 }, ensure_ascii=False, indent=2))
