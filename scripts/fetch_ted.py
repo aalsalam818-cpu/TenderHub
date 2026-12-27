@@ -1288,8 +1288,12 @@ def greater_ammam():
         "Accept-Language": "ar,en-US;q=0.8,en;q=0.7",
         "Referer": GAM_URL,
     }
-    def request(url, fields=None, async_target=None):
+    def request(url, fields=None, async_target=None, referer=None):
         h = dict(headers)
+        # ASP.NET postbacks must identify the page actually displayed after
+        # redirects, not merely the original navigation URL.
+        if referer:
+            h["Referer"] = referer
         body = urllib.parse.urlencode(fields).encode("utf-8") if fields is not None else None
         if body is not None:
             h["Content-Type"] = "application/x-www-form-urlencoded"
@@ -1350,7 +1354,7 @@ def greater_ammam():
         fields = dict(page.fields)
         fields.update({"__EVENTTARGET": card["target"], "__EVENTARGUMENT": card["argument"]})
         detail_request_url = urllib.parse.urljoin(final_url, page.form_action) if page.form_action else final_url
-        detail_url, detail_html = request(detail_request_url, fields)
+        detail_url, detail_html = request(detail_request_url, fields, referer=final_url)
         detail_html = gam_extract_update_panels(detail_html)
         detail = GAMPage()
         detail.feed(detail_html)
