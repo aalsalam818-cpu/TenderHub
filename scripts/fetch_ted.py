@@ -1346,6 +1346,9 @@ def greater_ammam():
     final_url, html = request(GAM_URL)
     page = GAMPage()
     page.feed(html)
+    # Submit WebForms postbacks to the actual form action, not merely the
+    # navigation URL; the official portal may redirect its listing page.
+    postback_url = urllib.parse.urljoin(final_url, page.form_action) if page.form_action else final_url
     candidates = []
     seen_targets = set()
     for link in page.links:
@@ -1381,7 +1384,7 @@ def greater_ammam():
         # Match the previously passing production path: submit the original
         # WebForms form back to the page that rendered the detail LinkButton.
         # Do not force an UpdatePanel request when the portal serves classic postbacks.
-        detail_url, detail_html = request(final_url, fields, referer=final_url)
+        detail_url, detail_html = request(postback_url, fields, referer=final_url)
         detail_html = gam_extract_update_panels(detail_html)
         detail = GAMPage()
         detail.feed(detail_html)
