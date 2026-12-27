@@ -113,11 +113,13 @@ def inspect_pdf(url):
         extraction_method = ""
         ocr_errors = []
         if shutil.which("pdftotext"):
-            proc = subprocess.run(["pdftotext", "-layout", "-", "-"], input=raw, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=12, check=False)
-            if proc.returncode == 0:
+            try:
+                proc = subprocess.run(["pdftotext", "-layout", "-", "-"], input=raw, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=12, check=False)
+            except subprocess.TimeoutExpired:
+                ocr_errors.append("pdftotext_timeout")
+                proc = None
+            if proc is not None and proc.returncode == 0:
                 body = normalize_digits(proc.stdout.decode("utf-8", "replace"))
-                deadline_terms = re.search(r"آخر موعد|موعد الإيداع|موعد تقديم|تقديم العروض|إيداع العروض|deadline|closing", body, re.I)
-                date_terms = re.search(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}|[٠-٩۰-۹]{1,2}[/-][٠-٩۰-۹]{1,2}[/-]20[٠-٩۰-۹]{2}|[٠-٩۰-۹0-9]{1,2}\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\s*[،,]?\s*20[٠-٩۰-۹0-9]{2}", body, re.I)
                 # Preserve readable embedded PDF text even when it contains no deadline.
                 # Deadline semantics are checked later; lack of a deadline is not an OCR failure.
                 if len(body.strip()) >= 80:
@@ -138,9 +140,13 @@ def inspect_pdf(url):
                 pdf_path = os.path.join(tmp, "notice.pdf")
                 with open(pdf_path, "wb") as handle:
                     handle.write(raw)
-                render = subprocess.run(["pdftoppm", "-f", "1", "-l", "2", "-r", "90", "-png", pdf_path, os.path.join(tmp, "page")],
-                                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=8, check=False)
-                if render.returncode == 0:
+                try:
+                    render = subprocess.run(["pdftoppm", "-f", "1", "-l", "2", "-r", "90", "-png", pdf_path, os.path.join(tmp, "page")],
+                                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=8, check=False)
+                except subprocess.TimeoutExpired:
+                    ocr_errors.append("pdftoppm_timeout")
+                    render = None
+                if render is not None and render.returncode == 0:
                     pages = sorted(os.path.join(tmp, name) for name in os.listdir(tmp) if name.endswith(".png"))
                     chunks = []
                     for page in pages:
