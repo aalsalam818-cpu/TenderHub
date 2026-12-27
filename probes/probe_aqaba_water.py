@@ -10,6 +10,11 @@ import json, re, shutil, subprocess, tempfile, os
 
 URL = "https://aw.jo/category/%D8%A7%D9%84%D8%B9%D8%B7%D8%A7%D8%A1%D8%A7%D8%AA/"
 
+DIGIT_TRANSLATION = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
+
+def normalize_digits(value):
+    return value.translate(DIGIT_TRANSLATION)
+
 class Parser(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -79,7 +84,7 @@ def inspect_pdf(url):
         if shutil.which("pdftotext"):
             proc = subprocess.run(["pdftotext", "-layout", "-", "-"], input=raw, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=25, check=False)
             if proc.returncode == 0:
-                body = proc.stdout.decode("utf-8", "replace")
+                body = normalize_digits(proc.stdout.decode("utf-8", "replace"))
                 deadline_terms = re.search(r"آخر موعد|موعد الإيداع|موعد تقديم|تقديم العروض|إيداع العروض|deadline|closing", body, re.I)
                 date_terms = re.search(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}|[٠-٩۰-۹]{1,2}[/-][٠-٩۰-۹]{1,2}[/-]20[٠-٩۰-۹]{2}|[٠-٩۰-۹0-9]{1,2}\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\s*[،,]?\s*20[٠-٩۰-۹0-9]{2}", body, re.I)
                 if len(re.findall(r"[\u0600-\u06FF]", body)) >= 30 and deadline_terms and date_terms:
@@ -92,14 +97,14 @@ def inspect_pdf(url):
                 pdf_path = os.path.join(tmp, "notice.pdf")
                 with open(pdf_path, "wb") as handle:
                     handle.write(raw)
-                render = subprocess.run(["pdftoppm", "-f", "1", "-l", "1", "-r", "90", "-png", pdf_path, os.path.join(tmp, "page")],
+                render = subprocess.run(["pdftoppm", "-f", "1", "-l", "2", "-r", "100", "-png", pdf_path, os.path.join(tmp, "page")],
                                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=20, check=False)
                 if render.returncode == 0:
                     pages = sorted(os.path.join(tmp, name) for name in os.listdir(tmp) if name.endswith(".png"))
                     chunks = []
                     for page in pages:
-                        ocr = subprocess.run(["tesseract", page, "stdout", "-l", "ara+eng", "--psm", "11"],
-                                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=25, check=False)
+                        ocr = subprocess.run(["tesseract", page, "stdout", "-l", "ara+eng", "--psm", "6"],
+                                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=35, check=False)
                         if ocr.returncode == 0:
                             chunks.append(ocr.stdout.decode("utf-8", "replace"))
                     body = "\n".join(chunks)
@@ -108,7 +113,7 @@ def inspect_pdf(url):
         if not extraction_method:
             return {"url": url, "status": "pdf_downloaded_text_unavailable", "bytes": len(raw),
                     "note": "PDF downloaded but neither readable embedded text nor OCR output was available."}
-        body = body.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789"))
+        body = normalize_digits(body)
         words = re.compile(r"آخر موعد|موعد الإيداع|موعد تقديم|تقديم العروض|إيداع العروض|deadline|closing|تمديد", re.I)
         snippets = [body[max(0,m.start()-180):m.start()+520] for m in list(words.finditer(body))[:12]]
         if not snippets:
@@ -154,7 +159,7 @@ def main():
     listing_results = []
     candidates, seen = [], set()
     page_index = 0
-    while page_index < len(listing_pages) and page_index < 1:
+    while page_index < len(listing_pages) and page_index < 5:
         listing_url = listing_pages[page_index]
         final, status, _, raw = get(listing_url)
         p = Parser()
@@ -188,7 +193,7 @@ def main():
         page_index += 1
     results = []
     with ThreadPoolExecutor(max_workers=2) as pool:
-        futures = [pool.submit(inspect_post, x) for x in candidates[:10]]
+        futures = [pool.submit(inspect_post, x) for x in candidates[:40]]
         for future in as_completed(futures):
             results.append(future.result())
     results.sort(key=lambda x: x.get("url", ""))
@@ -196,7 +201,7 @@ def main():
         "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "read_only": True, "listing_url": URL, "listing_pages": listing_results,
         "listing_page_count": len(listing_results), "candidate_post_count": len(candidates),
-        "post_count": len(results), "audited_post_limit": 10, "posts": results,
+        "post_count": len(results), "audited_post_limit": 40, "posts": results,
         "unverified_posts": [
             {"title": post.get("title", ""), "url": post.get("url", ""),
              "reason": ("no PDF attachment" if not post.get("pdf_links") else
