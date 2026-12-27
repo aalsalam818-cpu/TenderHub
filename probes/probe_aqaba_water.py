@@ -172,8 +172,8 @@ def main():
                 and "/tag/" not in decoded_path
                 and "/wp-" not in decoded_path
                 and len(decoded_path.strip("/")) > 12
-                and (re.search(r"[\u0600-\u06FF]", decoded_path) is not None
-                     or re.search(r"(تعلن|عطاء|مناقصة)", label) is not None)
+                and (re.search(r"(تعلن|عطاء|مناقصة|طرح|إعلان|اعلان|العطاءات)", decoded_path) is not None
+                     or re.search(r"(تعلن|عطاء|مناقصة|طرح|إعلان|اعلان|العطاءات)", label) is not None)
             )
             if (urlsplit(href).netloc.lower() in {"aw.jo", "www.aw.jo"}
                     and is_announcement and href.rstrip("/") != "https://aw.jo"
