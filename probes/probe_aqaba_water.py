@@ -266,14 +266,23 @@ def has_submission_deadline_evidence(post):
             return True
     return False
 
+def canonical_listing_key(url):
+    parts = urlsplit(url)
+    path = unquote(parts.path).rstrip("/")
+    path = re.sub(r"/page/1$", "", path, flags=re.I)
+    return parts.netloc.lower(), path.casefold()
+
 def main():
-    listing_pages = [URL, CATEGORY_URL]
+    # Start from the canonical paginated category; avoid counting the dedicated page and /page/1/ twice.
+    max_listing_pages = 12
+    listing_pages = [CATEGORY_URL]
+    scheduled_listing_keys = {canonical_listing_key(CATEGORY_URL)}
     listing_results = []
     listing_fetch_errors = []
     candidates, seen = [], set()
     page_index = 0
     pagination_truncated = False
-    while page_index < len(listing_pages) and page_index < 6:
+    while page_index < len(listing_pages) and page_index < max_listing_pages:
         listing_url = listing_pages[page_index]
         p = Parser()
         final, status, ctype, raw = "", 0, "", b""
@@ -314,12 +323,14 @@ def main():
             path = unquote(urlsplit(href).path).lower()
             label = (a.get("title", "") + " " + a["text"]).strip()
             if (urlsplit(href).netloc.lower() in {"aw.jo", "www.aw.jo"}
-                    and re.search(r"/page/\d+/?$", path)
-                    and href not in listing_pages):
-                if len(listing_pages) < 6:
-                    listing_pages.append(href)
-                else:
-                    pagination_truncated = True
+                    and re.search(r"/page/\d+/?$", path)):
+                page_key = canonical_listing_key(href)
+                if page_key not in scheduled_listing_keys:
+                    if len(scheduled_listing_keys) < max_listing_pages:
+                        scheduled_listing_keys.add(page_key)
+                        listing_pages.append(href)
+                    else:
+                        pagination_truncated = True
             # Accept only WordPress announcement slugs, never navigation, category,
             # homepage, or informational pages that inherit a stale heading label.
             # WordPress may expose Arabic post slugs as percent-encoded paths,
