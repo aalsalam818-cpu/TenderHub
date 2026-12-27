@@ -10,7 +10,7 @@ from urllib.parse import urljoin
 from datetime import datetime, timezone
 import json
 
-URL = "https://joneps.gov.jo/ep/invt/selectListTendInvitAL.do"
+URL = "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?menuId=EP03000000&noneMn=Y"\nFALLBACK_URL = "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do"
 TARGETS = {"2026005156-00", "2026005120-00", "2026005146-00", "2026004729-01"}
 
 class Parser(HTMLParser):
@@ -43,27 +43,37 @@ class Parser(HTMLParser):
         elif tag=="tr": self.row=None
 
 def main():
-    req=Request(URL,headers={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36","Accept":"text/html,application/xhtml+xml","Accept-Language":"ar,en-US;q=0.8,en;q=0.7","Referer":"https://joneps.gov.jo/"})
     opener=build_opener(HTTPCookieProcessor(CookieJar()))
-    try:
-        for attempt in range(1,2):
+    request_urls = [URL, FALLBACK_URL]
+    last_error = None
+    final = ""
+    body = ""
+    for candidate_url in request_urls:
+        for attempt in range(1, 3):
+            req=Request(candidate_url,headers={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36","Accept":"text/html,application/xhtml+xml","Accept-Language":"ar,en-US;q=0.8,en;q=0.7","Referer":"https://www.joneps.gov.jo/"})
             try:
-                with opener.open(req,timeout=12) as response:
-                    if response.status!=200:raise RuntimeError("JONEPS HTTP "+str(response.status))
-                    final=response.geturl(); body=response.read(8_000_000).decode("utf-8","replace")
+                with opener.open(req,timeout=8) as response:
+                    if response.status!=200:
+                        raise RuntimeError("JONEPS HTTP "+str(response.status))
+                    final=response.geturl()
+                    body=response.read(8_000_000).decode("utf-8","replace")
+                last_error = None
                 break
-            except (TimeoutError, socket.timeout, URLError):
-                raise
-    except (TimeoutError, socket.timeout, URLError) as exc:
-        # An unreachable source is unresolved, not a successful verification.
-        # Emit the diagnostic and fail so acceptance cannot turn green falsely.
+            except Exception as exc:
+                last_error = exc
+                if attempt < 2:
+                    time.sleep(1)
+        if body:
+            break
+    if not body:
+        exc = last_error or RuntimeError("No JONEPS response body")
         print(json.dumps({
             "checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "read_only":True,"requested_url":URL,"probe_status":"inconclusive_network_timeout",
+            "read_only":True,"requested_urls":request_urls,"probe_status":"inconclusive_network_or_http_error",
             "error_type":type(exc).__name__,
-            "note":"GitHub runner could not reach JONEPS within 12 seconds. Keep only the official list URL; do not fabricate detail URLs."
+            "note":"Official JONEPS listing could not be reached after bounded retries. Keep only the official list URL; do not fabricate detail URLs."
         },ensure_ascii=False,indent=2))
-        raise SystemExit("JONEPS live verification inconclusive: network timeout.")
+        raise SystemExit("JONEPS live verification inconclusive: "+type(exc).__name__+".")
     p=Parser();p.feed(body); found={}
     for row in p.rows:
         joined=" ".join(row["cells"])
