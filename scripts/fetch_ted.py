@@ -460,6 +460,114 @@ def uae():
     if len(output)+skipped_unverifiable!=sum(x['records'] for x in page_counts): raise RuntimeError('UAE tender IDs are duplicated or unaccounted for across pages')
     return list(output.values())
 
+
+# Abu Dhabi Government Procurement Gate public tender API.
+ADGPG_LIST_URL = "https://www.adgpg.gov.ae/SCAPI/ADGEs/AlMaqtaa/Tender/List"
+ADGPG_DETAIL_BASE = "https://www.adgpg.gov.ae/SCAPI/ADGEs/AlMaqtaa/Tender/Details"
+ADGPG_PUBLIC_DETAIL = "https://supplier.adgpg.gov.ae/pages/tender-detail.html?tenderid="
+ADGPG_LAST_AUDIT = {}
+
+def adgpg_iso_date(value, field_name):
+    value = str(value or "").strip()
+    if not value:
+        return ""
+    try:
+        parsed = datetime.datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        try:
+            return datetime.date.fromisoformat(value).isoformat()
+        except ValueError:
+            raise RuntimeError("Invalid ADGPG " + field_name + ": " + value)
+    return parsed.date().isoformat()
+
+def adgpg():
+    """Fetch every public OPEN Abu Dhabi tender page; reject partial or repeated pages."""
+    headers = {
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "application/json, text/plain, */*",
+        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+        "Origin": "https://supplier.adgpg.gov.ae",
+        "Referer": "https://supplier.adgpg.gov.ae/pages/tender-list.html",
+    }
+    output = {}
+    seen_ids = set()
+    page_report = []
+    expected_count = None
+    missing_deadline = 0
+    for offset in range(0, 10000, 10):
+        fields = {
+            "status": "OPEN", "offset": str(offset), "limit": "10",
+            "Category": "", "Entity": "", "Sorting": "LAST_CREATED",
+            "DueDate": "", "Name": "",
+        }
+        body = urllib.parse.urlencode(fields).encode("utf-8")
+        request = urllib.request.Request(ADGPG_LIST_URL, data=body, headers=headers, method="POST")
+        with urllib.request.urlopen(request, timeout=30) as response:
+            if response.status != 200:
+                raise RuntimeError("ADGPG listing HTTP " + str(response.status))
+            payload = json.loads(response.read(4_000_000).decode("utf-8", "replace"))
+        if not isinstance(payload, dict) or payload.get("ResponseStatus") != 200:
+            raise RuntimeError("Unexpected ADGPG API response status: " + repr(payload.get("ResponseStatus") if isinstance(payload, dict) else type(payload).__name__))
+        page_count = payload.get("TenderCount")
+        if not isinstance(page_count, int) or page_count < 0 or page_count > 10000:
+            raise RuntimeError("Invalid ADGPG TenderCount: " + repr(page_count))
+        if expected_count is None:
+            expected_count = page_count
+        elif page_count != expected_count:
+            raise RuntimeError("ADGPG TenderCount changed during pagination")
+        page = payload.get("TenderList")
+        if not isinstance(page, list):
+            raise RuntimeError("ADGPG TenderList is not an array")
+        expected_page_size = min(10, max(0, expected_count - offset))
+        if len(page) != expected_page_size:
+            raise RuntimeError("Incomplete ADGPG page at offset " + str(offset) +
+                               ": expected " + str(expected_page_size) + ", got " + str(len(page)))
+        page_report.append({"offset": offset, "returned": len(page)})
+        for raw in page:
+            if not isinstance(raw, dict):
+                raise RuntimeError("Malformed ADGPG tender row")
+            tender_id = raw.get("TenderID")
+            if not isinstance(tender_id, int) or tender_id <= 0:
+                raise RuntimeError("Invalid ADGPG TenderID")
+            if tender_id in seen_ids:
+                raise RuntimeError("Duplicate ADGPG TenderID: " + str(tender_id))
+            seen_ids.add(tender_id)
+            if str(raw.get("InternalStatus") or "").upper() != "OPEN":
+                raise RuntimeError("ADGPG returned a non-open record in OPEN results: " + str(tender_id))
+            title = " ".join(str(raw.get("TenderName") or "").split())
+            entity = " ".join(str(raw.get("EntityName") or "").split())
+            number = " ".join(str(raw.get("TenderNumber") or "").split())
+            if not title or not entity or not number:
+                raise RuntimeError("Incomplete ADGPG tender identity: " + str(tender_id))
+            deadline = adgpg_iso_date(raw.get("DueDate"), "DueDate")
+            if not deadline:
+                # No deadline means no publication; never infer one from DueDays.
+                missing_deadline += 1
+                continue
+            opened = adgpg_iso_date(raw.get("BiddingOpenDate"), "BiddingOpenDate")
+            record = {
+                "id": "adgpg-" + str(tender_id), "s": "adgpg", "c": "الإمارات",
+                "k": uae_sector(title + " " + str(raw.get("TenderDetails") or "")),
+                "t": title[:220], "a": str(raw.get("TenderDetails") or "")[:1200],
+                "b": entity[:160], "p": opened, "e": deadline,
+                "u": ADGPG_PUBLIC_DETAIL + str(tender_id), "n": number[:100],
+            }
+            output[record["id"]] = record
+        if offset + len(page) >= expected_count:
+            break
+    if expected_count is None or len(seen_ids) != expected_count:
+        raise RuntimeError("ADGPG pagination incomplete: collected " + str(len(seen_ids)) +
+                           " of " + str(expected_count))
+    ADGPG_LAST_AUDIT.clear()
+    ADGPG_LAST_AUDIT.update({
+        "reported_count": expected_count, "collected_count": len(seen_ids),
+        "unique_ids": len(seen_ids), "pages": len(page_report),
+        "missing_deadline": missing_deadline, "page_report": page_report,
+        "records_with_deadline": len(output),
+    })
+    print("[source] ADGPG pagination audit: " + json.dumps(ADGPG_LAST_AUDIT, ensure_ascii=False), flush=True)
+    return list(output.values())
+
 # Jordan JONEPS discovery feed. TenderDaleel is a secondary public index;
 # each imported record is required to carry the original JONEPS detail URL.
 TD_BASE = "https://tenderdaleel.com"
@@ -1534,8 +1642,8 @@ def main():
     now_utc = datetime.datetime.now(datetime.timezone.utc)
     from zoneinfo import ZoneInfo
     amman_now = now_utc.astimezone(ZoneInfo("Asia/Amman"))
-    managed = {"ted", "wb", "bh", "ae", "joneps-index", "aseza-index", "aseza", "nepco", "apc", "gam", "jopetrol", "jpmc", "ywc"}
-    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("joneps-index", joneps_index), ("aseza-index", aseza_index), ("nepco", nepco), ("apc", arab_potash), ("gam", greater_ammam), ("jopetrol", jopetrol), ("jpmc", jordan_phosphate)):
+    managed = {"ted", "wb", "bh", "ae", "adgpg", "joneps-index", "aseza-index", "aseza", "nepco", "apc", "gam", "jopetrol", "jpmc", "ywc"}
+    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("adgpg", adgpg), ("joneps-index", joneps_index), ("aseza-index", aseza_index), ("nepco", nepco), ("apc", arab_potash), ("gam", greater_ammam), ("jopetrol", jopetrol), ("jpmc", jordan_phosphate)):
         source_started = time.monotonic()
         print(f"[source] START {source}", flush=True)
         try:
@@ -1642,7 +1750,7 @@ def main():
         status["filtered_" + reason] = count
     # Status counts describe what is actually published, not raw cards scraped
     # from a source (which may include closed or undated notices).
-    for source in ("ted", "wb", "bh", "ae", "joneps-index", "aseza-index",
+    for source in ("ted", "wb", "bh", "ae", "adgpg", "joneps-index", "aseza-index",
                    "nepco", "apc", "jopetrol", "jpmc"):
         if isinstance(status.get(source), int):
             if source == "ted":
