@@ -59,7 +59,13 @@ jobs:
         run: python3 probes/probe_gam_pagination.py
       - name: Install PDF text and Arabic OCR tools
         if: always()
-        run: sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-ara
+        timeout-minutes: 3
+        run: |
+          if command -v pdftotext >/dev/null && command -v pdftoppm >/dev/null && command -v tesseract >/dev/null && tesseract --list-langs 2>/dev/null | grep -qx ara; then
+            echo "PDF and Arabic OCR tools are already available."
+          else
+            sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-ara
+          fi
       - name: Audit Aqaba Water official tender announcements (read-only)
         if: always()
         run: python3 probes/probe_aqaba_water.py
