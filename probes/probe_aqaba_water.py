@@ -238,12 +238,12 @@ def has_submission_deadline_evidence(post):
     """Require a valid calendar date close to explicit bid-submission wording."""
     deadline_terms = re.compile(
         r"آخر موعد|أخر موعد|اخر موعد|موعد.{0,50}(?:الإيداع|الايداع|إيداع|ايداع|تقديم|تسليم)|"
-        r"(?:الإيداع|الايداع|إيداع|ايداع|تقديم|تسليم)\\s+العروض|submission deadline|closing",
+        r"(?:الإيداع|الايداع|إيداع|ايداع|تقديم|تسليم)\s+العروض|submission deadline|closing",
         re.I,
     )
     date_pattern = re.compile(
-        r"\\d{1,2}[/-]\\d{1,2}[/-]20\\d{2}|20\\d{2}[/-]\\d{1,2}[/-]\\d{1,2}|"
-        r"\\d{1,2}\\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\\s*[،,]?\\s*20\\d{2}",
+        r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}|"
+        r"\d{1,2}\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\\s*[،,]?\\s*20\\d{2}",
         re.I,
     )
     def linked_valid_date(snippets):
@@ -272,6 +272,7 @@ def main():
     listing_fetch_errors = []
     candidates, seen = [], set()
     page_index = 0
+    pagination_truncated = False
     while page_index < len(listing_pages) and page_index < 6:
         listing_url = listing_pages[page_index]
         p = Parser()
@@ -314,8 +315,11 @@ def main():
             label = (a.get("title", "") + " " + a["text"]).strip()
             if (urlsplit(href).netloc.lower() in {"aw.jo", "www.aw.jo"}
                     and re.search(r"/page/\d+/?$", path)
-                    and href not in listing_pages and len(listing_pages) < 6):
-                listing_pages.append(href)
+                    and href not in listing_pages):
+                if len(listing_pages) < 6:
+                    listing_pages.append(href)
+                else:
+                    pagination_truncated = True
             # Accept only WordPress announcement slugs, never navigation, category,
             # homepage, or informational pages that inherit a stale heading label.
             # WordPress may expose Arabic post slugs as percent-encoded paths,
@@ -348,7 +352,8 @@ def main():
         "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "read_only": True, "listing_url": URL, "listing_pages": listing_results,
         "listing_fetch_errors": listing_fetch_errors,
-        "listing_page_count": len(listing_results), "candidate_post_count": len(candidates),
+        "listing_page_count": len(listing_results), "pagination_truncated_at_page_limit": pagination_truncated,
+        "candidate_post_count": len(candidates),
         "post_count": len(results), "audited_post_limit": 80, "posts": results,
         "post_fetch_failure_count": sum(1 for post in results if post.get("error")),
         "deadline_verified_count": sum(1 for post in results if has_submission_deadline_evidence(post)),
@@ -367,7 +372,7 @@ def main():
         ],
         "source_audit_status": (
             "listing_unavailable_or_unparsed" if not candidates
-            else "partial_inventory" if listing_fetch_errors or len(results) < len(candidates)
+            else "partial_inventory" if listing_fetch_errors or pagination_truncated or len(results) < len(candidates)
             or any(page.get("challenge_detected") for page in listing_results)
             or any(post.get("error") for post in results)
             else "complete_inventory_with_exclusions" if any(
