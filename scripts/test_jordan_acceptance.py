@@ -4,7 +4,8 @@
 import json
 import re
 from collections import Counter
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,7 +14,7 @@ STATUS = json.loads((ROOT / "status.json").read_text(encoding="utf-8"))
 CURATED = json.loads((ROOT / "jordan-data.json").read_text(encoding="utf-8")).get("items", [])
 CURATED_CUTOFFS = {str(item.get("id")): str(item.get("ct")) for item in CURATED if item.get("id") and item.get("ct")}
 ITEMS = DATA.get("items", [])
-NOW_AMMAN = datetime.now(timezone.utc) + timedelta(hours=3)
+NOW_AMMAN = datetime.now(timezone.utc).astimezone(ZoneInfo("Asia/Amman"))
 TODAY = NOW_AMMAN.date().isoformat()
 
 jordan = [item for item in ITEMS if item.get("c") == "الأردن"]
@@ -49,6 +50,8 @@ for item in jordan:
     cutoff = str(item.get("ct") or CURATED_CUTOFFS.get(ident, "")).strip()
     if cutoff:
         try:
+            if not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", cutoff):
+                raise ValueError("cutoff must be HH:MM")
             cutoff_time = datetime.strptime(cutoff, "%H:%M").time()
             if item.get("e") == TODAY and NOW_AMMAN.time() >= cutoff_time:
                 errors.append(f"{ident}: passed closing cutoff {cutoff} Amman time")
