@@ -50,7 +50,7 @@ def main():
     final = ""
     body = ""
     for candidate_url in request_urls:
-        for attempt in range(1, 3):
+        for attempt in range(1, 2):
             req=Request(candidate_url,headers={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36","Accept":"text/html,application/xhtml+xml","Accept-Language":"ar,en-US;q=0.8,en;q=0.7","Referer":"https://www.joneps.gov.jo/"})
             try:
                 with opener.open(req,timeout=6) as response:
