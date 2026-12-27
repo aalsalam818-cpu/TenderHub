@@ -1177,7 +1177,7 @@ def jordan_phosphate():
 
 # Greater Amman Municipality local tenders. Detail deadlines are read through
 # the portal's ASP.NET postback; never confuse document-sale dates with bid deadlines.
-GAM_URL = "https://www.gamtenders.gov.jo/adlocaltenders.aspx"
+GAM_URL = "https://www.gamtenders.gov.jo/default.aspx"
 
 def gam_async_postback_config(html):
     """Read the actual ScriptManager and UpdatePanel unique IDs emitted by WebForms."""
@@ -1346,7 +1346,6 @@ def greater_ammam():
     final_url, html = request(GAM_URL)
     page = GAMPage()
     page.feed(html)
-    async_config = gam_async_postback_config(html)
     candidates = []
     seen_targets = set()
     for link in page.links:
@@ -1376,8 +1375,10 @@ def greater_ammam():
     for card in candidates:
         fields = dict(page.fields)
         fields.update({"__EVENTTARGET": card["target"], "__EVENTARGUMENT": card["argument"]})
-        detail_request_url = urllib.parse.urljoin(final_url, page.form_action) if page.form_action else final_url
-        detail_url, detail_html = request(detail_request_url, fields, async_target=(card["target"] if async_config else None), referer=final_url, async_config=async_config)
+        # Match the previously passing production path: submit the original
+        # WebForms form back to the page that rendered the detail LinkButton.
+        # Do not force an UpdatePanel request when the portal serves classic postbacks.
+        detail_url, detail_html = request(final_url, fields, referer=final_url)
         detail_html = gam_extract_update_panels(detail_html)
         detail = GAMPage()
         detail.feed(detail_html)
