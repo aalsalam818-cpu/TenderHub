@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 import json, re, shutil, subprocess, tempfile, os, time
 
-URL = "https://aw.jo/category/%D8%A7%D9%84%D8%B9%D8%B7%D8%A7%D8%A1%D8%A7%D8%AA/"
+URL = "https://aw.jo/العطاءات/"
 
 DIGIT_TRANSLATION = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
 
@@ -208,17 +208,25 @@ def main():
     while page_index < len(listing_pages) and page_index < 5:
         listing_url = listing_pages[page_index]
         p = Parser()
-        final, status, _, raw = "", 0, "", b""
+        final, status, ctype, raw = "", 0, "", b""
         for attempt in range(3):
-            final, status, _, raw = get(listing_url)
+            final, status, ctype, raw = get(listing_url)
             p = Parser()
-            p.feed(raw.decode("utf-8", "replace"))
+            decoded = raw.decode("utf-8", "replace")
+            p.feed(decoded)
             if p.links:
                 break
             if attempt < 2:
                 time.sleep(2)
+        lower_body = decoded.casefold()
+        challenge = any(term in lower_body for term in (
+            "please wait while your request is being verified",
+            "checking your browser", "cf-chl-", "cloudflare"
+        ))
         listing_results.append({"url": listing_url, "final_url": final, "http_status": status,
-                                "bytes": len(raw), "link_count": len(p.links), "page_title": p.title})
+                                "content_type": ctype, "bytes": len(raw), "link_count": len(p.links),
+                                "page_title": p.title, "challenge_detected": challenge,
+                                "body_preview": " ".join(decoded.split())[:350]})
         for a in p.links:
             href = urljoin(final, a["href"])
             path = unquote(urlsplit(href).path).lower()
@@ -236,8 +244,10 @@ def main():
                 "/category/" not in decoded_path
                 and "/tag/" not in decoded_path
                 and "/wp-" not in decoded_path
+                and "/wp-content/" not in decoded_path
+                and not decoded_path.lower().endswith((".pdf", ".jpg", ".png", ".webp"))
                 and len(decoded_path.strip("/")) > 18
-                and re.search(r"(تعلن|عطاء|مناقصة|طرح|إعلان|اعلان)", decoded_path) is not None
+                and re.search(r"(تعلن|عطاء|مناقصة|طرح|إعلان|اعلان)", decoded_path + " " + label) is not None
             )
             if (urlsplit(href).netloc.lower() in {"aw.jo", "www.aw.jo"}
                     and is_announcement and href.rstrip("/") != "https://aw.jo"
@@ -264,12 +274,17 @@ def main():
             for post in results if not has_submission_deadline_evidence(post)
         ],
         "source_audit_status": (
-            "partial_unverified" if any(not has_submission_deadline_evidence(post) for post in results)
+            "listing_unavailable_or_unparsed" if not candidates
+            else "partial_unverified" if any(not has_submission_deadline_evidence(post) for post in results)
             or len(results) < len(candidates) else "complete_deadline_evidence"
         ),
     }
     if not candidates:
         report["diagnostic_link_count"] = len(p.links)
+        report["listing_blocker"] = (
+            "anti_bot_challenge" if listing_results and listing_results[-1].get("challenge_detected")
+            else "zero_announcement_links_on_official_listing"
+        )
         report["sample_internal_links"] = [
             {"href": a["href"], "text": a["text"], "title": a["title"],
              "decoded_path": unquote(urlsplit(urljoin(final, a["href"])).path)}
