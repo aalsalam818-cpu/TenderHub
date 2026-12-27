@@ -6,6 +6,11 @@ on:
       - 'scripts/fetch_ted.py'
       - 'scripts/test_uae.py'
       - '.github/workflows/test-uae.yml'
+  pull_request:
+    paths:
+      - 'scripts/fetch_ted.py'
+      - 'scripts/test_uae.py'
+      - '.github/workflows/test-uae.yml'
 permissions:
   contents: read
 jobs:
