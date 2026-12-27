@@ -6,7 +6,7 @@ from urllib.request import Request, urlopen
 from urllib.parse import urljoin, unquote, urlsplit, urlunsplit, quote
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
-import json, re, shutil, subprocess, tempfile, os
+import json, re, shutil, subprocess, tempfile, os, time
 
 URL = "https://aw.jo/category/%D8%A7%D9%84%D8%B9%D8%B7%D8%A7%D8%A1%D8%A7%D8%AA/"
 
@@ -93,9 +93,10 @@ def get(url):
     parts = urlsplit(url)
     safe_url = urlunsplit((parts.scheme, parts.netloc, quote(parts.path, safe="/%:@"), parts.query, parts.fragment))
     req = Request(safe_url, headers={
-        "User-Agent": "Mozilla/5.0 (compatible; TenderHub Jordan official-source audit/1.0)",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
         "Accept": "text/html,application/xhtml+xml,application/pdf,*/*",
-        "Accept-Language": "ar,en;q=0.8",
+        "Accept-Language": "ar,en-US;q=0.8,en;q=0.7",
+        "Referer": "https://aw.jo/",
     })
     with urlopen(req, timeout=12) as response:
         raw = response.read(15_000_000)
@@ -206,10 +207,18 @@ def main():
     page_index = 0
     while page_index < len(listing_pages) and page_index < 5:
         listing_url = listing_pages[page_index]
-        final, status, _, raw = get(listing_url)
         p = Parser()
-        p.feed(raw.decode("utf-8", "replace"))
-        listing_results.append({"url": listing_url, "final_url": final, "http_status": status})
+        final, status, _, raw = "", 0, "", b""
+        for attempt in range(3):
+            final, status, _, raw = get(listing_url)
+            p = Parser()
+            p.feed(raw.decode("utf-8", "replace"))
+            if p.links:
+                break
+            if attempt < 2:
+                time.sleep(2)
+        listing_results.append({"url": listing_url, "final_url": final, "http_status": status,
+                                "bytes": len(raw), "link_count": len(p.links), "page_title": p.title})
         for a in p.links:
             href = urljoin(final, a["href"])
             path = unquote(urlsplit(href).path).lower()
