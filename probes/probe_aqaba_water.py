@@ -92,14 +92,14 @@ def inspect_pdf(url):
                 pdf_path = os.path.join(tmp, "notice.pdf")
                 with open(pdf_path, "wb") as handle:
                     handle.write(raw)
-                render = subprocess.run(["pdftoppm", "-f", "1", "-l", "2", "-r", "130", "-png", pdf_path, os.path.join(tmp, "page")],
-                                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=45, check=False)
+                render = subprocess.run(["pdftoppm", "-f", "1", "-l", "1", "-r", "90", "-png", pdf_path, os.path.join(tmp, "page")],
+                                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=20, check=False)
                 if render.returncode == 0:
                     pages = sorted(os.path.join(tmp, name) for name in os.listdir(tmp) if name.endswith(".png"))
                     chunks = []
                     for page in pages:
                         ocr = subprocess.run(["tesseract", page, "stdout", "-l", "ara+eng", "--psm", "11"],
-                                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=20, check=False)
+                                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=10, check=False)
                         if ocr.returncode == 0:
                             chunks.append(ocr.stdout.decode("utf-8", "replace"))
                     body = "\n".join(chunks)
@@ -154,7 +154,7 @@ def main():
     listing_results = []
     candidates, seen = [], set()
     page_index = 0
-    while page_index < len(listing_pages) and page_index < 5:
+    while page_index < len(listing_pages) and page_index < 1:
         listing_url = listing_pages[page_index]
         final, status, _, raw = get(listing_url)
         p = Parser()
@@ -188,7 +188,7 @@ def main():
         page_index += 1
     results = []
     with ThreadPoolExecutor(max_workers=5) as pool:
-        futures = [pool.submit(inspect_post, x) for x in candidates[:15]]
+        futures = [pool.submit(inspect_post, x) for x in candidates[:10]]
         for future in as_completed(futures):
             results.append(future.result())
     results.sort(key=lambda x: x.get("url", ""))
@@ -196,7 +196,23 @@ def main():
         "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "read_only": True, "listing_url": URL, "listing_pages": listing_results,
         "listing_page_count": len(listing_results), "candidate_post_count": len(candidates),
-        "post_count": len(results), "audited_post_limit": 15, "posts": results,
+        "post_count": len(results), "audited_post_limit": 10, "posts": results,
+        "unverified_posts": [
+            {"title": post.get("title", ""), "url": post.get("url", ""),
+             "reason": ("no PDF attachment" if not post.get("pdf_links") else
+                        "PDF extraction failed" if any(x.get("status") in {"pdf_error", "blocked_or_not_pdf", "pdf_downloaded_text_unavailable"} for x in post.get("pdf_audit", [])) else
+                        "no submission-deadline date extracted" if not any(x.get("dates_found") for x in post.get("pdf_audit", [])) else
+                        "deadline text requires manual semantic verification")}
+            for post in results
+            if (not post.get("pdf_links")
+                or any(x.get("status") in {"pdf_error", "blocked_or_not_pdf", "pdf_downloaded_text_unavailable"} for x in post.get("pdf_audit", []))
+                or not any(x.get("dates_found") for x in post.get("pdf_audit", [])))
+        ],
+        "source_audit_status": ("partial_unverified" if any(
+            (not post.get("pdf_links")
+             or any(x.get("status") in {"pdf_error", "blocked_or_not_pdf", "pdf_downloaded_text_unavailable"} for x in post.get("pdf_audit", []))
+             or not any(x.get("dates_found") for x in post.get("pdf_audit", [])))
+            for post in results) or len(results) < len(candidates) else "dates_extracted_manual_review_required"),
     }
     if not candidates:
         report["diagnostic_link_count"] = len(p.links)
