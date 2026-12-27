@@ -3,7 +3,7 @@
 """Read-only audit of Aqaba Water's official tender posts and linked notices."""
 from html.parser import HTMLParser
 from urllib.request import Request, urlopen
-from urllib.parse import urljoin, unquote, urlsplit
+from urllib.parse import urljoin, unquote, urlsplit, urlunsplit, quote
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 import json, re, shutil, subprocess
@@ -57,7 +57,10 @@ class Parser(HTMLParser):
             self.anchor = None
 
 def get(url):
-    req = Request(url, headers={
+    # urllib requires non-ASCII URL path characters to be percent-encoded.
+    parts = urlsplit(url)
+    safe_url = urlunsplit((parts.scheme, parts.netloc, quote(parts.path, safe="/%:@"), parts.query, parts.fragment))
+    req = Request(safe_url, headers={
         "User-Agent": "Mozilla/5.0 (compatible; TenderHub Jordan official-source audit/1.0)",
         "Accept": "text/html,application/xhtml+xml,application/pdf,*/*",
         "Accept-Language": "ar,en;q=0.8",
