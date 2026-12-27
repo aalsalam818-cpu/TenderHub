@@ -4,6 +4,7 @@
 import json
 import re
 from collections import Counter
+import unicodedata
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 from pathlib import Path
@@ -34,6 +35,24 @@ check(bool(jordan), "No Jordan records found in data.json")
 ids = [item.get("id") for item in jordan]
 check(all(ids), "A Jordan record has no ID")
 check(len(ids) == len(set(ids)), "Duplicate Jordan record IDs")
+
+# Catch the same official tender imported from different feeds under different IDs.
+# Use issuing buyer + tender number; listing-page URLs are shared by many tenders
+# and are deliberately not treated as unique tender identities.
+def normalized_identity(value):
+    value = unicodedata.normalize("NFKC", str(value or "")).casefold()
+    return re.sub(r"[\\W_]+", "", value, flags=re.UNICODE)
+
+identity_groups = {}
+for item in jordan:
+    buyer = normalized_identity(item.get("b"))
+    number = normalized_identity(re.sub(r"^IFB\\s*", "", str(item.get("n") or ""), flags=re.I))
+    if buyer and number:
+        identity_groups.setdefault((buyer, number), []).append(item)
+for identity, records in identity_groups.items():
+    if len(records) > 1:
+        labels = ", ".join(str(record.get("id")) for record in records)
+        check(False, f"Duplicate Jordan buyer/number identity {identity}: {labels}")
 
 for item in jordan:
     ident = item.get("id", "<missing-id>")
