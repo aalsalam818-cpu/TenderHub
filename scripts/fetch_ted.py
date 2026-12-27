@@ -1177,7 +1177,7 @@ def jordan_phosphate():
 
 # Greater Amman Municipality local tenders. Detail deadlines are read through
 # the portal's ASP.NET postback; never confuse document-sale dates with bid deadlines.
-GAM_URL = "https://www.gamtenders.gov.jo/default.aspx"
+GAM_URL = "https://www.gamtenders.gov.jo/adlocaltenders.aspx"
 
 def gam_async_postback_config(html):
     """Read the actual ScriptManager and UpdatePanel unique IDs emitted by WebForms."""
