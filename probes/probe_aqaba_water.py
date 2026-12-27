@@ -145,7 +145,11 @@ def inspect_pdf(url):
             return {"url": url, "status": "pdf_downloaded_text_unavailable", "bytes": len(raw),
                     "note": "PDF downloaded but neither readable embedded text nor OCR output was available."}
         body = normalize_digits(body)
-        words = re.compile(r"آخر موعد|موعد الإيداع|موعد تقديم|تقديم العروض|إيداع العروض|deadline|closing|تمديد", re.I)
+        words = re.compile(
+            r"آخر موعد|أخر موعد|اخر موعد|موعد.{0,50}(?:الإيداع|الايداع|إيداع|ايداع|تقديم|تسليم)|"
+            r"(?:الإيداع|الايداع|إيداع|ايداع|تقديم|تسليم)\s+العروض|deadline|closing|تمديد",
+            re.I,
+        )
         snippets = [body[max(0,m.start()-180):m.start()+520] for m in list(words.finditer(body))[:12]]
         if not snippets:
             date_pattern = re.compile(r"\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}")
@@ -176,7 +180,11 @@ def inspect_post(link):
         p.feed(raw.decode("utf-8", "replace"))
         body = " ".join(p.text)
         normalized_body = body.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789"))
-        keywords = re.compile(r"آخر موعد|موعد الإيداع|موعد تقديم|تمديد|تاريخ|deadline|closing|تقديم العروض|بيع العطاء", re.I)
+        keywords = re.compile(
+            r"آخر موعد|أخر موعد|اخر موعد|موعد.{0,50}(?:الإيداع|الايداع|إيداع|ايداع|تقديم|تسليم)|"
+            r"(?:الإيداع|الايداع|إيداع|ايداع|تقديم|تسليم)\s+العروض|تمديد|تاريخ|deadline|closing|بيع العطاء",
+            re.I,
+        )
         snippets = []
         for m in keywords.finditer(body):
             snippets.append(body[max(0, m.start()-140):m.start()+340])
@@ -202,7 +210,8 @@ def inspect_post(link):
 def has_submission_deadline_evidence(post):
     """Require a date plus explicit bid-submission wording in readable source text."""
     deadline_terms = re.compile(
-        r"آخر موعد|موعد الإيداع|موعد تقديم|تقديم العروض|إيداع العروض|submission deadline|closing",
+        r"آخر موعد|أخر موعد|اخر موعد|موعد.{0,50}(?:الإيداع|الايداع|إيداع|ايداع|تقديم|تسليم)|"
+        r"(?:الإيداع|الايداع|إيداع|ايداع|تقديم|تسليم)\s+العروض|submission deadline|closing",
         re.I,
     )
     has_date = bool(post.get("dates_found") or post.get("arabic_date_words"))
