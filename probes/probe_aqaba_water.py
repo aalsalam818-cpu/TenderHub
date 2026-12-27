@@ -249,7 +249,8 @@ def main():
         lower_body = decoded.casefold()
         challenge = any(term in lower_body for term in (
             "please wait while your request is being verified",
-            "checking your browser", "cf-chl-", "cloudflare"
+            "checking your browser", "cf-chl-", "cloudflare",
+            "لحظة واحدة من فضلك", "window.location.reload"
         ))
         listing_results.append({"url": listing_url, "final_url": final, "http_status": status,
                                 "content_type": ctype, "bytes": len(raw), "link_count": len(p.links),
