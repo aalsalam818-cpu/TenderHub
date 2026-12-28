@@ -14,6 +14,7 @@ BASE = "https://esupply.dubai.gov.ae"
 PORTAL = BASE + "/esupply/web/index.html"
 LISTING = BASE + "/esop/toolkit/opportunity/current/list.si"
 PUBLIC_OPPORTUNITIES = BASE + "/esop/guest/go/public/opportunity/current?customLoginPage=%2Fesupply%2Fweb%2Findex.html&locale=en_GB"
+PUBLIC_LIST_VIEW = BASE + "/esop/guest/go/public/opportunity/opportunityList"
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; TenderHub-read-only-source-probe/1.0)",
     "Accept": "text/html,application/xhtml+xml,application/json,*/*",
@@ -36,6 +37,7 @@ def main():
     p_status, p_url, p_type, p_body = get(opener, PORTAL)
     l_status, l_url, l_type, l_body = get(opener, LISTING)
     public_status, public_url, public_type, public_body = get(opener, PUBLIC_OPPORTUNITIES)
+    view_status, view_url, view_type, view_body = get(opener, PUBLIC_LIST_VIEW)
     html = p_body.decode("utf-8", "replace")
     script_paths = re.findall(r"""<script[^>]+src=["']([^"']+)""", html, re.I)
     scripts = []
@@ -53,6 +55,7 @@ def main():
         "anonymous_cookie_names": sorted({c.name for c in jar}),
         "known_listing_endpoint": {"status": l_status, "url": l_url, "content_type": l_type},
         "official_guest_opportunities_page": {"status": public_status, "url": public_url, "content_type": public_type, "bytes": len(public_body), "body_sample": public_body[:5000].decode("utf-8", "replace")},
+        "public_list_view": {"status": view_status, "url": view_url, "content_type": view_type, "bytes": len(view_body), "body_sample": view_body[:5000].decode("utf-8", "replace")},
         "public_script_count": len(script_paths),
         "scanned_scripts": scripts,
         "candidate_endpoint_fragments": sorted(candidates)[:100],
