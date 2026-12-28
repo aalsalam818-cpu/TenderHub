@@ -5,7 +5,7 @@ import sys
 import urllib.request
 
 sys.path.insert(0, "scripts")
-from fetch_ted import ADGPG_DETAIL_BASE, ADGPG_LAST_AUDIT, ADGPG_PUBLIC_DETAIL, adgpg, tender_is_current
+from fetch_ted import ADGPG_DETAIL_BASE, ADGPG_LAST_AUDIT, ADGPG_PUBLIC_DETAIL, adgpg, adgpg_request_json, tender_is_current
 
 items = adgpg()
 audit = dict(ADGPG_LAST_AUDIT)
@@ -39,8 +39,7 @@ for item in items:
         },
     )
     try:
-        with urllib.request.urlopen(detail_request, timeout=30) as response:
-            payload = json.loads(response.read(1_000_000).decode("utf-8", "replace"))
+        payload = adgpg_request_json(detail_request, "ADGPG detail " + tender_id)
         detail = payload.get("TenderDetails") if isinstance(payload, dict) else None
         if not isinstance(detail, dict) or payload.get("ResponseStatus") != 200:
             raise RuntimeError("Invalid official detail response")
