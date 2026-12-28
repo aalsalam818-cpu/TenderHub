@@ -24,3 +24,5 @@ jobs:
       - name: Inspect official public frontend assets
         working-directory: source
         run: python scripts/probe_adgpg_assets.py
+
+# Diagnostic workflow revision to include all frontend scripts.
