@@ -12,13 +12,17 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
+      - name: Download only the read-only probe from this branch
+        env:
+          BRANCH_NAME: ${{ github.ref_name }}
+        run: |
+          curl --fail --location --retry 3 --max-time 30 \
+            "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${BRANCH_NAME}/scripts/probe_esupply.py" \
+            --output probe_esupply.py
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Validate probe syntax
-        run: python3 -m py_compile scripts/probe_esupply.py
+        run: python3 -m py_compile probe_esupply.py
       - name: Read-only official endpoint probe
-        run: python3 scripts/probe_esupply.py
+        run: python3 probe_esupply.py
