@@ -1,0 +1,26 @@
+name: Probe Abu Dhabi supplier portal frontend
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/probe_adgpg_portal.py'
+      - '.github/workflows/probe-adgpg-portal.yml'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Download probe at exact commit
+        run: |
+          curl --fail --location --retry 3 --max-time 30 \
+            "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/scripts/probe_adgpg_portal.py" \
+            --output probe_adgpg_portal.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate probe syntax
+        run: python3 -m py_compile probe_adgpg_portal.py
+      - name: Inspect official frontend and API contract
+        run: python3 probe_adgpg_portal.py
