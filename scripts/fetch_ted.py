@@ -479,7 +479,13 @@ def adgpg_request_json(request, label):
                 if response.status != 200:
                     raise RuntimeError(label + " HTTP " + str(response.status))
                 raw = response.read(4_000_000)
-            return json.loads(raw.decode("utf-8", "replace"))
+            payload = json.loads(raw.decode("utf-8", "replace"))
+            if (isinstance(payload, dict) and
+                    payload.get("ResponseStatus") in (408, 425, 429, 500, 502, 503, 504)):
+                last_error = RuntimeError("official API ResponseStatus " +
+                                          str(payload.get("ResponseStatus")))
+            else:
+                return payload
         except urllib.error.HTTPError as exc:
             if exc.code not in (408, 425, 429, 500, 502, 503, 504):
                 raise
