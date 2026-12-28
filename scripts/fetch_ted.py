@@ -1730,9 +1730,16 @@ def main():
             print(f"[source] ERROR {source}: {e} after {time.monotonic() - source_started:.1f}s", flush=True)
             if source == "aseza-index":
                 status["aseza-index-error"] = str(e)[:500]
-            got = [x for x in old if x.get("s", "ted") == source
-                   and tender_is_current(x, amman_now=amman_now, now_utc=now_utc)
-                   and x.get("id") not in EXPIRED_WB_IDS]  # keep last good, current data
+            if source == "adgpg":
+                # ADGPG's legacy public endpoint is currently unresponsive and
+                # the procurement platform has migrated. Do not retain stale
+                # OPEN snapshots: a still-future deadline does not prove the
+                # tender remains open. Publish none until live status is verified.
+                got = []
+            else:
+                got = [x for x in old if x.get("s", "ted") == source
+                       and tender_is_current(x, amman_now=amman_now, now_utc=now_utc)
+                       and x.get("id") not in EXPIRED_WB_IDS]  # keep last good, current data
         items += got
 
     joneps_numbers = {str(x.get("n")).split("-")[0] for x in items if x.get("s") == "joneps-index" and x.get("n")}
