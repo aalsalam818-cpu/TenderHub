@@ -22,7 +22,7 @@ async def main():
         page.on("request", lambda req: events.append({
             "kind":"request","method":req.method,"url":req.url,
             "resource_type":req.resource_type,"post_data":(req.post_data or "")[:4000],
-            "headers":{k:v for k,v in req.headers.items() if k.lower() in ("origin","referer","content-type","accept")}
+            "headers":{k:v for k,v in req.headers.items() if k.lower() in ("origin","referer","content-type","accept","sec-fetch-site","sec-fetch-mode","sec-fetch-dest","user-agent","sec-ch-ua")}
         }) if "adgpg.gov.ae" in req.url else None)
         page.on("requestfinished", lambda req: events.append({
             "kind":"requestfinished","method":req.method,"url":req.url
@@ -45,7 +45,7 @@ async def main():
         page.on("response", lambda res: asyncio.create_task(capture_response(res)))
 
         response=await page.goto(URL,wait_until="domcontentloaded",timeout=90000)
-        await page.wait_for_timeout(18000)
+        await page.wait_for_timeout(60000)
         asset_findings=[]
         tokens=["SCAPI","Tender/List","Tender/Details","fetch(","axios","XMLHttpRequest","POST","status","offset","limit","TenderCount","TenderList"]
         for event in events:
