@@ -38,30 +38,29 @@ async def main():
             item={"kind":"response","status":res.status,"url":res.url,
                   "content_type":res.headers.get("content-type",""),
                   "headers":{k:v for k,v in res.headers.items() if k.lower() in ("access-control-allow-origin","server","via","content-type","location")}}
-            if "/SCAPI/" in res.url:
-                try: item["body"]=(await res.text())[:12000]
+            if "/SCAPI/" in res.url or "/assets/js/" in res.url:
+                try: item["body"]=(await res.text())[:180000]
                 except Exception as e: item["body_error"]=str(e)
             events.append(item)
         page.on("response", lambda res: asyncio.create_task(capture_response(res)))
 
         response=await page.goto(URL,wait_until="domcontentloaded",timeout=90000)
-        await page.wait_for_timeout(35000)
+        await page.wait_for_timeout(18000)
         asset_findings=[]
-        for asset in ASSETS:
-            try:
-                res=await context.request.get(asset,timeout=30000)
-                txt=await res.text()
-                tokens=["SCAPI","Tender/List","Tender/Details","fetch(","axios","XMLHttpRequest","POST","status","offset","limit"]
-                snippets=[]
-                for token in tokens:
-                    start=0
-                    while len(snippets)<60:
-                        i=txt.lower().find(token.lower(),start)
-                        if i<0: break
-                        snippets.append({"token":token,"snippet":txt[max(0,i-220):min(len(txt),i+420)]})
-                        start=i+len(token)
-                asset_findings.append({"url":asset,"status":res.status,"length":len(txt),"snippets":snippets})
-            except Exception as e: asset_findings.append({"url":asset,"error":str(e)})
+        tokens=["SCAPI","Tender/List","Tender/Details","fetch(","axios","XMLHttpRequest","POST","status","offset","limit","TenderCount","TenderList"]
+        for event in events:
+            if event.get("kind") != "response" or "/assets/js/" not in event.get("url","") or "body" not in event:
+                continue
+            txt=event["body"]
+            snippets=[]
+            for token in tokens:
+                start=0
+                while len(snippets)<80:
+                    i=txt.lower().find(token.lower(),start)
+                    if i<0: break
+                    snippets.append({"token":token,"snippet":txt[max(0,i-220):min(len(txt),i+420)]})
+                    start=i+len(token)
+            asset_findings.append({"url":event["url"],"status":event["status"],"length":len(txt),"snippets":snippets})
         title=await page.title()
         body=await page.locator("body").inner_text(timeout=20000)
         print("BROWSER_RESULT="+json.dumps({
