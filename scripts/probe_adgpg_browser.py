@@ -69,12 +69,33 @@ async def main():
             asset_findings.append({"url":event["url"],"status":event["status"],"length":len(txt),"snippets":snippets})
         title=await page.title()
         body=await page.locator("body").inner_text(timeout=20000)
+        compact_assets = [
+            {
+                "url": item["url"], "status": item["status"], "length": item["length"],
+                "snippets": [
+                    {"token": hit["token"], "snippet": hit["snippet"][:320]}
+                    for hit in item["snippets"][:14]
+                ],
+            }
+            for item in asset_findings
+        ]
+        api_events = []
+        for event in events:
+            if "/SCAPI/" in event.get("url", ""):
+                clean = {k: v for k, v in event.items() if k != "body"}
+                if event.get("body"):
+                    clean["body_excerpt"] = event["body"][:3000]
+                api_events.append(clean)
+        network_summary = [
+            {k: v for k, v in event.items() if k != "body"}
+            for event in events[:120]
+        ]
         print("BROWSER_RESULT="+json.dumps({
             "navigation_status":response.status if response else None,
-            "final_url":page.url,"title":title,"body_excerpt":body[:12000],
-            "network_events":events[:500],"console_errors":console_errors,
-            "asset_findings":asset_findings
-        },ensure_ascii=False))
+            "final_url":page.url,"title":title,"body_excerpt":body[:4000],
+            "api_events":api_events,"network_events":network_summary,
+            "console_errors":console_errors[:20],"asset_findings":compact_assets
+        },ensure_ascii=False), flush=True)
         await browser.close()
 
 asyncio.run(main())
