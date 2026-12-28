@@ -85,7 +85,7 @@ def fallback_source_items(source, old, amman_now=None, now_utc=None):
     """Return safe last-known records after a source failure.
 
     ADGPG is deliberately fail-closed: a future due date is not proof that
-    an old portal snapshot remains OPEN after a source outage.
+    a previously observed tender remains OPEN after a source outage.
     """
     if source == "adgpg":
         return []
@@ -484,9 +484,9 @@ ADGPG_PUBLIC_DETAIL = "https://supplier.adgpg.gov.ae/pages/tender-detail.html?te
 ADGPG_LAST_AUDIT = {}
 
 def adgpg_request_json(request, label):
-    """Use short bounded retries for the legacy ADGPG API; never bypass TLS."""
+    """Use short bounded retries for the official ADGPG public API; never bypass TLS."""
     last_error = None
-    # The legacy endpoint has repeatedly timed out or returned gateway errors.
+    # The official public endpoint has repeatedly timed out or returned gateway errors.
     # Keep scheduled refreshes bounded; do not spend several minutes retrying
     # an endpoint whose public replacement must be discovered separately.
     for attempt in range(2):
