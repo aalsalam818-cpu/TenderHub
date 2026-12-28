@@ -18,8 +18,7 @@ for src in scripts:
         for token in ("SCAPI","Tender/List","Tender/Details","TenderCount","TenderList","fetch(","axios","XMLHttpRequest","graphql","api/"):
             for m in list(re.finditer(re.escape(token),js,re.I))[:12]:
                 hits.append({"token":token,"snippet":js[max(0,m.start()-180):min(len(js),m.end()+360)]})
-        if hits or "tender" in src.lower() or "api" in src.lower():
-            links.append({"src":u,"status":st,"content_type":ct,"length":len(js),"hits":hits[:80]})
+        links.append({"src":u,"status":st,"content_type":ct,"length":len(js),"preview":js[:500],"hits":hits[:80]})
     except Exception as e:
         links.append({"src":u,"error":str(e)})
 print("ASSET_PROBE="+json.dumps({"page_status":status,"final_url":final,"content_type":ctype,"script_count":len(scripts),"scripts":links},ensure_ascii=False))
