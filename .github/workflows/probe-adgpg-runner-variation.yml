@@ -1,0 +1,41 @@
+name: Probe ADGPG from Windows runner
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/probe-adgpg-runner-variation.yml'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - name: Test official ADGPG listing POST (read-only, one record)
+        shell: pwsh
+        run: |
+          @'
+          import json, urllib.parse, urllib.request, urllib.error, time
+          url = "https://www.adgpg.gov.ae/SCAPI/ADGEs/AlMaqtaa/Tender/List"
+          fields = {"status":"OPEN","offset":"0","limit":"1","Category":"","Entity":"","Sorting":"LAST_CREATED","DueDate":"","Name":""}
+          data = urllib.parse.urlencode(fields).encode()
+          headers = {
+              "User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+              "Accept":"application/json, text/plain, */*",
+              "Content-Type":"application/x-www-form-urlencoded;charset=UTF-8",
+              "Origin":"https://supplier.adgpg.gov.ae",
+              "Referer":"https://supplier.adgpg.gov.ae/pages/tender-list.html",
+          }
+          req = urllib.request.Request(url, data=data, headers=headers, method="POST")
+          started = time.time()
+          try:
+              with urllib.request.urlopen(req, timeout=40) as response:
+                  raw = response.read(1000000)
+                  print(json.dumps({"http_status":response.status,"content_type":response.headers.get("Content-Type"),"elapsed_seconds":round(time.time()-started,2),"body_prefix":raw[:500].decode("utf-8","replace")},ensure_ascii=False))
+                  payload=json.loads(raw.decode("utf-8"))
+                  print(json.dumps({"json_keys":list(payload) if isinstance(payload,dict) else str(type(payload)),"response_status":payload.get("ResponseStatus") if isinstance(payload,dict) else None,"tender_count":payload.get("TenderCount") if isinstance(payload,dict) else None,"sample_count":len(payload.get("TenderList",[])) if isinstance(payload,dict) else None},ensure_ascii=False))
+          except Exception as exc:
+              print(json.dumps({"error_type":type(exc).__name__,"error":str(exc)[:500],"elapsed_seconds":round(time.time()-started,2)},ensure_ascii=False))
+              raise
+          '@ | Set-Content -Encoding utf8 probe_adgpg.py
+          python probe_adgpg.py
