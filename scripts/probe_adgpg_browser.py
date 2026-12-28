@@ -2,40 +2,66 @@ import asyncio, json, re
 from playwright.async_api import async_playwright
 
 URL = "https://supplier.adgpg.gov.ae/pages/tender-list.html"
+ASSETS = [
+    "https://supplier.adgpg.gov.ae/assets/js/page.tenderlist.js",
+    "https://supplier.adgpg.gov.ae/assets/js/common.store.js",
+    "https://supplier.adgpg.gov.ae/assets/js/helper.js",
+]
 
 async def main():
     events = []
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
-        page = await browser.new_page(
+        context = await browser.new_context(
             user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
             locale="en-US",
         )
+        page = await context.new_page()
         page.on("request", lambda req: events.append({
-            "kind":"request", "method":req.method, "url":req.url,
-            "resource_type":req.resource_type
+            "kind": "request", "method": req.method, "url": req.url,
+            "resource_type": req.resource_type,
+            "post_data": (req.post_data or "")[:4000]
         }) if "adgpg.gov.ae" in req.url else None)
-        page.on("response", lambda res: events.append({
-            "kind":"response", "status":res.status, "url":res.url,
-            "content_type":res.headers.get("content-type","")
-        }) if "adgpg.gov.ae" in res.url else None)
+        page.on("requestfailed", lambda req: events.append({
+            "kind": "requestfailed", "method": req.method, "url": req.url,
+            "failure": req.failure, "post_data": (req.post_data or "")[:4000]
+        }) if "adgpg.gov.ae" in req.url else None)
+
+        async def capture_response(res):
+            if "adgpg.gov.ae" not in res.url:
+                return
+            item = {"kind": "response", "status": res.status, "url": res.url,
+                    "content_type": res.headers.get("content-type", "")}
+            if "/SCAPI/" in res.url:
+                try:
+                    item["body"] = (await res.text())[:12000]
+                except Exception as e:
+                    item["body_error"] = str(e)
+            events.append(item)
+        page.on("response", lambda res: asyncio.create_task(capture_response(res)))
+
         response = await page.goto(URL, wait_until="domcontentloaded", timeout=90000)
-        await page.wait_for_timeout(12000)
+        await page.wait_for_timeout(18000)
+
+        asset_findings = []
+        for asset in ASSETS:
+            try:
+                res = await context.request.get(asset, timeout=30000)
+                txt = await res.text()
+                matches = []
+                for pat in [r".{0,180}(?:SCAPI|Tender/List|Tender/Details|fetch\\(|axios|XMLHttpRequest|POST).{0,260}"]:
+                    matches += re.findall(pat, txt, flags=re.I | re.S)
+                asset_findings.append({"url": asset, "status": res.status,
+                                       "length": len(txt), "matches": matches[:50]})
+            except Exception as e:
+                asset_findings.append({"url": asset, "error": str(e)})
+
         title = await page.title()
         body = await page.locator("body").inner_text(timeout=20000)
-        links = await page.locator("a[href]").evaluate_all(
-            "(els) => els.map(a => ({text:(a.innerText||'').trim(), href:a.href})).filter(x => x.text || /tender/i.test(x.href)).slice(0,100)"
-        )
-        cards = await page.locator("body").evaluate("""el => {
-          const text = el.innerText || '';
-          return text.split('\\n').map(x=>x.trim()).filter(Boolean)
-            .filter(x=>/RFQ|RFI|Closing in|Tender Details|View details/i.test(x)).slice(0,160);
-        }""")
-        print("BROWSER_RESULT="+json.dumps({
+        print("BROWSER_RESULT=" + json.dumps({
             "navigation_status": response.status if response else None,
-            "final_url": page.url, "title": title,
-            "body_excerpt": body[:12000], "tender_related_lines": cards,
-            "links": links, "network_events": events[:300],
+            "final_url": page.url, "title": title, "body_excerpt": body[:12000],
+            "network_events": events[:400], "asset_findings": asset_findings,
         }, ensure_ascii=False))
         await browser.close()
 
