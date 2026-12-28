@@ -9,7 +9,7 @@ UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari
 def get(opener, url, limit=2_000_000):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,application/javascript,*/*"})
     try:
-        with opener.open(req, timeout=10) as r:
+        with opener.open(req, timeout=6) as r:
             return r.status, r.geturl(), r.headers.get("Content-Type",""), r.read(limit)
     except Exception as e:
         return getattr(e,"code",0), getattr(e,"url",url), "", (e.read(5000) if hasattr(e,"read") else str(e).encode())
@@ -21,7 +21,7 @@ def main():
     html = body.decode("utf-8","replace")
     scripts = re.findall(r"""<script[^>]+src=["']([^"']+)""", html, re.I)
     found=[]
-    for src in scripts[:15]:
+    for src in scripts[:10]:
         url=urllib.parse.urljoin(PAGE,src)
         st, fu, ct, raw=get(op,url)
         js=raw.decode("utf-8","replace")
@@ -37,7 +37,7 @@ def main():
             api_status=r.status; api_body=r.read(20000).decode("utf-8","replace")
     except Exception as e:
         api_status=getattr(e,"code",0); api_body=e.read(20000).decode("utf-8","replace") if hasattr(e,"read") else str(e)
-    print(json.dumps({"page":{"status":status,"url":final,"type":ctype,"bytes":len(body),"script_count":len(scripts)},"cookies":sorted({c.name for c in jar}),"api_probe":{"status":api_status,"body":api_body[:5000]},"frontend_api_evidence":found[:80]},ensure_ascii=False,indent=2))
+    print(json.dumps({"page":{"status":status,"url":final,"type":ctype,"bytes":len(body),"script_count":len(scripts),"script_paths":scripts},"cookies":sorted({c.name for c in jar}),"api_probe":{"status":api_status,"body":api_body[:5000]},"frontend_api_evidence":found[:80]},ensure_ascii=False,indent=2))
 
 if __name__=="__main__":
     main()
