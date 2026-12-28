@@ -1,0 +1,26 @@
+name: Probe ADGPG frontend assets without browser
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/probe-adgpg-assets.yml'
+      - 'scripts/probe_adgpg_assets.py'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Download diagnostic branch archive
+        run: |
+          mkdir -p source
+          curl --fail --location --retry 3 --retry-delay 2 \
+            https://api.github.com/repos/aalsalam818-cpu/TenderHub/tarball/probe/adgpg-portal-discovery-20261228 \
+            | tar -xz --strip-components=1 -C source
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inspect official public frontend assets
+        working-directory: source
+        run: python scripts/probe_adgpg_assets.py
