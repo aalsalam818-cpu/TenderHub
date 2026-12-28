@@ -24,7 +24,7 @@ jobs:
       - name: Install browser automation
         run: |
           python -m pip install --disable-pip-version-check playwright
-          python -m playwright install --with-deps chromium
+          python -m playwright install chromium
       - name: Inspect official portal in a real browser
         working-directory: source
         run: python scripts/probe_adgpg_browser.py
