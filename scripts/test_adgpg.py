@@ -4,7 +4,17 @@ import sys
 import urllib.request
 
 sys.path.insert(0, "scripts")
-from fetch_ted import ADGPG_LAST_AUDIT, ADGPG_PUBLIC_DETAIL, adgpg, tender_is_current
+from fetch_ted import ADGPG_LAST_AUDIT, ADGPG_PUBLIC_DETAIL, adgpg, tender_is_current, fallback_source_items
+
+# A future deadline alone must never make a stale Abu Dhabi snapshot publishable
+# after the official source becomes unavailable.
+stale_adgpg = {
+    "id": "adgpg-stale-regression", "s": "adgpg", "c": "الإمارات",
+    "t": "Regression fixture", "e": "2099-12-31",
+}
+assert fallback_source_items("adgpg", [stale_adgpg]) == [], (
+    "ADGPG outage fallback retained a potentially closed legacy tender"
+)
 
 items = adgpg()
 audit = dict(ADGPG_LAST_AUDIT)
