@@ -11,11 +11,17 @@ ASSETS = [
 async def main():
     events, console_errors = [], []
     async with async_playwright() as p:
-        browser = await p.chromium.launch(headless=True)
+        browser = await p.chromium.launch(headless=False, args=['--disable-blink-features=AutomationControlled'])
         context = await browser.new_context(
-            user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+            user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36",
             locale="en-US",
+            extra_http_headers={
+                "sec-ch-ua": '"Google Chrome";v="161", "Chromium";v="161", "Not A(Brand";v="99"',
+                "sec-ch-ua-mobile": "?0",
+                "sec-ch-ua-platform": '"Linux"',
+            },
         )
+        await context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
         page = await context.new_page()
         page.on("console", lambda msg: console_errors.append({"type": msg.type, "text": msg.text[:2000]}) if msg.type == "error" else None)
         page.on("pageerror", lambda err: console_errors.append({"type":"pageerror","text":str(err)[:2000]}))
