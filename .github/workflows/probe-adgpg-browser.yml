@@ -27,4 +27,4 @@ jobs:
           python -m playwright install chromium
       - name: Inspect official portal in a real browser
         working-directory: source
-        run: python scripts/probe_adgpg_browser.py
+        run: xvfb-run -a python scripts/probe_adgpg_browser.py
