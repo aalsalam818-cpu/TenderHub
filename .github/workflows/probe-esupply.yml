@@ -17,7 +17,7 @@ jobs:
           BRANCH_NAME: ${{ github.ref_name }}
         run: |
           curl --fail --location --retry 3 --max-time 30 \
-            "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${BRANCH_NAME}/scripts/probe_esupply.py?rev=${GITHUB_SHA}" \
+            "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/scripts/probe_esupply.py" \
             --output probe_esupply.py
       - uses: actions/setup-python@v5
         with:
