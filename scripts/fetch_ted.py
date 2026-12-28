@@ -1,5 +1,5 @@
 """Fetch recent EU contract notices from the official TED Search API into data.json."""
-import json, re, sys, time, datetime, urllib.request, urllib.error, urllib.parse
+import json, re, sys, time, datetime, urllib.request, urllib.error, urllib.parse, concurrent.futures
 from html.parser import HTMLParser
 
 ARABIC_DIGIT_TRANSLATION = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
@@ -511,6 +511,7 @@ def adgpg():
         "Referer": "https://supplier.adgpg.gov.ae/pages/tender-list.html",
     }
     output = {}
+    candidates = []
     seen_ids = set()
     number_to_ids = {}
     page_report = []
@@ -565,25 +566,68 @@ def adgpg():
                 missing_deadline += 1
                 continue
             opened = adgpg_iso_date(raw.get("BiddingOpenDate"), "BiddingOpenDate")
-            record = {
-                "id": "adgpg-" + str(tender_id), "s": "adgpg", "c": "الإمارات",
-                "k": uae_sector(title + " " + str(raw.get("TenderDetails") or "")),
-                "t": title[:220], "a": str(raw.get("TenderDetails") or "")[:1200],
-                "b": entity[:160], "p": opened, "e": deadline,
-                "u": ADGPG_PUBLIC_DETAIL + str(tender_id), "n": number[:100],
-            }
-            output[record["id"]] = record
+            candidates.append({
+                "tender_id": tender_id, "title": title, "entity": entity,
+                "number": number, "deadline": deadline, "opened": opened,
+                "description": str(raw.get("TenderDetails") or ""),
+            })
         if offset + len(page) >= expected_count:
             break
     if expected_count is None or len(seen_ids) != expected_count:
         raise RuntimeError("ADGPG pagination incomplete: collected " + str(len(seen_ids)) +
                            " of " + str(expected_count))
+    def fetch_detail(candidate):
+        tender_id = candidate["tender_id"]
+        detail_url = ADGPG_DETAIL_BASE + "/" + str(tender_id) + "?recommendedLimit=3"
+        detail_headers = {
+            "User-Agent": headers["User-Agent"],
+            "Accept": "application/json, text/plain, */*",
+            "Origin": headers["Origin"], "Referer": headers["Referer"],
+        }
+        request = urllib.request.Request(detail_url, headers=detail_headers)
+        payload = adgpg_request_json(request, "ADGPG detail " + str(tender_id))
+        detail = payload.get("TenderDetails") if isinstance(payload, dict) else None
+        if not isinstance(detail, dict) or payload.get("ResponseStatus") != 200:
+            raise RuntimeError("Invalid ADGPG detail response for " + str(tender_id))
+        if str(detail.get("InternalStatus") or "").upper() != "OPEN":
+            raise RuntimeError("ADGPG detail is not OPEN for " + str(tender_id))
+        if str(detail.get("TenderNumber") or "").strip() != candidate["number"]:
+            raise RuntimeError("ADGPG list/detail number mismatch for " + str(tender_id))
+        if adgpg_iso_date(detail.get("DueDate"), "detail DueDate") != candidate["deadline"]:
+            raise RuntimeError("ADGPG list/detail deadline mismatch for " + str(tender_id))
+        event_type = str(detail.get("EventType") or "").strip().upper()
+        if not event_type:
+            raise RuntimeError("ADGPG detail missing EventType for " + str(tender_id))
+        return candidate, event_type, detail
+
+    event_types = {}
+    if candidates:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+            for candidate, event_type, detail in pool.map(fetch_detail, candidates):
+                event_types[event_type] = event_types.get(event_type, 0) + 1
+                # TenderHub's UAE feed is tender-only: exclude RFI and every
+                # unrecognized event type until its procurement meaning is verified.
+                if event_type != "RFQ":
+                    continue
+                title = candidate["title"]
+                description = str(detail.get("TenderDetails") or candidate["description"])
+                record = {
+                    "id": "adgpg-" + str(candidate["tender_id"]), "s": "adgpg", "c": "الإمارات",
+                    "k": uae_sector(title + " " + description),
+                    "t": title[:220], "a": description[:1200],
+                    "b": candidate["entity"][:160], "p": candidate["opened"], "e": candidate["deadline"],
+                    "u": ADGPG_PUBLIC_DETAIL + str(candidate["tender_id"]), "n": candidate["number"][:100],
+                }
+                output[record["id"]] = record
     ADGPG_LAST_AUDIT.clear()
     ADGPG_LAST_AUDIT.update({
         "reported_count": expected_count, "collected_count": len(seen_ids),
         "unique_ids": len(seen_ids), "pages": len(page_report),
         "missing_deadline": missing_deadline, "page_report": page_report,
-        "records_with_deadline": len(output),
+        "records_with_deadline": len(candidates),
+        "detail_verified": len(candidates), "event_types": event_types,
+        "excluded_non_rfq": sum(count for kind, count in event_types.items() if kind != "RFQ"),
+        "published_rfqs": len(output),
         "duplicate_tender_numbers": {number: ids for number, ids in number_to_ids.items() if len(ids) > 1},
     })
     print("[source] ADGPG pagination audit: " + json.dumps(ADGPG_LAST_AUDIT, ensure_ascii=False), flush=True)
