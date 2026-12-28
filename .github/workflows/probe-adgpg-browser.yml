@@ -12,9 +12,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: probe/adgpg-portal-discovery-20261228
+      - name: Download diagnostic branch archive (avoid Git SHA algorithm mismatch)
+        run: |
+          mkdir -p source
+          curl --fail --location --retry 3 --retry-delay 2 \
+            https://api.github.com/repos/aalsalam818-cpu/TenderHub/tarball/probe/adgpg-portal-discovery-20261228 \
+            | tar -xz --strip-components=1 -C source
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -23,4 +26,5 @@ jobs:
           python -m pip install --disable-pip-version-check playwright
           python -m playwright install --with-deps chromium
       - name: Inspect official portal in a real browser
+        working-directory: source
         run: python scripts/probe_adgpg_browser.py
