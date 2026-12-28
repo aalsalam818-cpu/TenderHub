@@ -1,4 +1,4 @@
-import asyncio, json, re
+import asyncio, json
 from playwright.async_api import async_playwright
 
 URL = "https://supplier.adgpg.gov.ae/pages/tender-list.html"
@@ -9,7 +9,7 @@ ASSETS = [
 ]
 
 async def main():
-    events = []
+    events, console_errors = [], []
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
         context = await browser.new_context(
@@ -17,52 +17,59 @@ async def main():
             locale="en-US",
         )
         page = await context.new_page()
+        page.on("console", lambda msg: console_errors.append({"type": msg.type, "text": msg.text[:2000]}) if msg.type == "error" else None)
+        page.on("pageerror", lambda err: console_errors.append({"type":"pageerror","text":str(err)[:2000]}))
         page.on("request", lambda req: events.append({
-            "kind": "request", "method": req.method, "url": req.url,
-            "resource_type": req.resource_type,
-            "post_data": (req.post_data or "")[:4000]
+            "kind":"request","method":req.method,"url":req.url,
+            "resource_type":req.resource_type,"post_data":(req.post_data or "")[:4000],
+            "headers":{k:v for k,v in req.headers.items() if k.lower() in ("origin","referer","content-type","accept")}
+        }) if "adgpg.gov.ae" in req.url else None)
+        page.on("requestfinished", lambda req: events.append({
+            "kind":"requestfinished","method":req.method,"url":req.url
         }) if "adgpg.gov.ae" in req.url else None)
         page.on("requestfailed", lambda req: events.append({
-            "kind": "requestfailed", "method": req.method, "url": req.url,
-            "failure": req.failure, "post_data": (req.post_data or "")[:4000]
+            "kind":"requestfailed","method":req.method,"url":req.url,
+            "failure":req.failure
         }) if "adgpg.gov.ae" in req.url else None)
 
         async def capture_response(res):
             if "adgpg.gov.ae" not in res.url:
                 return
-            item = {"kind": "response", "status": res.status, "url": res.url,
-                    "content_type": res.headers.get("content-type", "")}
+            item={"kind":"response","status":res.status,"url":res.url,
+                  "content_type":res.headers.get("content-type",""),
+                  "headers":{k:v for k,v in res.headers.items() if k.lower() in ("access-control-allow-origin","server","via","content-type","location")}}
             if "/SCAPI/" in res.url:
-                try:
-                    item["body"] = (await res.text())[:12000]
-                except Exception as e:
-                    item["body_error"] = str(e)
+                try: item["body"]=(await res.text())[:12000]
+                except Exception as e: item["body_error"]=str(e)
             events.append(item)
         page.on("response", lambda res: asyncio.create_task(capture_response(res)))
 
-        response = await page.goto(URL, wait_until="domcontentloaded", timeout=90000)
-        await page.wait_for_timeout(18000)
-
-        asset_findings = []
+        response=await page.goto(URL,wait_until="domcontentloaded",timeout=90000)
+        await page.wait_for_timeout(35000)
+        asset_findings=[]
         for asset in ASSETS:
             try:
-                res = await context.request.get(asset, timeout=30000)
-                txt = await res.text()
-                matches = []
-                for pat in [r".{0,180}(?:SCAPI|Tender/List|Tender/Details|fetch\\(|axios|XMLHttpRequest|POST).{0,260}"]:
-                    matches += re.findall(pat, txt, flags=re.I | re.S)
-                asset_findings.append({"url": asset, "status": res.status,
-                                       "length": len(txt), "matches": matches[:50]})
-            except Exception as e:
-                asset_findings.append({"url": asset, "error": str(e)})
-
-        title = await page.title()
-        body = await page.locator("body").inner_text(timeout=20000)
-        print("BROWSER_RESULT=" + json.dumps({
-            "navigation_status": response.status if response else None,
-            "final_url": page.url, "title": title, "body_excerpt": body[:12000],
-            "network_events": events[:400], "asset_findings": asset_findings,
-        }, ensure_ascii=False))
+                res=await context.request.get(asset,timeout=30000)
+                txt=await res.text()
+                tokens=["SCAPI","Tender/List","Tender/Details","fetch(","axios","XMLHttpRequest","POST","status","offset","limit"]
+                snippets=[]
+                for token in tokens:
+                    start=0
+                    while len(snippets)<60:
+                        i=txt.lower().find(token.lower(),start)
+                        if i<0: break
+                        snippets.append({"token":token,"snippet":txt[max(0,i-220):min(len(txt),i+420)]})
+                        start=i+len(token)
+                asset_findings.append({"url":asset,"status":res.status,"length":len(txt),"snippets":snippets})
+            except Exception as e: asset_findings.append({"url":asset,"error":str(e)})
+        title=await page.title()
+        body=await page.locator("body").inner_text(timeout=20000)
+        print("BROWSER_RESULT="+json.dumps({
+            "navigation_status":response.status if response else None,
+            "final_url":page.url,"title":title,"body_excerpt":body[:12000],
+            "network_events":events[:500],"console_errors":console_errors,
+            "asset_findings":asset_findings
+        },ensure_ascii=False))
         await browser.close()
 
 asyncio.run(main())
