@@ -24,6 +24,7 @@ ids = [item["id"] for item in items]
 assert audit["reported_count"] > 0, "ADGPG API reported no open tenders"
 assert audit["collected_count"] == audit["reported_count"], audit
 assert audit["unique_ids"] == audit["collected_count"], audit
+assert not audit["duplicate_tender_numbers"], "Duplicate official ADGPG tender numbers: " + repr(audit["duplicate_tender_numbers"])
 assert audit["pages"] == (audit["reported_count"] + 9) // 10, audit
 assert len(ids) == len(set(ids)), "Duplicate ADGPG record IDs"
 assert all(item["s"] == "adgpg" and item["c"] == "الإمارات" for item in items)
