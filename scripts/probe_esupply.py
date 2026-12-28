@@ -13,6 +13,7 @@ import urllib.request
 BASE = "https://esupply.dubai.gov.ae"
 PORTAL = BASE + "/esupply/web/index.html"
 LISTING = BASE + "/esop/toolkit/opportunity/current/list.si"
+PUBLIC_OPPORTUNITIES = BASE + "/esop/guest/go/public/opportunity/current?customLoginPage=%2Fesupply%2Fweb%2Findex.html&locale=en_GB"
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; TenderHub-read-only-source-probe/1.0)",
     "Accept": "text/html,application/xhtml+xml,application/json,*/*",
@@ -34,6 +35,7 @@ def main():
     opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
     p_status, p_url, p_type, p_body = get(opener, PORTAL)
     l_status, l_url, l_type, l_body = get(opener, LISTING)
+    public_status, public_url, public_type, public_body = get(opener, PUBLIC_OPPORTUNITIES)
     html = p_body.decode("utf-8", "replace")
     script_paths = re.findall(r"""<script[^>]+src=["']([^"']+)""", html, re.I)
     scripts = []
@@ -49,7 +51,8 @@ def main():
     report = {
         "portal": {"status": p_status, "url": p_url, "content_type": p_type, "title": re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S).group(1).strip() if re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S) else ""},
         "anonymous_cookie_names": sorted({c.name for c in jar}),
-        "known_listing_endpoint": {"status": l_status, "url": l_url, "content_type": l_type, "body_sample": l_body[:500].decode("utf-8", "replace")},
+        "known_listing_endpoint": {"status": l_status, "url": l_url, "content_type": l_type},
+        "official_guest_opportunities_page": {"status": public_status, "url": public_url, "content_type": public_type, "bytes": len(public_body), "body_sample": public_body[:5000].decode("utf-8", "replace")},
         "public_script_count": len(script_paths),
         "scanned_scripts": scripts,
         "candidate_endpoint_fragments": sorted(candidates)[:100],
