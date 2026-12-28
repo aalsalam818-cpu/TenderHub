@@ -468,14 +468,14 @@ ADGPG_PUBLIC_DETAIL = "https://supplier.adgpg.gov.ae/pages/tender-detail.html?te
 ADGPG_LAST_AUDIT = {}
 
 def adgpg_request_json(request, label):
-    """Retry transient official ADGPG gateway/network failures; never bypass TLS."""
+    """Use short bounded retries for the legacy ADGPG API; never bypass TLS."""
     last_error = None
-    # The official gateway intermittently stalls from hosted CI runners.
-    # Allow a longer response window and bounded exponential retries without
-    # weakening certificate validation or accepting partial responses.
-    for attempt in range(4):
+    # The legacy endpoint has repeatedly timed out or returned gateway errors.
+    # Keep scheduled refreshes bounded; do not spend several minutes retrying
+    # an endpoint whose public replacement must be discovered separately.
+    for attempt in range(2):
         try:
-            with urllib.request.urlopen(request, timeout=75) as response:
+            with urllib.request.urlopen(request, timeout=20) as response:
                 if response.status != 200:
                     raise RuntimeError(label + " HTTP " + str(response.status))
                 raw = response.read(4_000_000)
@@ -492,9 +492,9 @@ def adgpg_request_json(request, label):
             last_error = exc
         except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
             last_error = exc
-        if attempt < 3:
-            time.sleep(3 * (2 ** attempt))
-    raise RuntimeError(label + " failed after 4 attempts: " +
+        if attempt == 0:
+            time.sleep(2)
+    raise RuntimeError(label + " failed after 2 attempts: " +
                        type(last_error).__name__ + ": " + str(last_error)[:300])
 
 def adgpg_iso_date(value, field_name):
