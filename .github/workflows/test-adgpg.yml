@@ -5,6 +5,7 @@ on:
     paths:
       - 'scripts/fetch_ted.py'
       - 'scripts/test_adgpg.py'
+      - 'scripts/test_adgpg_offline.py'
       - '.github/workflows/test-adgpg.yml'
   pull_request:
     paths:
@@ -31,6 +32,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Validate Python syntax
-        run: python3 -m py_compile scripts/fetch_ted.py scripts/test_adgpg.py
-      - name: Run Abu Dhabi acceptance test
+        run: python3 -m py_compile scripts/fetch_ted.py scripts/test_adgpg.py scripts/test_adgpg_offline.py
+      - name: Run offline regression tests
+        run: python3 scripts/test_adgpg_offline.py
+      - name: Run live Abu Dhabi acceptance test
         run: python3 scripts/test_adgpg.py
