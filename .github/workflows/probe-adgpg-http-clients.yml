@@ -1,0 +1,50 @@
+name: Probe ADGPG with alternate HTTP clients
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/probe-adgpg-http-clients.yml'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - name: Compare PowerShell, curl, and .NET HTTP clients
+        shell: pwsh
+        run: |
+          $uri = "https://www.adgpg.gov.ae/SCAPI/ADGEs/AlMaqtaa/Tender/List"
+          $form = "status=OPEN&offset=0&limit=1&Category=&Entity=&Sorting=LAST_CREATED&DueDate=&Name="
+          $headers = @{
+            "Origin" = "https://supplier.adgpg.gov.ae"
+            "Referer" = "https://supplier.adgpg.gov.ae/pages/tender-list.html"
+            "Accept" = "application/json, text/plain, */*"
+          }
+          Write-Output "=== PowerShell Invoke-WebRequest ==="
+          try {
+            $sw = [Diagnostics.Stopwatch]::StartNew()
+            $r = Invoke-WebRequest -Uri $uri -Method Post -Body $form -ContentType "application/x-www-form-urlencoded;charset=UTF-8" -Headers $headers -TimeoutSec 25 -UseBasicParsing
+            Write-Output ("PS_STATUS={0}; TYPE={1}; ELAPSED={2}; PREFIX={3}" -f [int]$r.StatusCode,$r.Headers["Content-Type"],$sw.Elapsed.TotalSeconds,$r.Content.Substring(0,[Math]::Min(500,$r.Content.Length)))
+          } catch { Write-Output ("PS_ERROR=" + $_.Exception.GetType().FullName + ": " + $_.Exception.Message) }
+          Write-Output "=== curl.exe ==="
+          try {
+            $sw = [Diagnostics.Stopwatch]::StartNew()
+            $out = & curl.exe -sS -L --max-time 25 -D - -H "Origin: https://supplier.adgpg.gov.ae" -H "Referer: https://supplier.adgpg.gov.ae/pages/tender-list.html" -H "Accept: application/json, text/plain, */*" -H "Content-Type: application/x-www-form-urlencoded;charset=UTF-8" --data $form $uri 2>&1
+            Write-Output ("CURL_EXIT=" + $LASTEXITCODE + "; ELAPSED=" + $sw.Elapsed.TotalSeconds)
+            Write-Output ($out | Select-Object -Last 20)
+          } catch { Write-Output ("CURL_ERROR=" + $_.Exception.Message) }
+          Write-Output "=== .NET HttpClient ==="
+          try {
+            $handler = [System.Net.Http.HttpClientHandler]::new()
+            $client = [System.Net.Http.HttpClient]::new($handler)
+            $client.Timeout = [TimeSpan]::FromSeconds(25)
+            $client.DefaultRequestHeaders.Add("Origin","https://supplier.adgpg.gov.ae")
+            $client.DefaultRequestHeaders.Add("Referer","https://supplier.adgpg.gov.ae/pages/tender-list.html")
+            $client.DefaultRequestHeaders.Add("Accept","application/json, text/plain, */*")
+            $body = [System.Net.Http.StringContent]::new($form,[System.Text.Encoding]::UTF8,"application/x-www-form-urlencoded")
+            $sw = [Diagnostics.Stopwatch]::StartNew()
+            $response = $client.PostAsync($uri,$body).GetAwaiter().GetResult()
+            $text = $response.Content.ReadAsStringAsync().GetAwaiter().GetResult()
+            Write-Output ("DOTNET_STATUS={0}; TYPE={1}; ELAPSED={2}; PREFIX={3}" -f [int]$response.StatusCode,$response.Content.Headers.ContentType,$sw.Elapsed.TotalSeconds,$text.Substring(0,[Math]::Min(500,$text.Length)))
+          } catch { Write-Output ("DOTNET_ERROR=" + $_.Exception.GetType().FullName + ": " + $_.Exception.Message) }
