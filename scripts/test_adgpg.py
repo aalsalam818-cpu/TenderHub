@@ -15,6 +15,7 @@ stale_adgpg = {
 assert fallback_source_items("adgpg", [stale_adgpg]) == [], (
     "ADGPG outage fallback retained a potentially closed legacy tender"
 )
+print("PASS: ADGPG outage fallback rejects stale snapshots", flush=True)
 
 items = adgpg()
 audit = dict(ADGPG_LAST_AUDIT)
