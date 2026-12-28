@@ -80,6 +80,22 @@ def tender_expiry_reason(item, today=None, amman_now=None, now_utc=None):
 def tender_is_current(item, today=None, amman_now=None, now_utc=None):
     return not tender_expiry_reason(item, today=today, amman_now=amman_now, now_utc=now_utc)
 
+
+def fallback_source_items(source, old, amman_now=None, now_utc=None):
+    """Return safe last-known records after a source failure.
+
+    ADGPG is deliberately fail-closed: a future due date is not proof that
+    an old portal snapshot remains OPEN after a source outage.
+    """
+    if source == "adgpg":
+        return []
+    return [
+        item for item in old
+        if item.get("s", "ted") == source
+        and tender_is_current(item, amman_now=amman_now, now_utc=now_utc)
+        and item.get("id") not in EXPIRED_WB_IDS
+    ]
+
 URL = "https://api.ted.europa.eu/v3/notices/search"
 QUERY = "publication-date>=today(-4) AND notice-type IN (cn-standard cn-social cn-desg) SORT BY publication-date DESC"
 FIELDS = ["publication-number", "notice-title", "buyer-name", "buyer-country",
@@ -1730,16 +1746,7 @@ def main():
             print(f"[source] ERROR {source}: {e} after {time.monotonic() - source_started:.1f}s", flush=True)
             if source == "aseza-index":
                 status["aseza-index-error"] = str(e)[:500]
-            if source == "adgpg":
-                # ADGPG's legacy public endpoint is currently unresponsive and
-                # the procurement platform has migrated. Do not retain stale
-                # OPEN snapshots: a still-future deadline does not prove the
-                # tender remains open. Publish none until live status is verified.
-                got = []
-            else:
-                got = [x for x in old if x.get("s", "ted") == source
-                       and tender_is_current(x, amman_now=amman_now, now_utc=now_utc)
-                       and x.get("id") not in EXPIRED_WB_IDS]  # keep last good, current data
+            got = fallback_source_items(source, old, amman_now=amman_now, now_utc=now_utc)
         items += got
 
     joneps_numbers = {str(x.get("n")).split("-")[0] for x in items if x.get("s") == "joneps-index" and x.get("n")}
