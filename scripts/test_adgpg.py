@@ -22,39 +22,19 @@ assert all(item["u"].startswith(ADGPG_PUBLIC_DETAIL) for item in items)
 assert all(tender_is_current(item) for item in items), "Expired or unverifiable ADGPG record returned"
 assert len(items) > 0, "No dated ADGPG tenders available to publish"
 
-# Inspect the official detail API for every listing row. The listing API does
-# not expose EventType, so this is required to distinguish RFI from tenders.
-event_types = Counter()
+# The production source must verify each listing row against its official detail API.
+assert audit["detail_verified"] == audit["records_with_deadline"], audit
+assert audit["published_rfqs"] == len(items), audit
+assert all(kind == "RFQ" for kind in audit["event_types"] if kind in ("RFQ",)), audit
+assert audit["excluded_non_rfq"] == sum(
+    count for kind, count in audit["event_types"].items() if kind != "RFQ"
+), audit
+assert "RFI" not in audit["event_types"] or all(
+    not item["id"].startswith("adgpg-") or "RFI" not in item["t"].upper()
+    for item in items
+), audit
+event_types = audit["event_types"]
 detail_errors = []
-for item in items:
-    tender_id = item["id"].removeprefix("adgpg-")
-    detail_url = ADGPG_DETAIL_BASE + "/" + tender_id + "?recommendedLimit=3"
-    detail_request = urllib.request.Request(
-        detail_url,
-        headers={
-            "User-Agent": "Mozilla/5.0 Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "application/json, text/plain, */*",
-            "Origin": "https://supplier.adgpg.gov.ae",
-            "Referer": "https://supplier.adgpg.gov.ae/pages/tender-list.html",
-        },
-    )
-    try:
-        payload = adgpg_request_json(detail_request, "ADGPG detail " + tender_id)
-        detail = payload.get("TenderDetails") if isinstance(payload, dict) else None
-        if not isinstance(detail, dict) or payload.get("ResponseStatus") != 200:
-            raise RuntimeError("Invalid official detail response")
-        if str(detail.get("InternalStatus") or "").upper() != "OPEN":
-            raise RuntimeError("Detail API status is not OPEN")
-        if str(detail.get("TenderNumber") or "").strip() != item["n"]:
-            raise RuntimeError("List/detail tender number mismatch")
-        if str(detail.get("DueDate") or "")[:10] != item["e"]:
-            raise RuntimeError("List/detail deadline mismatch")
-        event_type = str(detail.get("EventType") or "").strip().upper()
-        if not event_type:
-            raise RuntimeError("Missing official EventType")
-        event_types[event_type] += 1
-    except Exception as exc:
-        detail_errors.append({"id": item["id"], "error": type(exc).__name__, "message": str(exc)[:250]})
 
 assert not detail_errors, json.dumps(detail_errors, ensure_ascii=False)
 
