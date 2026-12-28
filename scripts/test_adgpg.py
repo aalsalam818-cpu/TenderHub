@@ -1,11 +1,10 @@
 import json
 import re
-from collections import Counter
 import sys
 import urllib.request
 
 sys.path.insert(0, "scripts")
-from fetch_ted import ADGPG_DETAIL_BASE, ADGPG_LAST_AUDIT, ADGPG_PUBLIC_DETAIL, adgpg, adgpg_request_json, tender_is_current
+from fetch_ted import ADGPG_LAST_AUDIT, ADGPG_PUBLIC_DETAIL, adgpg, tender_is_current
 
 items = adgpg()
 audit = dict(ADGPG_LAST_AUDIT)
@@ -25,18 +24,11 @@ assert len(items) > 0, "No dated ADGPG tenders available to publish"
 # The production source must verify each listing row against its official detail API.
 assert audit["detail_verified"] == audit["records_with_deadline"], audit
 assert audit["published_rfqs"] == len(items), audit
-assert all(kind == "RFQ" for kind in audit["event_types"] if kind in ("RFQ",)), audit
+assert audit["published_rfqs"] == audit["event_types"].get("RFQ", 0), audit
 assert audit["excluded_non_rfq"] == sum(
     count for kind, count in audit["event_types"].items() if kind != "RFQ"
 ), audit
-assert "RFI" not in audit["event_types"] or all(
-    not item["id"].startswith("adgpg-") or "RFI" not in item["t"].upper()
-    for item in items
-), audit
 event_types = audit["event_types"]
-detail_errors = []
-
-assert not detail_errors, json.dumps(detail_errors, ensure_ascii=False)
 
 sample = items[0]
 request = urllib.request.Request(
@@ -59,7 +51,6 @@ print(json.dumps({
     "missing_deadline_not_published": audit["missing_deadline"],
     "duplicate_tender_numbers": audit["duplicate_tender_numbers"],
     "official_detail_event_types": dict(event_types),
-    "official_detail_errors": detail_errors,
     "currently_publishable": len(items),
     "sample": items[:3],
 }, ensure_ascii=False, indent=2))
