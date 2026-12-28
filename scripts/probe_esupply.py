@@ -35,14 +35,14 @@ def main():
     p_status, p_url, p_type, p_body = get(opener, PORTAL)
     l_status, l_url, l_type, l_body = get(opener, LISTING)
     html = p_body.decode("utf-8", "replace")
-    script_paths = re.findall(r'<script[^>]+src=["\\']([^"\\']+)', html, re.I)
+    script_paths = re.findall(r"""<script[^>]+src=["']([^"']+)""", html, re.I)
     scripts = []
     candidates = set()
     for src in script_paths[:20]:
         url = urllib.parse.urljoin(PORTAL, src)
         status, final_url, content_type, body = get(opener, url, 2_000_000)
         sample = body.decode("utf-8", "replace")
-        hits = re.findall(r'[^"\\']{0,100}(?:/esop/|opportunit|tender|list\\.si)[^"\\']{0,160}', sample, re.I)
+        hits = re.findall(r"""[^"']{0,100}(?:/esop/|opportunit|tender|list\\.si)[^"']{0,160}""", sample, re.I)
         for hit in hits[:40]:
             candidates.add(hit.strip())
         scripts.append({"url": final_url, "status": status, "type": content_type, "bytes": len(body), "hits": hits[:12]})
