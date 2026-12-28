@@ -467,6 +467,27 @@ ADGPG_DETAIL_BASE = "https://www.adgpg.gov.ae/SCAPI/ADGEs/AlMaqtaa/Tender/Detail
 ADGPG_PUBLIC_DETAIL = "https://supplier.adgpg.gov.ae/pages/tender-detail.html?tenderid="
 ADGPG_LAST_AUDIT = {}
 
+def adgpg_request_json(request, label):
+    """Retry transient official ADGPG gateway/network failures; never bypass TLS."""
+    last_error = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=45) as response:
+                if response.status != 200:
+                    raise RuntimeError(label + " HTTP " + str(response.status))
+                raw = response.read(4_000_000)
+            return json.loads(raw.decode("utf-8", "replace"))
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (408, 425, 429, 500, 502, 503, 504):
+                raise
+            last_error = exc
+        except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+            last_error = exc
+        if attempt < 2:
+            time.sleep(2 ** attempt)
+    raise RuntimeError(label + " failed after 3 attempts: " +
+                       type(last_error).__name__ + ": " + str(last_error)[:300])
+
 def adgpg_iso_date(value, field_name):
     value = str(value or "").strip()
     if not value:
@@ -503,10 +524,7 @@ def adgpg():
         }
         body = urllib.parse.urlencode(fields).encode("utf-8")
         request = urllib.request.Request(ADGPG_LIST_URL, data=body, headers=headers, method="POST")
-        with urllib.request.urlopen(request, timeout=30) as response:
-            if response.status != 200:
-                raise RuntimeError("ADGPG listing HTTP " + str(response.status))
-            payload = json.loads(response.read(4_000_000).decode("utf-8", "replace"))
+        payload = adgpg_request_json(request, "ADGPG listing")
         if not isinstance(payload, dict) or payload.get("ResponseStatus") != 200:
             raise RuntimeError("Unexpected ADGPG API response status: " + repr(payload.get("ResponseStatus") if isinstance(payload, dict) else type(payload).__name__))
         page_count = payload.get("TenderCount")
