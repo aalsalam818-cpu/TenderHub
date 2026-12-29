@@ -878,8 +878,8 @@ def digital_dubai():
 
     parser = PublicTenderTable()
     parser.feed(body)
-    page_text = re.sub(r"\\s+", " ", " ".join(parser.text)).strip()
-    if re.search(r"\\bNo Tender Available\\b", page_text, re.I) or re.search(r"\\bNo Tender Available\\b", body, re.I):
+    page_text = re.sub(r"\s+", " ", " ".join(parser.text)).strip()
+    if re.search(r"\bNo Tender Available\b", page_text, re.I) or re.search(r"\bNo Tender Available\b", body, re.I):
         DIGITAL_DUBAI_LAST_AUDIT.clear()
         DIGITAL_DUBAI_LAST_AUDIT.update({
             "page_rows": 0, "published_current": 0, "skipped_expired": 0,
@@ -904,7 +904,7 @@ def digital_dubai():
     if header_index is None:
         raise RuntimeError(
             "Digital Dubai public tender table header not recognized; "
-            + "page_text=" + page_text[:700] + "; body=" + re.sub(r"\\s+", " ", body[:900])
+            + "page_text=" + page_text[:700] + "; body=" + re.sub(r"\s+", " ", body[:900])
         )
 
     source_rows = [row for row in parser.rows[header_index + 1:] if any(str(x).strip() for x in row)]
