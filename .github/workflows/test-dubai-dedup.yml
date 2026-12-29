@@ -1,0 +1,43 @@
+name: Audit Dubai tender duplicates
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, fix/dubai-cross-source-dedup-20261229]
+    paths:
+      - 'data.json'
+      - 'scripts/fetch_ted.py'
+      - 'scripts/test_dubai_dedup.py'
+      - '.github/workflows/test-dubai-dedup.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download exact files from tested commit
+        env:
+          REPOSITORY: ${{ github.repository }}
+          SOURCE_REF: ${{ github.sha }}
+        run: |
+          python - <<'PY'
+          import os
+          from urllib.request import Request, urlopen
+          repo = os.environ["REPOSITORY"]
+          ref = os.environ["SOURCE_REF"]
+          for path in ("scripts/fetch_ted.py", "scripts/test_dubai_dedup.py", "data.json"):
+              os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+              url = f"https://raw.githubusercontent.com/{repo}/{ref}/{path}"
+              req = Request(url, headers={"User-Agent": "TenderHub-Dubai-dedup-audit/1.0"})
+              with urlopen(req, timeout=45) as response:
+                  raw = response.read()
+              with open(path, "wb") as output:
+                  output.write(raw)
+          PY
+      - name: Validate Python syntax
+        run: python -m py_compile scripts/fetch_ted.py scripts/test_dubai_dedup.py
+      - name: Audit all published tender IDs and Dubai duplicates
+        run: python scripts/test_dubai_dedup.py

@@ -92,6 +92,46 @@ def tender_is_current(item, today=None, amman_now=None, now_utc=None):
     return not tender_expiry_reason(item, today=today, amman_now=amman_now, now_utc=now_utc)
 
 
+
+def dubai_tender_duplicate_key(item):
+    """Stable conservative fingerprint for the two public Dubai listing feeds.
+
+    Only exact buyer + title + closing-date matches are treated as duplicate
+    candidates. Similar titles alone are deliberately not merged.
+    """
+    if item.get("c") != "الإمارات" or item.get("s") not in {"dewa", "esupply"}:
+        return None
+    def normalize(value):
+        value = normalize_arabic_digits(str(value or "")).casefold()
+        return "".join(character for character in value if character.isalnum())
+    buyer = normalize(item.get("b"))
+    title = normalize(item.get("t"))
+    deadline = str(item.get("e") or "").strip()
+    if not buyer or not title or not deadline:
+        return None
+    return buyer, title, deadline
+
+
+def assert_no_dubai_duplicate_tenders(items):
+    """Fail closed if DEWA/eSupply repeat the same buyer/title/deadline.
+
+    A conflict is not silently deleted: the feed update stops so a human can
+    inspect the official references before either record is suppressed.
+    """
+    seen = {}
+    for item in items:
+        key = dubai_tender_duplicate_key(item)
+        if key is None:
+            continue
+        previous = seen.get(key)
+        if previous is not None:
+            raise RuntimeError(
+                "Potential duplicate Dubai tender; refusing publication: "
+                + str(previous.get("s")) + "/" + str(previous.get("id"))
+                + " conflicts with " + str(item.get("s")) + "/" + str(item.get("id"))
+            )
+        seen[key] = item
+
 def fallback_source_items(source, old, amman_now=None, now_utc=None):
     """Return safe last-known records after a source failure.
 
@@ -2138,6 +2178,9 @@ def main():
         else:
             current_items.append(item)
     items = current_items
+    # Stop the update if DEWA and eSupply expose the same exact buyer/title/deadline.
+    # Do not silently discard either official record when identity is ambiguous.
+    assert_no_dubai_duplicate_tenders(items)
     for reason, count in sorted(expiry_counts.items()):
         status["filtered_" + reason] = count
     # Status counts describe what is actually published, not raw cards scraped
