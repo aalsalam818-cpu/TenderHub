@@ -92,6 +92,46 @@ def tender_is_current(item, today=None, amman_now=None, now_utc=None):
     return not tender_expiry_reason(item, today=today, amman_now=amman_now, now_utc=now_utc)
 
 
+
+def dubai_tender_duplicate_key(item):
+    """Stable conservative fingerprint for the two public Dubai listing feeds.
+
+    Only exact buyer + title + closing-date matches are treated as duplicate
+    candidates. Similar titles alone are deliberately not merged.
+    """
+    if item.get("c") != "الإمارات" or item.get("s") not in {"dewa", "esupply"}:
+        return None
+    def normalize(value):
+        value = normalize_arabic_digits(str(value or "")).casefold()
+        return re.sub(r"[^a-z0-9\\u0600-\\u06ff]", "", value)
+    buyer = normalize(item.get("b"))
+    title = normalize(item.get("t"))
+    deadline = str(item.get("e") or "").strip()
+    if not buyer or not title or not deadline:
+        return None
+    return buyer, title, deadline
+
+
+def assert_no_dubai_duplicate_tenders(items):
+    """Fail closed if DEWA/eSupply repeat the same buyer/title/deadline.
+
+    A conflict is not silently deleted: the feed update stops so a human can
+    inspect the official references before either record is suppressed.
+    """
+    seen = {}
+    for item in items:
+        key = dubai_tender_duplicate_key(item)
+        if key is None:
+            continue
+        previous = seen.get(key)
+        if previous is not None:
+            raise RuntimeError(
+                "Potential duplicate Dubai tender; refusing publication: "
+                + str(previous.get("s")) + "/" + str(previous.get("id"))
+                + " conflicts with " + str(item.get("s")) + "/" + str(item.get("id"))
+            )
+        seen[key] = item
+
 def fallback_source_items(source, old, amman_now=None, now_utc=None):
     """Return safe last-known records after a source failure.
 
