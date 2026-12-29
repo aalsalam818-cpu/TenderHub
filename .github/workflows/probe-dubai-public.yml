@@ -1,0 +1,23 @@
+name: Probe Dubai public procurement endpoints
+
+on:
+  push:
+    branches:
+      - probe/dubai-public-endpoints-20261229
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Probe public Dubai procurement pages (read-only)
+        run: python scripts/probe_dubai_detail.py
