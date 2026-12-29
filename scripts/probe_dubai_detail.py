@@ -98,7 +98,7 @@ def main():
     page2_parser=TableRows(); page2_parser.feed(page2_body)
     def opportunity_ids(page_body):
         decoded=html.unescape(page_body)
-        return re.findall(r"goToDetail\\(\\s*'([0-9]+)'\\s*,\\s*'([0-9]+)'\\s*\\)",decoded)
+        return re.findall(r"goToDetail\(\s*'([0-9]+)'\s*,\s*'([0-9]+)'\s*\)",decoded)
     ids1=opportunity_ids(body)
     ids2=opportunity_ids(page2_body)
     print("ESUPPLY_PAGE2",json.dumps({"status":page2_status,"table_rows":len(page2_parser.rows),
@@ -113,7 +113,7 @@ def main():
           "bytes":len(detail["body"]),"title":(re.search(r"<title[^>]*>(.*?)</title>",detail["body"],re.I|re.S).group(1)
           if re.search(r"<title[^>]*>(.*?)</title>",detail["body"],re.I|re.S) else ""),
           "contains_closing":bool(re.search(r"closing|deadline",detail["body"],re.I)),
-          "sample":re.sub(r"\\s+"," ",detail["body"][:1600])[:1200]},ensure_ascii=False))
+          "sample":re.sub(r"\s+"," ",detail["body"][:1600])[:1200]},ensure_ascii=False))
     
     dd=get(op,"https://www.digitaldubai.ae/tenders")
     frames=re.findall(r'<iframe\b[^>]*>',dd["body"],re.I)
