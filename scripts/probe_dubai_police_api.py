@@ -2,7 +2,9 @@ import json,re,sys,urllib.request,urllib.error,http.cookiejar
 from urllib.parse import urlencode
 from urllib.parse import urljoin
 BASE="https://www.dubaipolice.gov.ae"
-UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"\ncookies=http.cookiejar.CookieJar()\nopener=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cookies))
+UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
+cookies=http.cookiejar.CookieJar()
+opener=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cookies))
 def get(url,accept="application/json,text/html,*/*"):
  req=urllib.request.Request(url,headers={"User-Agent":UA,"Accept":accept,"Accept-Language":"en-US,en;q=0.9","Referer":BASE+"/app/services/","Origin":BASE,"X-Requested-With":"XMLHttpRequest","Sec-Fetch-Mode":"cors","Sec-Fetch-Site":"same-origin"})
  try:
@@ -15,7 +17,9 @@ def get(url,accept="application/json,text/html,*/*"):
   return {"status":0,"url":url,"body":"NETWORK_ERROR: "+repr(e)}
 
 def html_text(body):
- return re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",body)).strip()[:1500]
+ body=re.sub(r"<(style|script)[^>]*>.*?</\\1>"," ",body,flags=re.I|re.S)
+ body=re.sub(r"<img[^>]*>"," ",body,flags=re.I)
+ return re.sub(r"\\s+"," ",re.sub(r"<[^>]+>"," ",body)).strip()[:1800]
 
 home=get(BASE+"/app/services/")
 bundles=re.findall(r'<script[^>]+src="([^"]+)"',home["body"],re.I)
@@ -34,7 +38,11 @@ print("BUNDLE",json.dumps({"status":bundle["status"],"url":bundle_url,"bytes":le
 # Public frontend configuration resolved the API base to /dpcms.
 CMS=BASE+"/dpcms"
 checks=[
- ("api_header","/api/header",{"mode":"dp","locale":"en"}),\n ("api_menu","/api/menu",{"mode":"dp","locale":"en"}),\n ("api_home","/api/home",{"mode":"dp","locale":"en"}),\n ("dp_services_unfiltered","/api/dp-services",{"mode":"dp","locale":"en","pagination[pageSize]":"10"}),\n ("public_tender_service","/api/dp-services",{"mode":"dp","locale":"en","filters[url][$eq]":"/services/public-tender"}),
+ ("api_header","/api/header",{"mode":"dp","locale":"en"}),
+ ("api_menu","/api/menu",{"mode":"dp","locale":"en"}),
+ ("api_home","/api/home",{"mode":"dp","locale":"en"}),
+ ("dp_services_unfiltered","/api/dp-services",{"mode":"dp","locale":"en","pagination[pageSize]":"10"}),
+ ("public_tender_service","/api/dp-services",{"mode":"dp","locale":"en","filters[url][$eq]":"/services/public-tender"}),
  ("public_tender_page","/api/dp-general-contents",{"mode":"dp","locale":"en","filters[url][$eq]":"/services/public-tender"}),
  ("service_dashboard","/api/dp-service-dashboards",{"mode":"dp","locale":"en","filters[name][$eq]":"public-tender"}),
  ("open_data_catalogue","/api/dp-open-datas",{"mode":"dp","locale":"en","pagination[pageSize]":"100"}),
