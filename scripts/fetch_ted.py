@@ -99,7 +99,7 @@ def dubai_tender_duplicate_key(item):
     Only exact buyer + title + closing-date matches are treated as duplicate
     candidates. Similar titles alone are deliberately not merged.
     """
-    if item.get("c") != "الإمارات" or item.get("s") not in {"dewa", "esupply"}:
+    if item.get("c") != "الإمارات" or item.get("s") not in {"dewa", "esupply", "digitaldubai"}:
         return None
     def normalize(value):
         value = normalize_arabic_digits(str(value or "")).casefold()
@@ -818,6 +818,141 @@ def esupply():
         "skipped_unverifiable_deadline": skipped_unverifiable,
         "sample_detail_verified": detail_verified,
     })
+    return list(output.values())
+
+
+# Digital Dubai's public tender notice table (guest-readable).
+DIGITAL_DUBAI_TENDER_URL = "https://www.digitaldubai.ae/TenderApplication"
+DIGITAL_DUBAI_LAST_AUDIT = {}
+
+def digital_dubai_date(value):
+    value = " ".join(str(value or "").split())
+    for fmt in ("%d/%m/%Y", "%d-%m-%Y", "%Y-%m-%d"):
+        try:
+            return datetime.datetime.strptime(value, fmt).date().isoformat()
+        except ValueError:
+            pass
+    raise RuntimeError("Unrecognized Digital Dubai tender date: " + value)
+
+def digital_dubai():
+    """Read only the public Digital Dubai tender table; never use supplier credentials."""
+    from zoneinfo import ZoneInfo
+    request = urllib.request.Request(
+        DIGITAL_DUBAI_TENDER_URL,
+        headers={
+            "User-Agent": "Mozilla/5.0 TenderHub public tender index/1.0",
+            "Accept": "text/html,application/xhtml+xml",
+        },
+    )
+    with urllib.request.urlopen(request, timeout=30) as response:
+        if response.status != 200:
+            raise RuntimeError("Digital Dubai tender page HTTP " + str(response.status))
+        body = response.read(5_000_000).decode("utf-8", "replace")
+
+    class PublicTenderTable(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.rows = []
+            self.row = None
+            self.cell = None
+            self.text = []
+        def handle_starttag(self, tag, attrs):
+            if tag == "tr":
+                self.row = []
+            elif tag in ("td", "th") and self.row is not None:
+                self.cell = ""
+        def handle_data(self, data):
+            value = " ".join(data.split())
+            if value:
+                self.text.append(value)
+                if self.cell is not None:
+                    self.cell = (self.cell + " " + value).strip()
+        def handle_endtag(self, tag):
+            if tag in ("td", "th") and self.cell is not None:
+                self.row.append(self.cell)
+                self.cell = None
+            elif tag == "tr" and self.row is not None:
+                if any(self.row):
+                    self.rows.append(self.row)
+                self.row = None
+
+    parser = PublicTenderTable()
+    parser.feed(body)
+    page_text = re.sub(r"\\s+", " ", " ".join(parser.text)).strip()
+    if re.search(r"\\bNo Tender Available\\b", page_text, re.I):
+        DIGITAL_DUBAI_LAST_AUDIT.clear()
+        DIGITAL_DUBAI_LAST_AUDIT.update({
+            "page_rows": 0, "published_current": 0, "skipped_expired": 0,
+            "skipped_same_day_cutoff_unverified": 0, "unique_numbers": 0,
+            "explicit_empty_state": True,
+        })
+        return []
+
+    def normalize_header(value):
+        return re.sub(r"[^a-z]", "", str(value or "").casefold())
+
+    header_index = None
+    for index, row in enumerate(parser.rows):
+        header = [normalize_header(value) for value in row]
+        if (len(header) >= 4
+                and "tender" in header[0]
+                and "title" in header[1]
+                and "open" in header[2]
+                and "close" in header[3]):
+            header_index = index
+            break
+    if header_index is None:
+        raise RuntimeError("Digital Dubai public tender table header not recognized")
+
+    source_rows = [row for row in parser.rows[header_index + 1:] if any(str(x).strip() for x in row)]
+    today = datetime.datetime.now(ZoneInfo("Asia/Dubai")).date()
+    output = {}
+    skipped_expired = 0
+    skipped_same_day = 0
+    seen_numbers = set()
+    for row in source_rows:
+        if len(row) < 4:
+            raise RuntimeError("Digital Dubai tender row has fewer than four columns")
+        number, title, opened_raw, closing_raw = [str(x).strip() for x in row[:4]]
+        number = normalize_arabic_digits(number)
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]{1,39}", number):
+            raise RuntimeError("Digital Dubai tender number is missing or malformed: " + number)
+        if not title:
+            raise RuntimeError("Digital Dubai tender title missing for " + number)
+        if number in seen_numbers:
+            raise RuntimeError("Duplicate Digital Dubai tender number: " + number)
+        seen_numbers.add(number)
+        opened = digital_dubai_date(opened_raw)
+        closing = digital_dubai_date(closing_raw)
+        closing_day = datetime.date.fromisoformat(closing)
+        if closing_day < today:
+            skipped_expired += 1
+            continue
+        if closing_day == today:
+            # The public table exposes a date but no closing time; fail closed.
+            skipped_same_day += 1
+            continue
+        record_id = "digitaldubai-" + number
+        output[record_id] = {
+            "id": record_id, "s": "digitaldubai", "c": "الإمارات",
+            "k": uae_sector(title), "t": title[:220], "a": "",
+            "b": "Digital Dubai", "p": opened, "e": closing,
+            "u": DIGITAL_DUBAI_TENDER_URL, "n": number,
+            "z": "إعلان من جدول المناقصات العامة لدبي الرقمية؛ لا يتضمن الجدول وقت الإغلاق.",
+            "ze": "Public Digital Dubai tender-table notice; the table does not expose a closing time.",
+        }
+
+    DIGITAL_DUBAI_LAST_AUDIT.clear()
+    DIGITAL_DUBAI_LAST_AUDIT.update({
+        "page_rows": len(source_rows), "published_current": len(output),
+        "skipped_expired": skipped_expired,
+        "skipped_same_day_cutoff_unverified": skipped_same_day,
+        "unique_numbers": len(seen_numbers), "explicit_empty_state": False,
+    })
+    if DIGITAL_DUBAI_LAST_AUDIT["unique_numbers"] != DIGITAL_DUBAI_LAST_AUDIT["page_rows"]:
+        raise RuntimeError("Digital Dubai tender references are not unique")
+    if len(output) + skipped_expired + skipped_same_day != len(source_rows):
+        raise RuntimeError("Digital Dubai tender rows were not fully accounted for")
     return list(output.values())
 
 
@@ -2076,8 +2211,8 @@ def main():
     now_utc = datetime.datetime.now(datetime.timezone.utc)
     from zoneinfo import ZoneInfo
     amman_now = now_utc.astimezone(ZoneInfo("Asia/Amman"))
-    managed = {"ted", "wb", "bh", "ae", "adgpg", "joneps-index", "aseza-index", "aseza", "nepco", "apc", "gam", "jopetrol", "jpmc", "ywc", "dewa", "esupply"}
-    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("dewa", dewa), ("esupply", esupply), ("adgpg", adgpg), ("joneps-index", joneps_index), ("aseza-index", aseza_index), ("nepco", nepco), ("apc", arab_potash), ("gam", greater_ammam), ("jopetrol", jopetrol), ("jpmc", jordan_phosphate)):
+    managed = {"ted", "wb", "bh", "ae", "adgpg", "joneps-index", "aseza-index", "aseza", "nepco", "apc", "gam", "jopetrol", "jpmc", "ywc", "dewa", "esupply", "digitaldubai"}
+    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("dewa", dewa), ("esupply", esupply), ("digitaldubai", digital_dubai), ("adgpg", adgpg), ("joneps-index", joneps_index), ("aseza-index", aseza_index), ("nepco", nepco), ("apc", arab_potash), ("gam", greater_ammam), ("jopetrol", jopetrol), ("jpmc", jordan_phosphate)):
         source_started = time.monotonic()
         print(f"[source] START {source}", flush=True)
         try:
@@ -2178,7 +2313,7 @@ def main():
         else:
             current_items.append(item)
     items = current_items
-    # Stop the update if DEWA and eSupply expose the same exact buyer/title/deadline.
+    # Stop the update if Dubai public portals expose the same exact buyer/title/deadline.
     # Do not silently discard either official record when identity is ambiguous.
     assert_no_dubai_duplicate_tenders(items)
     for reason, count in sorted(expiry_counts.items()):
@@ -2186,7 +2321,7 @@ def main():
     # Status counts describe what is actually published, not raw cards scraped
     # from a source (which may include closed or undated notices).
     for source in ("ted", "wb", "bh", "ae", "adgpg", "joneps-index", "aseza-index",
-                   "nepco", "apc", "jopetrol", "jpmc", "dewa", "esupply"):
+                   "nepco", "apc", "jopetrol", "jpmc", "dewa", "esupply", "digitaldubai"):
         if isinstance(status.get(source), int):
             if source == "ted":
                 status[source] = sum(1 for x in items if x.get("s", "ted") == "ted")
