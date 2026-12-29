@@ -20,7 +20,7 @@ jobs:
       - name: Download source files from the tested ref
         env:
           REPOSITORY: ${{ github.repository }}
-          SOURCE_REF: ${{ github.ref_name }}
+          SOURCE_REF: ${{ github.sha }}
         run: |
           python - <<'PY'
           import os
