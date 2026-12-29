@@ -24,7 +24,7 @@ assert len(all_ids) == len(set(all_ids)), "Duplicate tender IDs in published fee
 
 dubai_items = [
     item for item in items
-    if item.get("c") == "الإمارات" and item.get("s") in {"dewa", "esupply"}
+    if item.get("c") == "الإمارات" and item.get("s") in {"dewa", "esupply", "digitaldubai"}
 ]
 dewa_items = [item for item in dubai_items if item.get("s") == "dewa"]
 esupply_items = [item for item in dubai_items if item.get("s") == "esupply"]
@@ -37,7 +37,7 @@ esupply_ids = [item.get("id") for item in esupply_items]
 assert len(esupply_ids) == len(set(esupply_ids)), "Duplicate eSupply opportunity IDs"
 
 # The production guard checks exact buyer + title + closing date matches
-# across DEWA and eSupply. It deliberately does not merge fuzzy title matches.
+# across DEWA, eSupply and Digital Dubai. It deliberately does not merge fuzzy title matches.
 assert_no_dubai_duplicate_tenders(items)
 
 dewa_sample = {
@@ -71,6 +71,7 @@ print(json.dumps({
     "total_published": len(items),
     "dubai_dewa": len(dewa_items),
     "dubai_esupply": len(esupply_items),
+    "dubai_digitaldubai": sum(1 for item in dubai_items if item.get("s") == "digitaldubai"),
     "dubai_records_checked": len(dubai_items),
     "duplicate_ids": 0,
     "duplicate_dewa_references": 0,
