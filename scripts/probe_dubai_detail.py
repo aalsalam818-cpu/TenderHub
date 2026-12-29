@@ -34,9 +34,32 @@ def main():
         result=get(op,url,"https://esupply.dubai.gov.ae/web/")
         body=result["body"]
         title=re.search(r"<title[^>]*>(.*?)</title>",body,re.I|re.S)
+        class TableRows(__import__("html.parser",fromlist=["HTMLParser"]).HTMLParser):
+            def __init__(self):
+                super().__init__(); self.rows=[]; self.row=None; self.cell=None; self.text=[]
+            def handle_starttag(self,tag,attrs):
+                if tag=="tr": self.row=[]
+                elif tag in ("td","th") and self.row is not None: self.cell=""
+            def handle_data(self,data):
+                value=" ".join(data.split())
+                if value:
+                    self.text.append(value)
+                    if self.cell is not None: self.cell=(self.cell+" "+value).strip()
+            def handle_endtag(self,tag):
+                if tag in ("td","th") and self.cell is not None:
+                    self.row.append(self.cell); self.cell=None
+                elif tag=="tr" and self.row is not None:
+                    if any(self.row): self.rows.append(self.row)
+                    self.row=None
+        parser=TableRows(); parser.feed(body)
+        tender_context=[]
+        for match in list(re.finditer(r"(?i)(?:opportunity|tender|closing date|submission deadline|rfq|rfi)",body))[:35]:
+            tender_context.append(re.sub(r"\s+"," ",body[max(0,match.start()-140):match.start()+260]))
         print("ESUPPLY_GUEST",n,json.dumps({"status":result["status"],"url":result["url"],
           "title":re.sub(r"\s+"," ",title.group(1)).strip() if title else "",
-          "bytes":len(body),"body_sample":re.sub(r"\s+"," ",body[:2500])[:1800]},ensure_ascii=False))
+          "bytes":len(body),"table_rows":len(parser.rows),"sample_rows":parser.rows[:35],
+          "visible_text":parser.text[:250],"tender_context":tender_context[:25],
+          "body_sample":re.sub(r"\s+"," ",body[:1200])[:1000]},ensure_ascii=False))
 
     dd=get(op,"https://www.digitaldubai.ae/tenders")
     frames=re.findall(r'<iframe\b[^>]*>',dd["body"],re.I)
@@ -62,8 +85,16 @@ def main():
             positions=[m.start() for m in re.finditer(word,body,re.I)][:5]
             for pos in positions:
                 terms.append(re.sub(r"\s+"," ",body[max(0,pos-100):pos+220]))
+        chunks=sorted(set(re.findall(r'assets/SupplierApplication-[A-Za-z0-9_-]+\.js',body)))
         print("DUBAI_POLICE_BUNDLE",json.dumps({"url":url,"status":js["status"],"bytes":len(body),
-          "routes":routes[:100],"contexts":terms[:20]},ensure_ascii=False))
+          "routes":routes[:100],"contexts":terms[:20],"supplier_chunks":chunks},ensure_ascii=False))
+        for chunk in chunks[:3]:
+            cu=urljoin(url,chunk)
+            cj=get(op,cu,dp["url"],"application/javascript,*/*")
+            cb=cj["body"]
+            cr=sorted(set(re.findall(r'/(?:[A-Za-z0-9_./?=&%-]*(?:tender|supplier|procure|service)[A-Za-z0-9_./?=&%-]*)',cb,re.I)))
+            print("DUBAI_POLICE_SUPPLIER_CHUNK",json.dumps({"url":cu,"status":cj["status"],"bytes":len(cb),"routes":cr[:100],
+              "terms":[re.sub(r"\s+"," ",cb[max(0,m.start()-100):m.start()+220]) for m in list(re.finditer(r"supplier|tender|procurement",cb,re.I))[:15]]},ensure_ascii=False))
     print("DUBAI_DETAIL_PROBE_DONE")
 
 if __name__=="__main__":
