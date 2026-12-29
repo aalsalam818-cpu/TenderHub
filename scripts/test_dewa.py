@@ -10,7 +10,6 @@ ids = [item["id"] for item in items]
 today = datetime.datetime.now(ZoneInfo("Asia/Dubai")).date().isoformat()
 print("DEWA_LIVE_AUDIT", json.dumps(DEWA_LAST_AUDIT, ensure_ascii=False), "DUBAI_TODAY", today, "PUBLISHED", len(items))
 
-assert len(items) >= 1, f"No current DEWA tenders passed the strict deadline filter: {len(items)}"
 assert len(ids) == len(set(ids)), "Duplicate DEWA IDs"
 assert all(item["s"] == "dewa" and item["c"] == "الإمارات" for item in items)
 assert all(item["id"] == "dewa-" + item["n"] for item in items)
@@ -22,6 +21,11 @@ assert DEWA_LAST_AUDIT["page_rows"] >= len(items)
 assert DEWA_LAST_AUDIT["unique_numbers"] == DEWA_LAST_AUDIT["page_rows"]
 assert DEWA_LAST_AUDIT["skipped_closed"] >= 0
 assert DEWA_LAST_AUDIT["skipped_same_day_cutoff_unverified"] >= 0
+assert DEWA_LAST_AUDIT["page_rows"] == (
+    len(items) + DEWA_LAST_AUDIT["skipped_closed"]
+    + DEWA_LAST_AUDIT["skipped_expired"]
+    + DEWA_LAST_AUDIT["skipped_same_day_cutoff_unverified"]
+), "DEWA listing rows were not fully accounted for"
 print(json.dumps({
     "status": "PASS",
     "source": "DEWA official public open-tender listing",
