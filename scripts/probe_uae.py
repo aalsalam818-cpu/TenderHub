@@ -26,6 +26,10 @@ SOURCES = [
      "https://esupply.dubai.gov.ae/web/"),
     ("Dubai Government eSupply current opportunities",
      "https://esupply.dubai.gov.ae/esop/guest/go/public/opportunity/current?customLoginPage=%2Fesupply%2Fweb%2Findex.html&locale=en_GB"),
+    ("Dubai Digital Authority public tenders",
+     "https://www.digitaldubai.ae/tenders"),
+    ("Dubai Police official supplier services",
+     "https://www.dubaipolice.gov.ae/app/services/"),
     ("Abu Dhabi Government public tenders",
      "https://www.almaqtaa.gov.ae/en/For-Suppliers/Public-Tenders"),
 ]

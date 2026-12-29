@@ -74,6 +74,17 @@ def tender_expiry_reason(item, today=None, amman_now=None, now_utc=None):
         current_amman_time = amman_now.time().replace(tzinfo=None)
         if current_amman_time >= cutoff_time:
             return "passed_cutoff"
+    if deadline == today and item.get("c") == "الإمارات" and item.get("s") == "esupply":
+        if not cutoff:
+            return "unverified_same_day_cutoff"
+        try:
+            cutoff_time = datetime.datetime.strptime(cutoff, "%H:%M").time()
+        except ValueError:
+            return "invalid_cutoff"
+        if local_now is None:
+            return "timezone_unavailable"
+        if local_now.time().replace(tzinfo=None) >= cutoff_time:
+            return "passed_cutoff"
     return ""
 
 
@@ -87,7 +98,7 @@ def fallback_source_items(source, old, amman_now=None, now_utc=None):
     ADGPG and DEWA are deliberately fail-closed: a future due date alone
     is not proof that a previously observed tender remains OPEN after an outage.
     """
-    if source in {"adgpg", "dewa"}:
+    if source in {"adgpg", "dewa", "esupply"}:
         return []
     return [
         item for item in old
@@ -581,6 +592,192 @@ def dewa():
     })
     if DEWA_LAST_AUDIT["unique_numbers"] != len(rows):
         raise RuntimeError("DEWA listing contains duplicate tender numbers")
+    return list(output.values())
+
+
+# Dubai Government eSupply public opportunities (guest-accessible list).
+ESUPPLY_HOME_URL = "https://esupply.dubai.gov.ae/web/"
+ESUPPLY_GUEST_URL = "https://esupply.dubai.gov.ae/esop/guest/go/public/opportunity/current?locale=en_GB&customLoginPage=%2Fesupply%2Fweb%2Findex.html&customGuest="
+ESUPPLY_DETAIL_BASE = "https://esupply.dubai.gov.ae/esop/toolkit/opportunity/current/"
+ESUPPLY_LAST_AUDIT = {}
+
+def esupply():
+    """Fetch every public current opportunity from eSupply using a cookie-backed guest session."""
+    import html as html_module
+    from http.cookiejar import CookieJar
+    from urllib.request import build_opener, HTTPCookieProcessor
+    from zoneinfo import ZoneInfo
+
+    zone = ZoneInfo("Asia/Dubai")
+    now_local = datetime.datetime.now(zone)
+    headers = {
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36 TenderHub/1.0",
+        "Accept": "text/html,application/xhtml+xml,*/*",
+        "Accept-Language": "en-US,en;q=0.9,ar;q=0.8",
+    }
+    opener = build_opener(HTTPCookieProcessor(CookieJar()))
+
+    def get(url, referer=None):
+        h = dict(headers)
+        if referer:
+            h["Referer"] = referer
+        req = urllib.request.Request(url, headers=h)
+        with opener.open(req, timeout=30) as response:
+            if response.status != 200:
+                raise RuntimeError("eSupply HTTP " + str(response.status) + " for " + url[:180])
+            return response.geturl(), response.read(8_000_000).decode("utf-8", "replace")
+
+    _, _ = get(ESUPPLY_HOME_URL)
+    current_url, first_body = get(ESUPPLY_GUEST_URL, ESUPPLY_HOME_URL)
+
+    class OpportunityRows(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.rows = []
+            self.row = None
+            self.cell = None
+        def handle_starttag(self, tag, attrs):
+            if tag == "tr":
+                self.row = []
+            elif tag in ("td", "th") and self.row is not None:
+                self.cell = ""
+        def handle_data(self, data):
+            value = " ".join(data.split())
+            if value and self.cell is not None:
+                self.cell = (self.cell + " " + value).strip()
+        def handle_endtag(self, tag):
+            if tag in ("td", "th") and self.cell is not None:
+                self.row.append(self.cell)
+                self.cell = None
+            elif tag == "tr" and self.row is not None:
+                if any(self.row):
+                    self.rows.append(self.row)
+                self.row = None
+
+    def parse_page(body, page_number):
+        parser = OpportunityRows()
+        parser.feed(body)
+        header = ["Row Number", "Response Currency", "Buyer Organisation",
+                  "Project Title", "Publication Date", "Supply Category", "Closing date/time"]
+        header_index = next((i for i, row in enumerate(parser.rows) if row[:7] == header), None)
+        if header_index is None:
+            raise RuntimeError("eSupply page " + str(page_number) + " has no recognized opportunity table")
+        rows = [row for row in parser.rows[header_index + 1:] if len(row) >= 7]
+        decoded = html_module.unescape(body)
+        detail_ids = re.findall(r"goToDetail\(\s*'([0-9]+)'\s*,\s*'([^']+)'\s*\)", decoded)
+        if len(detail_ids) != len(rows):
+            raise RuntimeError("eSupply page " + str(page_number) + " row/detail mismatch: "
+                               + str(len(rows)) + "/" + str(len(detail_ids)))
+        total_match = re.search(r'class="textB js-fullsize-cnt"[^>]*>(\d+)', body, re.I)
+        if not total_match:
+            raise RuntimeError("eSupply total opportunity count missing on page " + str(page_number))
+        total_count = int(total_match.group(1))
+        page_numbers = [int(x) for x in re.findall(r'Go to page\s+(\d+)', body, re.I)]
+        form_match = re.search(r'<form\b[^>]*id=["\']OpportunityListManager["\'][^>]*>(.*?)</form>',
+                               body, re.I | re.S)
+        form_tag = re.search(r'<form\b[^>]*id=["\']OpportunityListManager["\'][^>]*>', body, re.I)
+        if not form_match or not form_tag:
+            raise RuntimeError("eSupply opportunity pagination form missing")
+        action_match = re.search(r'action=["\']([^"\']+)', form_tag.group(0), re.I)
+        if not action_match:
+            raise RuntimeError("eSupply pagination form action missing")
+        hidden = []
+        for tag in re.findall(r'<input\b[^>]*>', form_match.group(1), re.I):
+            name_match = re.search(r'name=["\']([^"\']+)', tag, re.I)
+            value_match = re.search(r'value=["\']([^"\']*)', tag, re.I)
+            type_match = re.search(r'type=["\']([^"\']+)', tag, re.I)
+            if name_match and (not type_match or type_match.group(1).lower() == "hidden"):
+                hidden.append((html_module.unescape(name_match.group(1)),
+                               html_module.unescape(value_match.group(1)) if value_match else ""))
+        return {"rows": rows, "ids": detail_ids, "total": total_count,
+                "pages": max([1] + page_numbers), "action": action_match.group(1),
+                "hidden": hidden}
+
+    first = parse_page(first_body, 1)
+    if first["total"] < 0 or first["total"] > 5000:
+        raise RuntimeError("Unexpected eSupply current opportunity count: " + str(first["total"]))
+    if first["pages"] > 20:
+        raise RuntimeError("Unexpected eSupply pagination size: " + str(first["pages"]))
+    all_rows = list(first["rows"])
+    all_ids = list(first["ids"])
+    page_report = [{"page": 1, "rows": len(first["rows"])}]
+    list_url = urllib.parse.urljoin(current_url, first["action"])
+    for page_number in range(2, first["pages"] + 1):
+        fields = dict(first["hidden"])
+        fields["opportunityListManager.pagerComponent.page"] = str(page_number)
+        fields["userAct"] = "navigation"
+        request_headers = dict(headers)
+        request_headers.update({"Content-Type": "application/x-www-form-urlencoded",
+                                "Referer": current_url, "Origin": "https://esupply.dubai.gov.ae"})
+        request = urllib.request.Request(list_url, data=urllib.parse.urlencode(fields).encode("utf-8"),
+                                         headers=request_headers, method="POST")
+        with opener.open(request, timeout=30) as response:
+            if response.status != 200:
+                raise RuntimeError("eSupply page " + str(page_number) + " HTTP " + str(response.status))
+            page_body = response.read(8_000_000).decode("utf-8", "replace")
+        page_data = parse_page(page_body, page_number)
+        if page_data["total"] != first["total"]:
+            raise RuntimeError("eSupply total count changed during pagination")
+        all_rows.extend(page_data["rows"])
+        all_ids.extend(page_data["ids"])
+        page_report.append({"page": page_number, "rows": len(page_data["rows"])})
+
+    all_ids_only = [entry[0] for entry in all_ids]
+    if len(all_rows) != first["total"]:
+        raise RuntimeError("eSupply pagination incomplete: collected " + str(len(all_rows))
+                           + " of " + str(first["total"]))
+    if len(all_ids_only) != len(set(all_ids_only)):
+        raise RuntimeError("Duplicate eSupply opportunity IDs across pages")
+    if len(all_ids_only) != len(all_rows):
+        raise RuntimeError("eSupply opportunity identity count mismatch")
+
+    output = {}
+    skipped_expired = 0
+    skipped_unverifiable = 0
+    for row, identity in zip(all_rows, all_ids):
+        row_number, currency, buyer, title, published_raw, category, closing_raw = row[:7]
+        opportunity_id, group_id = identity
+        if not (opportunity_id.isdigit() and buyer.strip() and title.strip()):
+            raise RuntimeError("eSupply opportunity has missing identity, buyer, or title")
+        try:
+            published_dt = datetime.datetime.strptime(published_raw.strip(), "%d/%m/%Y %H:%M")
+            closing_dt = datetime.datetime.strptime(closing_raw.strip(), "%d/%m/%Y %H:%M")
+        except ValueError:
+            skipped_unverifiable += 1
+            continue
+        if closing_dt.replace(tzinfo=zone) <= now_local:
+            skipped_expired += 1
+            continue
+        record_id = "esupply-" + opportunity_id
+        record = {
+            "id": record_id, "s": "esupply", "c": "الإمارات",
+            "k": uae_sector(title), "t": title.strip()[:220], "a": "",
+            "b": buyer.strip()[:160], "p": published_dt.date().isoformat(),
+            "e": closing_dt.date().isoformat(), "ct": closing_dt.strftime("%H:%M"),
+            "u": ESUPPLY_DETAIL_BASE + opportunity_id + "/detail.si",
+            "z": "إعلان من قائمة eSupply العامة؛ قد يتطلب التسجيل كمورد للمشاركة وتقديم العرض.",
+            "ze": "Public eSupply opportunity listing; supplier registration may be required to participate and submit a bid.",
+        }
+        if record_id in output:
+            raise RuntimeError("Duplicate eSupply opportunity ID: " + record_id)
+        output[record_id] = record
+
+    detail_verified = False
+    if all_ids:
+        sample_detail = ESUPPLY_DETAIL_BASE + all_ids[0][0] + "/detail.si"
+        _, detail_body = get(sample_detail, current_url)
+        if not re.search(r"<title[^>]*>.*?</title>", detail_body, re.I | re.S):
+            raise RuntimeError("eSupply sample detail page has no title")
+        detail_verified = True
+
+    ESUPPLY_LAST_AUDIT.clear()
+    ESUPPLY_LAST_AUDIT.update({
+        "total_current_listed": first["total"], "pages": page_report,
+        "collected_rows": len(all_rows), "unique_opportunity_ids": len(set(all_ids_only)),
+        "published_future_deadline": len(output), "skipped_expired": skipped_expired,
+        "skipped_unverifiable_deadline": skipped_unverifiable,
+        "sample_detail_verified": detail_verified,
+    })
     return list(output.values())
 
 
@@ -1839,8 +2036,8 @@ def main():
     now_utc = datetime.datetime.now(datetime.timezone.utc)
     from zoneinfo import ZoneInfo
     amman_now = now_utc.astimezone(ZoneInfo("Asia/Amman"))
-    managed = {"ted", "wb", "bh", "ae", "adgpg", "joneps-index", "aseza-index", "aseza", "nepco", "apc", "gam", "jopetrol", "jpmc", "ywc", "dewa"}
-    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("dewa", dewa), ("adgpg", adgpg), ("joneps-index", joneps_index), ("aseza-index", aseza_index), ("nepco", nepco), ("apc", arab_potash), ("gam", greater_ammam), ("jopetrol", jopetrol), ("jpmc", jordan_phosphate)):
+    managed = {"ted", "wb", "bh", "ae", "adgpg", "joneps-index", "aseza-index", "aseza", "nepco", "apc", "gam", "jopetrol", "jpmc", "ywc", "dewa", "esupply"}
+    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("dewa", dewa), ("esupply", esupply), ("adgpg", adgpg), ("joneps-index", joneps_index), ("aseza-index", aseza_index), ("nepco", nepco), ("apc", arab_potash), ("gam", greater_ammam), ("jopetrol", jopetrol), ("jpmc", jordan_phosphate)):
         source_started = time.monotonic()
         print(f"[source] START {source}", flush=True)
         try:
@@ -1946,7 +2143,7 @@ def main():
     # Status counts describe what is actually published, not raw cards scraped
     # from a source (which may include closed or undated notices).
     for source in ("ted", "wb", "bh", "ae", "adgpg", "joneps-index", "aseza-index",
-                   "nepco", "apc", "jopetrol", "jpmc", "dewa"):
+                   "nepco", "apc", "jopetrol", "jpmc", "dewa", "esupply"):
         if isinstance(status.get(source), int):
             if source == "ted":
                 status[source] = sum(1 for x in items if x.get("s", "ted") == "ted")
