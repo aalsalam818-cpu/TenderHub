@@ -61,6 +61,30 @@ def main():
           "visible_text":parser.text[:250],"tender_context":tender_context[:25],
           "body_sample":re.sub(r"\s+"," ",body[:1200])[:1000]},ensure_ascii=False))
 
+    # Extract official eSupply opportunity identities, pagination controls and
+    # form state. This is still read-only and uses only the guest list page.
+    first_url=variants[0]
+    first=get(op,first_url,"https://esupply.dubai.gov.ae/web/")
+    body=first["body"]
+    form_match=re.search(r'<form\b[^>]*id=["\']OpportunityListManager["\'][^>]*>(.*?)</form>',body,re.I|re.S)
+    form_body=form_match.group(1) if form_match else ""
+    form_tag=re.search(r'<form\b[^>]*id=["\']OpportunityListManager["\'][^>]*>',body,re.I)
+    form_action=re.search(r'action=["\']([^"\']+)',form_tag.group(0),re.I) if form_tag else None
+    hidden=[]
+    for tag in re.findall(r'<input\b[^>]*>',form_body,re.I):
+        nm=re.search(r'name=["\']([^"\']+)',tag,re.I)
+        val=re.search(r'value=["\']([^"\']*)',tag,re.I)
+        typ=re.search(r'type=["\']([^"\']+)',tag,re.I)
+        if nm and (not typ or typ.group(1).lower()=="hidden"):
+            hidden.append((nm.group(1),val.group(1) if val else ""))
+    detail_calls=re.findall(r'goToDetail\([^)]{1,200}\)',body,re.I)
+    page_buttons=re.findall(r'<button\b[^>]*class=["\'][^"\']*PaginationButton[^"\']*["\'][^>]*>.*?</button>',body,re.I|re.S)
+    total_match=re.search(r'class=["\']textB js-fullsize-cnt["\'][^>]*>(\d+)',body,re.I)
+    print("ESUPPLY_STRUCTURE",json.dumps({"status":first["status"],"form_action":form_action.group(1) if form_action else "",
+      "hidden_inputs":hidden[:100],"detail_calls":detail_calls[:20],
+      "detail_call_count":len(detail_calls),"page_buttons":page_buttons[:8],
+      "total_count":int(total_match.group(1)) if total_match else None},ensure_ascii=False))
+    
     dd=get(op,"https://www.digitaldubai.ae/tenders")
     frames=re.findall(r'<iframe\b[^>]*>',dd["body"],re.I)
     print("DIGITAL_DUBAI",json.dumps({"status":dd["status"],"iframes":frames[:15]},ensure_ascii=False))
