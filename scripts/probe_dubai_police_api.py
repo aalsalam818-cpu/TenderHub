@@ -11,7 +11,7 @@ def get(url,accept="application/json,text/html,*/*"):
  except urllib.error.HTTPError as e:
   return {"status":e.code,"url":e.geturl(),"body":e.read(3000).decode("utf-8","replace")}
 home=get(BASE+"/app/services/")
-bundles=re.findall(r'<script[^>]+src=["\\']([^"\\']+)',home["body"],re.I)
+bundles=re.findall(r'<script[^>]+src="([^"]+)"',home["body"],re.I)
 bundle_url=next((urljoin(home["url"],x) for x in bundles if "assets/index-" in x),"")
 bundle=get(bundle_url,"application/javascript,*/*") if bundle_url else {"status":0,"body":""}
 js=bundle["body"]
