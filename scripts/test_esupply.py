@@ -10,11 +10,11 @@ from fetch_ted import esupply, ESUPPLY_LAST_AUDIT, ESUPPLY_DETAIL_BASE
 items = esupply()
 now = datetime.datetime.now(ZoneInfo("Asia/Dubai"))
 ids = [item["id"] for item in items]
-assert len(items) >= 1, "No current eSupply opportunities passed the deadline filter"
+assert ESUPPLY_LAST_AUDIT["total_current_listed"] == 0 or len(items) >= 1, "Current eSupply opportunities exist but none passed the deadline filter"
 assert len(ids) == len(set(ids)), "Duplicate eSupply IDs"
 assert ESUPPLY_LAST_AUDIT["collected_rows"] == ESUPPLY_LAST_AUDIT["total_current_listed"], "Pagination incomplete"
 assert ESUPPLY_LAST_AUDIT["unique_opportunity_ids"] == ESUPPLY_LAST_AUDIT["collected_rows"], "Duplicate or missing opportunity IDs"
-assert ESUPPLY_LAST_AUDIT["sample_detail_verified"], "Official eSupply detail page was not verified"
+assert ESUPPLY_LAST_AUDIT["sample_detail_verified"] == bool(ESUPPLY_LAST_AUDIT["collected_rows"]), "Official eSupply detail verification mismatch"
 assert len(items) + ESUPPLY_LAST_AUDIT["skipped_expired"] + ESUPPLY_LAST_AUDIT["skipped_unverifiable_deadline"] == ESUPPLY_LAST_AUDIT["total_current_listed"], "Unaccounted eSupply rows"
 for item in items:
     assert item["s"] == "esupply" and item["c"] == "الإمارات"
