@@ -10,6 +10,8 @@ def get(url,accept="application/json,text/html,*/*"):
    return {"status":r.status,"url":r.geturl(),"body":b}
  except urllib.error.HTTPError as e:
   return {"status":e.code,"url":e.geturl(),"body":e.read(3000).decode("utf-8","replace")}
+ except (urllib.error.URLError,TimeoutError,OSError) as e:
+  return {"status":0,"url":url,"body":"NETWORK_ERROR: "+repr(e)}
 home=get(BASE+"/app/services/")
 bundles=re.findall(r'<script[^>]+src="([^"]+)"',home["body"],re.I)
 bundle_url=next((urljoin(home["url"],x) for x in bundles if "assets/index-" in x),"")
@@ -19,6 +21,8 @@ api_context=[]
 for m in list(re.finditer(r"/api/(?:home|menu|dp-services|dp-general-contents|dp-open-datas|dp-service-dashboards)",js,re.I))[:30]:
  api_context.append(re.sub(r"\\s+"," ",js[max(0,m.start()-220):m.start()+350]))
 routes=sorted(set(re.findall(r'/(?:api/)?(?:dp-[a-z-]+|public-tender|supplier-application)[A-Za-z0-9_./?=&%-]*',js,re.I)))
+cms_contexts=[re.sub(r"\\s+"," ",js[max(0,m.start()-250):m.start()+350]) for m in list(re.finditer(r"cmsUrl",js,re.I))[:30]]
+print("CMS_CONFIG",json.dumps(cms_contexts,ensure_ascii=False))
 print("BUNDLE",json.dumps({"status":bundle["status"],"url":bundle_url,"bytes":len(js),"routes":routes[:100],"contexts":api_context[:20]},ensure_ascii=False))
 paths=[
  "/api/dp-services","/api/dp-services/","/api/dp-general-contents","/api/dp-open-datas",
