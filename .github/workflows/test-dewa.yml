@@ -2,13 +2,7 @@ name: Test DEWA Dubai tender source
 on:
   workflow_dispatch:
   push:
-    branches: [main]
-    paths:
-      - 'scripts/fetch_ted.py'
-      - 'scripts/test_dewa.py'
-      - '.github/workflows/test-dewa.yml'
-  pull_request:
-    branches: [main]
+    branches: [main, probe/dewa-listing]
     paths:
       - 'scripts/fetch_ted.py'
       - 'scripts/test_dewa.py'
@@ -20,10 +14,28 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Download source files from the tested ref
+        env:
+          REPOSITORY: ${{ github.repository }}
+          SOURCE_REF: ${{ github.ref_name }}
+        run: |
+          python - <<'PY'
+          import os
+          from urllib.request import Request, urlopen
+          repo = os.environ["REPOSITORY"]
+          ref = os.environ["SOURCE_REF"]
+          for path in ("scripts/fetch_ted.py", "scripts/test_dewa.py"):
+              os.makedirs(os.path.dirname(path), exist_ok=True)
+              url = f"https://raw.githubusercontent.com/{repo}/{ref}/{path}"
+              req = Request(url, headers={"User-Agent": "TenderHub-DEWA-test/1.0"})
+              with urlopen(req, timeout=45) as response:
+                  raw = response.read()
+              with open(path, "wb") as output:
+                  output.write(raw)
+          PY
       - name: Validate Python syntax
         run: python -m py_compile scripts/fetch_ted.py scripts/test_dewa.py
       - name: Run DEWA live acceptance test
