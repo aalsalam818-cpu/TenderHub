@@ -534,6 +534,7 @@ def dewa():
     output = {}
     skipped_closed = 0
     skipped_expired = 0
+    skipped_same_day_cutoff_unverified = 0
     for match in rows:
         number, title, raw_status, floating, closing = match.groups()
         status = raw_status.strip().lower()
@@ -547,8 +548,14 @@ def dewa():
         deadline = dewa_date(closing)
         if not title:
             raise RuntimeError("DEWA tender title missing for " + number)
-        if datetime.date.fromisoformat(deadline) < today:
+        closing_day = datetime.date.fromisoformat(deadline)
+        if closing_day < today:
             skipped_expired += 1
+            continue
+        if closing_day == today:
+            # DEWA lists the date but not the per-notice time. Hide same-day
+            # notices rather than assuming the deadline has not passed.
+            skipped_same_day_cutoff_unverified += 1
             continue
         key = "dewa-" + number
         record = {
@@ -569,6 +576,7 @@ def dewa():
     DEWA_LAST_AUDIT.update({
         "page_rows": len(rows), "published_current": len(output),
         "skipped_closed": skipped_closed, "skipped_expired": skipped_expired,
+        "skipped_same_day_cutoff_unverified": skipped_same_day_cutoff_unverified,
         "unique_numbers": len({m.group(1) for m in rows}),
     })
     if DEWA_LAST_AUDIT["unique_numbers"] != len(rows):
