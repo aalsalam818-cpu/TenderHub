@@ -621,8 +621,8 @@ def dewa():
         if key in output:
             raise RuntimeError("Duplicate DEWA tender number: " + number)
         output[key] = record
-    if not output:
-        raise RuntimeError("DEWA returned no current Active/Extended tender notices")
+    # An empty current set is valid when every public row is explicitly closed,
+    # expired, or same-day with no verified cutoff. Never retain stale old rows.
     DEWA_LAST_AUDIT.clear()
     DEWA_LAST_AUDIT.update({
         "page_rows": len(rows), "published_current": len(output),
