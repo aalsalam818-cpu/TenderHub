@@ -13,7 +13,10 @@ def get(url,accept="application/json,text/html,*/*"):
   return {"status":e.code,"url":e.geturl(),"body":e.read(3000).decode("utf-8","replace")}
  except (urllib.error.URLError,TimeoutError,OSError) as e:
   return {"status":0,"url":url,"body":"NETWORK_ERROR: "+repr(e)}
-home=get(BASE+"/app/services/")
+
+def html_text(body):
+ return re.sub(r"\\s+"," ",re.sub(r"<[^>]+>"," ",body)).strip()[:1500]
+\nhome=get(BASE+"/app/services/")
 bundles=re.findall(r'<script[^>]+src="([^"]+)"',home["body"],re.I)
 bundle_url=next((urljoin(home["url"],x) for x in bundles if "assets/index-" in x),"")
 bundle=get(bundle_url,"application/javascript,*/*") if bundle_url else {"status":0,"body":""}
@@ -38,7 +41,7 @@ checks=[
 for label,path,params in checks:
  url=CMS+path+"?"+urlencode(params)
  result=get(url)
- print("CMS_ENDPOINT",json.dumps({"name":label,"status":result["status"],"url":result["url"],"bytes":len(result["body"]),"sample":result["body"][:5000]},ensure_ascii=False))
+ print("CMS_ENDPOINT",json.dumps({"name":label,"status":result["status"],"url":result["url"],"bytes":len(result["body"]),"title":re.search(r"<title[^>]*>(.*?)</title>",result["body"],re.I|re.S).group(1).strip() if re.search(r"<title[^>]*>(.*?)</title>",result["body"],re.I|re.S) else "", "text":html_text(result["body"])},ensure_ascii=False))
 print("DUBAI_POLICE_CMS_CHECK_DONE")
 sys.exit(0)
 paths=[
