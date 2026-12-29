@@ -15,8 +15,9 @@ def get(url,accept="application/json,text/html,*/*"):
   return {"status":0,"url":url,"body":"NETWORK_ERROR: "+repr(e)}
 
 def html_text(body):
- return re.sub(r"\\s+"," ",re.sub(r"<[^>]+>"," ",body)).strip()[:1500]
-\nhome=get(BASE+"/app/services/")
+ return re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",body)).strip()[:1500]
+
+home=get(BASE+"/app/services/")
 bundles=re.findall(r'<script[^>]+src="([^"]+)"',home["body"],re.I)
 bundle_url=next((urljoin(home["url"],x) for x in bundles if "assets/index-" in x),"")
 bundle=get(bundle_url,"application/javascript,*/*") if bundle_url else {"status":0,"body":""}
