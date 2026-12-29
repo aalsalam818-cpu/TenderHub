@@ -21,8 +21,8 @@ api_context=[]
 for m in list(re.finditer(r"/api/(?:home|menu|dp-services|dp-general-contents|dp-open-datas|dp-service-dashboards)",js,re.I))[:30]:
  api_context.append(re.sub(r"\\s+"," ",js[max(0,m.start()-220):m.start()+350]))
 routes=sorted(set(re.findall(r'/(?:api/)?(?:dp-[a-z-]+|public-tender|supplier-application)[A-Za-z0-9_./?=&%-]*',js,re.I)))
-cms_contexts=[re.sub(r"\\s+"," ",js[max(0,m.start()-250):m.start()+350]) for m in list(re.finditer(r"cmsUrl",js,re.I))[:30]]
-print("CMS_CONFIG",json.dumps(cms_contexts,ensure_ascii=False))
+cms_contexts=[re.sub(r"\\s+"," ",js[max(0,m.start()-250):m.start()+350]) for m in list(re.finditer(r"cmsUrl",js,re.I))[:30]]\nbase_contexts=[re.sub(r"\\s+"," ",js[max(0,m.start()-500):m.start()+500]) for m in list(re.finditer(r"(?:const|let|var)\\s+_N\\s*=|(?:const|let|var)\\s+wN\\s*=",js))[:20]]
+print("CMS_CONFIG",json.dumps(cms_contexts,ensure_ascii=False))\nprint("BASE_CONFIG",json.dumps(base_contexts,ensure_ascii=False))
 sys.exit(0)  # collect the public CMS host before probing individual endpoints
 print("BUNDLE",json.dumps({"status":bundle["status"],"url":bundle_url,"bytes":len(js),"routes":routes[:100],"contexts":api_context[:20]},ensure_ascii=False))
 paths=[
