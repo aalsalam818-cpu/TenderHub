@@ -16,10 +16,11 @@ assert all(item["id"] == "dewa-" + item["n"] for item in items)
 assert all(item["t"] and item["b"] and item["p"] and item["e"] for item in items)
 assert all(item["u"] == DEWA_LIST_URL for item in items)
 assert all(item["v"] in {"فعالة", "ممددة"} for item in items)
-assert all(datetime.date.fromisoformat(item["e"]) >= datetime.date.fromisoformat(today) for item in items)
+assert all(datetime.date.fromisoformat(item["e"]) > datetime.date.fromisoformat(today) for item in items)
 assert DEWA_LAST_AUDIT["page_rows"] >= len(items)
 assert DEWA_LAST_AUDIT["unique_numbers"] == DEWA_LAST_AUDIT["page_rows"]
 assert DEWA_LAST_AUDIT["skipped_closed"] >= 0
+assert DEWA_LAST_AUDIT["skipped_same_day_cutoff_unverified"] >= 0
 print(json.dumps({
     "status": "PASS",
     "source": "DEWA official public open-tender listing",
