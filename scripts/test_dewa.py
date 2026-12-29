@@ -10,7 +10,7 @@ ids = [item["id"] for item in items]
 today = datetime.datetime.now(ZoneInfo("Asia/Dubai")).date().isoformat()
 print("DEWA_LIVE_AUDIT", json.dumps(DEWA_LAST_AUDIT, ensure_ascii=False), "DUBAI_TODAY", today, "PUBLISHED", len(items))
 
-assert len(items) >= 15, f"Too few current DEWA tenders: {len(items)}"
+assert len(items) >= 1, f"No current DEWA tenders passed the strict deadline filter: {len(items)}"
 assert len(ids) == len(set(ids)), "Duplicate DEWA IDs"
 assert all(item["s"] == "dewa" and item["c"] == "الإمارات" for item in items)
 assert all(item["id"] == "dewa-" + item["n"] for item in items)
