@@ -1,5 +1,5 @@
 """Read-only deeper discovery for Dubai public procurement portals."""
-import json, re, urllib.request, urllib.error
+import json, re, urllib.request, urllib.error, urllib.parse, html
 from http.cookiejar import CookieJar
 from urllib.request import build_opener, HTTPCookieProcessor
 from urllib.parse import urljoin
@@ -84,6 +84,36 @@ def main():
       "hidden_inputs":hidden[:100],"detail_calls":detail_calls[:20],
       "detail_call_count":len(detail_calls),"page_buttons":page_buttons[:8],
       "total_count":int(total_match.group(1)) if total_match else None},ensure_ascii=False))
+    # Follow the official guest pagination POST exactly as the page's button does.
+    form_url=urljoin(first["url"],form_action.group(1)) if form_action else first["url"]
+    post_fields=[("filterEnabled","false"),("searchButtonPressed","true"),
+                 ("opportunityListManager.pagerComponent.page","2"),("userAct","navigation")]
+    post_req=urllib.request.Request(form_url,data=urllib.parse.urlencode(post_fields).encode("utf-8"),
+      headers={"User-Agent":UA,"Accept":"text/html,application/xhtml+xml,*/*",
+       "Content-Type":"application/x-www-form-urlencoded","Referer":first["url"],
+       "Origin":"https://esupply.dubai.gov.ae"})
+    with op.open(post_req,timeout=30) as response:
+        page2_body=response.read(5_000_000).decode("utf-8","replace")
+        page2_status=response.status
+    page2_parser=TableRows(); page2_parser.feed(page2_body)
+    def opportunity_ids(page_body):
+        decoded=html.unescape(page_body)
+        return re.findall(r"goToDetail\\(\\s*'([0-9]+)'\\s*,\\s*'([0-9]+)'\\s*\\)",decoded)
+    ids1=opportunity_ids(body)
+    ids2=opportunity_ids(page2_body)
+    print("ESUPPLY_PAGE2",json.dumps({"status":page2_status,"table_rows":len(page2_parser.rows),
+      "sample_rows":page2_parser.rows[:8],"last_rows":page2_parser.rows[-3:],
+      "detail_ids":len(ids2),"unique_ids":len(set(x[0] for x in ids2)),
+      "first_ids":ids2[:5],"total_list_rows":len(ids1)+len(ids2),
+      "unique_all_ids":len(set(x[0] for x in ids1+ids2))},ensure_ascii=False))
+    if ids1:
+        detail_url=urljoin(first["url"],"/esop/toolkit/opportunity/current/"+ids1[0][0]+"/detail.si")
+        detail=get(op,detail_url,first["url"])
+        print("ESUPPLY_DETAIL_SAMPLE",json.dumps({"url":detail["url"],"status":detail["status"],
+          "bytes":len(detail["body"]),"title":(re.search(r"<title[^>]*>(.*?)</title>",detail["body"],re.I|re.S).group(1)
+          if re.search(r"<title[^>]*>(.*?)</title>",detail["body"],re.I|re.S) else ""),
+          "contains_closing":bool(re.search(r"closing|deadline",detail["body"],re.I)),
+          "sample":re.sub(r"\\s+"," ",detail["body"][:1600])[:1200]},ensure_ascii=False))
     
     dd=get(op,"https://www.digitaldubai.ae/tenders")
     frames=re.findall(r'<iframe\b[^>]*>',dd["body"],re.I)
