@@ -19,7 +19,7 @@ def get(url,accept="application/json,text/html,*/*"):
 def html_text(body):
  body=re.sub(r"<(style|script)[^>]*>.*?</\\1>"," ",body,flags=re.I|re.S)
  body=re.sub(r"<img[^>]*>"," ",body,flags=re.I)
- return re.sub(r"\\s+"," ",re.sub(r"<[^>]+>"," ",body)).strip()[:1800]
+ return re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",body)).strip()[:1800]
 
 home=get(BASE+"/app/services/")
 bundles=re.findall(r'<script[^>]+src="([^"]+)"',home["body"],re.I)
@@ -28,9 +28,9 @@ bundle=get(bundle_url,"application/javascript,*/*") if bundle_url else {"status"
 js=bundle["body"]
 api_context=[]
 for m in list(re.finditer(r"/api/(?:home|menu|dp-services|dp-general-contents|dp-open-datas|dp-service-dashboards)",js,re.I))[:30]:
- api_context.append(re.sub(r"\\s+"," ",js[max(0,m.start()-220):m.start()+350]))
+ api_context.append(re.sub(r"\s+"," ",js[max(0,m.start()-220):m.start()+350]))
 routes=sorted(set(re.findall(r'/(?:api/)?(?:dp-[a-z-]+|public-tender|supplier-application)[A-Za-z0-9_./?=&%-]*',js,re.I)))
-cms_contexts=[re.sub(r"\\s+"," ",js[max(0,m.start()-250):m.start()+350]) for m in list(re.finditer(r"cmsUrl",js,re.I))[:30]]
+cms_contexts=[re.sub(r"\s+"," ",js[max(0,m.start()-250):m.start()+350]) for m in list(re.finditer(r"cmsUrl",js,re.I))[:30]]
 base_contexts=[re.sub(r"\s+"," ",js[max(0,m.start()-500):m.start()+500]) for m in list(re.finditer(r"(?:_N|wN)\s*=",js))[:20]]
 print("CMS_CONFIG",json.dumps(cms_contexts,ensure_ascii=False))
 print("BASE_CONFIG",json.dumps(base_contexts,ensure_ascii=False))
@@ -65,5 +65,5 @@ for path in paths:
  body=r["body"]
  print("ENDPOINT",json.dumps({"path":path,"status":r["status"],"final":r["url"],"bytes":len(body),
   "content_type":("json" if body.lstrip().startswith(("{","[")) else "html/text"),
-  "sample":re.sub(r"\\s+"," ",body[:1800])[:1400]},ensure_ascii=False))
+  "sample":re.sub(r"\s+"," ",body[:1800])[:1400]},ensure_ascii=False))
 print("DUBAI_POLICE_API_PROBE_DONE")
