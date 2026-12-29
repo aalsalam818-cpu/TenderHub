@@ -1,12 +1,13 @@
 import datetime
 import json
+from zoneinfo import ZoneInfo
 import sys
 sys.path.insert(0, "scripts")
 from fetch_ted import dewa, DEWA_LAST_AUDIT, DEWA_LIST_URL
 
 items = dewa()
 ids = [item["id"] for item in items]
-today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+today = datetime.datetime.now(ZoneInfo("Asia/Dubai")).date().isoformat()
 
 assert len(items) >= 15, f"Too few current DEWA tenders: {len(items)}"
 assert len(ids) == len(set(ids)), "Duplicate DEWA IDs"
