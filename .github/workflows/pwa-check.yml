@@ -44,8 +44,7 @@ jobs:
           from urllib.request import Request, urlopen
           repo = os.environ["REPOSITORY"]
           ref = os.environ["SOURCE_REF"]
-          for path in ("index.html", "manifest.webmanifest", "sw.js", "icon.svg", "icon-192.png", "icon-512.png", "data.json", "scripts/probe_dewa.py"):
-              os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+          for path in ("index.html", "manifest.webmanifest", "sw.js", "icon.svg", "icon-192.png", "icon-512.png", "data.json"):
               url = f"https://raw.githubusercontent.com/{repo}/{ref}/{path}"
               req = Request(url, headers={"User-Agent": "TenderHub-PWA-check/1.0"})
               with urlopen(req, timeout=45) as response:
@@ -53,8 +52,6 @@ jobs:
               with open(path, "wb") as output:
                   output.write(raw)
           PY
-      - name: Probe official DEWA public tender listing
-        run: python scripts/probe_dewa.py
       - name: Validate manifest, icon assets, and service worker
         run: |
           node <<'NODE'
