@@ -1,11 +1,12 @@
 import json,re,sys,urllib.request,urllib.error
+from urllib.parse import urlencode
 from urllib.parse import urljoin
 BASE="https://www.dubaipolice.gov.ae"
 UA="Mozilla/5.0 TenderHub public procurement read-only probe/1.0"
 def get(url,accept="application/json,text/html,*/*"):
  req=urllib.request.Request(url,headers={"User-Agent":UA,"Accept":accept,"Accept-Language":"en-US,en;q=0.9","Referer":BASE+"/app/services/","Origin":BASE})
  try:
-  with urllib.request.urlopen(req,timeout=25) as r:
+  with urllib.request.urlopen(req,timeout=12) as r:
    b=r.read(3_000_000).decode("utf-8","replace")
    return {"status":r.status,"url":r.geturl(),"body":b}
  except urllib.error.HTTPError as e:
@@ -26,7 +27,20 @@ base_contexts=[re.sub(r"\s+"," ",js[max(0,m.start()-500):m.start()+500]) for m i
 print("CMS_CONFIG",json.dumps(cms_contexts,ensure_ascii=False))
 print("BASE_CONFIG",json.dumps(base_contexts,ensure_ascii=False))
 print("BUNDLE",json.dumps({"status":bundle["status"],"url":bundle_url,"bytes":len(js),"routes":routes[:100],"contexts":api_context[:20]},ensure_ascii=False))
-sys.exit(0)  # collect the public CMS host before probing individual endpoints
+# Public frontend configuration resolved the API base to /dpcms.
+CMS=BASE+"/dpcms"
+checks=[
+ ("public_tender_service","/api/dp-services",{"mode":"dp","locale":"en","filters[url][$eq]":"/services/public-tender"}),
+ ("public_tender_page","/api/dp-general-contents",{"mode":"dp","locale":"en","filters[url][$eq]":"/services/public-tender"}),
+ ("service_dashboard","/api/dp-service-dashboards",{"mode":"dp","locale":"en","filters[name][$eq]":"public-tender"}),
+ ("open_data_catalogue","/api/dp-open-datas",{"mode":"dp","locale":"en","pagination[pageSize]":"100"}),
+]
+for label,path,params in checks:
+ url=CMS+path+"?"+urlencode(params)
+ result=get(url)
+ print("CMS_ENDPOINT",json.dumps({"name":label,"status":result["status"],"url":result["url"],"bytes":len(result["body"]),"sample":result["body"][:5000]},ensure_ascii=False))
+print("DUBAI_POLICE_CMS_CHECK_DONE")
+sys.exit(0)
 paths=[
  "/api/dp-services","/api/dp-services/","/api/dp-general-contents","/api/dp-open-datas",
  "/api/dp-service-dashboards","/api/menu","/api/home","/services/public-tender",
