@@ -87,7 +87,7 @@ def fallback_source_items(source, old, amman_now=None, now_utc=None):
     ADGPG is deliberately fail-closed: a future due date is not proof that
     a previously observed tender remains OPEN after a source outage.
     """
-    if source == "adgpg":
+    if source in {"adgpg", "dewa"}:
         return []
     return [
         item for item in old
@@ -474,6 +474,105 @@ def uae():
             output[key]=record
     if len(output)<40: raise RuntimeError('Too few UAE public tender records: '+str(len(output)))
     if len(output)+skipped_unverifiable!=sum(x['records'] for x in page_counts): raise RuntimeError('UAE tender IDs are duplicated or unaccounted for across pages')
+    return list(output.values())
+
+
+
+# Dubai Electricity and Water Authority (DEWA) public open-tender register.
+DEWA_LIST_URL = "https://www.dewa.gov.ae/en/supplier/services/list-of-tender-documents"
+DEWA_LAST_AUDIT = {}
+
+def dewa_date(value):
+    value = " ".join(str(value or "").split())
+    for fmt in ("%d-%b-%Y", "%d-%B-%Y", "%d-%m-%Y"):
+        try:
+            return datetime.datetime.strptime(value, fmt).date().isoformat()
+        except ValueError:
+            pass
+    raise RuntimeError("Unrecognized DEWA tender date: " + value)
+
+def dewa_sector(title):
+    return uae_sector(title)
+
+def dewa():
+    """Read DEWA's public listing; publish only Active/Extended rows with future/current deadlines."""
+    from zoneinfo import ZoneInfo
+    headers = {
+        "User-Agent": "Mozilla/5.0 TenderHub public tender index/1.0",
+        "Accept": "text/html,application/xhtml+xml",
+    }
+    request = urllib.request.Request(DEWA_LIST_URL, headers=headers)
+    with urllib.request.urlopen(request, timeout=30) as response:
+        if response.status != 200:
+            raise RuntimeError("DEWA listing HTTP " + str(response.status))
+        body = response.read(8_000_000).decode("utf-8", "replace")
+
+    class ListingText(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.parts = []
+        def handle_data(self, data):
+            value = " ".join(data.split())
+            if value:
+                self.parts.append(value)
+
+    parser = ListingText()
+    parser.feed(body)
+    page_text = re.sub(r"\\s+", " ", " ".join(parser.parts))
+    pattern = re.compile(
+        r"Tender No\\s*:\\s*(\\d{4,14})"
+        r".{0,300}?Name of Tenderer\\s*:\\s*(.*?)"
+        r"\\s*Tender Status\\s*:\\s*([A-Za-z]+)"
+        r".{0,500}?Floating Date\\s*:\\s*(\\d{1,2}-[A-Za-z]{3,9}-\\d{4})"
+        r".{0,300}?Closing Date\\s*:\\s*(\\d{1,2}-[A-Za-z]{3,9}-\\d{4})",
+        re.I | re.S,
+    )
+    rows = list(pattern.finditer(page_text))
+    if not rows:
+        raise RuntimeError("DEWA public listing parser matched zero tender rows")
+    today = datetime.datetime.now(ZoneInfo("Asia/Dubai")).date()
+    output = {}
+    skipped_closed = 0
+    skipped_expired = 0
+    for match in rows:
+        number, title, raw_status, floating, closing = match.groups()
+        status = raw_status.strip().lower()
+        if status == "closed":
+            skipped_closed += 1
+            continue
+        if status not in {"active", "extended"}:
+            raise RuntimeError("Unknown DEWA tender status for " + number + ": " + raw_status)
+        title = " ".join(title.split()).strip()
+        published = dewa_date(floating)
+        deadline = dewa_date(closing)
+        if not title:
+            raise RuntimeError("DEWA tender title missing for " + number)
+        if datetime.date.fromisoformat(deadline) < today:
+            skipped_expired += 1
+            continue
+        key = "dewa-" + number
+        record = {
+            "id": key, "s": "dewa", "c": "الإمارات",
+            "k": dewa_sector(title), "t": title[:220], "a": "",
+            "b": "هيئة كهرباء ومياه دبي (DEWA)",
+            "p": published, "e": deadline, "u": DEWA_LIST_URL, "n": number,
+            "v": "ممددة" if status == "extended" else "فعالة",
+            "z": "إعلان من قائمة DEWA العامة؛ قد يتطلب شراء الوثائق أو تسجيل المورد للاطلاع على التفاصيل والتقديم.",
+            "ze": "Public DEWA listing notice; purchasing tender documents or vendor registration may be required for full documents and bid submission.",
+        }
+        if key in output:
+            raise RuntimeError("Duplicate DEWA tender number: " + number)
+        output[key] = record
+    if not output:
+        raise RuntimeError("DEWA returned no current Active/Extended tender notices")
+    DEWA_LAST_AUDIT.clear()
+    DEWA_LAST_AUDIT.update({
+        "page_rows": len(rows), "published_current": len(output),
+        "skipped_closed": skipped_closed, "skipped_expired": skipped_expired,
+        "unique_numbers": len({m.group(1) for m in rows}),
+    })
+    if DEWA_LAST_AUDIT["unique_numbers"] != len(rows):
+        raise RuntimeError("DEWA listing contains duplicate tender numbers")
     return list(output.values())
 
 
@@ -1732,8 +1831,8 @@ def main():
     now_utc = datetime.datetime.now(datetime.timezone.utc)
     from zoneinfo import ZoneInfo
     amman_now = now_utc.astimezone(ZoneInfo("Asia/Amman"))
-    managed = {"ted", "wb", "bh", "ae", "adgpg", "joneps-index", "aseza-index", "aseza", "nepco", "apc", "gam", "jopetrol", "jpmc", "ywc"}
-    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("adgpg", adgpg), ("joneps-index", joneps_index), ("aseza-index", aseza_index), ("nepco", nepco), ("apc", arab_potash), ("gam", greater_ammam), ("jopetrol", jopetrol), ("jpmc", jordan_phosphate)):
+    managed = {"ted", "wb", "bh", "ae", "adgpg", "joneps-index", "aseza-index", "aseza", "nepco", "apc", "gam", "jopetrol", "jpmc", "ywc", "dewa"}
+    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("dewa", dewa), ("adgpg", adgpg), ("joneps-index", joneps_index), ("aseza-index", aseza_index), ("nepco", nepco), ("apc", arab_potash), ("gam", greater_ammam), ("jopetrol", jopetrol), ("jpmc", jordan_phosphate)):
         source_started = time.monotonic()
         print(f"[source] START {source}", flush=True)
         try:
@@ -1839,7 +1938,7 @@ def main():
     # Status counts describe what is actually published, not raw cards scraped
     # from a source (which may include closed or undated notices).
     for source in ("ted", "wb", "bh", "ae", "adgpg", "joneps-index", "aseza-index",
-                   "nepco", "apc", "jopetrol", "jpmc"):
+                   "nepco", "apc", "jopetrol", "jpmc", "dewa"):
         if isinstance(status.get(source), int):
             if source == "ted":
                 status[source] = sum(1 for x in items if x.get("s", "ted") == "ted")
