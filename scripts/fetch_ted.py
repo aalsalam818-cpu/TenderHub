@@ -905,6 +905,8 @@ def digital_dubai():
         raise RuntimeError("Digital Dubai public tender table header not recognized")
 
     source_rows = [row for row in parser.rows[header_index + 1:] if any(str(x).strip() for x in row)]
+    if not source_rows:
+        raise RuntimeError("Digital Dubai table has no rows and no explicit empty-state message")
     today = datetime.datetime.now(ZoneInfo("Asia/Dubai")).date()
     output = {}
     skipped_expired = 0
