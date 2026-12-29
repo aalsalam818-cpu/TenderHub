@@ -49,6 +49,16 @@ def main():
     supplier_context = []
     for match in list(re.finditer(r"supplier|tender|procure", police["body"], re.I))[:30]:
         supplier_context.append(compact(police["body"][max(0, match.start()-180):match.start()+420], 600))
+    # Inspect only the public-facing Police tender route and public service catalogue.
+    tender_page = get("https://www.dubaipolice.gov.ae/services/public-tender", police["url"])
+    tender_text = compact(re.sub(r"<[^>]+>", " ", tender_page["body"]), 1600)
+    services_api = get("https://www.dubaipolice.gov.ae/api/dp-services", police["url"], "application/json,*/*")
+    print("DUBAI_POLICE_PUBLIC_TENDER_ROUTE", json.dumps({
+        "status": tender_page["status"], "url": tender_page["url"],
+        "bytes": len(tender_page["body"]), "text": tender_text,
+        "api_status": services_api["status"],
+        "api_sample": compact(services_api["body"], 1600)
+    }, ensure_ascii=False))
     scripts = re.findall(r"""<script[^>]+src=["']([^"']+)""", police["body"], re.I)
     assets = []
     for src in scripts[:20]:
