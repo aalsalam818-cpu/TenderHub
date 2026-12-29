@@ -1,4 +1,4 @@
-name: Probe Dubai public procurement endpoints
+name: Probe Dubai official supplier endpoints
 
 on:
   push:
@@ -13,11 +13,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - name: Fetch branch using repository's SHA-256-compatible clone
+        env:
+          TOKEN: ${{ github.token }}
+        run: git clone --depth 1 --branch "$GITHUB_REF_NAME" "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Probe public Dubai procurement pages (read-only)
-        run: python scripts/probe_dubai_detail.py
+      - name: Probe official public supplier portals (read-only)
+        run: python scripts/probe_dubai_police.py
