@@ -84,8 +84,8 @@ def tender_is_current(item, today=None, amman_now=None, now_utc=None):
 def fallback_source_items(source, old, amman_now=None, now_utc=None):
     """Return safe last-known records after a source failure.
 
-    ADGPG is deliberately fail-closed: a future due date is not proof that
-    a previously observed tender remains OPEN after a source outage.
+    ADGPG and DEWA are deliberately fail-closed: a future due date alone
+    is not proof that a previously observed tender remains OPEN after an outage.
     """
     if source in {"adgpg", "dewa"}:
         return []
