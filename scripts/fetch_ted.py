@@ -103,7 +103,7 @@ def dubai_tender_duplicate_key(item):
         return None
     def normalize(value):
         value = normalize_arabic_digits(str(value or "")).casefold()
-        return re.sub(r"[^a-z0-9\\u0600-\\u06ff]", "", value)
+        return "".join(character for character in value if character.isalnum())
     buyer = normalize(item.get("b"))
     title = normalize(item.get("t"))
     deadline = str(item.get("e") or "").strip()
