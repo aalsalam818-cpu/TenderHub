@@ -19,6 +19,8 @@ def get(url, referer=None, accept="text/html,application/xhtml+xml,*/*"):
             return {"status": response.status, "url": response.geturl(), "body": body}
     except urllib.error.HTTPError as exc:
         return {"status": exc.code, "url": exc.geturl(), "body": exc.read(3000).decode("utf-8", "replace")}
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        return {"status": 0, "url": url, "body": "NETWORK_ERROR: " + repr(exc)}
 
 class Links(HTMLParser):
     def __init__(self):
@@ -57,8 +59,7 @@ def main():
         snippets = []
         for match in list(re.finditer(r"supplier|tender|procure|api/", js, re.I))[:8]:
             snippets.append(compact(js[max(0, match.start()-100):match.start()+220], 320))
-        if routes or snippets:
-            assets.append({"url": url, "status": item["status"], "bytes": len(js), "routes": routes[:50], "snippets": snippets[:12]})
+        assets.append({"url": url, "status": item["status"], "bytes": len(js), "routes": routes[:50], "snippets": snippets[:12]})
 
     isupplier = get("https://isupplier.dubai.gov.ae/OA_HTML/AppsLocalLogin.jsp")
     isupplier_text = compact(re.sub(r"<[^>]+>", " ", isupplier["body"]), 1000)
