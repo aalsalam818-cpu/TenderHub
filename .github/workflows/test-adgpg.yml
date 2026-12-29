@@ -11,6 +11,7 @@ on:
     paths:
       - 'scripts/fetch_ted.py'
       - 'scripts/test_adgpg.py'
+      - 'scripts/test_adgpg_offline.py'
       - '.github/workflows/test-adgpg.yml'
 permissions:
   contents: read
