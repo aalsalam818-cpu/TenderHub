@@ -2178,6 +2178,9 @@ def main():
         else:
             current_items.append(item)
     items = current_items
+    # Stop the update if DEWA and eSupply expose the same exact buyer/title/deadline.
+    # Do not silently discard either official record when identity is ambiguous.
+    assert_no_dubai_duplicate_tenders(items)
     for reason, count in sorted(expiry_counts.items()):
         status["filtered_" + reason] = count
     # Status counts describe what is actually published, not raw cards scraped
