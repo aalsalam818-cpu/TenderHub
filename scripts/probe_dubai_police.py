@@ -71,6 +71,27 @@ def main():
         isupplier = {"status": 0, "url": "https://isupplier.dubai.gov.ae/OA_HTML/AppsLocalLogin.jsp", "body": ""}
         isupplier["error"] = type(exc).__name__ + ": " + str(exc)[:240]
     isupplier_text = compact(re.sub(r"<[^>]+>", " ", isupplier["body"]), 1000)
+
+    route_probes = {}
+    for path in (
+        "https://www.dubaipolice.gov.ae/services/public-tender",
+        "https://www.dubaipolice.gov.ae/services/supplier-application",
+        "https://www.dubaipolice.gov.ae/api/dp-services",
+        "https://www.dubaipolice.gov.ae/api/dp-general-contents",
+    ):
+        try:
+            result = get(path, police["url"])
+            text_value = compact(re.sub(r"<[^>]+>", " ", result["body"]), 1600)
+            route_probes[path] = {
+                "status": result["status"], "final_url": result["url"],
+                "bytes": len(result["body"]), "text": text_value,
+                "tender_terms": len(re.findall(r"tender|closing|deadline|procurement", result["body"], re.I)),
+                "date_patterns": re.findall(r"\\b\\d{1,2}[/-]\\d{1,2}[/-]\\d{4}\\b", result["body"])[:20],
+            }
+        except Exception as exc:
+            route_probes[path] = {"error": type(exc).__name__ + ": " + str(exc)[:240]}
+
+    print("DUBAI_POLICE_ROUTES", json.dumps(route_probes, ensure_ascii=False))
     print("DUBAI_POLICE_DISCOVERY", json.dumps({
         "status": police["status"], "url": police["url"], "bytes": len(police["body"]),
         "supplier_links": [x for x in parser.links if re.search(r"supplier|tender|procure", x["href"] + " " + x["text"], re.I)][:40],
