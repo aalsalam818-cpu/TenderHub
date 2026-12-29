@@ -53,7 +53,11 @@ def main():
     assets = []
     for src in scripts[:20]:
         url = urljoin(police["url"], src)
-        item = get(url, police["url"], "application/javascript,*/*")
+        try:
+            item = get(url, police["url"], "application/javascript,*/*")
+        except Exception as exc:
+            assets.append({"url": url, "error": type(exc).__name__ + ": " + str(exc)[:240]})
+            continue
         js = item["body"]
         routes = sorted(set(re.findall(r"""["']((?:https?://|/)[^"']*(?:supplier|tender|procure|api)[^"']*)["']""", js, re.I)))
         snippets = []
@@ -61,7 +65,11 @@ def main():
             snippets.append(compact(js[max(0, match.start()-100):match.start()+220], 320))
         assets.append({"url": url, "status": item["status"], "bytes": len(js), "routes": routes[:50], "snippets": snippets[:12]})
 
-    isupplier = get("https://isupplier.dubai.gov.ae/OA_HTML/AppsLocalLogin.jsp")
+    try:
+        isupplier = get("https://isupplier.dubai.gov.ae/OA_HTML/AppsLocalLogin.jsp")
+    except Exception as exc:
+        isupplier = {"status": 0, "url": "https://isupplier.dubai.gov.ae/OA_HTML/AppsLocalLogin.jsp", "body": ""}
+        isupplier["error"] = type(exc).__name__ + ": " + str(exc)[:240]
     isupplier_text = compact(re.sub(r"<[^>]+>", " ", isupplier["body"]), 1000)
     print("DUBAI_POLICE_DISCOVERY", json.dumps({
         "status": police["status"], "url": police["url"], "bytes": len(police["body"]),
@@ -72,7 +80,7 @@ def main():
         "status": isupplier["status"], "final_url": isupplier["url"],
         "title": (re.search(r"<title[^>]*>(.*?)</title>", isupplier["body"], re.I|re.S).group(1)
                   if re.search(r"<title[^>]*>(.*?)</title>", isupplier["body"], re.I|re.S) else ""),
-        "login_fields": bool(re.search(r"username", isupplier_text, re.I) and re.search(r"password", isupplier_text, re.I)),
+        "login_fields": bool(re.search(r"username", isupplier_text, re.I) and re.search(r"password", isupplier_text, re.I)), "error": isupplier.get("error"),
         "text": isupplier_text
     }, ensure_ascii=False))
     print("DUBAI_POLICE_PROBE_DONE")
