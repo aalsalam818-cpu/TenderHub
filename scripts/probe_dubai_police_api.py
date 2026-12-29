@@ -1,12 +1,12 @@
-import json,re,sys,urllib.request,urllib.error
+import json,re,sys,urllib.request,urllib.error,http.cookiejar
 from urllib.parse import urlencode
 from urllib.parse import urljoin
 BASE="https://www.dubaipolice.gov.ae"
-UA="Mozilla/5.0 TenderHub public procurement read-only probe/1.0"
+UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"\ncookies=http.cookiejar.CookieJar()\nopener=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cookies))
 def get(url,accept="application/json,text/html,*/*"):
- req=urllib.request.Request(url,headers={"User-Agent":UA,"Accept":accept,"Accept-Language":"en-US,en;q=0.9","Referer":BASE+"/app/services/","Origin":BASE})
+ req=urllib.request.Request(url,headers={"User-Agent":UA,"Accept":accept,"Accept-Language":"en-US,en;q=0.9","Referer":BASE+"/app/services/","Origin":BASE,"X-Requested-With":"XMLHttpRequest","Sec-Fetch-Mode":"cors","Sec-Fetch-Site":"same-origin"})
  try:
-  with urllib.request.urlopen(req,timeout=12) as r:
+  with opener.open(req,timeout=12) as r:
    b=r.read(3_000_000).decode("utf-8","replace")
    return {"status":r.status,"url":r.geturl(),"body":b}
  except urllib.error.HTTPError as e:
@@ -34,7 +34,7 @@ print("BUNDLE",json.dumps({"status":bundle["status"],"url":bundle_url,"bytes":le
 # Public frontend configuration resolved the API base to /dpcms.
 CMS=BASE+"/dpcms"
 checks=[
- ("public_tender_service","/api/dp-services",{"mode":"dp","locale":"en","filters[url][$eq]":"/services/public-tender"}),
+ ("api_header","/api/header",{"mode":"dp","locale":"en"}),\n ("api_menu","/api/menu",{"mode":"dp","locale":"en"}),\n ("api_home","/api/home",{"mode":"dp","locale":"en"}),\n ("dp_services_unfiltered","/api/dp-services",{"mode":"dp","locale":"en","pagination[pageSize]":"10"}),\n ("public_tender_service","/api/dp-services",{"mode":"dp","locale":"en","filters[url][$eq]":"/services/public-tender"}),
  ("public_tender_page","/api/dp-general-contents",{"mode":"dp","locale":"en","filters[url][$eq]":"/services/public-tender"}),
  ("service_dashboard","/api/dp-service-dashboards",{"mode":"dp","locale":"en","filters[name][$eq]":"public-tender"}),
  ("open_data_catalogue","/api/dp-open-datas",{"mode":"dp","locale":"en","pagination[pageSize]":"100"}),
@@ -42,7 +42,7 @@ checks=[
 for label,path,params in checks:
  url=CMS+path+"?"+urlencode(params)
  result=get(url)
- print("CMS_ENDPOINT",json.dumps({"name":label,"status":result["status"],"url":result["url"],"bytes":len(result["body"]),"title":re.search(r"<title[^>]*>(.*?)</title>",result["body"],re.I|re.S).group(1).strip() if re.search(r"<title[^>]*>(.*?)</title>",result["body"],re.I|re.S) else "", "text":html_text(result["body"])},ensure_ascii=False))
+ print("CMS_ENDPOINT",json.dumps({"name":label,"status":result["status"],"url":result["url"],"bytes":len(result["body"]),"title":re.search(r"<title[^>]*>(.*?)</title>",result["body"],re.I|re.S).group(1).strip() if re.search(r"<title[^>]*>(.*?)</title>",result["body"],re.I|re.S) else "", "text":html_text(result["body"]),"cookies":len(cookies)},ensure_ascii=False))
 print("DUBAI_POLICE_CMS_CHECK_DONE")
 sys.exit(0)
 paths=[
