@@ -1,0 +1,30 @@
+name: Test DEWA Dubai tender source
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/fetch_ted.py'
+      - 'scripts/test_dewa.py'
+      - '.github/workflows/test-dewa.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/fetch_ted.py'
+      - 'scripts/test_dewa.py'
+      - '.github/workflows/test-dewa.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate Python syntax
+        run: python -m py_compile scripts/fetch_ted.py scripts/test_dewa.py
+      - name: Run DEWA live acceptance test
+        run: python scripts/test_dewa.py
