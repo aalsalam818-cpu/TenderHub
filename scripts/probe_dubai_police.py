@@ -1,0 +1,80 @@
+"""Read-only discovery of Dubai Police supplier/tender and iSupplier public endpoints."""
+import json
+import re
+import urllib.request
+import urllib.error
+from html.parser import HTMLParser
+from urllib.parse import urljoin
+
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36 TenderHub/1.0"
+
+def get(url, referer=None, accept="text/html,application/xhtml+xml,*/*"):
+    headers = {"User-Agent": UA, "Accept": accept, "Accept-Language": "en-US,en;q=0.9,ar;q=0.8"}
+    if referer:
+        headers["Referer"] = referer
+    req = urllib.request.Request(url, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=25) as response:
+            body = response.read(5_000_000).decode("utf-8", "replace")
+            return {"status": response.status, "url": response.geturl(), "body": body}
+    except urllib.error.HTTPError as exc:
+        return {"status": exc.code, "url": exc.geturl(), "body": exc.read(3000).decode("utf-8", "replace")}
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links = []
+        self.current = None
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self.current = {"href": dict(attrs).get("href", ""), "text": ""}
+    def handle_data(self, data):
+        if self.current is not None:
+            self.current["text"] += " " + " ".join(data.split())
+    def handle_endtag(self, tag):
+        if tag == "a" and self.current is not None:
+            self.links.append(self.current)
+            self.current = None
+
+def compact(value, limit=500):
+    return re.sub(r"\\s+", " ", value or "").strip()[:limit]
+
+def main():
+    police_url = "https://www.dubaipolice.gov.ae/app/services/"
+    police = get(police_url)
+    parser = Links()
+    parser.feed(police["body"])
+    supplier_context = []
+    for match in list(re.finditer(r"supplier|tender|procure", police["body"], re.I))[:30]:
+        supplier_context.append(compact(police["body"][max(0, match.start()-180):match.start()+420], 600))
+    scripts = re.findall(r"""<script[^>]+src=["']([^"']+)""", police["body"], re.I)
+    assets = []
+    for src in scripts[:20]:
+        url = urljoin(police["url"], src)
+        item = get(url, police["url"], "application/javascript,*/*")
+        js = item["body"]
+        routes = sorted(set(re.findall(r"""["']((?:https?://|/)[^"']*(?:supplier|tender|procure|api)[^"']*)["']""", js, re.I)))
+        snippets = []
+        for match in list(re.finditer(r"supplier|tender|procure|api/", js, re.I))[:8]:
+            snippets.append(compact(js[max(0, match.start()-100):match.start()+220], 320))
+        if routes or snippets:
+            assets.append({"url": url, "status": item["status"], "bytes": len(js), "routes": routes[:50], "snippets": snippets[:12]})
+
+    isupplier = get("https://isupplier.dubai.gov.ae/OA_HTML/AppsLocalLogin.jsp")
+    isupplier_text = compact(re.sub(r"<[^>]+>", " ", isupplier["body"]), 1000)
+    print("DUBAI_POLICE_DISCOVERY", json.dumps({
+        "status": police["status"], "url": police["url"], "bytes": len(police["body"]),
+        "supplier_links": [x for x in parser.links if re.search(r"supplier|tender|procure", x["href"] + " " + x["text"], re.I)][:40],
+        "supplier_context": supplier_context[:20], "script_count": len(scripts), "assets": assets[:15]
+    }, ensure_ascii=False))
+    print("ISUPPLIER_ACCESS", json.dumps({
+        "status": isupplier["status"], "final_url": isupplier["url"],
+        "title": (re.search(r"<title[^>]*>(.*?)</title>", isupplier["body"], re.I|re.S).group(1)
+                  if re.search(r"<title[^>]*>(.*?)</title>", isupplier["body"], re.I|re.S) else ""),
+        "login_fields": bool(re.search(r"username", isupplier_text, re.I) and re.search(r"password", isupplier_text, re.I)),
+        "text": isupplier_text
+    }, ensure_ascii=False))
+    print("DUBAI_POLICE_PROBE_DONE")
+
+if __name__ == "__main__":
+    main()
