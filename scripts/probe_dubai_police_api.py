@@ -3,7 +3,7 @@ from urllib.parse import urljoin
 BASE="https://www.dubaipolice.gov.ae"
 UA="Mozilla/5.0 TenderHub public procurement read-only probe/1.0"
 def get(url,accept="application/json,text/html,*/*"):
- req=urllib.request.Request(url,headers={"User-Agent":UA,"Accept":accept,"Accept-Language":"en-US,en;q=0.9"})
+ req=urllib.request.Request(url,headers={"User-Agent":UA,"Accept":accept,"Accept-Language":"en-US,en;q=0.9","Referer":BASE+"/app/services/","Origin":BASE})
  try:
   with urllib.request.urlopen(req,timeout=25) as r:
    b=r.read(3_000_000).decode("utf-8","replace")
@@ -23,7 +23,9 @@ print("BUNDLE",json.dumps({"status":bundle["status"],"url":bundle_url,"bytes":le
 paths=[
  "/api/dp-services","/api/dp-services/","/api/dp-general-contents","/api/dp-open-datas",
  "/api/dp-service-dashboards","/api/menu","/api/home","/services/public-tender",
- "/app/api/dp-services","/app/api/dp-general-contents","/app/services/public-tender"
+ "/app/api/dp-services","/app/api/dp-general-contents","/app/api/dp-open-datas",
+ "/app/api/dp-service-dashboards","/app/api/home","/app/api/menu","/app/services/public-tender",
+ "/api/main/custom/content-type-data/dp-general-sub-content-page"
 ]
 for path in paths:
  r=get(BASE+path)
