@@ -17,7 +17,7 @@ def get(url,accept="application/json,text/html,*/*"):
   return {"status":0,"url":url,"body":"NETWORK_ERROR: "+repr(e)}
 
 def html_text(body):
- body=re.sub(r"<(style|script)[^>]*>.*?</\\1>"," ",body,flags=re.I|re.S)
+ body=re.sub(r"<style[^>]*>.*?</style>|<script[^>]*>.*?</script>"," ",body,flags=re.I|re.S)
  body=re.sub(r"<img[^>]*>"," ",body,flags=re.I)
  return re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",body)).strip()[:1800]
 
