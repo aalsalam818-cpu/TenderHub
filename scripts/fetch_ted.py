@@ -518,13 +518,13 @@ def dewa():
 
     parser = ListingText()
     parser.feed(body)
-    page_text = re.sub(r"\\s+", " ", " ".join(parser.parts))
+    page_text = re.sub(r"\s+", " ", " ".join(parser.parts))
     pattern = re.compile(
-        r"Tender No\\s*:\\s*(\\d{4,14})"
-        r".{0,300}?Name of Tenderer\\s*:\\s*(.*?)"
-        r"\\s*Tender Status\\s*:\\s*([A-Za-z]+)"
-        r".{0,500}?Floating Date\\s*:\\s*(\\d{1,2}-[A-Za-z]{3,9}-\\d{4})"
-        r".{0,300}?Closing Date\\s*:\\s*(\\d{1,2}-[A-Za-z]{3,9}-\\d{4})",
+        r"Tender No\s*:\s*(\d{4,14})"
+        r".{0,300}?Name of Tenderer\s*:\s*(.*?)"
+        r"\s*Tender Status\s*:\s*([A-Za-z]+)"
+        r".{0,500}?Floating Date\s*:\s*(\d{1,2}-[A-Za-z]{3,9}-\d{4})"
+        r".{0,300}?Closing Date\s*:\s*(\d{1,2}-[A-Za-z]{3,9}-\d{4})",
         re.I | re.S,
     )
     rows = list(pattern.finditer(page_text))
