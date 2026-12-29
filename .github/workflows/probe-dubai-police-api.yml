@@ -13,9 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Clone SHA-256 repository using git
+        run: git clone --depth 1 --branch main "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+        env:
+          TOKEN: ${{ github.token }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
