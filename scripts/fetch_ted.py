@@ -668,7 +668,7 @@ def esupply():
         if len(detail_ids) != len(rows):
             raise RuntimeError("eSupply page " + str(page_number) + " row/detail mismatch: "
                                + str(len(rows)) + "/" + str(len(detail_ids)))
-        total_match = re.search(r'class=["\']textB js-fullsize-cnt["'][^>]*>(\d+)', body, re.I)
+        total_match = re.search(r'class="textB js-fullsize-cnt"[^>]*>(\d+)', body, re.I)
         if not total_match:
             raise RuntimeError("eSupply total opportunity count missing on page " + str(page_number))
         total_count = int(total_match.group(1))
