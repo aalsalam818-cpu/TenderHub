@@ -8,7 +8,7 @@ from fetch_ted import dewa, DEWA_LAST_AUDIT, DEWA_LIST_URL
 items = dewa()
 ids = [item["id"] for item in items]
 today = datetime.datetime.now(ZoneInfo("Asia/Dubai")).date().isoformat()
-print("DEWA_AUDIT", json.dumps(DEWA_LAST_AUDIT, ensure_ascii=False), "DUBAI_TODAY", today, "PUBLISHED", len(items))
+print("DEWA_LIVE_AUDIT", json.dumps(DEWA_LAST_AUDIT, ensure_ascii=False), "DUBAI_TODAY", today, "PUBLISHED", len(items))
 
 assert len(items) >= 15, f"Too few current DEWA tenders: {len(items)}"
 assert len(ids) == len(set(ids)), "Duplicate DEWA IDs"
