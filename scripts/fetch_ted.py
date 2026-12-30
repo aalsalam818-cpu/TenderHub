@@ -97,7 +97,7 @@ def dubai_tender_duplicate_key(item):
     """Stable conservative fingerprint for the two public Dubai listing feeds.
 
     Only exact buyer + title + closing-date matches are treated as duplicate
-    candidates. Similar titles alone are deliberately not merged.
+    candidates across the public Dubai listing feeds. Similar titles alone are deliberately not merged.
     """
     if item.get("c") != "الإمارات" or item.get("s") not in {"dewa", "esupply", "digitaldubai"}:
         return None
@@ -138,7 +138,7 @@ def fallback_source_items(source, old, amman_now=None, now_utc=None):
     ADGPG and DEWA are deliberately fail-closed: a future due date alone
     is not proof that a previously observed tender remains OPEN after an outage.
     """
-    if source in {"adgpg", "dewa", "esupply"}:
+    if source in {"adgpg", "dewa", "esupply", "digitaldubai"}:
         return []
     return [
         item for item in old
