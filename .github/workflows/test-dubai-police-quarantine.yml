@@ -25,7 +25,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Clone the review branch
-        run: git clone --depth 1 --branch feat/dubai-police-quarantine-20261230 https://github.com/aalsalam818-cpu/TenderHub.git .
+        run: git clone --depth 1 --branch "${GITHUB_HEAD_REF:-${GITHUB_REF_NAME}}" https://github.com/aalsalam818-cpu/TenderHub.git .
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
