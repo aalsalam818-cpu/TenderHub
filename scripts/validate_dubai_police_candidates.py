@@ -3,7 +3,6 @@ import datetime
 import json
 import pathlib
 import re
-import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CANDIDATE_FILE = ROOT / "data" / "quarantine" / "dubai_police_candidates.json"
@@ -32,7 +31,7 @@ def load_candidates(path=CANDIDATE_FILE):
         datetime.date.fromisoformat(row["deadline"])
         sources = row.get("evidence_sources", [])
         if len(set(sources)) < 2:
-            raise ValueError("candidate requires two independent discovery indexes")
+            raise ValueError("candidate requires two distinct discovery indexes")
     return payload
 
 
