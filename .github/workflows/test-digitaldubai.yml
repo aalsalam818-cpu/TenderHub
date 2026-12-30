@@ -1,6 +1,11 @@
 name: Test Digital Dubai public tender source
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/fetch_ted.py'
+      - 'scripts/test_digitaldubai.py'
+      - '.github/workflows/test-digitaldubai.yml'
   push:
     branches: [main]
     paths:
