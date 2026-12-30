@@ -1,6 +1,12 @@
 name: Audit Dubai tender duplicates
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'data.json'
+      - 'scripts/fetch_ted.py'
+      - 'scripts/test_dubai_dedup.py'
+      - '.github/workflows/test-dubai-dedup.yml'
   push:
     branches: [main, fix/dubai-cross-source-dedup-20261229]
     paths:
