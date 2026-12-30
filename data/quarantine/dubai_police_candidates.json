@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T20:00:00Z",
+  "generated_at": "2026-12-30T22:00:00Z",
   "authority": "Dubai Police",
   "publication_status": "quarantine_only",
   "policy": "Aggregator cross-listings are discovery leads, not independent proof and not official notices. The aggregators may share upstream sources. Never merge this file into data.json or display these records as verified tenders without an accessible original Dubai Police notice or official tender document.",
@@ -13,6 +13,11 @@
     {
       "name": "TendersOnTime",
       "url": "https://www.tendersontime.com/uae/authority/dubai-police-tenders-48/",
+      "type": "commercial_aggregator"
+    },
+    {
+      "name": "TendersArabia",
+      "url": "https://www.tendersarabia.com/authorities/uae/dubai-police-tenders-ac/",
       "type": "commercial_aggregator"
     }
   ],
@@ -116,6 +121,42 @@
       "evidence_urls": [
         "https://www.uaetenders.com/authority/dubai-police-tenders-48/",
         "https://www.tendersontime.com/uae/authority/dubai-police-tenders-48/"
+      ],
+      "evidence_strength": "cross_listed_aggregator_only"
+    },
+    {
+      "external_ref": "154647982",
+      "title": "Modernizing and Developing Backup Power Supply Units, General Department of Forensic Evidence",
+      "deadline": "2027-01-06",
+      "authority_claim": "Dubai Police",
+      "status": "unverified_quarantine",
+      "evidence_sources": [
+        "UAETenders",
+        "TendersOnTime",
+        "TendersArabia"
+      ],
+      "conflict_group": "154647982",
+      "evidence_urls": [
+        "https://www.uaetenders.com/authority/dubai-police-tenders-48/",
+        "https://www.tendersontime.com/tenders-details/modernizing-and-developing-backup-power-supply-units-general-department-forensic-evidence-937bdae/",
+        "https://www.tendersarabia.com/authorities/uae/dubai-police-tenders-ac/"
+      ],
+      "evidence_strength": "cross_listed_aggregator_only"
+    },
+    {
+      "external_ref": "154647981",
+      "title": "Inviting a Tender to Supply Housing Supplies",
+      "deadline": "2027-01-20",
+      "authority_claim": "Dubai Police",
+      "status": "unverified_quarantine",
+      "evidence_sources": [
+        "UAETenders",
+        "TendersArabia"
+      ],
+      "conflict_group": "154647981",
+      "evidence_urls": [
+        "https://www.uaetenders.com/authority/dubai-police-tenders-48/",
+        "https://www.tendersarabia.com/authorities/uae/dubai-police-tenders-ac/"
       ],
       "evidence_strength": "cross_listed_aggregator_only"
     }
