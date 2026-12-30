@@ -3,6 +3,7 @@ import datetime
 import json
 import pathlib
 import re
+from urllib.parse import urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CANDIDATE_FILE = ROOT / "data" / "quarantine" / "dubai_police_candidates.json"
@@ -29,9 +30,13 @@ def load_candidates(path=CANDIDATE_FILE):
         if row.get("authority_claim") != "Dubai Police":
             raise ValueError("unexpected authority claim")
         datetime.date.fromisoformat(row["deadline"])
-        sources = row.get("evidence_sources", [])
-        if len(set(sources)) < 2:
-            raise ValueError("candidate requires two distinct discovery indexes")
+        urls = row.get("evidence_urls", [])
+        if not urls:
+            raise ValueError("candidate requires traceable evidence URLs")
+        if any(urlparse(url).scheme != "https" or not urlparse(url).netloc for url in urls):
+            raise ValueError("evidence URL must be an absolute HTTPS URL")
+        if row.get("evidence_strength") != "cross_listed_aggregator_only":
+            raise ValueError("aggregator-only evidence must remain explicitly unverified")
     return payload
 
 
