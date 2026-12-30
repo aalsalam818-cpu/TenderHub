@@ -1,0 +1,31 @@
+name: Test Dubai Police quarantine safeguards
+on:
+  pull_request:
+    paths:
+      - 'data/quarantine/dubai_police_candidates.json'
+      - 'scripts/validate_dubai_police_candidates.py'
+      - 'scripts/test_dubai_police_quarantine.py'
+      - '.github/workflows/test-dubai-police-quarantine.yml'
+  push:
+    branches:
+      - 'feat/dubai-police-quarantine-20261230'
+    paths:
+      - 'data/quarantine/dubai_police_candidates.json'
+      - 'scripts/validate_dubai_police_candidates.py'
+      - 'scripts/test_dubai_police_quarantine.py'
+      - '.github/workflows/test-dubai-police-quarantine.yml'
+permissions:
+  contents: read
+jobs:
+  quarantine-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate candidate register remains quarantined
+        run: python scripts/validate_dubai_police_candidates.py
+      - name: Run quarantine regression tests
+        run: python -m unittest scripts/test_dubai_police_quarantine.py -v
