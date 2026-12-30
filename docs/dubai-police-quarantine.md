@@ -2,8 +2,8 @@
 
 This register is intentionally separate from `data.json` and the tender ingestion pipeline.
 
-- The two indexes below are commercial aggregators, not the issuing authority.
-- Matching references across two aggregators improves discovery confidence only; it does not prove the original notice, current status, or deadline.
+- The indexes below are commercial aggregators, not the issuing authority.
+- Matching references across different indexes improves discovery confidence only; the indexes may share upstream information and do not prove the original notice, current status, or deadline.
 - Every row remains `unverified_quarantine`.
 - Do not publish, alert on, or treat these as verified opportunities until an accessible Dubai Police original notice or official tender document is captured and checked.
 - Conflicting versions for the same external reference must be retained for human review, not silently overwritten.
