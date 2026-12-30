@@ -24,10 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-        with:
-          # Fetch the current branch head; earlier API-written commits may no longer be the branch tip.
-          ref: ${{ github.head_ref || github.ref_name }}
+      - name: Clone the review branch
+        run: git clone --depth 1 --branch feat/dubai-police-quarantine-20261230 https://github.com/aalsalam818-cpu/TenderHub.git .
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
