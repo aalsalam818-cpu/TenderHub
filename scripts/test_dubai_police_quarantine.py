@@ -25,13 +25,13 @@ class DubaiPoliceQuarantineTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "duplicate external reference"):
                 MODULE.load_candidates(path)
 
-    def test_single_index_is_not_enough(self):
+    def test_missing_evidence_url_is_rejected(self):
         payload = MODULE.load_candidates()
-        payload["candidates"][0]["evidence_sources"] = ["UAETenders"]
+        payload["candidates"][0]["evidence_urls"] = []
         with tempfile.TemporaryDirectory() as tmp:
             path = pathlib.Path(tmp) / "candidates.json"
             path.write_text(json.dumps(payload), encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "two distinct"):
+            with self.assertRaisesRegex(ValueError, "traceable evidence URLs"):
                 MODULE.load_candidates(path)
 
     def test_candidate_cannot_be_marked_verified(self):
@@ -41,6 +41,15 @@ class DubaiPoliceQuarantineTests(unittest.TestCase):
             path = pathlib.Path(tmp) / "candidates.json"
             path.write_text(json.dumps(payload), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "publication status"):
+                MODULE.load_candidates(path)
+
+    def test_non_https_evidence_url_is_rejected(self):
+        payload = MODULE.load_candidates()
+        payload["candidates"][0]["evidence_urls"] = ["http://example.com/notice"]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "candidates.json"
+            path.write_text(json.dumps(payload), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "absolute HTTPS"):
                 MODULE.load_candidates(path)
 
 
