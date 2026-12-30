@@ -1,6 +1,11 @@
 name: Test DEWA Dubai tender source
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/fetch_ted.py'
+      - 'scripts/test_dewa.py'
+      - '.github/workflows/test-dewa.yml'
   push:
     branches: [main, probe/dewa-listing, fix/dewa-zero-current-20261229]
     paths:
