@@ -53,5 +53,28 @@ class DubaiPoliceQuarantineTests(unittest.TestCase):
                 MODULE.load_candidates(path)
 
 
+    def test_feed_object_items_detect_quarantine_leak(self):
+        payload = MODULE.load_candidates()
+        ref = payload["candidates"][0]["external_ref"]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "data.json"
+            path.write_text(json.dumps({"updated": "2026-12-30", "items": [
+                {"id": "dubai-police-" + ref}
+            ]}), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "quarantine leakage"):
+                MODULE.assert_no_quarantine_leak(payload, path)
+
+    def test_json_string_wrapped_feed_detects_quarantine_leak(self):
+        payload = MODULE.load_candidates()
+        ref = payload["candidates"][0]["external_ref"]
+        inner = json.dumps({"updated": "2026-12-30", "items": [
+            {"id": "dubai-police-" + ref}
+        ]})
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "data.json"
+            path.write_text(json.dumps(inner), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "quarantine leakage"):
+                MODULE.assert_no_quarantine_leak(payload, path)
+
 if __name__ == "__main__":
     unittest.main()
