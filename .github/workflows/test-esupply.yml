@@ -1,6 +1,11 @@
 name: Test Dubai eSupply tender source
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/fetch_ted.py'
+      - 'scripts/test_esupply.py'
+      - '.github/workflows/test-esupply.yml'
   push:
     branches: [main, probe/dubai-official-portals-20261229]
     paths:
