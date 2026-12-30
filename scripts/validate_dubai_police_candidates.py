@@ -40,17 +40,38 @@ def load_candidates(path=CANDIDATE_FILE):
     return payload
 
 
+def public_feed_ids(path=PUBLIC_FEED):
+    """Read both supported feed encodings and return IDs from the actual items array."""
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    # Some repository revisions store the JSON document as a JSON string.
+    if isinstance(raw, str):
+        raw = json.loads(raw)
+    if isinstance(raw, dict):
+        rows = raw.get("items")
+    elif isinstance(raw, list):
+        rows = raw
+    else:
+        rows = None
+    if not isinstance(rows, list):
+        raise ValueError("public feed must be a list or an object with an items list")
+    return {str(row.get("id", "")) for row in rows if isinstance(row, dict)}
+
+
+def assert_no_quarantine_leak(payload, feed_path=PUBLIC_FEED):
+    if not feed_path.exists():
+        return
+    public_ids = public_feed_ids(feed_path)
+    leaked = [row["external_ref"] for row in payload["candidates"]
+              if "dubai-police-" + row["external_ref"] in public_ids]
+    if leaked:
+        raise ValueError("quarantine leakage into public feed: " + ", ".join(leaked))
+
+
 def main():
     payload = load_candidates()
     # This validator deliberately has no writer and no import path to fetch_ted.
     # It cannot add candidates to data.json or make them public.
-    if PUBLIC_FEED.exists():
-        feed = json.loads(PUBLIC_FEED.read_text(encoding="utf-8"))
-        public_ids = {str(x.get("id", "")) for x in feed if isinstance(x, dict)}
-        leaked = [x["external_ref"] for x in payload["candidates"]
-                  if "dubai-police-" + x["external_ref"] in public_ids]
-        if leaked:
-            raise SystemExit("quarantine leakage into public feed: " + ", ".join(leaked))
+    assert_no_quarantine_leak(payload)
     print("PASS: %d Dubai Police leads validated; all remain quarantine-only"
           % len(payload["candidates"]))
 
