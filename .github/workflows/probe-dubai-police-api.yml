@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/probe_dubai_police_api.py'
+      - 'scripts/probe_dubai_detail.py'
       - '.github/workflows/probe-dubai-police-api.yml'
 permissions:
   contents: read
@@ -20,5 +21,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Probe public pages and read-only API routes
+      - name: Probe Dubai Police public pages and read-only API routes
         run: python scripts/probe_dubai_police_api.py
+      - name: Probe eSupply guest listings and public Dubai pages
+        continue-on-error: true
+        run: python scripts/probe_dubai_detail.py
