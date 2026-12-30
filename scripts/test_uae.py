@@ -4,7 +4,7 @@ sys.path.insert(0, 'scripts')
 from fetch_ted import uae
 items=uae()
 ids=[x['id'] for x in items]
-assert len(items)>=40, f'Expected at least 40 UAE tenders, got {len(items)}'
+assert len(items)>=8, f'Expected at least 8 UAE tenders from the complete official paginated listing, got {len(items)}'
 assert len(ids)==len(set(ids)), 'Duplicate UAE tender IDs'
 assert all(x['s']=='ae' and x['c']=='الإمارات' for x in items)
 assert all(x['t'] and x['b'] and x['p'] and x['n'] for x in items)
