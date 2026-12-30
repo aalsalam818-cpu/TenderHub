@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T00:00:00Z",
+  "generated_at": "2026-12-30T20:00:00Z",
   "authority": "Dubai Police",
   "publication_status": "quarantine_only",
-  "policy": "Candidates from aggregators are discovery leads only. Never merge this file into data.json or display these records as verified tenders without an accessible original Dubai Police notice or official tender document.",
+  "policy": "Aggregator cross-listings are discovery leads, not independent proof and not official notices. The aggregators may share upstream sources. Never merge this file into data.json or display these records as verified tenders without an accessible original Dubai Police notice or official tender document.",
   "discovery_sources": [
     {
       "name": "UAETenders",
@@ -27,7 +27,12 @@
         "UAETenders",
         "TendersOnTime"
       ],
-      "conflict_group": "154636521"
+      "conflict_group": "154636521",
+      "evidence_urls": [
+        "https://www.uaetenders.com/authority/dubai-police-tenders-48/",
+        "https://www.tendersontime.com/tenders-details/development-and-modernization-central-prison-secretariat-building-93790e9/"
+      ],
+      "evidence_strength": "cross_listed_aggregator_only"
     },
     {
       "external_ref": "154600059",
@@ -39,7 +44,12 @@
         "UAETenders",
         "TendersOnTime"
       ],
-      "conflict_group": "154600059"
+      "conflict_group": "154600059",
+      "evidence_urls": [
+        "https://www.uaetenders.com/authority/dubai-police-tenders-48/",
+        "https://www.tendersontime.com/uae/authority/dubai-police-tenders-48/"
+      ],
+      "evidence_strength": "cross_listed_aggregator_only"
     },
     {
       "external_ref": "154589519",
@@ -51,7 +61,12 @@
         "UAETenders",
         "TendersOnTime"
       ],
-      "conflict_group": "154589519"
+      "conflict_group": "154589519",
+      "evidence_urls": [
+        "https://www.uaetenders.com/authority/dubai-police-tenders-48/",
+        "https://www.tendersontime.com/tenders-details/tender-enterprise-biobank-management-platform-new-forensic-building-936d94f/"
+      ],
+      "evidence_strength": "cross_listed_aggregator_only"
     },
     {
       "external_ref": "154589518",
@@ -63,7 +78,12 @@
         "UAETenders",
         "TendersOnTime"
       ],
-      "conflict_group": "154589518"
+      "conflict_group": "154589518",
+      "evidence_urls": [
+        "https://www.uaetenders.com/authority/dubai-police-tenders-48/",
+        "https://www.tendersontime.com/uae/authority/dubai-police-tenders-48/"
+      ],
+      "evidence_strength": "cross_listed_aggregator_only"
     },
     {
       "external_ref": "154477760",
@@ -75,7 +95,12 @@
         "UAETenders",
         "TendersOnTime"
       ],
-      "conflict_group": "154477760"
+      "conflict_group": "154477760",
+      "evidence_urls": [
+        "https://www.uaetenders.com/authority/dubai-police-tenders-48/",
+        "https://www.tendersontime.com/uae/authority/dubai-police-tenders-48/"
+      ],
+      "evidence_strength": "cross_listed_aggregator_only"
     },
     {
       "external_ref": "154477759",
@@ -87,7 +112,12 @@
         "UAETenders",
         "TendersOnTime"
       ],
-      "conflict_group": "154477759"
+      "conflict_group": "154477759",
+      "evidence_urls": [
+        "https://www.uaetenders.com/authority/dubai-police-tenders-48/",
+        "https://www.tendersontime.com/uae/authority/dubai-police-tenders-48/"
+      ],
+      "evidence_strength": "cross_listed_aggregator_only"
     }
   ]
 }
