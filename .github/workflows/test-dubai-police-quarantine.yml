@@ -1,10 +1,12 @@
 name: Test Dubai Police quarantine safeguards
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - 'data/quarantine/dubai_police_candidates.json'
       - 'scripts/validate_dubai_police_candidates.py'
       - 'scripts/test_dubai_police_quarantine.py'
+      - 'docs/dubai-police-quarantine.md'
       - '.github/workflows/test-dubai-police-quarantine.yml'
   push:
     branches:
@@ -13,6 +15,7 @@ on:
       - 'data/quarantine/dubai_police_candidates.json'
       - 'scripts/validate_dubai_police_candidates.py'
       - 'scripts/test_dubai_police_quarantine.py'
+      - 'docs/dubai-police-quarantine.md'
       - '.github/workflows/test-dubai-police-quarantine.yml'
 permissions:
   contents: read
