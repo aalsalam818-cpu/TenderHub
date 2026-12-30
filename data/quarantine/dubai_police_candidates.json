@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-30T00:00:00Z",
+  "authority": "Dubai Police",
+  "publication_status": "quarantine_only",
+  "policy": "Candidates from aggregators are discovery leads only. Never merge this file into data.json or display these records as verified tenders without an accessible original Dubai Police notice or official tender document.",
+  "discovery_sources": [
+    {
+      "name": "UAETenders",
+      "url": "https://www.uaetenders.com/authority/dubai-police-tenders-48/",
+      "type": "commercial_aggregator"
+    },
+    {
+      "name": "TendersOnTime",
+      "url": "https://www.tendersontime.com/uae/authority/dubai-police-tenders-48/",
+      "type": "commercial_aggregator"
+    }
+  ],
+  "candidates": [
+    {
+      "external_ref": "154636521",
+      "title": "Development and Modernization of the Central Prison - Secretariat Building",
+      "deadline": "2027-01-21",
+      "authority_claim": "Dubai Police",
+      "status": "unverified_quarantine",
+      "evidence_sources": [
+        "UAETenders",
+        "TendersOnTime"
+      ],
+      "conflict_group": "154636521"
+    },
+    {
+      "external_ref": "154600059",
+      "title": "Invitation to Tender for Calibration Materials for the Department of Nuclear Physics",
+      "deadline": "2027-01-07",
+      "authority_claim": "Dubai Police",
+      "status": "unverified_quarantine",
+      "evidence_sources": [
+        "UAETenders",
+        "TendersOnTime"
+      ],
+      "conflict_group": "154600059"
+    },
+    {
+      "external_ref": "154589519",
+      "title": "Tender for the Enterprise Biobank Management Platform for the New Forensic Building",
+      "deadline": "2027-01-11",
+      "authority_claim": "Dubai Police",
+      "status": "unverified_quarantine",
+      "evidence_sources": [
+        "UAETenders",
+        "TendersOnTime"
+      ],
+      "conflict_group": "154589519"
+    },
+    {
+      "external_ref": "154589518",
+      "title": "Renting Electricity Generators for Events during the 2027 Tactical and Rescue Teams Championship",
+      "deadline": "2027-01-04",
+      "authority_claim": "Dubai Police",
+      "status": "unverified_quarantine",
+      "evidence_sources": [
+        "UAETenders",
+        "TendersOnTime"
+      ],
+      "conflict_group": "154589518"
+    },
+    {
+      "external_ref": "154477760",
+      "title": "Implementing Management and Operation Work for the Dubai Police Officers Club Hotel",
+      "deadline": "2027-01-07",
+      "authority_claim": "Dubai Police",
+      "status": "unverified_quarantine",
+      "evidence_sources": [
+        "UAETenders",
+        "TendersOnTime"
+      ],
+      "conflict_group": "154477760"
+    },
+    {
+      "external_ref": "154477759",
+      "title": "Maintenance of the Padel Tennis Court and Ground Tennis Court",
+      "deadline": "2027-01-04",
+      "authority_claim": "Dubai Police",
+      "status": "unverified_quarantine",
+      "evidence_sources": [
+        "UAETenders",
+        "TendersOnTime"
+      ],
+      "conflict_group": "154477759"
+    }
+  ]
+}
