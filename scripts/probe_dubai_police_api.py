@@ -57,6 +57,21 @@ for path in ["/api/dp-services","/api/dp-general-contents","/api/dp-service-dash
  for suffix in ["","?locale=en"]:
   result=get(CMS+path+suffix)
   print("CMS_MINIMAL_ENDPOINT",json.dumps({"path":path,"query":suffix,"status":result["status"],"bytes":len(result["body"]),"title":re.search(r"<title[^>]*>(.*?)</title>",result["body"],re.I|re.S).group(1).strip() if re.search(r"<title[^>]*>(.*?)</title>",result["body"],re.I|re.S) else "", "text":html_text(result["body"])},ensure_ascii=False))
+# Parse the unfiltered public services catalogue and test only direct public
+# document URLs for entries whose own metadata mentions suppliers or tenders.
+catalogue=get(CMS+"/api/dp-services")
+try:
+ payload=json.loads(catalogue["body"])
+ rows=payload.get("data",[]) if isinstance(payload,dict) else []
+ matches=[x for x in rows if re.search(r"supplier|tender|procurement",json.dumps(x,ensure_ascii=False),re.I)]
+ print("CMS_SERVICE_CATALOGUE",json.dumps({"status":catalogue["status"],"count":len(rows),"matches":[{k:x.get(k) for k in ["id","documentId","name","url","serviceKey","updatedAt","action","portalLogin","uaePassLogin"]} for x in matches]},ensure_ascii=False))
+ for x in matches:
+  for key in [x.get("documentId"),str(x.get("id")) if x.get("id") is not None else None]:
+   if key:
+    detail=get(CMS+"/api/dp-services/"+key)
+    print("CMS_SERVICE_DETAIL",json.dumps({"key":key,"status":detail["status"],"bytes":len(detail["body"]),"text":html_text(detail["body"])},ensure_ascii=False))
+except Exception as e:
+ print("CMS_SERVICE_CATALOGUE_PARSE_ERROR",repr(e))
 print("DUBAI_POLICE_CMS_CHECK_DONE")
 sys.exit(0)
 paths=[
