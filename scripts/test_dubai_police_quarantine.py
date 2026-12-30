@@ -25,13 +25,13 @@ class DubaiPoliceQuarantineTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "duplicate external reference"):
                 MODULE.load_candidates(path)
 
-    def test_single_aggregator_is_not_enough(self):
+    def test_single_index_is_not_enough(self):
         payload = MODULE.load_candidates()
         payload["candidates"][0]["evidence_sources"] = ["UAETenders"]
         with tempfile.TemporaryDirectory() as tmp:
             path = pathlib.Path(tmp) / "candidates.json"
             path.write_text(json.dumps(payload), encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "two independent"):
+            with self.assertRaisesRegex(ValueError, "two distinct"):
                 MODULE.load_candidates(path)
 
     def test_candidate_cannot_be_marked_verified(self):
