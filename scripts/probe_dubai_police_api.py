@@ -51,6 +51,12 @@ for label,path,params in checks:
  url=CMS+path+"?"+urlencode(params)
  result=get(url)
  print("CMS_ENDPOINT",json.dumps({"name":label,"status":result["status"],"url":result["url"],"bytes":len(result["body"]),"title":re.search(r"<title[^>]*>(.*?)</title>",result["body"],re.I|re.S).group(1).strip() if re.search(r"<title[^>]*>(.*?)</title>",result["body"],re.I|re.S) else "", "text":html_text(result["body"]),"cookies":len(cookies)},ensure_ascii=False))
+# A minimal, read-only retry checks whether the WAF rejection is triggered by
+# query parameters or by the public collection paths themselves. No auth or evasion.
+for path in ["/api/dp-services","/api/dp-general-contents","/api/dp-service-dashboards","/api/dp-open-datas"]:
+ for suffix in ["","?locale=en"]:
+  result=get(CMS+path+suffix)
+  print("CMS_MINIMAL_ENDPOINT",json.dumps({"path":path,"query":suffix,"status":result["status"],"bytes":len(result["body"]),"title":re.search(r"<title[^>]*>(.*?)</title>",result["body"],re.I|re.S).group(1).strip() if re.search(r"<title[^>]*>(.*?)</title>",result["body"],re.I|re.S) else "", "text":html_text(result["body"])},ensure_ascii=False))
 print("DUBAI_POLICE_CMS_CHECK_DONE")
 sys.exit(0)
 paths=[
