@@ -1,4 +1,5 @@
 name: Probe UAE official procurement portals
+# Regional portal coverage audit, read-only
 on:
   workflow_dispatch:
   push:
