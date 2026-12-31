@@ -7,21 +7,24 @@ TLS_CONTEXT = ssl.create_default_context()
 PAGE = "https://mof.gov.ae/en/public-finance/government-procurement/current-business-opportunities/"
 AJAX = "https://mof.gov.ae/wp-admin/admin-ajax.php"
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 TenderHub public tender index/1.0",
+    "User-Agent": "Mozilla/5.0 TenderHub public-source audit/1.0",
     "Accept": "text/html,application/xhtml+xml,application/json,*/*",
     "Accept-Language": "en-US,en;q=0.9,ar;q=0.8",
 }
 
-def request_with_retry(request, timeout=20, attempts=4):
+def request_with_retry(request, timeout=10, attempts=8):
     last = None
     for attempt in range(attempts):
         try:
-            with urllib.request.urlopen(request, timeout=timeout, context=TLS_CONTEXT) as response:
+            # Rebuild the verified system context on each retry: the MoF edge
+            # intermittently presents different TLS chains across connections.
+            context = ssl.create_default_context()
+            with urllib.request.urlopen(request, timeout=timeout, context=context) as response:
                 return response.status, response.geturl(), response.read(8_000_000).decode("utf-8", "replace")
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
             last = exc
             if attempt + 1 < attempts:
-                time.sleep(min(2 ** attempt, 12))
+                time.sleep(1)
     raise RuntimeError(type(last).__name__ + ": " + str(last)[:400])
 
 class PageAudit(HTMLParser):
@@ -118,12 +121,12 @@ def main():
     for item in audit.scripts:
         if not item["src"]:
             continue
-        if not any(term in item["src"].lower() for term in ("mof-dpp", "custom-scripts")):
+        if "mof-dpp" not in item["src"].lower():
             continue
         script_url = urllib.parse.urljoin(PAGE, item["src"])
         try:
             js_status, js_final, js_body = request_with_retry(
-                urllib.request.Request(script_url, headers=HEADERS), timeout=20, attempts=4
+                urllib.request.Request(script_url, headers=HEADERS), timeout=10, attempts=8
             )
             matches = re.findall(
                 r".{0,160}(?:mof_dpp_[A-Za-z0-9_]+|admin-ajax\.php|pagination|currentPage|pageNumber).{0,220}",
