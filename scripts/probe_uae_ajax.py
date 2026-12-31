@@ -124,7 +124,7 @@ def main():
                 urllib.request.Request(script_url, headers=HEADERS), timeout=15, attempts=1
             )
             matches = re.findall(
-                r".{0,160}(?:mof_dpp_[A-Za-z0-9_]+|admin-ajax\\.php|pagination|currentPage|pageNumber).{0,220}",
+                r".{0,160}(?:mof_dpp_[A-Za-z0-9_]+|admin-ajax\.php|pagination|currentPage|pageNumber).{0,220}",
                 js_body, re.I
             )[:20]
             if matches:
