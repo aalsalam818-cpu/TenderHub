@@ -138,7 +138,7 @@ def fallback_source_items(source, old, amman_now=None, now_utc=None):
     ADGPG and DEWA are deliberately fail-closed: a future due date alone
     is not proof that a previously observed tender remains OPEN after an outage.
     """
-    if source in {"adgpg", "dewa", "esupply", "digitaldubai", "ajman"}:
+    if source in {"adgpg", "dewa", "esupply", "digitaldubai", "ajman", "sharjah"}:
         return []
     return [
         item for item in old
@@ -1255,6 +1255,148 @@ class TenderDaleelDetail(HTMLParser):
 
 AJMAN_TENDER_LIST = "https://ajmandof.ae/ar/tenders/"
 AJMAN_LAST_AUDIT = {}
+
+
+SHARJAH_LIST_URL = "https://www.eprocurement.sfd.gov.ae/esop/guest/go/public/opportunity/current?locale=en_GB&customLoginPage=/web/login.html"
+SHARJAH_LAST_AUDIT = {}
+
+class SharjahOpportunityRows(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.rows = []
+        self.row = None
+        self.cell = None
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "tr":
+            self.row = {"cells": [], "onclick": []}
+        elif self.row is not None and tag in {"td", "th"}:
+            self.cell = []
+        elif self.row is not None and tag == "a" and attrs.get("onclick"):
+            self.row["onclick"].append(attrs["onclick"])
+    def handle_data(self, data):
+        if self.row is not None and self.cell is not None:
+            value = " ".join(data.split())
+            if value:
+                self.cell.append(value)
+    def handle_endtag(self, tag):
+        if self.row is None:
+            return
+        if tag in {"td", "th"} and self.cell is not None:
+            self.row["cells"].append(" ".join(self.cell).strip())
+            self.cell = None
+        elif tag == "tr":
+            if self.row["cells"]:
+                self.rows.append(self.row)
+            self.row = None
+            self.cell = None
+
+def sharjah():
+    """Read Sharjah's public JAGGAER opportunities; publish only bid invitations, never RFIs."""
+    from http.cookiejar import CookieJar
+    from urllib.request import build_opener, HTTPCookieProcessor
+    import html as html_module
+    headers = {
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml",
+    }
+    opener = build_opener(HTTPCookieProcessor(CookieJar()))
+    login_url = "https://www.eprocurement.sfd.gov.ae/web/login.html"
+    with opener.open(Request(login_url, headers=headers), timeout=25) as response:
+        if response.status != 200:
+            raise RuntimeError("Sharjah JAGGAER login landing HTTP " + str(response.status))
+        response.read(2_000_000)
+    with opener.open(Request(SHARJAH_LIST_URL, headers={**headers, "Referer": login_url}), timeout=25) as response:
+        if response.status != 200:
+            raise RuntimeError("Sharjah public opportunities HTTP " + str(response.status))
+        listing_html = response.read(5_000_000).decode("utf-8", "replace")
+        listing_url = response.geturl()
+    listing_parser = AjmanPageText()
+    listing_parser.feed(listing_html)
+    listing_text = re.sub(r"\s+", " ", " ".join(listing_parser.parts))
+    count_match = re.search(r"Showing Result\s+\d+\s*-\s*\d+\s+of\s+(\d+)\s+Current Opportunities", listing_text, re.I)
+    if not count_match:
+        raise RuntimeError("Sharjah public current-opportunity count missing")
+    reported_count = int(count_match.group(1))
+    row_parser = SharjahOpportunityRows()
+    row_parser.feed(listing_html)
+    rows = []
+    for row in row_parser.rows:
+        cells = row["cells"]
+        if len(cells) < 6 or not row["onclick"]:
+            continue
+        call = html_module.unescape(row["onclick"][0])
+        match = re.search(r"goToDetail\s*\(\s*'(\d+)'\s*,\s*'([^']+)'\s*\)", call)
+        if not match:
+            raise RuntimeError("Sharjah opportunity row has no verifiable detail ID: " + repr(row))
+        rows.append({
+            "detail_id": match.group(1),
+            "group_id": match.group(2),
+            "currency": cells[1],
+            "buyer": cells[2],
+            "title": cells[3],
+            "category": cells[4],
+            "deadline_raw": cells[5],
+        })
+    if len(rows) != reported_count:
+        raise RuntimeError("Sharjah listing pagination mismatch: reported " + str(reported_count) + ", parsed " + str(len(rows)))
+    output = []
+    excluded_rfi = 0
+    excluded_unknown = []
+    verified = 0
+    for row in rows:
+        detail_url = "https://www.eprocurement.sfd.gov.ae/esop/toolkit/opportunity/current/" + row["detail_id"] + "/detail.si"
+        with opener.open(Request(detail_url, headers={**headers, "Referer": listing_url}), timeout=25) as response:
+            if response.status != 200:
+                raise RuntimeError("Sharjah detail HTTP " + str(response.status) + " for " + row["detail_id"])
+            detail_html = response.read(5_000_000).decode("utf-8", "replace")
+        detail_parser = AjmanPageText()
+        detail_parser.feed(detail_html)
+        detail_text = re.sub(r"\s+", " ", " ".join(detail_parser.parts))
+        if row["title"] not in detail_text:
+            raise RuntimeError("Sharjah detail title does not match listing for " + row["detail_id"])
+        if row["buyer"] not in detail_text and "Buyer Organisation" not in detail_text:
+            raise RuntimeError("Sharjah detail buyer context missing for " + row["detail_id"])
+        deadline = datetime.datetime.strptime(row["deadline_raw"], "%d/%m/%Y %H:%M")
+        if row["deadline_raw"] not in detail_text:
+            raise RuntimeError("Sharjah listing deadline not confirmed on detail page for " + row["detail_id"])
+        lots_section = detail_text.split("Published Lots", 1)[1].split("Buyer Details", 1)[0] if "Published Lots" in detail_text and "Buyer Details" in detail_text else ""
+        lot_types = re.findall(r"\b(RFI|RFQ|RFP|ITT|ITB)\s+([A-Za-z0-9_-]+)", lots_section, re.I)
+        normalized_types = {kind.upper() for kind, _ in lot_types}
+        verified += 1
+        if not lot_types or not normalized_types.issubset({"RFI", "RFQ", "RFP", "ITT", "ITB"}):
+            excluded_unknown.append(row["detail_id"])
+            continue
+        eligible_types = normalized_types.intersection({"RFQ", "RFP", "ITT", "ITB"})
+        if not eligible_types:
+            excluded_rfi += 1
+            continue
+        project_match = re.search(r"Project Code\s+([A-Za-z0-9_-]+)", detail_text)
+        description_match = re.search(r"Description\s+(.+?)\s+Notes", detail_text)
+        project_code = project_match.group(1) if project_match else "sharjah-" + row["detail_id"]
+        title_lower = row["title"].lower()
+        sector = "التقنية" if any(x in title_lower for x in ("computer", "storage", "backup", "حوسبة", "تخزين", "نسخ احتياطي", "تقنية")) else "الخدمات"
+        output.append({
+            "id": "sharjah-" + row["detail_id"], "s": "sharjah", "c": "الإمارات",
+            "k": sector, "t": row["title"][:220],
+            "a": description_match.group(1)[:1000] if description_match else "",
+            "b": row["buyer"], "p": "", "e": deadline.date().isoformat(),
+            "ct": deadline.strftime("%H:%M"), "u": detail_url, "n": project_code,
+            "v": "منشور",
+            "z": "فرصة منشورة في بوابة المشتريات الحكومية بالشارقة؛ نوعها دعوة عروض وليس طلب معلومات.",
+            "ze": "Published Sharjah government procurement opportunity; verified as a bid solicitation, not an RFI.",
+        })
+    SHARJAH_LAST_AUDIT.clear()
+    SHARJAH_LAST_AUDIT.update({
+        "reported_current_opportunities": reported_count,
+        "parsed_rows": len(rows), "detail_verified": verified,
+        "published_bid_solicitations": len(output), "excluded_rfi": excluded_rfi,
+        "excluded_unclassified": len(excluded_unknown),
+    })
+    if excluded_unknown:
+        raise RuntimeError("Sharjah contains unclassified opportunity types; refusing publication: " + repr(excluded_unknown))
+    return output
+
 
 def ajman_date(value, label):
     value = normalize_arabic_digits(str(value or "")).strip()
@@ -2384,8 +2526,8 @@ def main():
     now_utc = datetime.datetime.now(datetime.timezone.utc)
     from zoneinfo import ZoneInfo
     amman_now = now_utc.astimezone(ZoneInfo("Asia/Amman"))
-    managed = {"ted", "wb", "bh", "ae", "adgpg", "joneps-index", "aseza-index", "aseza", "nepco", "apc", "gam", "jopetrol", "jpmc", "ywc", "dewa", "esupply", "digitaldubai", "ajman"}
-    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("dewa", dewa), ("esupply", esupply), ("digitaldubai", digital_dubai), ("adgpg", adgpg), ("ajman", ajman), ("joneps-index", joneps_index), ("aseza-index", aseza_index), ("nepco", nepco), ("apc", arab_potash), ("gam", greater_ammam), ("jopetrol", jopetrol), ("jpmc", jordan_phosphate)):
+    managed = {"ted", "wb", "bh", "ae", "adgpg", "joneps-index", "aseza-index", "aseza", "nepco", "apc", "gam", "jopetrol", "jpmc", "ywc", "dewa", "esupply", "digitaldubai", "ajman", "sharjah"}
+    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("dewa", dewa), ("esupply", esupply), ("digitaldubai", digital_dubai), ("adgpg", adgpg), ("ajman", ajman), ("sharjah", sharjah), ("joneps-index", joneps_index), ("aseza-index", aseza_index), ("nepco", nepco), ("apc", arab_potash), ("gam", greater_ammam), ("jopetrol", jopetrol), ("jpmc", jordan_phosphate)):
         source_started = time.monotonic()
         print(f"[source] START {source}", flush=True)
         try:
@@ -2494,7 +2636,7 @@ def main():
     # Status counts describe what is actually published, not raw cards scraped
     # from a source (which may include closed or undated notices).
     for source in ("ted", "wb", "bh", "ae", "adgpg", "joneps-index", "aseza-index",
-                   "nepco", "apc", "jopetrol", "jpmc", "dewa", "esupply", "digitaldubai", "ajman"):
+                   "nepco", "apc", "jopetrol", "jpmc", "dewa", "esupply", "digitaldubai", "ajman", "sharjah"):
         if isinstance(status.get(source), int):
             if source == "ted":
                 status[source] = sum(1 for x in items if x.get("s", "ted") == "ted")
