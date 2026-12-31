@@ -2552,6 +2552,14 @@ def main():
             print(f"[source] ERROR {source}: {e} after {time.monotonic() - source_started:.1f}s", flush=True)
             if source == "aseza-index":
                 status["aseza-index-error"] = str(e)[:500]
+            # Never publish a partial UAE snapshot when an official source that
+            # was previously integrated becomes unavailable or its parser breaks.
+            # A source outage is not evidence that its current tenders have closed.
+            if source in {"ae", "dewa", "esupply", "adgpg", "ajman", "sharjah"}:
+                raise RuntimeError(
+                    "Refusing to publish partial tender data: critical UAE source "
+                    + source + " failed: " + str(e)[:700]
+                ) from e
             got = fallback_source_items(source, old, amman_now=amman_now, now_utc=now_utc)
         items += got
 
