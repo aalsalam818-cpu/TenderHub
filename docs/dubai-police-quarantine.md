@@ -52,3 +52,16 @@ A fresh cross-check found an important distinction:
 - Search-engine checks of the eight quarantined reference numbers and exact tender titles surfaced aggregator pages, but no indexed Dubai Police original notice or official tender document. Aggregator records therefore remain discovery leads only.
 
 **Conclusion:** eSupply was checked as an additional public route, but it does not close Dubai Police coverage. The authoritative Dubai Government guidance points to a separate Police procurement channel. Keep all eight candidate records quarantined. Do not publish them, infer an empty Police tender list, or claim full coverage. Next safe avenues are openly accessible official announcements/newspaper archives; the supplier-only GRP/Tejari path remains out of scope without authorized public access.
+
+
+## Public-source recheck — 2026-12-31 (second pass)
+
+A second public-web pass produced a useful contradiction, but still no primary-source notice:
+
+- A UAE tender directory page for Dubai Police states “no open tenders” and says it was last updated 2026-12-27: https://uaebusinessgate.ae/buyer/dubai-police. This is a third-party directory, not an official Police source, so it is only a dated cross-check, not authoritative proof of an empty list.
+- On the other hand, TendersOnTime and UAETenders show the eight quarantined candidates with publication dates between 2026-12-24 and 2026-12-29 and future deadlines. They hide the purchaser document reference and/or tender notice behind subscriber login; they do not expose the original notice or its official URL. Examples: https://www.tendersontime.com/tenders-details/development-and-modernization-central-prison-secretariat-building-93790e9/ and https://www.tendersontime.com/tenders-details/invitation-tender-calibration-materials-department-nuclear-physics-937027b/.
+- Searches for the exact English titles, the supplied reference numbers, and Arabic title phrases did not surface a Police-hosted notice or a readable newspaper clipping. Search results remained aggregator pages.
+- Dubai Government's official procurement page remains decisive on platform architecture: it says Police and DEWA each use separate procurement platforms; it also explains that supplier access and tender outcomes are available after registration/login: https://www.dubai.ae/ar/government-procurement.
+- The Police public-tender URL still renders only the generic SPA shell to an unauthenticated public fetch: https://www.dubaipolice.gov.ae/app/services/public-tender.
+
+**Decision:** Do not treat the third-party “no open tenders” page as proof of no opportunities, and do not promote the aggregator candidates into TenderHub. The eight candidates remain quarantined. No new official source or machine-readable public feed was found in this pass; Police coverage remains unresolved.
