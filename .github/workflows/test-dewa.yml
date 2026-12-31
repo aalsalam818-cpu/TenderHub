@@ -33,7 +33,9 @@ jobs:
           repo = os.environ["REPOSITORY"]
           ref = os.environ["SOURCE_REF"]
           for path in ("scripts/fetch_ted.py", "scripts/test_dewa.py", "data.json"):
-              os.makedirs(os.path.dirname(path), exist_ok=True)
+              directory = os.path.dirname(path)
+              if directory:
+                  os.makedirs(directory, exist_ok=True)
               url = f"https://raw.githubusercontent.com/{repo}/{ref}/{path}"
               req = Request(url, headers={"User-Agent": "TenderHub-DEWA-test/1.0"})
               with urlopen(req, timeout=45) as response:
