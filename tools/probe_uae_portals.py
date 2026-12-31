@@ -1,0 +1,93 @@
+"""Read-only discovery audit of official UAE procurement portals; no records are published."""
+import json, re, datetime
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from html.parser import HTMLParser
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
+from urllib.parse import urljoin
+
+SOURCES = [
+ ("Federal DPP", "https://mof.gov.ae/en/public-finance/government-procurement/current-business-opportunities/"),
+ ("Abu Dhabi ADGPG", "https://supplier.adgpg.gov.ae/pages/tender-list.html"),
+ ("Dubai eSupply home", "https://esupply.dubai.gov.ae/web/"),
+ ("Dubai eSupply guest list", "https://esupply.dubai.gov.ae/esop/guest/go/public/opportunity/current?locale=en_GB&customLoginPage=%2Fesupply%2Fweb%2Findex.html&customGuest="),
+ ("DEWA open tenders", "https://www.dewa.gov.ae/en/supplier/services/list-of-tender-documents"),
+ ("Digital Dubai tenders", "https://www.digitaldubai.ae/tenders"),
+ ("Sharjah SFD eProcurement home", "https://www.eprocurement.sfd.gov.ae/"),
+ ("Sharjah SFD eProcurement login", "https://www.eprocurement.sfd.gov.ae/web/login.html"),
+ ("Ajman DOF tenders and procurement", "https://www.ajmanded.ae/en/quick-links/tenders-and-procurement"),
+ ("Ajman DOF portal", "https://ajmandof.ae/"),
+ ("Ajman Tawreed tender details", "https://tawreed.ajman.ae/ords/r/tawreed_fusion/isupplier-dof109109/tender-details"),
+ ("RAK Public Services RakSupply", "https://supply.rak.ae/"),
+ ("RAK Department of Finance services", "https://finance.rak.ae/services"),
+ ("Fujairah Public Works English", "https://pwad.fujairah.ae/en"),
+ ("Fujairah Public Works tenders Arabic", "https://pwad.fujairah.ae/ar/tenders"),
+ ("Fujairah Ports suppliers hub", "https://fujairahport.ae/e-services/suppliers-hub/"),
+ ("Umm Al Quwain government", "https://www.uaq.ae/"),
+ ("UAE official tendering and awarding guide", "https://u.ae/en/information-and-services/business/public-private-people-partnership/ppp/government-tendering-and-awarding"),
+]
+
+class Page(HTMLParser):
+ def __init__(self, base):
+  super().__init__(convert_charrefs=True); self.base=base; self.title_on=False
+  self.title=[]; self.text=[]; self.links=[]; self.anchor=None; self.scripts=[]
+ def handle_starttag(self, tag, attrs):
+  a=dict(attrs)
+  if tag=="title": self.title_on=True
+  if tag=="a" and a.get("href"):
+   self.anchor={"text":"","url":urljoin(self.base,a["href"])}; self.links.append(self.anchor)
+  if tag=="script" and a.get("src"): self.scripts.append(urljoin(self.base,a["src"]))
+ def handle_endtag(self, tag):
+  if tag=="title": self.title_on=False
+  if tag=="a": self.anchor=None
+ def handle_data(self, data):
+  v=" ".join(data.split())
+  if not v:return
+  if self.title_on:self.title.append(v)
+  if len(self.text)<5000:self.text.append(v)
+  if self.anchor is not None:self.anchor["text"]=(self.anchor["text"]+" "+v).strip()
+
+def inspect(source):
+ name,url=source
+ req=Request(url,headers={"User-Agent":"Mozilla/5.0 TenderHub official public-source audit/1.0","Accept":"text/html,application/xhtml+xml,*/*"})
+ try:
+  with urlopen(req,timeout=25) as r:
+   raw=r.read(5_000_000); final=r.geturl(); status=r.status; ctype=r.headers.get("Content-Type","")
+  body=raw.decode("utf-8","replace")
+  p=Page(final); p.feed(body)
+  text=" ".join(p.text)
+  terms=re.compile(r"tender|procurement|opportunit|rfq|bid|مناقصة|ممارسة|مشتريات|عطاء|مورد",re.I)
+  contexts=[]
+  for m in list(terms.finditer(text))[:25]:
+   contexts.append(text[max(0,m.start()-100):m.start()+220])
+  relevant_links=[x for x in p.links if terms.search(x["text"]+" "+x["url"])]
+  return {"source":name,"requested_url":url,"final_url":final,"http_status":status,"content_type":ctype,"bytes":len(raw),
+          "title":" ".join(p.title)[:250],"text_sample":text[:2200],"term_contexts":contexts,
+          "relevant_links":relevant_links[:80],"scripts":p.scripts[:50]}
+ except Exception as e:
+  return {"source":name,"requested_url":url,"error":type(e).__name__,"message":str(e)[:500]}
+
+def main():
+ with ThreadPoolExecutor(max_workers=10) as pool:
+  results=list(pool.map(inspect,SOURCES))
+ # Keep DEWA markup evidence separate so its parser can be repaired from the actual response.
+ dewa=next((x for x in results if x["source"]=="DEWA open tenders"),None)
+ report={"checked_at":datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+         "read_only":True,"sources":results}
+ if dewa and "http_status" in dewa:
+  req=Request(dewa["final_url"],headers={"User-Agent":"Mozilla/5.0 TenderHub official public-source audit/1.0","Accept":"text/html,application/xhtml+xml,*/*"})
+  try:
+   with urlopen(req,timeout=25) as r: html=r.read(8_000_000).decode("utf-8","replace")
+   report["dewa_markup"]={"bytes":len(html),"has_tender_no":bool(re.search(r"Tender No",html,re.I)),
+    "has_name_of_tenderer":bool(re.search(r"Name of Tenderer",html,re.I)),
+    "has_status":bool(re.search(r"Tender Status",html,re.I)),
+    "has_floating_date":bool(re.search(r"Floating Date",html,re.I)),
+    "has_closing_date":bool(re.search(r"Closing Date",html,re.I)),
+    "html_start":html[:1800],
+    "tender_no_contexts":[re.sub(r"\s+"," ",html[max(0,m.start()-300):m.start()+700]) for m in list(re.finditer(r"Tender No",html,re.I))[:6]],
+    "form_tags":re.findall(r"<form\b[^>]*>",html,re.I)[:20],
+    "table_tags":len(re.findall(r"<table\b",html,re.I))}
+  except Exception as e: report["dewa_markup"]={"error":type(e).__name__,"message":str(e)[:500]}
+ print(json.dumps(report,ensure_ascii=False,indent=2))
+
+if __name__=="__main__":main()
