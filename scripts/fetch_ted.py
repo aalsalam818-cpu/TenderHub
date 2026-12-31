@@ -594,7 +594,7 @@ def dewa():
                     if response.status != 200:
                         raise RuntimeError("DEWA listing HTTP " + str(response.status))
                     candidate = response.read(8_000_000).decode("utf-8", "replace")
-                if re.search(r"Si No\\s*:\\s*\\d+", candidate, re.I):
+                if re.search(r"Si No\s*:\s*\d+", candidate, re.I):
                     body = candidate
                     break
                 request_errors.append(listing_url + ": page shell contained no tender blocks")
