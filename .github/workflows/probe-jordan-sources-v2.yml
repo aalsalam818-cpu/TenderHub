@@ -32,4 +32,12 @@ jobs:
           curl --fail --location --silent --show-error "https://codeload.github.com/${GITHUB_REPOSITORY}/tar.gz/refs/heads/${branch}" -o /tmp/tenderhub.tar.gz
           tar -xzf /tmp/tenderhub.tar.gz --strip-components=1
       - name: Probe official Jordan portals (read-only)
-        run: python3 probes/probe_jordan_sources_v2.py
+        run: python3 probes/probe_jordan_sources_v2.py | tee jordan-sources-v2-report.json
+      - name: Upload read-only source probe report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jordan-sources-v2-report
+          path: jordan-sources-v2-report.json
+          if-no-files-found: warn
+          retention-days: 14
