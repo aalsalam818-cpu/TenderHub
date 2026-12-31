@@ -6,7 +6,7 @@ TLS_CONTEXT = ssl.create_default_context(cafile=certifi.where())
 PAGE = "https://mof.gov.ae/en/public-finance/government-procurement/current-business-opportunities/"
 AJAX = "https://mof.gov.ae/wp-admin/admin-ajax.php"
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36 TenderHub public-source audit/1.0",
+    "User-Agent": "Mozilla/5.0 TenderHub public tender index/1.0",
     "Accept": "text/html,application/xhtml+xml,application/json,*/*",
     "Accept-Language": "en-US,en;q=0.9,ar;q=0.8",
 }
@@ -112,6 +112,25 @@ def main():
         "forms":audit.forms[:8],"scripts":scripts,
         "ajax_contexts":re.findall(r".{0,180}(?:admin-ajax\.php|mof_dpp_[A-Za-z0-9_]+|ajaxurl).{0,240}",html,re.I)[:40]
     },ensure_ascii=False))
+    # Inspect public JavaScript bundles referenced by the official page to find
+    # the real pagination contract rather than guessing an AJAX action.
+    for item in audit.scripts:
+        if not item["src"]:
+            continue
+        script_url = urllib.parse.urljoin(PAGE, item["src"])
+        try:
+            js_status, js_final, js_body = request_with_retry(
+                urllib.request.Request(script_url, headers=HEADERS), timeout=15, attempts=1
+            )
+            matches = re.findall(
+                r".{0,160}(?:mof_dpp_[A-Za-z0-9_]+|admin-ajax\\.php|pagination|currentPage|pageNumber).{0,220}",
+                js_body, re.I
+            )[:20]
+            if matches:
+                print("MOF_PUBLIC_JS " + json.dumps({"url":js_final,"status":js_status,"matches":matches},ensure_ascii=False))
+        except Exception as exc:
+            print("MOF_PUBLIC_JS_ERROR " + json.dumps({"url":script_url,"error":str(exc)[:180]}))
+
     for page in range(1,5):
         url = PAGE if page == 1 else PAGE + "?" + urllib.parse.urlencode({"mof-dpp-page":page})
         status, final, body = request_with_retry(urllib.request.Request(url,headers=HEADERS))
