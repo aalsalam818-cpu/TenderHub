@@ -559,6 +559,13 @@ DEWA_LAST_AUDIT = {}
 
 def dewa_date(value):
     value = " ".join(str(value or "").split())
+    arabic_months = {
+        "يناير":"Jan", "فبراير":"Feb", "مارس":"Mar", "أبريل":"Apr", "ابريل":"Apr",
+        "مايو":"May", "يونيو":"Jun", "يوليو":"Jul", "أغسطس":"Aug", "اغسطس":"Aug",
+        "سبتمبر":"Sep", "أكتوبر":"Oct", "اكتوبر":"Oct", "نوفمبر":"Nov", "ديسمبر":"Dec",
+    }
+    for arabic, english in arabic_months.items():
+        value = value.replace("-" + arabic + "-", "-" + english + "-")
     for fmt in ("%d-%b-%Y", "%d-%B-%Y", "%d-%m-%Y"):
         try:
             return datetime.datetime.strptime(value, fmt).date().isoformat()
@@ -586,6 +593,9 @@ def dewa():
     canonical_url = DEWA_LIST_URL.replace("https://www.", "https://", 1)
     if canonical_url != DEWA_LIST_URL:
         listing_urls.append(canonical_url)
+    # DEWA's official Arabic public page exposes the same tender register and
+    # remains a verified fallback when the English page serves only its shell.
+    listing_urls.append("https://dewa.gov.ae/open-tender")
     for listing_url in listing_urls:
         for attempt in range(2):
             try:
@@ -594,7 +604,10 @@ def dewa():
                     if response.status != 200:
                         raise RuntimeError("DEWA listing HTTP " + str(response.status))
                     candidate = response.read(8_000_000).decode("utf-8", "replace")
-                if re.search(r"Si No\s*:\s*\d+", candidate, re.I):
+                if (
+                    re.search(r"Si No\s*:\s*\d+", candidate, re.I)
+                    or re.search(r"الرقم التسلسلي\s*:\s*\d+", candidate)
+                ):
                     body = candidate
                     break
                 request_errors.append(listing_url + ": page shell contained no tender blocks")
@@ -717,6 +730,34 @@ def dewa():
         if recovered and len(recovered) == visible_count:
             rows = recovered
             malformed_cards = []
+        else:
+            # Arabic official DEWA page: same tender register, localized labels
+            # and status values. Require all visible tender blocks to parse.
+            arabic_blocks = re.split(r"(?=الرقم التسلسلي\s*:\s*\d+)", visible_body)
+            arabic_rows = []
+            for block in arabic_blocks:
+                if not re.match(r"الرقم التسلسلي\s*:\s*\d+", block):
+                    continue
+                number_match = re.search(r"رقم المناقصة\s*:\s*([A-Za-z0-9][A-Za-z0-9./_-]{2,30})", block)
+                title_match = re.search(r"وصف المناقصة\s*:\s*(.*?)\s*حالة المناقصة\s*:\s*(فعال|تمديد|مغلق)", block, re.I | re.S)
+                floating_match = re.search(r"تاريخ الإعلان\s*:\s*(\d{1,2}-[\u0600-\u06FF]+-\d{4})", block)
+                closing_match = re.search(r"تاريخ الإغلاق\s*:\s*(\d{1,2}-[\u0600-\u06FF]+-\d{4})", block)
+                if not (number_match and title_match and floating_match and closing_match):
+                    arabic_rows = []
+                    break
+                raw_status = title_match.group(2)
+                status = "Active" if raw_status == "فعال" else "Extended" if raw_status == "تمديد" else "Closed"
+                arabic_rows.append({
+                    "number": number_match.group(1),
+                    "title": title_match.group(1).strip(),
+                    "status": status,
+                    "floating": floating_match.group(1),
+                    "closing": closing_match.group(1),
+                })
+            arabic_count = len(re.findall(r"الرقم التسلسلي\s*:\s*\d+", visible_body))
+            if arabic_rows and len(arabic_rows) == arabic_count:
+                rows = arabic_rows
+                malformed_cards = []
 
     if not rows:
         title_match = re.search(r"<title[^>]*>(.*?)</title>", body, re.I | re.S)
