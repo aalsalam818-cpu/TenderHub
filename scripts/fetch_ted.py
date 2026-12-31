@@ -138,7 +138,7 @@ def fallback_source_items(source, old, amman_now=None, now_utc=None):
     ADGPG and DEWA are deliberately fail-closed: a future due date alone
     is not proof that a previously observed tender remains OPEN after an outage.
     """
-    if source in {"adgpg", "dewa", "esupply", "digitaldubai", "ajman", "sharjah"}:
+    if source in {"ae", "adgpg", "dewa", "esupply", "digitaldubai", "ajman", "sharjah"}:
         return []
     return [
         item for item in old
@@ -2622,7 +2622,11 @@ def main():
             # Never publish a partial UAE snapshot when an official source that
             # was previously integrated becomes unavailable or its parser breaks.
             # A source outage is not evidence that its current tenders have closed.
-            if source in {"ae", "dewa", "esupply", "adgpg", "ajman", "sharjah"}:
+            if source == "ae":
+                # Keep the federal feed explicitly unavailable until pagination
+                # is verified; do not retain stale federal opportunities.
+                status["ae-coverage"] = "incomplete: official pagination not verified; federal records withheld"
+            elif source in {"dewa", "esupply", "adgpg", "ajman", "sharjah"}:
                 raise RuntimeError(
                     "Refusing to publish partial tender data: critical UAE source "
                     + source + " failed: " + str(e)[:700]
