@@ -138,7 +138,7 @@ def fallback_source_items(source, old, amman_now=None, now_utc=None):
     ADGPG and DEWA are deliberately fail-closed: a future due date alone
     is not proof that a previously observed tender remains OPEN after an outage.
     """
-    if source in {"adgpg", "dewa", "esupply", "digitaldubai"}:
+    if source in {"adgpg", "dewa", "esupply", "digitaldubai", "ajman"}:
         return []
     return [
         item for item in old
@@ -1324,6 +1324,7 @@ def ajman():
         detail = AjmanPageText()
         detail.feed(detail_html)
         detail_text = normalize_arabic_digits(re.sub(r"\s+", " ", " ".join(detail.parts)))
+        detail_text = re.sub(r"[\u200e\u200f\u202a-\u202e]", "", detail_text)
         title_match = re.search(r"<h1[^>]*>(.*?)</h1>", detail_html, re.I | re.S)
         if title_match:
             title = re.sub(r"<[^>]+>", " ", title_match.group(1))
@@ -1332,11 +1333,11 @@ def ajman():
             raise RuntimeError("Ajman detail title missing for " + tender_id)
         entity_match = re.search(r"الجهة\s+(.+?)\s+رقم المناقصة", detail_text)
         number_match = re.search(r"رقم المناقصة\s+(.+?)\s+عنوان المناقصة", detail_text)
-        status_match = re.search(r"نشط\s+(?:متبقٍ|متبقي)", detail_text)
+        status_match = re.search(r"نشط\s+(?:متبقٍ|متبقي|تم التمديد)", detail_text)
         opening_match = re.search(r"تاريخ الفتح\s+(\d{2}/\d{2}/\d{4}\s+\d{2}:\d{2})", detail_text)
         closing_match = re.search(r"تاريخ الإغلاق\s+(\d{2}/\d{2}/\d{4}\s+\d{2}:\d{2})", detail_text)
         if not all((entity_match, number_match, status_match, opening_match, closing_match)):
-            raise RuntimeError("Ajman detail missing required active tender fields for " + tender_id)
+            raise RuntimeError("Ajman detail missing required active tender fields for " + tender_id + ": " + repr({"entity":bool(entity_match),"number":bool(number_match),"status":bool(status_match),"opening":bool(opening_match),"closing":bool(closing_match),"sample":detail_text[detail_text.find("تفاصيل المناقصة"):detail_text.find("تفاصيل المناقصة")+900]}))
         entity = " ".join(entity_match.group(1).split())
         number = " ".join(number_match.group(1).split())
         if number in seen_numbers:
