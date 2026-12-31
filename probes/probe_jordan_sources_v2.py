@@ -84,10 +84,38 @@ def fetch(item):
  except Exception as e:return {"source":name,"url":url,"error":type(e).__name__+": "+str(e)[:220]}
 
 def main():
+ import contextlib, importlib.util, io
+ from pathlib import Path
  out=[]
  with ThreadPoolExecutor(max_workers=9) as ex:
   fs=[ex.submit(fetch,x) for x in PAGES]
   for f in as_completed(fs):out.append(f.result())
  out.sort(key=lambda x:x["source"])
- print(json.dumps({"checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),"read_only":True,"pages":out},ensure_ascii=False,indent=2))
+
+ # Execute the repository's real production parsers in read-only mode.
+ # These functions return records but do not write data.json.
+ root=Path(__file__).resolve().parents[1]
+ spec=importlib.util.spec_from_file_location("tenderhub_fetch_ted",root/"scripts"/"fetch_ted.py")
+ module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+ parser_results=[]
+ for name,fn in [
+  ("GAM local tenders",module.greater_ammam),
+  ("NEPCO",module.nepco),
+  ("Arab Potash",module.arab_potash),
+  ("Jordan Phosphate Mines",module.jordan_phosphate),
+  ("Jordan Petroleum Refinery",module.jopetrol),
+ ]:
+  captured=io.StringIO()
+  try:
+   with contextlib.redirect_stdout(captured):
+    records=fn()
+   parser_results.append({"source":name,"status":"PASS","records":len(records),
+                          "unique_ids":len({x.get("id") for x in records}),
+                          "records_data":records,"diagnostic":captured.getvalue()[-5000:]})
+  except Exception as exc:
+   parser_results.append({"source":name,"status":"FAIL","error":type(exc).__name__+": "+str(exc)[:1000],
+                          "diagnostic":captured.getvalue()[-5000:]})
+ report={"checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),
+         "read_only":True,"pages":out,"production_parser_checks":parser_results}
+ print(json.dumps(report,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()
