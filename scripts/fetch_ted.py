@@ -697,7 +697,7 @@ def esupply():
     """Fetch every public current opportunity from eSupply using a cookie-backed guest session."""
     import html as html_module
     from http.cookiejar import CookieJar
-    from urllib.request import build_opener, HTTPCookieProcessor
+    from urllib.request import Request, build_opener, HTTPCookieProcessor
     from zoneinfo import ZoneInfo
 
     zone = ZoneInfo("Asia/Dubai")
