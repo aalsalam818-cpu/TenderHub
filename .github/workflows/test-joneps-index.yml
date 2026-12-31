@@ -55,8 +55,8 @@ jobs:
                   with urllib.request.urlopen(req,timeout=8) as response:
                       body=response.read(2000000)
                       page=body.decode("utf-8","replace")
-                      ids=sorted(set(re.findall(r"20\\d{8}-\\d{2}",page)))
-                      count=re.search(r"(\\d+)\\s*النتائج|results?\\s*[:：]?\\s*(\\d+)",page,re.I)
+                      ids=sorted(set(re.findall(r"20\d{8}-\d{2}",page)))
+                      count=re.search(r"(\d+)\s*النتائج|results?\s*[:：]?\s*(\d+)",page,re.I)
                       results.append({
                           "url":url,"status":response.status,"final_url":response.geturl(),
                           "content_type":response.headers.get("Content-Type"),"bytes":len(body),
