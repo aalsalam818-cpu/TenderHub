@@ -491,9 +491,20 @@ def uae():
     def get_page(page):
         url=UAE_PAGE if page==1 else UAE_PAGE+'?'+urllib.parse.urlencode({'mof-dpp-page':page})
         request=urllib.request.Request(url,headers=headers)
-        with urllib.request.urlopen(request,timeout=15) as response:
-            if response.status!=200: raise RuntimeError('UAE official listing HTTP '+str(response.status)+' on page '+str(page))
-            return response.read().decode('utf-8','replace')
+        last_error=None
+        for attempt in range(4):
+            try:
+                with urllib.request.urlopen(request,timeout=20) as response:
+                    if response.status!=200: raise RuntimeError('UAE official listing HTTP '+str(response.status)+' on page '+str(page))
+                    return response.read().decode('utf-8','replace')
+            except urllib.error.URLError as exc:
+                last_error=exc
+                if attempt==3:
+                    raise
+                # Ministry edge nodes intermittently present an incomplete TLS
+                # chain; retry with normal certificate verification still enabled.
+                time.sleep(2*(attempt+1))
+        raise RuntimeError('UAE official listing unavailable on page '+str(page)+': '+str(last_error))
     # Use the Ministry's public, server-rendered opportunities pages. This avoids
     # relying on the separate admin-ajax endpoint, whose later-page TLS requests
     # have been failing in GitHub Actions.
