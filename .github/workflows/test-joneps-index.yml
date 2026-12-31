@@ -33,50 +33,41 @@ jobs:
           PY
       - name: Validate Python syntax
         run: python3 -m py_compile scripts/fetch_ted.py scripts/test_joneps_index.py
-      - name: Probe official JONEPS host variants and public listing
+      - name: Probe official public JONEPS listing and pagination
         run: |
           python3 - <<'PY'
-          import urllib.request, re, json
-          urls = [
-              "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do?searchTendStatusCd=Opened",
-              "https://joneps.gov.jo/ep/invt/selectListTendInvitAL.do?searchTendStatusCd=Opened",
-              "https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do",
-              "https://joneps.gov.jo/ep/invt/selectListTendInvitAL.do",
-              "https://r.jina.ai/http://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do",
-              "https://r.jina.ai/https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do",
+          import urllib.request, re, json, html
+          base="https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do"
+          urls=[
+              base+"?currentPageNo=1&recordCountPerPage=50",
+              base+"?currentPageNo=2&recordCountPerPage=50",
+              base+"?currentPageNo=1&recordCountPerPage=10",
+              "https://joneps.gov.jo/ep/invt/selectListTendInvitAL.do?currentPageNo=1&recordCountPerPage=50",
           ]
-          results = []
+          results=[]
           for url in urls:
-              req = urllib.request.Request(url, headers={
-                  "User-Agent": "Mozilla/5.0 (compatible; TenderHub-JONEPS-check/1.1)",
-                  "Accept": "text/html,application/xhtml+xml",
-                  "Accept-Language": "ar,en;q=0.8"
+              req=urllib.request.Request(url,headers={
+                  "User-Agent":"Mozilla/5.0 (compatible; TenderHub-public-source-check/1.2)",
+                  "Accept":"text/html,application/xhtml+xml",
+                  "Accept-Language":"ar,en;q=0.8"
               })
               try:
-                  with urllib.request.urlopen(req, timeout=12) as response:
-                      body = response.read(1500000)
-                      page = body.decode("utf-8", "replace")
-                      links = re.findall(r'href="([^"]*(?:selectListTendInvitAL|page)[^"]*)"', page, re.I)
-                      links += re.findall(r"href='([^']*(?:selectListTendInvitAL|page)[^']*)'", page, re.I)
+                  with urllib.request.urlopen(req,timeout=20) as response:
+                      body=response.read(2000000)
+                      page=body.decode("utf-8","replace")
+                      ids=sorted(set(re.findall(r"20\\d{8}-\\d{2}",page)))
+                      count=re.search(r"(\\d+)\\s*النتائج|results?\\s*[:：]?\\s*(\\d+)",page,re.I)
                       results.append({
-                          "url": url, "status": response.status,
-                          "final_url": response.geturl(),
-                          "content_type": response.headers.get("Content-Type"),
-                          "bytes": len(body),
-                          "has_tender_list": ("رقم العطاء" in page or "Tender No" in page),
-                          "has_result_count": ("النتائج" in page or "results" in page.lower()),
-                          "pagination_links": links[:20],
-                          "body_sample": re.sub(r"\\s+", " ", page[:500])
+                          "url":url,"status":response.status,"final_url":response.geturl(),
+                          "content_type":response.headers.get("Content-Type"),"bytes":len(body),
+                          "tender_ids_found":len(ids),"sample_ids":ids[:8],
+                          "result_count_text":count.group(0) if count else None,
+                          "has_arabic_columns":"رقم العطاء" in page and "الجهة المشترية" in page,
+                          "pagination_current_page":re.findall(r"currentPageNo[^&\\\"']{0,30}",page,re.I)[:8]
                       })
               except Exception as exc:
-                  results.append({
-                      "url": url, "status": "UNREACHABLE_FROM_RUNNER",
-                      "error_type": type(exc).__name__, "error": str(exc)
-                  })
-          print(json.dumps({
-              "probe": "official_joneps_host_variants",
-              "attempts": len(results), "results": results
-          }, ensure_ascii=False, indent=2))
+                  results.append({"url":url,"status":"UNREACHABLE_FROM_RUNNER","error_type":type(exc).__name__,"error":str(exc)})
+          print(json.dumps({"probe":"official_joneps_public_pagination","attempts":len(results),"results":results},ensure_ascii=False,indent=2))
           PY
-      - name: Run JONEPS source acceptance test
+      - name: Run JONEPS secondary-index safety tests
         run: python3 scripts/test_joneps_index.py
