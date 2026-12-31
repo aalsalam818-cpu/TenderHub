@@ -28,7 +28,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Validate probe syntax
-        run: python -m py_compile scripts/probe_uae.py scripts/probe_dubai_detail.py
+        run: python -m py_compile scripts/probe_uae.py scripts/probe_uae_ajax.py scripts/probe_dubai_detail.py
+      - name: Probe UAE Ministry public listing pagination and event details (read-only)
+        run: python scripts/probe_uae_ajax.py 2>&1 | tee -a uae-probe.txt
       - name: Probe Dubai portal guest access and public routes (read-only)
         run: python scripts/probe_dubai_detail.py 2>&1 | tee -a uae-probe.txt
       - name: Save probe report
