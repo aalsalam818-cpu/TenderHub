@@ -1,7 +1,8 @@
-import json, re, time, urllib.parse, urllib.request, urllib.error, ssl, certifi
+import json, re, time, urllib.parse, urllib.request, urllib.error, ssl
 from html.parser import HTMLParser
 
-TLS_CONTEXT = ssl.create_default_context(cafile=certifi.where())
+# Match the system trust store used by the successful live TLS diagnostic.
+TLS_CONTEXT = ssl.create_default_context()
 
 PAGE = "https://mof.gov.ae/en/public-finance/government-procurement/current-business-opportunities/"
 AJAX = "https://mof.gov.ae/wp-admin/admin-ajax.php"
