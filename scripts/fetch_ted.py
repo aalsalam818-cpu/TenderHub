@@ -1328,7 +1328,8 @@ def sharjah():
         call = html_module.unescape(row["onclick"][0])
         match = re.search(r"goToDetail\s*\(\s*'(\d+)'\s*,\s*'([^']+)'\s*\)", call)
         if not match:
-            raise RuntimeError("Sharjah opportunity row has no verifiable detail ID: " + repr(row))
+            # Header rows contain sortable links but no opportunity detail ID.
+            continue
         rows.append({
             "detail_id": match.group(1),
             "group_id": match.group(2),
