@@ -65,3 +65,24 @@ A second public-web pass produced a useful contradiction, but still no primary-s
 - The Police public-tender URL still renders only the generic SPA shell to an unauthenticated public fetch: https://www.dubaipolice.gov.ae/app/services/public-tender.
 
 **Decision:** Do not treat the third-party “no open tenders” page as proof of no opportunities, and do not promote the aggregator candidates into TenderHub. The eight candidates remain quarantined. No new official source or machine-readable public feed was found in this pass; Police coverage remains unresolved.
+
+
+## Second-pass discovery leads — 2026-12-31 (not verified; quarantine only)
+
+A fresh search surfaced additional Police-labelled records. None includes a readable primary-source notice or an official Police URL; do not ingest into production:
+
+| Aggregator reference | Listed title | Listed deadline | Evidence / concern |
+|---|---|---:|---|
+| 154704456 | Opening Ceremony of the Forensic Medicine Building | 2027-01-12 | TendersOnTime listing; DGMarket public notice list independently displays buyer Dubai Police, created 2026-12-31, deadline 2027-01-12, but its details page was inaccessible. No original Police notice found. |
+| 154704454 | Umm Ad Daman UAD Community Center Project | 2027-01-13 | UAETenders/TendersArabia listing; similar project also appears under other IDs and earlier deadlines. |
+| 154690929 | Artificial Intelligence System Development Project | 2027-01-12 | TendersOnTime listing; purchaser document reference hidden behind login. |
+| 154690928 | Supply and Replacement of Central Air Conditioning Unit / AHU | 2027-01-11 | TendersOnTime listing; purchaser document reference hidden behind login. |
+| 154690927 | “He Created 13 Podcasts for Community Programs” | 2027-01-11 | Title appears malformed/unclear; do not infer its scope. |
+| 154347184 | Artificial Intelligence System Development Project | 2026-12-30 | Separate older record with visible document reference 825902,1; deadline passed by 2026-12-31. Similar title to 154690929 but not proven same procurement. |
+| 154471744 / 153913259 / 152683375 | Umm Ad Daman UAD Community Center Project | 2026-12-31 / 2026-12-24 / 2026-12-24 | Same/similar title appears with multiple references and deadlines across aggregators. Treat as possible repost/duplicate/conflict; do not merge without official reference. |
+
+Cross-check conflict: UAE Business Gate showed “no open tenders” for Dubai Police with an update timestamp of 2026-12-30, while the tender aggregators displayed new Police-labelled records dated 2026-12-30/31. This disagreement is precisely why aggregator listings are not sufficient evidence. The only verified facts from public search are that these third-party pages exist and publish the listed metadata; the procurement notices themselves remain unverified.
+
+Useful source pages: https://www.tendersontime.com/tenders-details/opening-ceremony-forensic-medicine-building-9389a48/ ; https://www.tendersontime.com/tenders-details/artificial-intelligence-system-development-project-9386571/ ; https://www.tendersontime.com/tenders-details/supply-installation-and-replacement-central-air-conditioning-unit-air-handling-unit-9386570/ ; https://www.uaetenders.com/authority/dubai-police-tenders-48/ ; https://webmail.dgmarketbd.com/NoticeList?country=ae ; https://uaebusinessgate.ae/buyer/dubai-police
+
+**Decision remains unchanged:** no candidates promoted to production; Police remains unresolved. No authenticated public feed or original tender file was found in this pass.
