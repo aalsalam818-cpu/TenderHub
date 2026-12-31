@@ -635,7 +635,11 @@ def dewa():
     skipped_expired = 0
     skipped_same_day_cutoff_unverified = 0
     for match in rows:
-        number, title, raw_status, floating, closing = match.groups()
+        number = match["number"]
+        title = match["title"]
+        raw_status = match["status"]
+        floating = match["floating"]
+        closing = match["closing"]
         status = raw_status.strip().lower()
         if status == "closed":
             skipped_closed += 1
@@ -676,7 +680,7 @@ def dewa():
         "page_rows": len(rows), "published_current": len(output),
         "skipped_closed": skipped_closed, "skipped_expired": skipped_expired,
         "skipped_same_day_cutoff_unverified": skipped_same_day_cutoff_unverified,
-        "unique_numbers": len({m.group(1) for m in rows}),
+        "unique_numbers": len({m["number"] for m in rows}),
     })
     if DEWA_LAST_AUDIT["unique_numbers"] != len(rows):
         raise RuntimeError("DEWA listing contains duplicate tender numbers")
