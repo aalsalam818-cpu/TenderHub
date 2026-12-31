@@ -5,12 +5,14 @@ on:
     paths:
       - 'scripts/fetch_ted.py'
       - 'scripts/test_dewa.py'
+      - 'data.json'
       - '.github/workflows/test-dewa.yml'
   push:
     branches: [main, probe/dewa-listing, fix/dewa-zero-current-20261229]
     paths:
       - 'scripts/fetch_ted.py'
       - 'scripts/test_dewa.py'
+      - 'data.json'
       - '.github/workflows/test-dewa.yml'
 permissions:
   contents: read
