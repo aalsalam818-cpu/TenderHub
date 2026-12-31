@@ -12,7 +12,7 @@ HEADERS = {
     "Accept-Language": "en-US,en;q=0.9,ar;q=0.8",
 }
 
-def request_with_retry(request, timeout=20, attempts=2):
+def request_with_retry(request, timeout=20, attempts=4):
     last = None
     for attempt in range(attempts):
         try:
@@ -121,7 +121,7 @@ def main():
         script_url = urllib.parse.urljoin(PAGE, item["src"])
         try:
             js_status, js_final, js_body = request_with_retry(
-                urllib.request.Request(script_url, headers=HEADERS), timeout=15, attempts=1
+                urllib.request.Request(script_url, headers=HEADERS), timeout=20, attempts=4
             )
             matches = re.findall(
                 r".{0,160}(?:mof_dpp_[A-Za-z0-9_]+|admin-ajax\.php|pagination|currentPage|pageNumber).{0,220}",
