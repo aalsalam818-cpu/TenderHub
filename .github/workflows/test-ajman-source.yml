@@ -1,0 +1,23 @@
+name: Test Ajman public tender source
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/fetch_ted.py'
+      - 'scripts/test_ajman.py'
+      - '.github/workflows/test-ajman-source.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate syntax
+        run: python -m py_compile scripts/fetch_ted.py scripts/test_ajman.py
+      - name: Run Ajman live acceptance test
+        run: python scripts/test_ajman.py
