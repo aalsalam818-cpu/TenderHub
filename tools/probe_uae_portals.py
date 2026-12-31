@@ -15,6 +15,8 @@ SOURCES = [
  ("Digital Dubai tenders", "https://www.digitaldubai.ae/tenders"),
  ("Sharjah SFD eProcurement home", "https://www.eprocurement.sfd.gov.ae/"),
  ("Sharjah SFD eProcurement login", "https://www.eprocurement.sfd.gov.ae/web/login.html"),
+ ("Sharjah Airport tendering portal", "https://eprocurement.sharjahairport.ae/"),
+ ("Sharjah Airport new supplier portal", "https://supplierregistration.sharjahairport.ae/"),
  ("Ajman DOF tenders and procurement", "https://www.ajmanded.ae/en/quick-links/tenders-and-procurement"),
  ("Ajman DOF portal", "https://ajmandof.ae/"),
  ("Ajman Tawreed tender details", "https://tawreed.ajman.ae/ords/r/tawreed_fusion/isupplier-dof109109/tender-details"),
@@ -37,13 +39,15 @@ SOURCES = [
 class Page(HTMLParser):
  def __init__(self, base):
   super().__init__(convert_charrefs=True); self.base=base; self.title_on=False
-  self.title=[]; self.text=[]; self.links=[]; self.anchor=None; self.scripts=[]; self.hidden=0
+  self.title=[]; self.text=[]; self.links=[]; self.anchor=None; self.scripts=[]; self.inline_scripts=[]; self.in_script=False; self.script_text=[]; self.asset_links=[]; self.hidden=0
  def handle_starttag(self, tag, attrs):
   a=dict(attrs)
   if tag in ("script","style"):
    self.hidden += 1
    return
   if tag=="title": self.title_on=True
+  if tag=="script": self.in_script=True; self.script_text=[]
+  if tag=="link" and a.get("href"): self.asset_links.append(urljoin(self.base,a["href"]))
   if tag=="a" and a.get("href"):
    self.anchor={"text":"","url":urljoin(self.base,a["href"])}; self.links.append(self.anchor)
   if tag=="script" and a.get("src"): self.scripts.append(urljoin(self.base,a["src"]))
@@ -52,18 +56,22 @@ class Page(HTMLParser):
    self.hidden -= 1
    return
   if tag=="title": self.title_on=False
+  if tag=="script":
+   if self.script_text: self.inline_scripts.append(" ".join(self.script_text)[:6000])
+   self.in_script=False; self.script_text=[]
   if tag=="a": self.anchor=None
  def handle_data(self, data):
   if self.hidden:return
   v=" ".join(data.split())
   if not v:return
   if self.title_on:self.title.append(v)
+  if self.in_script:self.script_text.append(v)
   if len(self.text)<12000:self.text.append(v)
   if self.anchor is not None:self.anchor["text"]=(self.anchor["text"]+" "+v).strip()
 
 def inspect(source):
  name,url=source
- req=Request(url,headers={"User-Agent":"Mozilla/5.0 TenderHub official public-source audit/1.0","Accept":"text/html,application/xhtml+xml,*/*"})
+ req=Request(url,headers={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Accept":"text/html,application/xhtml+xml,*/*"})
  try:
   with urlopen(req,timeout=25) as r:
    raw=r.read(5_000_000); final=r.geturl(); status=r.status; ctype=r.headers.get("Content-Type","")
@@ -80,7 +88,7 @@ def inspect(source):
                  for m in list(re.finditer(deep_patterns,body,re.I))[:35]]
   return {"source":name,"requested_url":url,"final_url":final,"http_status":status,"content_type":ctype,"bytes":len(raw),
           "title":" ".join(p.title)[:250],"text_sample":text[:8000],"term_contexts":contexts,
-          "html_contexts":deep_contexts,"relevant_links":relevant_links[:80],"scripts":p.scripts[:50]}
+          "html_contexts":deep_contexts,"relevant_links":relevant_links[:80],"scripts":p.scripts[:50],"inline_scripts":p.inline_scripts[:20],"asset_links":[u for u in p.asset_links if any(k in u.lower() for k in ("js","css","api","tender","opportun"))][:80]}
  except Exception as e:
   return {"source":name,"requested_url":url,"error":type(e).__name__,"message":str(e)[:500]}
 
@@ -98,10 +106,10 @@ def main():
   from urllib.request import build_opener, HTTPCookieProcessor
   op=build_opener(HTTPCookieProcessor(CookieJar()))
   login_url="https://www.eprocurement.sfd.gov.ae/web/login.html"
-  with op.open(Request(login_url,headers={"User-Agent":"Mozilla/5.0 TenderHub public audit/1.0"}),timeout=25) as r:
+  with op.open(Request(login_url,headers={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"}),timeout=25) as r:
    login_body=r.read(2_000_000).decode("utf-8","replace"); login_status=r.status
   guest_url="https://www.eprocurement.sfd.gov.ae/esop/guest/go/public/opportunity/current?locale=en_GB&customLoginPage=/web/login.html"
-  with op.open(Request(guest_url,headers={"User-Agent":"Mozilla/5.0 TenderHub public audit/1.0","Referer":login_url}),timeout=25) as r:
+  with op.open(Request(guest_url,headers={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":login_url}),timeout=25) as r:
    guest_body=r.read(4_000_000).decode("utf-8","replace"); guest_status=r.status; guest_final=r.geturl()
   gp=Page(guest_final); gp.feed(guest_body)
   report["sharjah_cookie_guest"]={"login_status":login_status,"guest_status":guest_status,
@@ -116,7 +124,7 @@ def main():
   rak=next(x for x in results if x["source"]=="RAK PSD Coupa public events")
   js_url=next((u for u in rak.get("scripts",[]) if "publicEvents-" in u),None)
   if js_url:
-   with urlopen(Request(js_url,headers={"User-Agent":"Mozilla/5.0 TenderHub public audit/1.0"}),timeout=25) as r:
+   with urlopen(Request(js_url,headers={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"}),timeout=25) as r:
     js=r.read(5_000_000).decode("utf-8","replace"); js_status=r.status
    terms=r"public_events|publicEvents|events|quotes|api/|fetch|axios|XMLHttpRequest"
    endpoint_pattern=r"""(?:"|')(/[^"']{1,180})(?:"|')"""
@@ -124,11 +132,11 @@ def main():
     "endpoint_candidates":sorted(set(re.findall(endpoint_pattern,js))),
     "contexts":[re.sub(r"\\s+"," ",js[max(0,m.start()-180):m.start()+420])
                 for m in list(re.finditer(terms,js,re.I))[:45]]}
-  else: report["rak_public_events_bundle"]={"error":"publicEvents bundle not found"}
+  else: report["rak_public_events_bundle"]={"error":"publicEvents bundle not found","scripts":rak.get("scripts",[]),"asset_links":rak.get("asset_links",[]),"inline_scripts":rak.get("inline_scripts",[])[:10]}
  except Exception as e:
   report["rak_public_events_bundle"]={"error":type(e).__name__,"message":str(e)[:500]}
  if dewa and "http_status" in dewa:
-  req=Request(dewa["final_url"],headers={"User-Agent":"Mozilla/5.0 TenderHub official public-source audit/1.0","Accept":"text/html,application/xhtml+xml,*/*"})
+  req=Request(dewa["final_url"],headers={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Accept":"text/html,application/xhtml+xml,*/*"})
   try:
    with urlopen(req,timeout=25) as r: html=r.read(8_000_000).decode("utf-8","replace")
    report["dewa_markup"]={"bytes":len(html),"has_tender_no":bool(re.search(r"Tender No",html,re.I)),
