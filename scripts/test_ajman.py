@@ -27,8 +27,13 @@ req = urllib.request.Request(sample["u"], headers={"User-Agent":"Mozilla/5.0 Ten
 with urllib.request.urlopen(req, timeout=35) as response:
     page = response.read(2_000_000).decode("utf-8", "replace")
     assert response.status == 200
-    assert sample["n"] in page and sample["t"] in page, "Ajman detail identity mismatch"
-    assert "تاريخ الإغلاق" in page, "Ajman official closing field missing"
+    detail_parser = __import__("fetch_ted").AjmanPageText()
+    detail_parser.feed(page)
+    detail_text = __import__("fetch_ted").normalize_arabic_digits(" ".join(detail_parser.parts))
+    detail_text = " ".join(detail_text.split())
+    assert sample["n"] in detail_text, "Ajman tender number missing from parsed official detail"
+    assert sample["t"] in detail_text, "Ajman tender title missing from parsed official detail"
+    assert "تاريخ الإغلاق" in detail_text, "Ajman official closing field missing"
 print(json.dumps({
     "status":"PASS", "source":"Ajman Finance Department official public tender listing",
     "reported_active":audit["reported_count"], "detail_verified":audit["detail_verified"],
