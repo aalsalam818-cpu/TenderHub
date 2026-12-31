@@ -638,6 +638,57 @@ def dewa():
             "floating": floating_match.group(1),
             "closing": closing_match.group(1),
         })
+
+    # Some DEWA responses contain a malformed final wrapper with inline script
+    # text inside it. Recover from visible page text, not script text, and require
+    # every "Si No" tender block to have all five official fields.
+    if malformed_cards or not rows:
+        class VisibleText(HTMLParser):
+            def __init__(self):
+                super().__init__(convert_charrefs=True)
+                self.parts = []
+                self.skip_depth = 0
+            def handle_starttag(self, tag, attrs):
+                if tag.lower() in {"script", "style", "noscript"}:
+                    self.skip_depth += 1
+            def handle_endtag(self, tag):
+                if tag.lower() in {"script", "style", "noscript"} and self.skip_depth:
+                    self.skip_depth -= 1
+            def handle_data(self, data):
+                if not self.skip_depth:
+                    value = " ".join(data.split())
+                    if value:
+                        self.parts.append(value)
+
+        visible = VisibleText()
+        visible.feed(body)
+        visible_body = " ".join(visible.parts)
+        blocks = re.split(r"(?=Si No\\s*:\\s*\\d+)", visible_body, flags=re.I)
+        recovered = []
+        for block in blocks:
+            if not re.match(r"Si No\\s*:\\s*\\d+", block, re.I):
+                continue
+            number_match = re.search(r"Tender No\\s*:\\s*([A-Za-z0-9][A-Za-z0-9./_-]{2,30})", block, re.I)
+            title_status_match = re.search(
+                r"Name of Tenderer\\s*:\\s*(.*?)\\s*Tender Status\\s*:\\s*([A-Za-z]+)",
+                block, re.I | re.S,
+            )
+            floating_match = re.search(r"Floating Date\\s*:\\s*(\\d{1,2}-[A-Za-z]{3,9}-\\d{4})", block, re.I)
+            closing_match = re.search(r"Closing Date\\s*:\\s*(\\d{1,2}-[A-Za-z]{3,9}-\\d{4})", block, re.I)
+            if not (number_match and title_status_match and floating_match and closing_match):
+                recovered = []
+                break
+            recovered.append({
+                "number": number_match.group(1),
+                "title": title_status_match.group(1).strip(),
+                "status": title_status_match.group(2).strip(),
+                "floating": floating_match.group(1),
+                "closing": closing_match.group(1),
+            })
+        if recovered and len(recovered) == len(card_parser.cards):
+            rows = recovered
+            malformed_cards = []
+
     if not rows:
         title_match = re.search(r"<title[^>]*>(.*?)</title>", body, re.I | re.S)
         raise RuntimeError(
