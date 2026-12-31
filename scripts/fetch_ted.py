@@ -488,14 +488,11 @@ def uae_sector(title):
 
 def uae():
     headers={'User-Agent':'Mozilla/5.0 TenderHub public tender index/1.0','Accept':'text/html,application/xhtml+xml'}
-    # Use an up-to-date, verified CA bundle for the Ministry edge certificate.
-    # Certificate verification remains enabled; no insecure TLS fallback is allowed.
-    try:
-        import ssl, certifi
-        tls_context = ssl.create_default_context(cafile=certifi.where())
-    except ImportError:
-        import ssl
-        tls_context = ssl.create_default_context()
+    # Use the runner's system trust store. The live TLS diagnostic showed that
+    # the system store validates mof.gov.ae while the separate certifi bundle
+    # rejects its presented chain. Verification remains enabled.
+    import ssl
+    tls_context = ssl.create_default_context()
     def get_page(page):
         url=UAE_PAGE if page==1 else UAE_PAGE+'?'+urllib.parse.urlencode({'mof-dpp-page':page})
         request=urllib.request.Request(url,headers=headers)
