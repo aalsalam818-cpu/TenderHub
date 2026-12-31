@@ -1294,7 +1294,7 @@ class SharjahOpportunityRows(HTMLParser):
 def sharjah():
     """Read Sharjah's public JAGGAER opportunities; publish only bid invitations, never RFIs."""
     from http.cookiejar import CookieJar
-    from urllib.request import build_opener, HTTPCookieProcessor
+    from urllib.request import Request, build_opener, HTTPCookieProcessor
     import html as html_module
     headers = {
         "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
@@ -1719,7 +1719,7 @@ def jopetrol_date(value):
 
 def jopetrol():
     from http.cookiejar import CookieJar
-    from urllib.request import build_opener, HTTPCookieProcessor
+    from urllib.request import Request, build_opener, HTTPCookieProcessor
     from urllib.parse import urlencode
     import html as html_module
 
@@ -1961,7 +1961,7 @@ def apc_date(value):
 
 def arab_potash():
     from http.cookiejar import CookieJar
-    from urllib.request import build_opener, HTTPCookieProcessor
+    from urllib.request import Request, build_opener, HTTPCookieProcessor
     from urllib.parse import urlencode, urljoin
     import html as html_module
 
@@ -2325,7 +2325,7 @@ def gam_sector(title):
     return "التجهيزات"
 
 def greater_ammam():
-    from urllib.request import build_opener, HTTPCookieProcessor
+    from urllib.request import Request, build_opener, HTTPCookieProcessor
     from http.cookiejar import CookieJar
     opener = build_opener(HTTPCookieProcessor(CookieJar()))
     headers = {
