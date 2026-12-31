@@ -11,7 +11,7 @@ HEADERS = {
     "Accept-Language": "en-US,en;q=0.9,ar;q=0.8",
 }
 
-def request_with_retry(request, timeout=30, attempts=5):
+def request_with_retry(request, timeout=20, attempts=2):
     last = None
     for attempt in range(attempts):
         try:
@@ -117,7 +117,7 @@ def main():
         status, final, body = request_with_retry(urllib.request.Request(url,headers=HEADERS))
         parser=Cards(); parser.feed(body)
         print("MOF_SERVER_PAGE " + json.dumps({"page":page,"status":status,"final_url":final,"bytes":len(body),"ids":[c["number"].strip() for c in parser.cards],"cards":len(parser.cards)},ensure_ascii=False))
-    for action in ("mof_dpp_fetch", "mof_dpp_fetch_opportunities", "mof_dpp_get_opportunities"):
+    for action in ("mof_dpp_fetch",):
         for page in range(1,5):
             fields={"action":action,"page":page,"search":"","ministry":"","order":"","order_by":"","language":"en"}
             headers=dict(HEADERS)
