@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install current verified CA bundle for official tender portals
+        run: python -m pip install --disable-pip-version-check certifi
       # This repository uses SHA-256 objects, which actions/checkout cannot fetch.
       - run: git clone --depth 1 --branch "$GITHUB_REF_NAME" "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
         env:
