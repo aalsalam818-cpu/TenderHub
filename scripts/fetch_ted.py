@@ -488,13 +488,21 @@ def uae_sector(title):
 
 def uae():
     headers={'User-Agent':'Mozilla/5.0 TenderHub public tender index/1.0','Accept':'text/html,application/xhtml+xml'}
+    # Use an up-to-date, verified CA bundle for the Ministry edge certificate.
+    # Certificate verification remains enabled; no insecure TLS fallback is allowed.
+    try:
+        import ssl, certifi
+        tls_context = ssl.create_default_context(cafile=certifi.where())
+    except ImportError:
+        import ssl
+        tls_context = ssl.create_default_context()
     def get_page(page):
         url=UAE_PAGE if page==1 else UAE_PAGE+'?'+urllib.parse.urlencode({'mof-dpp-page':page})
         request=urllib.request.Request(url,headers=headers)
         last_error=None
         for attempt in range(4):
             try:
-                with urllib.request.urlopen(request,timeout=20) as response:
+                with urllib.request.urlopen(request,timeout=20,context=tls_context) as response:
                     if response.status!=200: raise RuntimeError('UAE official listing HTTP '+str(response.status)+' on page '+str(page))
                     return response.read().decode('utf-8','replace')
             except urllib.error.URLError as exc:
@@ -536,6 +544,7 @@ def uae():
             output[key]=record
     if len(output)<8: raise RuntimeError('Too few UAE public tender records: '+str(len(output)))
     if len(output)+skipped_unverifiable!=sum(x['records'] for x in page_counts): raise RuntimeError('UAE tender IDs are duplicated or unaccounted for across pages')
+    print('UAE pagination audit: '+json.dumps({'last_page':last_page,'pages':page_counts,'published_current':len(output),'skipped_expired_or_unverifiable':skipped_unverifiable,'unique_ids':len(output)},ensure_ascii=False),flush=True)
     return list(output.values())
 
 
