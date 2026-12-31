@@ -519,7 +519,11 @@ def uae():
     first=get_page(1)
     page_numbers=[int(value) for value in re.findall(r'mof-dpp-page=(\d+)',first)]
     last_page=max(page_numbers or [1])
-    if last_page<1 or last_page>20: raise RuntimeError('Unexpected UAE tender page count: '+str(last_page))
+    # The official Ministry index is paginated, but its current first-page HTML
+    # may omit the pagination controls. Do not mistake one visible page for full coverage.
+    if last_page < 2:
+        raise RuntimeError('UAE federal pagination was not discoverable in the public HTML; refusing to publish an incomplete 9-record snapshot')
+    if last_page>20: raise RuntimeError('Unexpected UAE tender page count: '+str(last_page))
     output={}; page_counts=[]; skipped_unverifiable=0
     for page in range(1,last_page+1):
         fragment=first if page==1 else get_page(page)
