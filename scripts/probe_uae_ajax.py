@@ -143,13 +143,13 @@ def main():
             print("MOF_PUBLIC_JS_ERROR " + json.dumps({"url":script_url,"error":str(exc)[:180]}))
 
     for action in ("mof_dpp_fetch",):
-        for page in range(1,5):
+        for page in range(1,3):
             fields={"action":action,"page":page,"search":"","ministry":"","order":"","order_by":"","language":"en"}
             headers=dict(HEADERS)
             headers.update({"Content-Type":"application/x-www-form-urlencoded; charset=UTF-8","Referer":final_url,"Origin":"https://mof.gov.ae","X-Requested-With":"XMLHttpRequest"})
             request=urllib.request.Request(AJAX,data=urllib.parse.urlencode(fields).encode(),headers=headers)
             try:
-                status, final, body=request_with_retry(request)
+                status, final, body=request_with_retry(request, timeout=8, attempts=2)
                 parser=Cards(); parser.feed(body)
                 ids=[c["number"].strip() for c in parser.cards]
                 print("MOF_AJAX " + json.dumps({"action":action,"page":page,"status":status,"bytes":len(body),"content_type_json":body.lstrip().startswith(("{","[")),"ids":ids,"body_start":body[:700]},ensure_ascii=False))
