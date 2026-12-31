@@ -18,7 +18,7 @@ numbers = [x["n"] for x in items]
 assert audit["reported_count"] == audit["collected_count"] == len(items), audit
 assert audit["unique_numbers"] == len(set(numbers)) == len(items), audit
 assert len(ids) == len(set(ids)), "Duplicate Ajman IDs"
-assert all(x["s"] == "ajman" and x["c"] == "الإمارات"] for x in items)
+assert all(x["s"] == "ajman" and x["c"] == "الإمارات" for x in items)
 assert all(x["t"] and x["b"] and x["n"] and x["e"] and x["ct"] for x in items)
 assert all(x["u"].startswith(AJMAN_TENDER_LIST) for x in items)
 assert all(tender_is_current(x) for x in items), "Expired or cutoff-passed Ajman tender"
