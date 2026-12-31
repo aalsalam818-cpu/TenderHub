@@ -1,4 +1,4 @@
-import json, re, time, urllib.parse, urllib.request, urllib.error, ssl
+import json, re, time, urllib.parse, urllib.request, urllib.error, ssl, os
 from html.parser import HTMLParser
 
 # Match the system trust store used by the successful live TLS diagnostic.
@@ -102,8 +102,13 @@ class Cards(HTMLParser):
                 self.capture = self.li = self.anchor = None
 
 def main():
-    req = urllib.request.Request(PAGE, headers=HEADERS)
-    status, final_url, html = request_with_retry(req)
+    if os.path.exists("mof-page1.html"):
+        with open("mof-page1.html", encoding="utf-8") as source:
+            html = source.read()
+        status, final_url = 200, PAGE
+    else:
+        req = urllib.request.Request(PAGE, headers=HEADERS)
+        status, final_url, html = request_with_retry(req)
     audit = PageAudit(); audit.feed(html)
     scripts = []
     for item in audit.scripts:
@@ -137,14 +142,6 @@ def main():
         except Exception as exc:
             print("MOF_PUBLIC_JS_ERROR " + json.dumps({"url":script_url,"error":str(exc)[:180]}))
 
-    for page in range(1,6):
-        url = PAGE if page == 1 else PAGE + "?" + urllib.parse.urlencode({"mof-dpp-page":page})
-        try:
-            status, final, body = request_with_retry(urllib.request.Request(url,headers=HEADERS))
-            parser=Cards(); parser.feed(body)
-            print("MOF_SERVER_PAGE " + json.dumps({"page":page,"status":status,"final_url":final,"bytes":len(body),"ids":[c["number"].strip() for c in parser.cards],"cards":len(parser.cards)},ensure_ascii=False))
-        except Exception as exc:
-            print("MOF_SERVER_PAGE_ERROR " + json.dumps({"page":page,"error":str(exc)[:400]},ensure_ascii=False))
     for action in ("mof_dpp_fetch",):
         for page in range(1,5):
             fields={"action":action,"page":page,"search":"","ministry":"","order":"","order_by":"","language":"en"}
