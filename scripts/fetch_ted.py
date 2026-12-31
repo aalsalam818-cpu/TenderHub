@@ -576,11 +576,39 @@ def dewa():
         "User-Agent": "Mozilla/5.0 TenderHub public tender index/1.0",
         "Accept": "text/html,application/xhtml+xml",
     }
-    request = urllib.request.Request(DEWA_LIST_URL, headers=headers)
-    with urllib.request.urlopen(request, timeout=30) as response:
-        if response.status != 200:
-            raise RuntimeError("DEWA listing HTTP " + str(response.status))
-        body = response.read(8_000_000).decode("utf-8", "replace")
+    body = ""
+    request_errors = []
+    # DEWA intermittently serves the page shell without the tender rows on the
+    # first request. Retry the public listing, including its canonical host, while
+    # keeping TLS verification enabled. Accept a response only when tender blocks
+    # are actually present in the returned HTML.
+    listing_urls = [DEWA_LIST_URL]
+    canonical_url = DEWA_LIST_URL.replace("https://www.", "https://", 1)
+    if canonical_url != DEWA_LIST_URL:
+        listing_urls.append(canonical_url)
+    for listing_url in listing_urls:
+        for attempt in range(2):
+            try:
+                request = urllib.request.Request(listing_url, headers=headers)
+                with urllib.request.urlopen(request, timeout=30) as response:
+                    if response.status != 200:
+                        raise RuntimeError("DEWA listing HTTP " + str(response.status))
+                    candidate = response.read(8_000_000).decode("utf-8", "replace")
+                if re.search(r"Si No\\s*:\\s*\\d+", candidate, re.I):
+                    body = candidate
+                    break
+                request_errors.append(listing_url + ": page shell contained no tender blocks")
+            except Exception as exc:
+                request_errors.append(listing_url + ": " + type(exc).__name__ + ": " + str(exc)[:180])
+            if attempt == 0:
+                time.sleep(2)
+        if body:
+            break
+    if not body:
+        raise RuntimeError(
+            "DEWA public listing returned no visible tender blocks after verified retries: "
+            + repr(request_errors[-4:])
+        )
 
     class TenderResultCards(HTMLParser):
         """Parse each official DEWA tender-result card, not the page-wide text stream."""
