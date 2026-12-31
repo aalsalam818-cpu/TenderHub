@@ -593,7 +593,7 @@ def dewa():
     rows = []
     malformed_cards = []
     for card in card_parser.cards:
-        number_match = re.search(r"Tender No\s*:\s*(\d{4,14})", card, re.I)
+        number_match = re.search(r"Tender No\s*:\s*([A-Za-z0-9][A-Za-z0-9./_-]{2,30})", card, re.I)
         title_status_match = re.search(
             r"Name of Tenderer\s*:\s*(.*?)\s*Tender Status\s*:\s*([A-Za-z]+)",
             card, re.I | re.S,
