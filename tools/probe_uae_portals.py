@@ -51,7 +51,7 @@ class Page(HTMLParser):
   v=" ".join(data.split())
   if not v:return
   if self.title_on:self.title.append(v)
-  if len(self.text)<5000:self.text.append(v)
+  if len(self.text)<12000:self.text.append(v)
   if self.anchor is not None:self.anchor["text"]=(self.anchor["text"]+" "+v).strip()
 
 def inspect(source):
@@ -68,9 +68,12 @@ def inspect(source):
   for m in list(terms.finditer(text))[:25]:
    contexts.append(text[max(0,m.start()-100):m.start()+220])
   relevant_links=[x for x in p.links if terms.search(x["text"]+" "+x["url"])]
+  deep_patterns = r"AM-NEG-1648|300000148653680|CSN\.eventId|public_events|eventId|Tender No|tender-result|opportunity|RFQ|tender"
+  deep_contexts=[re.sub(r"\s+"," ",body[max(0,m.start()-180):m.start()+520])
+                 for m in list(re.finditer(deep_patterns,body,re.I))[:35]]
   return {"source":name,"requested_url":url,"final_url":final,"http_status":status,"content_type":ctype,"bytes":len(raw),
-          "title":" ".join(p.title)[:250],"text_sample":text[:2200],"term_contexts":contexts,
-          "relevant_links":relevant_links[:80],"scripts":p.scripts[:50]}
+          "title":" ".join(p.title)[:250],"text_sample":text[:8000],"term_contexts":contexts,
+          "html_contexts":deep_contexts,"relevant_links":relevant_links[:80],"scripts":p.scripts[:50]}
  except Exception as e:
   return {"source":name,"requested_url":url,"error":type(e).__name__,"message":str(e)[:500]}
 
@@ -81,6 +84,26 @@ def main():
  dewa=next((x for x in results if x["source"]=="DEWA open tenders"),None)
  report={"checked_at":datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
          "read_only":True,"sources":results}
+ # Sharjah's official login page links to a guest-current-opportunities route.
+ # Try a fresh cookie-backed guest session without entering supplier credentials.
+ try:
+  from http.cookiejar import CookieJar
+  from urllib.request import build_opener, HTTPCookieProcessor
+  op=build_opener(HTTPCookieProcessor(CookieJar()))
+  login_url="https://www.eprocurement.sfd.gov.ae/web/login.html"
+  with op.open(Request(login_url,headers={"User-Agent":"Mozilla/5.0 TenderHub public audit/1.0"}),timeout=25) as r:
+   login_body=r.read(2_000_000).decode("utf-8","replace"); login_status=r.status
+  guest_url="https://www.eprocurement.sfd.gov.ae/esop/guest/go/public/opportunity/current?locale=en_GB&customLoginPage=/web/login.html"
+  with op.open(Request(guest_url,headers={"User-Agent":"Mozilla/5.0 TenderHub public audit/1.0","Referer":login_url}),timeout=25) as r:
+   guest_body=r.read(4_000_000).decode("utf-8","replace"); guest_status=r.status; guest_final=r.geturl()
+  gp=Page(guest_final); gp.feed(guest_body)
+  report["sharjah_cookie_guest"]={"login_status":login_status,"guest_status":guest_status,
+   "final_url":guest_final,"bytes":len(guest_body),"title":" ".join(gp.title),
+   "text_sample":" ".join(gp.text)[:6000],
+   "contexts":[re.sub(r"\s+"," ",guest_body[max(0,m.start()-150):m.start()+500])
+               for m in list(re.finditer(r"opportunity|tender|rfq|closing|deadline",guest_body,re.I))[:20]]}
+ except Exception as e:
+  report["sharjah_cookie_guest"]={"error":type(e).__name__,"message":str(e)[:500]}
  if dewa and "http_status" in dewa:
   req=Request(dewa["final_url"],headers={"User-Agent":"Mozilla/5.0 TenderHub official public-source audit/1.0","Accept":"text/html,application/xhtml+xml,*/*"})
   try:
