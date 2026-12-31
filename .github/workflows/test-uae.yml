@@ -47,5 +47,5 @@ jobs:
           PY
       - name: Validate Python syntax
         run: python3 -m py_compile scripts/fetch_ted.py scripts/test_uae.py
-      - name: Run UAE acceptance test
+      - name: Run UAE acceptance test with certificate verification and retry
         run: python3 scripts/test_uae.py
