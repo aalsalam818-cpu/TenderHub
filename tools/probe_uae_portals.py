@@ -88,7 +88,7 @@ def inspect(source):
                  for m in list(re.finditer(deep_patterns,body,re.I))[:35]]
   return {"source":name,"requested_url":url,"final_url":final,"http_status":status,"content_type":ctype,"bytes":len(raw),
           "title":" ".join(p.title)[:250],"text_sample":text[:8000],"term_contexts":contexts,
-          "html_contexts":deep_contexts,"relevant_links":relevant_links[:80],"scripts":p.scripts[:50],"inline_scripts":p.inline_scripts[:20],"asset_links":[u for u in p.asset_links if any(k in u.lower() for k in ("js","css","api","tender","opportun"))][:80]}
+          "html_contexts":deep_contexts,"relevant_links":relevant_links[:80],"scripts":p.scripts[:50],"script_srcs_regex":[urljoin(final,u) for u in re.findall(r"<script[^>]+src=[\'\"]([^\'\"]+)",body,re.I)][:80],"inline_scripts":p.inline_scripts[:20],"asset_links":[u for u in p.asset_links if any(k in u.lower() for k in ("js","css","api","tender","opportun"))][:80]}
  except Exception as e:
   return {"source":name,"requested_url":url,"error":type(e).__name__,"message":str(e)[:500]}
 
@@ -117,12 +117,27 @@ def main():
    "text_sample":" ".join(gp.text)[:6000],
    "contexts":[re.sub(r"\s+"," ",guest_body[max(0,m.start()-150):m.start()+500])
                for m in list(re.finditer(r"opportunity|tender|rfq|closing|deadline",guest_body,re.I))[:20]]}
+  sharjah_rows=re.findall(r"<tr\b[^>]*>.*?</tr>",guest_body,re.I|re.S)
+  target_row=next((row for row in sharjah_rows if "توريد وتركيب وتهيئة" in row), "")
+  detail_calls=re.findall(r"goToDetail\s*\(([^)]*)\)",target_row,re.I)
+  report["sharjah_detail_discovery"]={"matching_rows":len([row for row in sharjah_rows if "توريد وتركيب وتهيئة" in row]),
+   "row_html":re.sub(r"\s+"," ",target_row)[:5000],"detail_calls":detail_calls}
+  if detail_calls:
+   detail_id=re.search(r"(\d+)",detail_calls[0])
+   if detail_id:
+    detail_url=urljoin(guest_final,"/esop/toolkit/opportunity/current/"+detail_id.group(1)+"/detail.si")
+    with op.open(Request(detail_url,headers={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Referer":guest_final}),timeout=25) as r:
+     detail_html=r.read(4_000_000).decode("utf-8","replace")
+    dp=Page(detail_url);dp.feed(detail_html)
+    report["sharjah_detail_discovery"].update({"detail_url":detail_url,"detail_status":r.status,
+     "detail_title":" ".join(dp.title),"detail_text":" ".join(dp.text)[:7000],
+     "detail_links":[x for x in dp.links if re.search(r"document|download|attachment|tender",x["url"]+" "+x["text"],re.I)][:50]})
  except Exception as e:
   report["sharjah_cookie_guest"]={"error":type(e).__name__,"message":str(e)[:500]}
  # Inspect the public RAK PSD events bundle for its anonymous listing endpoint.
  try:
   rak=next(x for x in results if x["source"]=="RAK PSD Coupa public events")
-  js_url=next((u for u in rak.get("scripts",[]) if "publicEvents-" in u),None)
+  js_url=next((u for u in rak.get("script_srcs_regex",[]) if "publicEvents-" in u),None)
   if js_url:
    with urlopen(Request(js_url,headers={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"}),timeout=25) as r:
     js=r.read(5_000_000).decode("utf-8","replace"); js_status=r.status
@@ -132,7 +147,7 @@ def main():
     "endpoint_candidates":sorted(set(re.findall(endpoint_pattern,js))),
     "contexts":[re.sub(r"\\s+"," ",js[max(0,m.start()-180):m.start()+420])
                 for m in list(re.finditer(terms,js,re.I))[:45]]}
-  else: report["rak_public_events_bundle"]={"error":"publicEvents bundle not found","scripts":rak.get("scripts",[]),"asset_links":rak.get("asset_links",[]),"inline_scripts":rak.get("inline_scripts",[])[:10]}
+  else: report["rak_public_events_bundle"]={"error":"publicEvents bundle not found","scripts":rak.get("scripts",[]),"script_srcs_regex":rak.get("script_srcs_regex",[]),"asset_links":rak.get("asset_links",[]),"inline_scripts":rak.get("inline_scripts",[])[:10]}
  except Exception as e:
   report["rak_public_events_bundle"]={"error":type(e).__name__,"message":str(e)[:500]}
  if dewa and "http_status" in dewa:
