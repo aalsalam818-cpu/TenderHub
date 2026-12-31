@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from html.parser import HTMLParser
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlencode
 
 SOURCES = [
  ("Federal DPP", "https://mof.gov.ae/en/public-finance/government-procurement/current-business-opportunities/"),
@@ -119,7 +119,8 @@ def main():
                for m in list(re.finditer(r"opportunity|tender|rfq|closing|deadline",guest_body,re.I))[:20]]}
   sharjah_rows=re.findall(r"<tr\b[^>]*>.*?</tr>",guest_body,re.I|re.S)
   target_row=next((row for row in sharjah_rows if "توريد وتركيب وتهيئة" in row), "")
-  detail_calls=re.findall(r"goToDetail\s*\(([^)]*)\)",target_row,re.I)
+  decoded_row=__import__("html").unescape(target_row)
+  detail_calls=re.findall(r"goToDetail\s*\(([^)]*)\)",decoded_row,re.I)
   report["sharjah_detail_discovery"]={"matching_rows":len([row for row in sharjah_rows if "توريد وتركيب وتهيئة" in row]),
    "row_html":re.sub(r"\s+"," ",target_row)[:5000],"detail_calls":detail_calls}
   if detail_calls:
@@ -163,7 +164,7 @@ def main():
     payload={csrf_param.group(1):csrf_token.group(1),"search":"","page":"1","per_page":"15",
      "sort_by":"","sort_direction":"","event_id":"","supplier_specific_events":"false",
      "supplier_participated_events":"false","only_expired_events":"false","selected_category":""}
-    body=urllib.parse.urlencode(payload).encode()
+    body=urlencode(payload).encode()
     req=Request(api,data=body,headers={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
      "Accept":"application/json","Content-Type":"application/x-www-form-urlencoded; charset=UTF-8",
      "X-Requested-With":"XMLHttpRequest","Referer":rak_url})
