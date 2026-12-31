@@ -37,17 +37,24 @@ SOURCES = [
 class Page(HTMLParser):
  def __init__(self, base):
   super().__init__(convert_charrefs=True); self.base=base; self.title_on=False
-  self.title=[]; self.text=[]; self.links=[]; self.anchor=None; self.scripts=[]
+  self.title=[]; self.text=[]; self.links=[]; self.anchor=None; self.scripts=[]; self.hidden=0
  def handle_starttag(self, tag, attrs):
   a=dict(attrs)
+  if tag in ("script","style"):
+   self.hidden += 1
+   return
   if tag=="title": self.title_on=True
   if tag=="a" and a.get("href"):
    self.anchor={"text":"","url":urljoin(self.base,a["href"])}; self.links.append(self.anchor)
   if tag=="script" and a.get("src"): self.scripts.append(urljoin(self.base,a["src"]))
  def handle_endtag(self, tag):
+  if tag in ("script","style") and self.hidden:
+   self.hidden -= 1
+   return
   if tag=="title": self.title_on=False
   if tag=="a": self.anchor=None
  def handle_data(self, data):
+  if self.hidden:return
   v=" ".join(data.split())
   if not v:return
   if self.title_on:self.title.append(v)
@@ -104,6 +111,22 @@ def main():
                for m in list(re.finditer(r"opportunity|tender|rfq|closing|deadline",guest_body,re.I))[:20]]}
  except Exception as e:
   report["sharjah_cookie_guest"]={"error":type(e).__name__,"message":str(e)[:500]}
+ # Inspect the public RAK PSD events bundle for its anonymous listing endpoint.
+ try:
+  rak=next(x for x in results if x["source"]=="RAK PSD Coupa public events")
+  js_url=next((u for u in rak.get("scripts",[]) if "publicEvents-" in u),None)
+  if js_url:
+   with urlopen(Request(js_url,headers={"User-Agent":"Mozilla/5.0 TenderHub public audit/1.0"}),timeout=25) as r:
+    js=r.read(5_000_000).decode("utf-8","replace"); js_status=r.status
+   terms=r"public_events|publicEvents|events|quotes|api/|fetch|axios|XMLHttpRequest"
+   endpoint_pattern=r"""(?:"|')(/[^"']{1,180})(?:"|')"""
+   report["rak_public_events_bundle"]={"url":js_url,"http_status":js_status,"bytes":len(js),
+    "endpoint_candidates":sorted(set(re.findall(endpoint_pattern,js))),
+    "contexts":[re.sub(r"\\s+"," ",js[max(0,m.start()-180):m.start()+420])
+                for m in list(re.finditer(terms,js,re.I))[:45]]}
+  else: report["rak_public_events_bundle"]={"error":"publicEvents bundle not found"}
+ except Exception as e:
+  report["rak_public_events_bundle"]={"error":type(e).__name__,"message":str(e)[:500]}
  if dewa and "http_status" in dewa:
   req=Request(dewa["final_url"],headers={"User-Agent":"Mozilla/5.0 TenderHub official public-source audit/1.0","Accept":"text/html,application/xhtml+xml,*/*"})
   try:
