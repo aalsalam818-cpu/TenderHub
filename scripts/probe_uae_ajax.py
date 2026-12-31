@@ -1,5 +1,7 @@
-import json, re, time, urllib.parse, urllib.request, urllib.error
+import json, re, time, urllib.parse, urllib.request, urllib.error, ssl, certifi
 from html.parser import HTMLParser
+
+TLS_CONTEXT = ssl.create_default_context(cafile=certifi.where())
 
 PAGE = "https://mof.gov.ae/en/public-finance/government-procurement/current-business-opportunities/"
 AJAX = "https://mof.gov.ae/wp-admin/admin-ajax.php"
@@ -13,7 +15,7 @@ def request_with_retry(request, timeout=30, attempts=5):
     last = None
     for attempt in range(attempts):
         try:
-            with urllib.request.urlopen(request, timeout=timeout) as response:
+            with urllib.request.urlopen(request, timeout=timeout, context=TLS_CONTEXT) as response:
                 return response.status, response.geturl(), response.read(8_000_000).decode("utf-8", "replace")
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
             last = exc
