@@ -74,7 +74,7 @@ def tender_expiry_reason(item, today=None, amman_now=None, now_utc=None):
         current_amman_time = amman_now.time().replace(tzinfo=None)
         if current_amman_time >= cutoff_time:
             return "passed_cutoff"
-    if deadline == today and item.get("c") == "الإمارات" and item.get("s") == "esupply":
+    if deadline == today and item.get("c") == "الإمارات" and item.get("s") in {"esupply", "ajman"}:
         if not cutoff:
             return "unverified_same_day_cutoff"
         try:
@@ -1252,6 +1252,121 @@ class TenderDaleelDetail(HTMLParser):
         if tag=="a" and getattr(self,"_anchor",None) is not None:
             self.links.append(self._anchor);self._anchor=None
 
+
+AJMAN_TENDER_LIST = "https://ajmandof.ae/ar/tenders/"
+AJMAN_LAST_AUDIT = {}
+
+def ajman_date(value, label):
+    value = normalize_arabic_digits(str(value or "")).strip()
+    try:
+        return datetime.datetime.strptime(value, "%d/%m/%Y %H:%M")
+    except ValueError as exc:
+        raise RuntimeError("Invalid Ajman " + label + ": " + value) from exc
+
+class AjmanPageText(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+        self.links = []
+        self.anchor = None
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "a" and attrs.get("href"):
+            self.anchor = {"url": urllib.parse.urljoin(AJMAN_TENDER_LIST, attrs["href"]), "text": ""}
+            self.links.append(self.anchor)
+    def handle_endtag(self, tag):
+        if tag == "a":
+            self.anchor = None
+    def handle_data(self, data):
+        value = " ".join(data.split())
+        if not value:
+            return
+        self.parts.append(value)
+        if self.anchor is not None:
+            self.anchor["text"] = (self.anchor["text"] + " " + value).strip()
+
+def ajman():
+    """Fetch public active Ajman tenders and verify each against its official detail page."""
+    headers = {
+        "User-Agent": "Mozilla/5.0 TenderHub public-source audit/1.0",
+        "Accept": "text/html,application/xhtml+xml",
+    }
+    request = urllib.request.Request(AJMAN_TENDER_LIST, headers=headers)
+    with urllib.request.urlopen(request, timeout=35) as response:
+        if response.status != 200:
+            raise RuntimeError("Ajman tender listing HTTP " + str(response.status))
+        listing_html = response.read(5_000_000).decode("utf-8", "replace")
+    listing = AjmanPageText()
+    listing.feed(listing_html)
+    listing_text = normalize_arabic_digits(re.sub(r"\s+", " ", " ".join(listing.parts)))
+    count_match = re.search(r"(\d+)\s+مناقصات نشطة", listing_text)
+    if not count_match:
+        raise RuntimeError("Ajman active tender count missing from public listing")
+    reported_count = int(count_match.group(1))
+    detail_links = {}
+    for link in listing.links:
+        match = re.search(r"/ar/tenders/(\d+)(?:$|[?#])", link["url"])
+        if match:
+            detail_links[match.group(1)] = link["url"]
+    if len(detail_links) != reported_count:
+        raise RuntimeError(
+            "Ajman listing/detail link count mismatch: reported "
+            + str(reported_count) + ", found " + str(len(detail_links))
+        )
+    output = []
+    seen_numbers = set()
+    for tender_id, detail_url in sorted(detail_links.items()):
+        req = urllib.request.Request(detail_url, headers=headers)
+        with urllib.request.urlopen(req, timeout=35) as response:
+            if response.status != 200:
+                raise RuntimeError("Ajman detail HTTP " + str(response.status) + " for " + tender_id)
+            detail_html = response.read(5_000_000).decode("utf-8", "replace")
+        detail = AjmanPageText()
+        detail.feed(detail_html)
+        detail_text = normalize_arabic_digits(re.sub(r"\s+", " ", " ".join(detail.parts)))
+        title_match = re.search(r"<h1[^>]*>(.*?)</h1>", detail_html, re.I | re.S)
+        if title_match:
+            title = re.sub(r"<[^>]+>", " ", title_match.group(1))
+            title = " ".join(__import__("html").unescape(title).split())
+        else:
+            raise RuntimeError("Ajman detail title missing for " + tender_id)
+        entity_match = re.search(r"الجهة\s+(.+?)\s+رقم المناقصة", detail_text)
+        number_match = re.search(r"رقم المناقصة\s+(.+?)\s+عنوان المناقصة", detail_text)
+        status_match = re.search(r"نشط\s+(?:متبقٍ|متبقي)", detail_text)
+        opening_match = re.search(r"تاريخ الفتح\s+(\d{2}/\d{2}/\d{4}\s+\d{2}:\d{2})", detail_text)
+        closing_match = re.search(r"تاريخ الإغلاق\s+(\d{2}/\d{2}/\d{4}\s+\d{2}:\d{2})", detail_text)
+        if not all((entity_match, number_match, status_match, opening_match, closing_match)):
+            raise RuntimeError("Ajman detail missing required active tender fields for " + tender_id)
+        entity = " ".join(entity_match.group(1).split())
+        number = " ".join(number_match.group(1).split())
+        if number in seen_numbers:
+            raise RuntimeError("Duplicate Ajman tender number: " + number)
+        seen_numbers.add(number)
+        if not entity or not title or title not in detail_text:
+            raise RuntimeError("Ajman detail identity mismatch for " + tender_id)
+        opened = ajman_date(opening_match.group(1), "opening date")
+        closing = ajman_date(closing_match.group(1), "closing date")
+        if closing <= opened:
+            raise RuntimeError("Ajman closing time is not after opening time for " + number)
+        output.append({
+            "id": "ajman-" + tender_id, "s": "ajman", "c": "الإمارات",
+            "k": "البناء" if "طرق" in title or "إنشاء" in title else "أخرى",
+            "t": title[:220], "a": "", "b": entity,
+            "p": opened.date().isoformat(), "e": closing.date().isoformat(),
+            "ct": closing.strftime("%H:%M"), "u": detail_url, "n": number,
+            "v": "نشط",
+            "z": "إعلان نشط من صفحة دائرة المالية في عجمان؛ يلزم تسجيل المورد للمشاركة والتقديم.",
+            "ze": "Active Ajman Finance Department public tender notice; supplier registration is required to participate and submit a bid.",
+        })
+    if len(output) != reported_count:
+        raise RuntimeError("Ajman published count does not match active listing")
+    AJMAN_LAST_AUDIT.clear()
+    AJMAN_LAST_AUDIT.update({
+        "reported_count": reported_count, "collected_count": len(output),
+        "unique_numbers": len(seen_numbers), "detail_verified": len(output),
+    })
+    return output
+
 def td_get(url):
     req=urllib.request.Request(url,headers={"User-Agent":"TenderHub public tender index/1.0","Accept":"text/html"})
     with urllib.request.urlopen(req,timeout=15) as response:
@@ -2268,8 +2383,8 @@ def main():
     now_utc = datetime.datetime.now(datetime.timezone.utc)
     from zoneinfo import ZoneInfo
     amman_now = now_utc.astimezone(ZoneInfo("Asia/Amman"))
-    managed = {"ted", "wb", "bh", "ae", "adgpg", "joneps-index", "aseza-index", "aseza", "nepco", "apc", "gam", "jopetrol", "jpmc", "ywc", "dewa", "esupply", "digitaldubai"}
-    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("dewa", dewa), ("esupply", esupply), ("digitaldubai", digital_dubai), ("adgpg", adgpg), ("joneps-index", joneps_index), ("aseza-index", aseza_index), ("nepco", nepco), ("apc", arab_potash), ("gam", greater_ammam), ("jopetrol", jopetrol), ("jpmc", jordan_phosphate)):
+    managed = {"ted", "wb", "bh", "ae", "adgpg", "joneps-index", "aseza-index", "aseza", "nepco", "apc", "gam", "jopetrol", "jpmc", "ywc", "dewa", "esupply", "digitaldubai", "ajman"}
+    for source, fetch in (("ted", ted), ("wb", worldbank), ("bh", bahrain), ("ae", uae), ("dewa", dewa), ("esupply", esupply), ("digitaldubai", digital_dubai), ("adgpg", adgpg), ("ajman", ajman), ("joneps-index", joneps_index), ("aseza-index", aseza_index), ("nepco", nepco), ("apc", arab_potash), ("gam", greater_ammam), ("jopetrol", jopetrol), ("jpmc", jordan_phosphate)):
         source_started = time.monotonic()
         print(f"[source] START {source}", flush=True)
         try:
@@ -2378,7 +2493,7 @@ def main():
     # Status counts describe what is actually published, not raw cards scraped
     # from a source (which may include closed or undated notices).
     for source in ("ted", "wb", "bh", "ae", "adgpg", "joneps-index", "aseza-index",
-                   "nepco", "apc", "jopetrol", "jpmc", "dewa", "esupply", "digitaldubai"):
+                   "nepco", "apc", "jopetrol", "jpmc", "dewa", "esupply", "digitaldubai", "ajman"):
         if isinstance(status.get(source), int):
             if source == "ted":
                 status[source] = sum(1 for x in items if x.get("s", "ted") == "ted")
