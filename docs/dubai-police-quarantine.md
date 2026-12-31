@@ -86,3 +86,28 @@ Cross-check conflict: UAE Business Gate showed “no open tenders” for Dubai P
 Useful source pages: https://www.tendersontime.com/tenders-details/opening-ceremony-forensic-medicine-building-9389a48/ ; https://www.tendersontime.com/tenders-details/artificial-intelligence-system-development-project-9386571/ ; https://www.tendersontime.com/tenders-details/supply-installation-and-replacement-central-air-conditioning-unit-air-handling-unit-9386570/ ; https://www.uaetenders.com/authority/dubai-police-tenders-48/ ; https://webmail.dgmarketbd.com/NoticeList?country=ae ; https://uaebusinessgate.ae/buyer/dubai-police
 
 **Decision remains unchanged:** no candidates promoted to production; Police remains unresolved. No authenticated public feed or original tender file was found in this pass.
+
+
+## Public-search ceiling and handoff — 2026-12-31
+
+The public, unauthenticated discovery pass has reached its current ceiling:
+- Dubai Government confirms Dubai Police uses a separate procurement platform.
+- The Police public tender URL exposes only the generic SPA shell to public retrieval; no tender rows or official notice files were exposed.
+- Public CMS catalogues expose general service/content/statistics data, not tender notices. Filtered requests return WAF denial; no bypass was attempted.
+- GRP/Tejari did not expose a public tender listing without supplier access.
+- The public eSupply snapshot contained no buyer-labelled Dubai Police notice, despite directory/partner references to the entity.
+- Exact reference/title searches and public newspaper/archive searches did not produce a readable Police-hosted notice or official PDF.
+- WAM's 2024 supplier-relations article confirms that Police invites registered suppliers to tenders, but does not publish tender notices or a public feed: https://www.wam.ae/ar/article/b4f7fx0-%D8%B4%D8%B1%D8%B7%D8%A9-%D8%AF%D8%A8%D9%8A-%D8%AA%D8%B1%D9%81%D8%B9-%D8%B9%D8%AF%D8%AF-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%82%D8%AF%D9%85%D8%A9-%D9%84%D9%84%D9%85%D9%88%D8%B1%D8%AF%D9%8A%D9%86
+- DGMarket and other commercial index pages expose discovery metadata only; no candidate-specific original official notice was retrieved.
+
+Decision: public unauthenticated research is at a practical ceiling for now. Dubai Police remains unresolved; keep all candidates quarantined. Reopen only if a new official public notice/document/feed appears or authorized supplier access is explicitly provided. Do not bypass WAF/login or infer an empty tender list.
+
+## Handoff to next unresolved source: Jordan JONEPS — 2026-12-31
+
+The official JONEPS portal has a publicly indexed tender invitation list with tender number, title, buyer, type, publication date and deadline, across multiple pages:
+https://www.joneps.gov.jo/ep/invt/selectListTendInvitAL.do
+
+The official user manual says that searching/viewing full tender invitation information through the bidding area requires login:
+https://www.joneps.gov.jo/cm/manual/userManual.do?subMenuId=CM10210002
+
+Next test: inspect only the public list/detail paths available without login, compare page totals and record IDs with the existing joneps-index ingestion, and identify whether details/document links are public or restricted. This is an initial audit, not a claim that JONEPS integration is complete or closed.
