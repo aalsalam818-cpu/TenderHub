@@ -558,29 +558,77 @@ def dewa():
             raise RuntimeError("DEWA listing HTTP " + str(response.status))
         body = response.read(8_000_000).decode("utf-8", "replace")
 
-    class ListingText(HTMLParser):
+    class TenderResultCards(HTMLParser):
+        """Parse each official DEWA tender-result card, not the page-wide text stream."""
         def __init__(self):
             super().__init__(convert_charrefs=True)
-            self.parts = []
+            self.depth = 0
+            self.current = []
+            self.cards = []
+        def handle_starttag(self, tag, attrs):
+            if tag != "div":
+                return
+            classes = set(dict(attrs).get("class", "").split())
+            if self.depth == 0 and "tender-result" in classes:
+                self.depth = 1
+                self.current = []
+            elif self.depth:
+                self.depth += 1
+        def handle_endtag(self, tag):
+            if tag == "div" and self.depth:
+                self.depth -= 1
+                if self.depth == 0:
+                    value = re.sub(r"\s+", " ", " ".join(self.current)).strip()
+                    if value:
+                        self.cards.append(value)
+                    self.current = []
         def handle_data(self, data):
-            value = " ".join(data.split())
-            if value:
-                self.parts.append(value)
+            if self.depth:
+                value = " ".join(data.split())
+                if value:
+                    self.current.append(value)
 
-    parser = ListingText()
-    parser.feed(body)
-    page_text = re.sub(r"\s+", " ", " ".join(parser.parts))
-    pattern = re.compile(
-        r"Tender No\s*:\s*(\d{4,14})"
-        r".{0,300}?Name of Tenderer\s*:\s*(.*?)"
-        r"\s*Tender Status\s*:\s*([A-Za-z]+)"
-        r".{0,500}?Floating Date\s*:\s*(\d{1,2}-[A-Za-z]{3,9}-\d{4})"
-        r".{0,300}?Closing Date\s*:\s*(\d{1,2}-[A-Za-z]{3,9}-\d{4})",
-        re.I | re.S,
-    )
-    rows = list(pattern.finditer(page_text))
+    card_parser = TenderResultCards()
+    card_parser.feed(body)
+    rows = []
+    malformed_cards = []
+    for card in card_parser.cards:
+        number_match = re.search(r"Tender No\s*:\s*(\d{4,14})", card, re.I)
+        title_status_match = re.search(
+            r"Name of Tenderer\s*:\s*(.*?)\s*Tender Status\s*:\s*([A-Za-z]+)",
+            card, re.I | re.S,
+        )
+        floating_match = re.search(
+            r"Floating Date\s*:\s*(\d{1,2}-[A-Za-z]{3,9}-\d{4})", card, re.I
+        )
+        closing_match = re.search(
+            r"Closing Date\s*:\s*(\d{1,2}-[A-Za-z]{3,9}-\d{4})", card, re.I
+        )
+        if not (number_match and title_status_match and floating_match and closing_match):
+            malformed_cards.append(card[:700])
+            continue
+        rows.append({
+            "number": number_match.group(1),
+            "title": title_status_match.group(1).strip(),
+            "status": title_status_match.group(2).strip(),
+            "floating": floating_match.group(1),
+            "closing": closing_match.group(1),
+        })
     if not rows:
-        raise RuntimeError("DEWA public listing parser matched zero tender rows")
+        title_match = re.search(r"<title[^>]*>(.*?)</title>", body, re.I | re.S)
+        raise RuntimeError(
+            "DEWA public listing parser matched zero tender cards; "
+            + "cards=" + str(len(card_parser.cards))
+            + "; malformed=" + repr(malformed_cards[:2])
+            + "; page_title=" + (title_match.group(1).strip() if title_match else "")
+        )
+    if malformed_cards:
+        raise RuntimeError(
+            "DEWA listing contains unparsed tender cards: "
+            + str(len(malformed_cards)) + "/" + str(len(card_parser.cards))
+            + "; samples=" + repr(malformed_cards[:2])
+        )
+
     today = datetime.datetime.now(ZoneInfo("Asia/Dubai")).date()
     output = {}
     skipped_closed = 0
