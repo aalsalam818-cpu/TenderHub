@@ -663,18 +663,18 @@ def dewa():
         visible = VisibleText()
         visible.feed(body)
         visible_body = " ".join(visible.parts)
-        blocks = re.split(r"(?=Si No\\s*:\\s*\\d+)", visible_body, flags=re.I)
+        blocks = re.split(r"(?=Si No\s*:\s*\d+)", visible_body, flags=re.I)
         recovered = []
         for block in blocks:
-            if not re.match(r"Si No\\s*:\\s*\\d+", block, re.I):
+            if not re.match(r"Si No\s*:\s*\d+", block, re.I):
                 continue
-            number_match = re.search(r"Tender No\\s*:\\s*([A-Za-z0-9][A-Za-z0-9./_-]{2,30})", block, re.I)
+            number_match = re.search(r"Tender No\s*:\s*([A-Za-z0-9][A-Za-z0-9./_-]{2,30})", block, re.I)
             title_status_match = re.search(
-                r"Name of Tenderer\\s*:\\s*(.*?)\\s*Tender Status\\s*:\\s*([A-Za-z]+)",
+                r"Name of Tenderer\s*:\s*(.*?)\s*Tender Status\s*:\s*([A-Za-z]+)",
                 block, re.I | re.S,
             )
-            floating_match = re.search(r"Floating Date\\s*:\\s*(\\d{1,2}-[A-Za-z]{3,9}-\\d{4})", block, re.I)
-            closing_match = re.search(r"Closing Date\\s*:\\s*(\\d{1,2}-[A-Za-z]{3,9}-\\d{4})", block, re.I)
+            floating_match = re.search(r"Floating Date\s*:\s*(\d{1,2}-[A-Za-z]{3,9}-\d{4})", block, re.I)
+            closing_match = re.search(r"Closing Date\s*:\s*(\d{1,2}-[A-Za-z]{3,9}-\d{4})", block, re.I)
             if not (number_match and title_status_match and floating_match and closing_match):
                 recovered = []
                 break
@@ -685,7 +685,8 @@ def dewa():
                 "floating": floating_match.group(1),
                 "closing": closing_match.group(1),
             })
-        if recovered and len(recovered) == len(card_parser.cards):
+        visible_count = len(re.findall(r"Si No\s*:\s*\d+", visible_body, flags=re.I))
+        if recovered and len(recovered) == visible_count:
             rows = recovered
             malformed_cards = []
 
@@ -695,6 +696,8 @@ def dewa():
             "DEWA public listing parser matched zero tender cards; "
             + "cards=" + str(len(card_parser.cards))
             + "; malformed=" + repr(malformed_cards[:2])
+            + "; visible_records=" + str(len(re.findall(r"Si No\s*:\s*\d+", body, flags=re.I)))
+            + "; bytes=" + str(len(body))
             + "; page_title=" + (title_match.group(1).strip() if title_match else "")
         )
     if malformed_cards:
