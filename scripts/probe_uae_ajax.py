@@ -1,72 +1,133 @@
-import json, re, urllib.parse, urllib.request
+import json, re, time, urllib.parse, urllib.request, urllib.error
 from html.parser import HTMLParser
-PAGE='https://mof.gov.ae/en/public-finance/government-procurement/current-business-opportunities/'
-AJAX='https://mof.gov.ae/wp-admin/admin-ajax.php'
-class P(HTMLParser):
- def __init__(self): super().__init__(); self.rows=[]; self.row=None; self.cell=None; self.links=[]; self.anchor=None
- def handle_starttag(self,t,a):
-  if t=='a': self.anchor={'attrs':dict(a),'text':''}; self.links.append(self.anchor)
-  if t=='tr': self.row=[]; self.rows.append(self.row)
-  elif t in ('td','th') and self.row is not None: self.cell=''; self.row.append(self.cell)
- def handle_data(self,d):
-  if self.cell is not None: self.row[-1]=(self.row[-1]+' '+' '.join(d.split())).strip()
-  if self.anchor is not None: self.anchor['text']=(self.anchor['text']+' '+' '.join(d.split())).strip()
- def handle_endtag(self,t):
-  if t in ('td','th'): self.cell=None
-  elif t=='tr': self.row=None
-  elif t=='a': self.anchor=None
+
+PAGE = "https://mof.gov.ae/en/public-finance/government-procurement/current-business-opportunities/"
+AJAX = "https://mof.gov.ae/wp-admin/admin-ajax.php"
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36 TenderHub public-source audit/1.0",
+    "Accept": "text/html,application/xhtml+xml,application/json,*/*",
+    "Accept-Language": "en-US,en;q=0.9,ar;q=0.8",
+}
+
+def request_with_retry(request, timeout=30, attempts=5):
+    last = None
+    for attempt in range(attempts):
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                return response.status, response.geturl(), response.read(8_000_000).decode("utf-8", "replace")
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last = exc
+            if attempt + 1 < attempts:
+                time.sleep(min(2 ** attempt, 12))
+    raise RuntimeError(type(last).__name__ + ": " + str(last)[:400])
+
+class PageAudit(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.scripts, self.links, self.forms = [], [], []
+        self.script = None
+        self.form = None
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "script":
+            self.script = {"src": a.get("src", ""), "text": ""}
+            self.scripts.append(self.script)
+        elif tag == "a":
+            self.links.append({"href": a.get("href", ""), "text": ""})
+            self.anchor = self.links[-1]
+        elif tag == "form":
+            self.form = {"attrs": a, "inputs": []}
+            self.forms.append(self.form)
+        elif tag == "input" and self.form is not None:
+            self.form["inputs"].append({k: a.get(k, "") for k in ("name", "value", "type")})
+    def handle_data(self, data):
+        if self.script is not None:
+            self.script["text"] += data
+        if getattr(self, "anchor", None) is not None:
+            self.anchor["text"] += " " + " ".join(data.split())
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.script = None
+        elif tag == "a":
+            self.anchor = None
+        elif tag == "form":
+            self.form = None
+
 class Cards(HTMLParser):
- def __init__(self): super().__init__(); self.cards=[]; self.card=None; self.depth=0; self.capture=None; self.li=None; self.anchor=None
- def handle_starttag(self,t,attrs):
-  a=dict(attrs); classes=set((a.get('class') or '').split())
-  if t=='div' and 'mof-dpp-list__item' in classes:
-   self.card={'title':'','number':'','entity':'','open':'','close':'','url':''}; self.depth=1; return
-  if self.card is None: return
-  if t=='div': self.depth+=1
-  if t=='p' and 'mof-dpp-list__item__title' in classes: self.capture='title'
-  elif t=='p' and not classes and not self.card['number']: self.capture='number'
-  elif t=='span' and 'mof-button' in classes: self.capture='entity'
-  if t=='li': self.li={'text':'','href':''}
-  elif t=='a' and self.li is not None: self.anchor=a.get('href','')
- def handle_data(self,d):
-  v=' '.join(d.split())
-  if not v: return
-  if self.capture: self.card[self.capture]=(self.card[self.capture]+' '+v).strip()
-  if self.li is not None: self.li['text']=(self.li['text']+' '+v).strip()
- def handle_endtag(self,t):
-  if t=='a':
-   if self.li is not None and self.anchor: self.li['href']=self.anchor
-   self.anchor=None
-  elif t=='li' and self.li is not None:
-   v=self.li['text']
-   if v.startswith('Open Date'): self.card['open']=v[len('Open Date'):].strip()
-   elif v.startswith('Close Date'): self.card['close']=v[len('Close Date'):].strip()
-   elif v.startswith('Link'): self.card['url']=self.li['href']
-   self.li=None
-  elif t in ('p','span'): self.capture=None
-  elif t=='div' and self.card is not None:
-   self.depth-=1
-   if self.depth<=0: self.cards.append(self.card); self.card=None; self.capture=None; self.li=None; self.anchor=None
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.cards, self.card, self.depth = [], None, 0
+        self.capture, self.li, self.anchor = None, None, None
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs); classes = set((a.get("class") or "").split())
+        if tag == "div" and "mof-dpp-list__item" in classes:
+            self.card = {"title":"","number":"","entity":"","open":"","close":"","url":""}
+            self.depth = 1
+            return
+        if self.card is None: return
+        if tag == "div": self.depth += 1
+        if tag == "p" and "mof-dpp-list__item__title" in classes: self.capture = "title"
+        elif tag == "p" and not classes and not self.card["number"]: self.capture = "number"
+        elif tag == "span" and "mof-button" in classes: self.capture = "entity"
+        if tag == "li": self.li = {"text":"","href":""}
+        elif tag == "a" and self.li is not None: self.anchor = a.get("href","")
+    def handle_data(self, data):
+        value = " ".join(data.split())
+        if not value or self.card is None: return
+        if self.capture: self.card[self.capture] = (self.card[self.capture] + " " + value).strip()
+        if self.li is not None: self.li["text"] = (self.li["text"] + " " + value).strip()
+    def handle_endtag(self, tag):
+        if self.card is None: return
+        if tag == "a":
+            if self.li is not None and self.anchor: self.li["href"] = self.anchor
+            self.anchor = None
+        elif tag == "li" and self.li is not None:
+            value = self.li["text"]
+            if value.startswith("Open Date"): self.card["open"] = value[len("Open Date"):].strip()
+            elif value.startswith("Close Date"): self.card["close"] = value[len("Close Date"):].strip()
+            elif value.startswith("Link"): self.card["url"] = self.li["href"]
+            self.li = None
+        elif tag in ("p","span"): self.capture = None
+        elif tag == "div":
+            self.depth -= 1
+            if self.depth <= 0:
+                self.cards.append(self.card)
+                self.card = None
+                self.capture = self.li = self.anchor = None
+
 def main():
- req=urllib.request.Request(PAGE,headers={'User-Agent':'Mozilla/5.0 TenderHub public check'})
- with urllib.request.urlopen(req,timeout=30) as r: html=r.read().decode('utf-8','replace')
- pos=html.find('admin-ajax.php')
- print(json.dumps({'page_bytes':len(html),'admin_ajax_context':html[max(0,pos-250):pos+300] if pos>=0 else 'not found','mofDpp_context':html[max(0,html.find('mofDpp')-200):html.find('mofDpp')+500] if 'mofDpp' in html else 'not found'},ensure_ascii=False))
- results=[]
- for page in (1,2,3,4,5,6):
-  data=urllib.parse.urlencode({'action':'mof_dpp_fetch','page':page,'search':'','ministry':'','order':'','order_by':'','language':'en'}).encode()
-  req=urllib.request.Request(AJAX,data=data,headers={'User-Agent':'Mozilla/5.0 TenderHub public check','Content-Type':'application/x-www-form-urlencoded','Referer':PAGE,'Origin':'https://mof.gov.ae','X-Requested-With':'XMLHttpRequest'})
-  try:
-   with urllib.request.urlopen(req,timeout=30) as r: body=r.read().decode('utf-8','replace'); status=r.status
-   p=P(); p.feed(body); rows=[x for x in p.rows if any(x)]; card_parser=Cards(); card_parser.feed(body)
-   results.append({'page':page,'status':status,'bytes':len(body),'rows':rows[:12],'cards':card_parser.cards[:20],'links':p.links[:100],'pagination_pages':sorted({int(x['attrs']['data-page']) for x in p.links if 'data-page' in x['attrs']}),'body_start':body[:300],'body_context':body[max(0,body.find('process_manage_extranet')-1800):body.find('process_manage_extranet')+1800] if 'process_manage_extranet' in body else ''})
-  except Exception as e: results.append({'page':page,'error':type(e).__name__,'message':str(e)[:250]})
- details=[]
- for tender_id in ('13450','13426'):
-  url='https://procurement.gov.ae/page.aspx/en/bpm/process_manage_extranet/'+tender_id
-  try:
-   req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 TenderHub public check','Accept':'text/html'})
-   with urllib.request.urlopen(req,timeout=25) as r: detail=r.read().decode('utf-8','replace'); details.append({'id':tender_id,'status':r.status,'final_url':r.geturl(),'bytes':len(detail),'title':detail[detail.lower().find('<title'):detail.lower().find('</title>')+8] if '<title' in detail.lower() else ''})
-  except Exception as e: details.append({'id':tender_id,'error':type(e).__name__,'message':str(e)[:250]})
- print(json.dumps({'ajax_results':results,'detail_checks':details},ensure_ascii=False,indent=2))
-if __name__=='__main__': main()
+    req = urllib.request.Request(PAGE, headers=HEADERS)
+    status, final_url, html = request_with_retry(req)
+    audit = PageAudit(); audit.feed(html)
+    scripts = []
+    for item in audit.scripts:
+        text = item["text"]
+        if any(term in (item["src"] + text).lower() for term in ("mof", "dpp", "admin-ajax", "opportunity")):
+            scripts.append({"src":item["src"],"matches":re.findall(r".{0,180}(?:mof_dpp|admin-ajax|ajaxurl|dpp|pagination|page=).{0,240}",text,re.I)[:30]})
+    print("MOF_PAGE_DISCOVERY " + json.dumps({
+        "status":status,"final_url":final_url,"bytes":len(html),
+        "pagination_links":[x for x in audit.links if re.search(r"page|next|last",x["href"]+" "+x["text"],re.I)],
+        "forms":audit.forms[:8],"scripts":scripts,
+        "ajax_contexts":re.findall(r".{0,180}(?:admin-ajax\.php|mof_dpp_[A-Za-z0-9_]+|ajaxurl).{0,240}",html,re.I)[:40]
+    },ensure_ascii=False))
+    for page in range(1,5):
+        url = PAGE if page == 1 else PAGE + "?" + urllib.parse.urlencode({"mof-dpp-page":page})
+        status, final, body = request_with_retry(urllib.request.Request(url,headers=HEADERS))
+        parser=Cards(); parser.feed(body)
+        print("MOF_SERVER_PAGE " + json.dumps({"page":page,"status":status,"final_url":final,"bytes":len(body),"ids":[c["number"].strip() for c in parser.cards],"cards":len(parser.cards)},ensure_ascii=False))
+    for action in ("mof_dpp_fetch", "mof_dpp_fetch_opportunities", "mof_dpp_get_opportunities"):
+        for page in range(1,5):
+            fields={"action":action,"page":page,"search":"","ministry":"","order":"","order_by":"","language":"en"}
+            headers=dict(HEADERS)
+            headers.update({"Content-Type":"application/x-www-form-urlencoded; charset=UTF-8","Referer":final_url,"Origin":"https://mof.gov.ae","X-Requested-With":"XMLHttpRequest"})
+            request=urllib.request.Request(AJAX,data=urllib.parse.urlencode(fields).encode(),headers=headers)
+            try:
+                status, final, body=request_with_retry(request)
+                parser=Cards(); parser.feed(body)
+                ids=[c["number"].strip() for c in parser.cards]
+                print("MOF_AJAX " + json.dumps({"action":action,"page":page,"status":status,"bytes":len(body),"content_type_json":body.lstrip().startswith(("{","[")),"ids":ids,"body_start":body[:700]},ensure_ascii=False))
+            except Exception as exc:
+                print("MOF_AJAX_ERROR " + json.dumps({"action":action,"page":page,"error":str(exc)[:500]},ensure_ascii=False))
+
+if __name__ == "__main__":
+    main()
