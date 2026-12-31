@@ -25,6 +25,13 @@ SOURCES = [
  ("Fujairah Ports suppliers hub", "https://fujairahport.ae/e-services/suppliers-hub/"),
  ("Umm Al Quwain government", "https://www.uaq.ae/"),
  ("UAE official tendering and awarding guide", "https://u.ae/en/information-and-services/business/public-private-people-partnership/ppp/government-tendering-and-awarding"),
+ ("Sharjah public current opportunities", "https://www.eprocurement.sfd.gov.ae/esop/guest/go/public/opportunity/current?locale=en_GB&customLoginPage=%2Fweb%2Flogin.html"),
+ ("Ajman official active tenders", "https://ajmandof.ae/ar/tenders/"),
+ ("Ajman official sample tender detail", "https://ajmandof.ae/ar/tenders/300000148653680"),
+ ("RAK PSD Coupa public events", "https://supplier.coupahost.com/quotes/public_events?customer=psd_rak"),
+ ("Fujairah Public Works Arabic home", "https://pwad.fujairah.ae/ar/"),
+ ("Fujairah Ports suppliers hub", "https://fujairahport.ae/e-services/suppliers-hub/"),
+ ("Umm Al Quwain unified services portal", "https://portal.uaq.ae/"),
 ]
 
 class Page(HTMLParser):
