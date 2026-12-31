@@ -148,6 +148,31 @@ def main():
     "contexts":[re.sub(r"\\s+"," ",js[max(0,m.start()-180):m.start()+420])
                 for m in list(re.finditer(terms,js,re.I))[:45]]}
   else: report["rak_public_events_bundle"]={"error":"publicEvents bundle not found","scripts":rak.get("scripts",[]),"script_srcs_regex":rak.get("script_srcs_regex",[]),"asset_links":rak.get("asset_links",[]),"inline_scripts":rak.get("inline_scripts",[])[:10]}
+  # Read-only POST to the documented public events listing endpoint (no participation actions).
+  try:
+   rak_url="https://supplier.coupahost.com/quotes/public_events?customer=psd_rak"
+   rak_op=build_opener(HTTPCookieProcessor())
+   with rak_op.open(Request(rak_url,headers={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Accept":"text/html"}),timeout=25) as r:
+    rak_html=r.read(5_000_000).decode("utf-8","replace")
+   csrf_param=re.search(r'<meta name="csrf-param" content="([^"]+)"',rak_html,re.I)
+   csrf_token=re.search(r'<meta name="csrf-token" content="([^"]+)"',rak_html,re.I)
+   if not (csrf_param and csrf_token):
+    report["rak_public_events_data"]={"error":"CSRF metadata not present on public page"}
+   else:
+    api="https://supplier.coupahost.com/quotes/public_events/psd_rak/fetch_events"
+    payload={csrf_param.group(1):csrf_token.group(1),"search":"","page":"1","per_page":"15",
+     "sort_by":"","sort_direction":"","event_id":"","supplier_specific_events":"false",
+     "supplier_participated_events":"false","only_expired_events":"false","selected_category":""}
+    body=urllib.parse.urlencode(payload).encode()
+    req=Request(api,data=body,headers={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+     "Accept":"application/json","Content-Type":"application/x-www-form-urlencoded; charset=UTF-8",
+     "X-Requested-With":"XMLHttpRequest","Referer":rak_url})
+    with rak_op.open(req,timeout=25) as r:
+     response_body=r.read(5_000_000).decode("utf-8","replace")
+     report["rak_public_events_data"]={"http_status":r.status,"content_type":r.headers.get("Content-Type",""),
+      "response":json.loads(response_body) if "json" in r.headers.get("Content-Type","").lower() else response_body[:7000]}
+  except Exception as e:
+   report["rak_public_events_data"]={"error":type(e).__name__,"message":str(e)[:1000]}
  except Exception as e:
   report["rak_public_events_bundle"]={"error":type(e).__name__,"message":str(e)[:500]}
  if dewa and "http_status" in dewa:
