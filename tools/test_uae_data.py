@@ -9,6 +9,7 @@ status=json.loads(Path("status.json").read_text(encoding="utf-8"))
 items=data.get("items",[])
 uae=[x for x in items if x.get("c")=="الإمارات"]
 today=datetime.datetime.now(ZoneInfo("Asia/Dubai")).date()
+assert str(status.get("ae-coverage","")).startswith("complete:"), "Federal DPP coverage is not marked complete"
 ids=[x.get("id") for x in items]
 assert None not in ids and len(ids)==len(set(ids)), "Duplicate or missing global IDs"
 
@@ -43,5 +44,6 @@ print(json.dumps({
     "uae_by_source":counts,
     "federal_unique_rfqs":len(federal_numbers),
     "expired_uae":0,
-    "missing_deadline_or_https_url":0
+    "missing_deadline_or_https_url":0,
+    "federal_coverage":status.get("ae-coverage")
 },ensure_ascii=False,indent=2))
