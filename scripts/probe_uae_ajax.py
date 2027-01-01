@@ -133,12 +133,18 @@ def main():
             js_status, js_final, js_body = request_with_retry(
                 urllib.request.Request(script_url, headers=HEADERS), timeout=10, attempts=8
             )
-            matches = re.findall(
-                r".{0,160}(?:mof_dpp_[A-Za-z0-9_]+|admin-ajax\.php|pagination|currentPage|pageNumber).{0,220}",
-                js_body, re.I
-            )[:20]
-            if matches:
-                print("MOF_PUBLIC_JS " + json.dumps({"url":js_final,"status":js_status,"matches":matches},ensure_ascii=False))
+            with open("mof-dpp-script.js", "w", encoding="utf-8") as output:
+                output.write(js_body)
+            markers = ("params.action", "_initPagination", "pageEl", "URLSearchParams", "params.set", "params.append", "fetch(")
+            contexts = []
+            for marker in markers:
+                offset = 0
+                while True:
+                    pos = js_body.find(marker, offset)
+                    if pos < 0: break
+                    contexts.append({"marker":marker,"offset":pos,"context":js_body[max(0,pos-700):min(len(js_body),pos+1500)]})
+                    offset = pos + len(marker)
+            print("MOF_PUBLIC_JS " + json.dumps({"url":js_final,"status":js_status,"bytes":len(js_body),"contexts":contexts[:30]},ensure_ascii=False))
         except Exception as exc:
             print("MOF_PUBLIC_JS_ERROR " + json.dumps({"url":script_url,"error":str(exc)[:180]}))
 
@@ -149,7 +155,7 @@ def main():
             headers.update({"Content-Type":"application/x-www-form-urlencoded; charset=UTF-8","Referer":final_url,"Origin":"https://mof.gov.ae","X-Requested-With":"XMLHttpRequest"})
             request=urllib.request.Request(AJAX,data=urllib.parse.urlencode(fields).encode(),headers=headers)
             try:
-                status, final, body=request_with_retry(request, timeout=8, attempts=2)
+                status, final, body=request_with_retry(request, timeout=12, attempts=8)
                 parser=Cards(); parser.feed(body)
                 ids=[c["number"].strip() for c in parser.cards]
                 print("MOF_AJAX " + json.dumps({"action":action,"page":page,"status":status,"bytes":len(body),"content_type_json":body.lstrip().startswith(("{","[")),"ids":ids,"body_start":body[:700]},ensure_ascii=False))
