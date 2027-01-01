@@ -4,6 +4,7 @@ import sys
 sys.path.insert(0, "scripts")
 from fetch_ted import SHARJAH_LAST_AUDIT, sharjah, tender_is_current
 
+# RFI-only current listings are verified at detail level and excluded from feed.
 items = sharjah()
 audit = dict(SHARJAH_LAST_AUDIT)
 ids = [x["id"] for x in items]
