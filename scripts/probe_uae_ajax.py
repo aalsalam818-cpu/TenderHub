@@ -158,7 +158,7 @@ def main():
     try:
         status, final, first_body=fetch_ajax_page(1)
         with open("mof-ajax-page1.html","w",encoding="utf-8") as output: output.write(first_body)
-        page_values=[int(value) for value in re.findall(r'data-page=["\\'](\\d+)',first_body,re.I)]
+        page_values=[int(value) for value in re.findall(r"""data-page=["'](\d+)""",first_body,re.I)]
         max_page=max(page_values or [1])
         pager=re.findall(r'<[^>]+class=["\\'][^"\\']*page-link[^"\\']*["\\'][^>]*>',first_body,re.I)
         print("MOF_AJAX_PAGINATION "+json.dumps({"max_page":max_page,"page_values":sorted(set(page_values)),"pager_links":pager[:30]},ensure_ascii=False))
