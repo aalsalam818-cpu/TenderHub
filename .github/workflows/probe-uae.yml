@@ -78,5 +78,6 @@ jobs:
           path: |
             uae-probe.txt
             mof-dpp-script.js
+            mof-ajax-page*.html
           if-no-files-found: ignore
           retention-days: 7
