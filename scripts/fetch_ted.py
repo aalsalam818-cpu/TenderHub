@@ -74,7 +74,7 @@ def tender_expiry_reason(item, today=None, amman_now=None, now_utc=None):
         current_amman_time = amman_now.time().replace(tzinfo=None)
         if current_amman_time >= cutoff_time:
             return "passed_cutoff"
-    if deadline == today and item.get("c") == "الإمارات" and item.get("s") in {"esupply", "ajman"}:
+    if deadline == today and item.get("c") == "الإمارات" and item.get("s") in {"esupply", "ajman", "ae"}:
         if not cutoff:
             return "unverified_same_day_cutoff"
         try:
@@ -465,11 +465,25 @@ class UAEListCards(HTMLParser):
                 self.cards.append(self.card); self.card=None; self.capture=None; self.li=None; self.anchor=None
 
 def uae_date(value):
+    day, _ = uae_date_and_time(value)
+    return day
+
+def uae_date_and_time(value):
     value=' '.join(str(value or '').split())
-    if not value: return ''
-    for fmt in ('%d/%m/%Y %I:%M:%S %p','%d/%m/%Y %I:%M %p','%d/%m/%Y'):
-        try: return datetime.datetime.strptime(value,fmt).date().isoformat()
-        except ValueError: pass
+    if not value: return '', ''
+    formats=(
+        ('%d/%m/%Y %I:%M:%S %p', True),
+        ('%d/%m/%Y %I:%M %p', True),
+        ('%d/%m/%Y %H:%M:%S', True),
+        ('%d/%m/%Y %H:%M', True),
+        ('%d/%m/%Y', False),
+    )
+    for fmt, has_time in formats:
+        try:
+            parsed=datetime.datetime.strptime(value,fmt)
+            return parsed.date().isoformat(), parsed.strftime('%H:%M') if has_time else ''
+        except ValueError:
+            pass
     raise RuntimeError('Unrecognized UAE tender date: '+value)
 
 def uae_sector(title):
@@ -487,66 +501,130 @@ def uae_sector(title):
     return next((name for words,name in groups if any(word in value for word in words)),'أخرى')
 
 def uae():
-    headers={'User-Agent':'Mozilla/5.0 TenderHub public tender index/1.0','Accept':'text/html,application/xhtml+xml'}
-    # Use the runner's system trust store. The live TLS diagnostic showed that
-    # the system store validates mof.gov.ae while the separate certifi bundle
-    # rejects its presented chain. Verification remains enabled.
-    import ssl
-    tls_context = ssl.create_default_context()
-    def get_page(page):
-        url=UAE_PAGE if page==1 else UAE_PAGE+'?'+urllib.parse.urlencode({'mof-dpp-page':page})
-        request=urllib.request.Request(url,headers=headers)
+    headers={
+        'User-Agent':'Mozilla/5.0 TenderHub public tender index/1.0',
+        'Accept':'text/html,application/xhtml+xml,application/json,*/*',
+        'Accept-Language':'en-US,en;q=0.9,ar;q=0.8',
+        'Referer':UAE_PAGE,
+        'Origin':'https://mof.gov.ae',
+        'X-Requested-With':'XMLHttpRequest',
+        'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8',
+        'Connection':'keep-alive',
+    }
+    import ssl, http.client
+    from zoneinfo import ZoneInfo
+    connection=None
+
+    def fetch_page(page):
+        nonlocal connection
+        fields={'action':'mof_dpp_fetch','page':page,'search':'','ministry':'','order':'','order_by':'','language':'en'}
+        payload=urllib.parse.urlencode(fields)
         last_error=None
         for attempt in range(4):
             try:
-                with urllib.request.urlopen(request,timeout=20,context=tls_context) as response:
-                    if response.status!=200: raise RuntimeError('UAE official listing HTTP '+str(response.status)+' on page '+str(page))
-                    return response.read().decode('utf-8','replace')
-            except urllib.error.URLError as exc:
+                if connection is None:
+                    connection=http.client.HTTPSConnection(
+                        'mof.gov.ae',timeout=25,context=ssl.create_default_context()
+                    )
+                connection.request('POST','/wp-admin/admin-ajax.php',body=payload,headers=headers)
+                response=connection.getresponse()
+                fragment=response.read(8_000_000).decode('utf-8','replace')
+                if response.status!=200:
+                    raise RuntimeError('UAE MoF AJAX HTTP '+str(response.status)+' on page '+str(page))
+                if 'mof-dpp-list__item' not in fragment:
+                    raise RuntimeError('UAE MoF AJAX page '+str(page)+' did not contain tender cards')
+                return fragment
+            except (OSError,ssl.SSLError,http.client.HTTPException,RuntimeError) as exc:
                 last_error=exc
-                if attempt==3:
-                    raise
-                # Ministry edge nodes intermittently present an incomplete TLS
-                # chain; retry with normal certificate verification still enabled.
-                time.sleep(2*(attempt+1))
-        raise RuntimeError('UAE official listing unavailable on page '+str(page)+': '+str(last_error))
-    # Use the Ministry's public, server-rendered opportunities pages. This avoids
-    # relying on the separate admin-ajax endpoint, whose later-page TLS requests
-    # have been failing in GitHub Actions.
-    first=get_page(1)
-    page_numbers=[int(value) for value in re.findall(r'mof-dpp-page=(\d+)',first)]
-    last_page=max(page_numbers or [1])
-    # The official Ministry index is paginated, but its current first-page HTML
-    # may omit the pagination controls. Do not mistake one visible page for full coverage.
-    if last_page < 2:
-        raise RuntimeError('UAE federal pagination was not discoverable in the public HTML; refusing to publish an incomplete 9-record snapshot')
-    if last_page>20: raise RuntimeError('Unexpected UAE tender page count: '+str(last_page))
-    output={}; page_counts=[]; skipped_unverifiable=0
-    for page in range(1,last_page+1):
-        fragment=first if page==1 else get_page(page)
-        parser=UAEListCards(); parser.feed(fragment)
-        if not parser.cards: raise RuntimeError('UAE tender page '+str(page)+' returned no tender cards')
-        page_counts.append({'page':page,'records':len(parser.cards)})
-        for card in parser.cards:
-            number=card['number'].strip(); title=card['title'].strip(); entity=card['entity'].strip()
-            opened=uae_date(card['open']); closed=uae_date(card['close'])
-            url=card['url'].strip()
-            if not (re.fullmatch(r'\d{4,8}',number) and title and entity and opened and url.startswith(UAE_DETAIL_PREFIX.rstrip('/')) and url.rstrip('/').endswith(number)):
-                raise RuntimeError('Incomplete UAE tender card on page '+str(page)+': '+json.dumps(card,ensure_ascii=False)[:900])
-            open_day=datetime.date.fromisoformat(opened)
-            close_day=datetime.date.fromisoformat(closed) if closed else None
-            today=datetime.date.today()
-            if (close_day and close_day<today) or (not close_day and open_day<today-datetime.timedelta(days=90)):
-                skipped_unverifiable+=1
-                continue
-            record={'id':'ae-'+number,'s':'ae','c':'الإمارات','k':uae_sector(title),'t':title[:220],'a':'','b':entity[:160],'p':opened,'e':closed,'u':url,'n':number}
-            key=record['id']
-            if key in output and output[key]!=record: raise RuntimeError('Conflicting duplicate UAE tender: '+key)
-            output[key]=record
-    if len(output)<8: raise RuntimeError('Too few UAE public tender records: '+str(len(output)))
-    if len(output)+skipped_unverifiable!=sum(x['records'] for x in page_counts): raise RuntimeError('UAE tender IDs are duplicated or unaccounted for across pages')
-    print('UAE pagination audit: '+json.dumps({'last_page':last_page,'pages':page_counts,'published_current':len(output),'skipped_expired_or_unverifiable':skipped_unverifiable,'unique_ids':len(output)},ensure_ascii=False),flush=True)
-    return list(output.values())
+                if connection is not None:
+                    try: connection.close()
+                    except Exception: pass
+                    connection=None
+                if attempt<3:
+                    time.sleep(attempt+1)
+        raise RuntimeError('UAE MoF public AJAX page '+str(page)+' failed: '+str(last_error)[:350])
+
+    try:
+        first=fetch_page(1)
+        page_numbers=[int(value) for value in re.findall(r"""data-page=["'](\d+)""",first,re.I)]
+        last_page=max(page_numbers or [1])
+        if last_page<2:
+            raise RuntimeError('UAE MoF public AJAX pagination was not discoverable; refusing an incomplete first-page snapshot')
+        if last_page>20:
+            raise RuntimeError('Unexpected UAE MoF public page count: '+str(last_page))
+
+        output={}
+        seen_numbers=set()
+        page_counts=[]
+        skipped_unverifiable=0
+        skipped_expired=0
+        today=datetime.datetime.now(ZoneInfo('Asia/Dubai')).date()
+
+        for page in range(1,last_page+1):
+            fragment=first if page==1 else fetch_page(page)
+            parser=UAEListCards()
+            parser.feed(fragment)
+            if not parser.cards:
+                raise RuntimeError('UAE MoF page '+str(page)+' returned no tender cards')
+            page_counts.append({'page':page,'records':len(parser.cards)})
+            for card in parser.cards:
+                number=card['number'].strip()
+                title=card['title'].strip()
+                entity=card['entity'].strip()
+                opened=uae_date(card['open'])
+                closed, close_time=uae_date_and_time(card['close'])
+                url=card['url'].strip()
+                if not (re.fullmatch(r'\\d{4,8}',number) and title and entity and opened
+                        and url.startswith(UAE_DETAIL_PREFIX.rstrip('/'))
+                        and url.rstrip('/').endswith(number)):
+                    raise RuntimeError('Incomplete UAE tender card on page '+str(page)+': '+json.dumps(card,ensure_ascii=False)[:900])
+                if number in seen_numbers:
+                    raise RuntimeError('Duplicate UAE federal RFQ across pages: '+number)
+                seen_numbers.add(number)
+                if not closed:
+                    skipped_unverifiable+=1
+                    continue
+                open_day=datetime.date.fromisoformat(opened)
+                close_day=datetime.date.fromisoformat(closed)
+                if close_day<today:
+                    skipped_expired+=1
+                    continue
+                if close_day==today and not close_time:
+                    skipped_unverifiable+=1
+                    continue
+                if close_day==today:
+                    cutoff=datetime.datetime.strptime(close_time,'%H:%M').time()
+                    current=datetime.datetime.now(ZoneInfo('Asia/Dubai')).time().replace(tzinfo=None)
+                    if current>=cutoff:
+                        skipped_expired+=1
+                        continue
+                record={'id':'ae-'+number,'s':'ae','c':'الإمارات','k':uae_sector(title),
+                        't':title[:220],'a':'','b':entity[:160],'p':opened,'e':closed,
+                        'u':url,'n':number}
+                if close_time:
+                    record['ct']=close_time
+                key=record['id']
+                if key in output and output[key]!=record:
+                    raise RuntimeError('Conflicting duplicate UAE tender: '+key)
+                output[key]=record
+
+        parsed_total=sum(x['records'] for x in page_counts)
+        if len(seen_numbers)!=parsed_total:
+            raise RuntimeError('UAE federal RFQ count mismatch across pages')
+        if len(output)<20:
+            raise RuntimeError('Too few verified current UAE federal tenders: '+str(len(output)))
+        if len(output)+skipped_unverifiable+skipped_expired!=parsed_total:
+            raise RuntimeError('UAE federal records are unaccounted for after filtering')
+        print('UAE federal AJAX pagination audit: '+json.dumps({
+            'last_page':last_page,'pages':page_counts,'parsed':parsed_total,
+            'published_current':len(output),'skipped_expired':skipped_expired,
+            'skipped_missing_or_unverifiable_deadline':skipped_unverifiable,
+            'unique_rfq_numbers':len(seen_numbers)
+        },ensure_ascii=False),flush=True)
+        return list(output.values())
+    finally:
+        if connection is not None:
+            connection.close()
 
 
 
