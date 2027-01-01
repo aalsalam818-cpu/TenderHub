@@ -94,7 +94,7 @@ def inspect(source):
   for m in list(terms.finditer(text))[:25]:
    contexts.append(text[max(0,m.start()-100):m.start()+220])
   relevant_links=[x for x in p.links if terms.search(x["text"]+" "+x["url"])]
-  deep_patterns = r"AM-NEG-1648|300000148653680|CSN\.eventId|public_events|eventId|Tender No|tender-result|opportunity|RFQ|tender"
+  deep_patterns = r"AM-NEG-1648|300000148653680|CSN\.eventId|public_events|eventId|Tender No|tender-result|opportunity|RFQ|tender|More Details|Bids Submission"
   deep_contexts=[re.sub(r"\s+"," ",body[max(0,m.start()-180):m.start()+520])
                  for m in list(re.finditer(deep_patterns,body,re.I))[:35]]
   return {"source":name,"requested_url":url,"final_url":final,"http_status":status,"content_type":ctype,"bytes":len(raw),
@@ -110,6 +110,13 @@ def main():
  dewa=next((x for x in results if x["source"]=="DEWA open tenders"),None)
  report={"checked_at":datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
          "read_only":True,"sources":results}
+ uaeu=next((x for x in results if x["source"]=="UAE University public tenders"),None)
+ if uaeu:
+  report["uaeu_listing_audit"]={"http_status":uaeu.get("http_status"),
+   "title":uaeu.get("title"),"text_sample":uaeu.get("text_sample","")[:12000],
+   "all_links":uaeu.get("relevant_links",[]),
+   "detail_contexts":[x for x in uaeu.get("html_contexts",[]) if "More Details" in x or "Bids Submission" in x][:30]}
+
  # Sharjah's official login page links to a guest-current-opportunities route.
  # Try a fresh cookie-backed guest session without entering supplier credentials.
  try:
@@ -158,7 +165,9 @@ def main():
    report["rak_public_events_bundle"]={"url":js_url,"http_status":js_status,"bytes":len(js),
     "endpoint_candidates":sorted(set(re.findall(endpoint_pattern,js))),
     "contexts":[re.sub(r"\\s+"," ",js[max(0,m.start()-180):m.start()+420])
-                for m in list(re.finditer(terms,js,re.I))[:45]]}
+                for m in list(re.finditer(terms,js,re.I))[:45]],
+    "fetch_events_contexts":[re.sub(r"\\s+"," ",js[max(0,m.start()-1400):m.start()+1200])
+                for m in list(re.finditer(r"fetch_events",js,re.I))[:8]]}
   else: report["rak_public_events_bundle"]={"error":"publicEvents bundle not found","scripts":rak.get("scripts",[]),"script_srcs_regex":rak.get("script_srcs_regex",[]),"asset_links":rak.get("asset_links",[]),"inline_scripts":rak.get("inline_scripts",[])[:10]}
   # Read-only POST to the documented public events listing endpoint (no participation actions).
   try:
