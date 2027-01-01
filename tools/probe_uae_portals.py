@@ -17,6 +17,8 @@ SOURCES = [
  ("RAK Municipality news and updates", "https://reem.rak.ae/media-center/news-updates/"),
  ("Abu Dhabi ADGPG", "https://supplier.adgpg.gov.ae/pages/tender-list.html"),
  ("Dubai eSupply home", "https://esupply.dubai.gov.ae/web/"),
+ ("Dubai Municipality tenders and biddings", "https://www.dm.gov.ae/municipality-business/tenders-biddings/"),
+ ("Dubai Government procurement platforms", "https://www.dubai.ae/ar/government-procurement"),
  ("Dubai eSupply guest list", "https://esupply.dubai.gov.ae/esop/guest/go/public/opportunity/current?locale=en_GB&customLoginPage=%2Fesupply%2Fweb%2Findex.html&customGuest="),
  ("DEWA open tenders", "https://www.dewa.gov.ae/en/supplier/services/list-of-tender-documents"),
  ("Digital Dubai tenders", "https://www.digitaldubai.ae/tenders"),
