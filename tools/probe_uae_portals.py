@@ -100,11 +100,11 @@ def inspect(source):
   return {"source":name,"requested_url":url,"final_url":final,"http_status":status,"content_type":ctype,"bytes":len(raw),
           "title":" ".join(p.title)[:250],"text_sample":text[:8000],"term_contexts":contexts,
           "html_contexts":deep_contexts,"relevant_links":relevant_links[:80],"all_links":p.links[:300],
-          "form_tags":re.findall(r"<form\\b[^>]*>",body,re.I)[:20],
-          "input_tags":re.findall(r"<input\\b[^>]*>",body,re.I)[:40],
-          "select_tags":re.findall(r"<select\\b[^>]*>",body,re.I)[:20],
-          "tender_form_contexts":[re.sub(r"\\s+"," ",body[max(0,m.start()-250):m.start()+700]) for m in list(re.finditer(r"Tender type|Search in Tenders|نوع المناقصة",body,re.I))[:10]],
-          "moei_inline_tender_scripts":[re.sub(r"\\s+"," ",body[m.start():m.start()+12000]) for m in list(re.finditer(r"window\\.addEventListener\\(\\s*[\\\"']requirejsLoaded",body,re.I))[:4]],
+          "form_tags":re.findall(r"<form\b[^>]*>",body,re.I)[:20],
+          "input_tags":re.findall(r"<input\b[^>]*>",body,re.I)[:40],
+          "select_tags":re.findall(r"<select\b[^>]*>",body,re.I)[:20],
+          "tender_form_contexts":[re.sub(r"\s+"," ",body[max(0,m.start()-250):m.start()+700]) for m in list(re.finditer(r"Tender type|Search in Tenders|نوع المناقصة",body,re.I))[:10]],
+          "moei_inline_tender_scripts":[re.sub(r"\s+"," ",body[m.start():m.start()+12000]) for m in list(re.finditer(r"""window\.addEventListener\(\s*['"]requirejsLoaded""",body,re.I))[:4]],
           "scripts":p.scripts[:50],"script_srcs_regex":[urljoin(final,u) for u in re.findall(r"<script[^>]+src=[\'\"]([^\'\"]+)",body,re.I)][:80],"inline_scripts":p.inline_scripts[:20],"asset_links":[u for u in p.asset_links if any(k in u.lower() for k in ("js","css","api","tender","opportun"))][:80]}
  except Exception as e:
   return {"source":name,"requested_url":url,"error":type(e).__name__,"message":str(e)[:500]}
@@ -213,7 +213,7 @@ def main():
     "has_closing_date":bool(re.search(r"Closing Date",html,re.I)),
     "html_start":html[:1800],
     "tender_no_contexts":[re.sub(r"\s+"," ",html[max(0,m.start()-300):m.start()+700]) for m in list(re.finditer(r"Tender No",html,re.I))[:6]],
-    "form_tags":re.findall(r"<form\b[^>]*>",html,re.I)[:20],
+          "form_tags":re.findall(r"<form\b[^>]*>",body,re.I)[:20],
     "table_tags":len(re.findall(r"<table\b",html,re.I))}
   except Exception as e: report["dewa_markup"]={"error":type(e).__name__,"message":str(e)[:500]}
  print(json.dumps(report,ensure_ascii=False,indent=2))
