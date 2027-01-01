@@ -9,7 +9,8 @@ from urllib.parse import urljoin, urlencode
 SOURCES = [
  ("Federal DPP", "https://mof.gov.ae/en/public-finance/government-procurement/current-business-opportunities/"),
  ("Federal MOEI engineering tenders service", "https://www.moei.gov.ae/en/services/participate-in-engineering-project-tenders"),
- ("Federal MOEI tenders index", "https://www.moei.gov.ae/en/tenders"),
+ ("Federal MOEI tenders index", "https://www.moei.gov.ae/en/about-ministry/tenders"),
+ ("Federal MOEI Arabic tenders index", "https://www.moei.gov.ae/ar/about-ministry/tenders"),
  ("UAE University public tenders", "https://eprocurement.uaeu.ac.ae/p_tenders.jsp"),
  ("UAE University eProcurement home", "https://eprocurement.uaeu.ac.ae/index.jsp"),
  ("RAK Municipality Reem projects and tenders", "https://reem.rak.ae/media-center/news-updates/projects-and-tenders/"),
