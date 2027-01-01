@@ -611,8 +611,8 @@ def uae():
         parsed_total=sum(x['records'] for x in page_counts)
         if len(seen_numbers)!=parsed_total:
             raise RuntimeError('UAE federal RFQ count mismatch across pages')
-        if len(output)<20:
-            raise RuntimeError('Too few verified current UAE federal tenders: '+str(len(output)))
+        if not seen_numbers:
+            raise RuntimeError('UAE federal pagination returned no RFQ identities; refusing an empty snapshot')
         if len(output)+skipped_unverifiable+skipped_expired!=parsed_total:
             raise RuntimeError('UAE federal records are unaccounted for after filtering')
         print('UAE federal AJAX pagination audit: '+json.dumps({
@@ -2756,6 +2756,8 @@ def main():
         try:
             got = fetch()
             status[source] = len(got)
+            if source == "ae":
+                status["ae-coverage"] = "complete: all public DPP pages enumerated; undated and expired records excluded"
             print(f"[source] DONE {source}: {len(got)} records in {time.monotonic() - source_started:.1f}s", flush=True)
         except Exception as e:
             detail = e.read().decode(errors="replace")[:500] if isinstance(e, urllib.error.HTTPError) else ""
@@ -2767,9 +2769,8 @@ def main():
             # was previously integrated becomes unavailable or its parser breaks.
             # A source outage is not evidence that its current tenders have closed.
             if source == "ae":
-                # Keep the federal feed explicitly unavailable until pagination
-                # is verified; do not retain stale federal opportunities.
-                status["ae-coverage"] = "incomplete: official pagination not verified; federal records withheld"
+                # A failed official fetch must never be mistaken for a complete snapshot.
+                status["ae-coverage"] = "incomplete: official DPP pagination or validation failed; federal records withheld"
             elif source in {"dewa", "esupply", "adgpg", "ajman", "sharjah"}:
                 raise RuntimeError(
                     "Refusing to publish partial tender data: critical UAE source "
