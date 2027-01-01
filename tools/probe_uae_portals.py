@@ -99,7 +99,7 @@ def inspect(source):
                  for m in list(re.finditer(deep_patterns,body,re.I))[:35]]
   return {"source":name,"requested_url":url,"final_url":final,"http_status":status,"content_type":ctype,"bytes":len(raw),
           "title":" ".join(p.title)[:250],"text_sample":text[:8000],"term_contexts":contexts,
-          "html_contexts":deep_contexts,"relevant_links":relevant_links[:80],"scripts":p.scripts[:50],"script_srcs_regex":[urljoin(final,u) for u in re.findall(r"<script[^>]+src=[\'\"]([^\'\"]+)",body,re.I)][:80],"inline_scripts":p.inline_scripts[:20],"asset_links":[u for u in p.asset_links if any(k in u.lower() for k in ("js","css","api","tender","opportun"))][:80]}
+          "html_contexts":deep_contexts,"relevant_links":relevant_links[:80],"all_links":p.links[:300],"scripts":p.scripts[:50],"script_srcs_regex":[urljoin(final,u) for u in re.findall(r"<script[^>]+src=[\'\"]([^\'\"]+)",body,re.I)][:80],"inline_scripts":p.inline_scripts[:20],"asset_links":[u for u in p.asset_links if any(k in u.lower() for k in ("js","css","api","tender","opportun"))][:80]}
  except Exception as e:
   return {"source":name,"requested_url":url,"error":type(e).__name__,"message":str(e)[:500]}
 
@@ -114,7 +114,7 @@ def main():
  if uaeu:
   report["uaeu_listing_audit"]={"http_status":uaeu.get("http_status"),
    "title":uaeu.get("title"),"text_sample":uaeu.get("text_sample","")[:12000],
-   "all_links":uaeu.get("relevant_links",[]),
+   "all_links":uaeu.get("all_links",[]),
    "detail_contexts":[x for x in uaeu.get("html_contexts",[]) if "More Details" in x or "Bids Submission" in x][:30]}
 
  # Sharjah's official login page links to a guest-current-opportunities route.
