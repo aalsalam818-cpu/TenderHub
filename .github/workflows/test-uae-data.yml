@@ -6,6 +6,8 @@ on:
     paths:
       - 'data.json'
       - 'status.json'
+      - 'tools/test_uae_data.py'
+      - '.github/workflows/test-uae-data.yml'
 permissions:
   contents: read
 jobs:
