@@ -75,6 +75,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: uae-probe-report
-          path: uae-probe.txt
+          path: |
+            uae-probe.txt
+            mof-dpp-script.js
           if-no-files-found: ignore
           retention-days: 7
