@@ -1,4 +1,4 @@
-import json, re, time, urllib.parse, urllib.request, urllib.error, ssl, os
+import json, re, time, urllib.parse, urllib.request, urllib.error, ssl, os, http.client
 from html.parser import HTMLParser
 
 # Match the system trust store used by the successful live TLS diagnostic.
@@ -149,12 +149,40 @@ def main():
             print("MOF_PUBLIC_JS_ERROR " + json.dumps({"url":script_url,"error":str(exc)[:180]}))
 
     action = "mof_dpp_fetch"
+    connection = None
     def fetch_ajax_page(page):
+        nonlocal connection
         fields={"action":action,"page":page,"search":"","ministry":"","order":"","order_by":"","language":"en"}
-        headers=dict(HEADERS)
-        headers.update({"Content-Type":"application/x-www-form-urlencoded; charset=UTF-8","Referer":final_url,"Origin":"https://mof.gov.ae","X-Requested-With":"XMLHttpRequest"})
-        request=urllib.request.Request(AJAX,data=urllib.parse.urlencode(fields).encode(),headers=headers)
-        return request_with_retry(request, timeout=12, attempts=8)
+        payload=urllib.parse.urlencode(fields)
+        headers={
+            "User-Agent":HEADERS["User-Agent"],
+            "Accept":"text/html,application/xhtml+xml,application/json,*/*",
+            "Accept-Language":"en-US,en;q=0.9,ar;q=0.8",
+            "Content-Type":"application/x-www-form-urlencoded; charset=UTF-8",
+            "Referer":final_url,
+            "Origin":"https://mof.gov.ae",
+            "X-Requested-With":"XMLHttpRequest",
+            "Connection":"keep-alive",
+        }
+        last_error=None
+        for attempt in range(4):
+            try:
+                if connection is None:
+                    connection=http.client.HTTPSConnection("mof.gov.ae",timeout=20,context=ssl.create_default_context())
+                connection.request("POST","/wp-admin/admin-ajax.php",body=payload,headers=headers)
+                response=connection.getresponse()
+                body=response.read(8_000_000).decode("utf-8","replace")
+                if response.status!=200:
+                    raise RuntimeError("MoF AJAX HTTP "+str(response.status)+" on page "+str(page))
+                return response.status,"https://mof.gov.ae/wp-admin/admin-ajax.php",body
+            except (OSError,ssl.SSLError,http.client.HTTPException,RuntimeError) as exc:
+                last_error=exc
+                if connection is not None:
+                    try: connection.close()
+                    except Exception: pass
+                    connection=None
+                if attempt<3: time.sleep(attempt+1)
+        raise RuntimeError("MoF persistent AJAX request failed on page "+str(page)+": "+str(last_error)[:350])
     try:
         status, final, first_body=fetch_ajax_page(1)
         with open("mof-ajax-page1.html","w",encoding="utf-8") as output: output.write(first_body)
@@ -162,9 +190,10 @@ def main():
         max_page=max(page_values or [1])
         print("MOF_AJAX_PAGINATION "+json.dumps({"max_page":max_page,"page_values":sorted(set(page_values)),"page_number_count":len(page_values)},ensure_ascii=False))
         if max_page<2:
-            print("MOF_AJAX_PAGINATION_WARNING "+json.dumps({"message":"No public pagination page numbers found in page-one AJAX response"}))
+            raise RuntimeError("No public pagination page numbers found in page-one AJAX response")
         if max_page>30:
             raise RuntimeError("Unexpected MoF public page count: "+str(max_page))
+        seen=set()
         for page in range(1,max_page+1):
             if page==1:
                 body=first_body; page_status=status
@@ -173,11 +202,20 @@ def main():
                 with open("mof-ajax-page"+str(page)+".html","w",encoding="utf-8") as output: output.write(body)
             parser=Cards(); parser.feed(body)
             ids=[c["number"].strip() for c in parser.cards]
-            print("MOF_AJAX "+json.dumps({"action":action,"page":page,"status":page_status,"bytes":len(body),"content_type_json":body.lstrip().startswith(("{","[")),"ids":ids,"card_count":len(parser.cards)},ensure_ascii=False))
+            repeated=sorted(set(x for x in ids if ids.count(x)>1))
+            overlap=sorted(seen.intersection(ids))
+            if repeated or overlap:
+                raise RuntimeError("Duplicate MoF RFQ IDs across pages: "+json.dumps({"page":page,"repeated":repeated,"overlap":overlap}))
+            seen.update(ids)
+            print("MOF_AJAX "+json.dumps({"action":action,"page":page,"status":page_status,"bytes":len(body),"ids":ids,"card_count":len(parser.cards),"sample":parser.cards[0] if parser.cards else None},ensure_ascii=False))
             if not parser.cards:
                 raise RuntimeError("MoF AJAX page "+str(page)+" returned no tender cards")
+        print("MOF_AJAX_ALL_PAGES_PASS "+json.dumps({"pages":max_page,"unique_ids":len(seen)},ensure_ascii=False))
     except Exception as exc:
         print("MOF_AJAX_ERROR "+json.dumps({"action":action,"error":str(exc)[:500]},ensure_ascii=False))
+    finally:
+        if connection is not None:
+            connection.close()
 
 if __name__ == "__main__":
     main()
