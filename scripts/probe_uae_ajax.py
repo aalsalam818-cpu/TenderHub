@@ -148,19 +148,37 @@ def main():
         except Exception as exc:
             print("MOF_PUBLIC_JS_ERROR " + json.dumps({"url":script_url,"error":str(exc)[:180]}))
 
-    for action in ("mof_dpp_fetch",):
-        for page in range(1,3):
-            fields={"action":action,"page":page,"search":"","ministry":"","order":"","order_by":"","language":"en"}
-            headers=dict(HEADERS)
-            headers.update({"Content-Type":"application/x-www-form-urlencoded; charset=UTF-8","Referer":final_url,"Origin":"https://mof.gov.ae","X-Requested-With":"XMLHttpRequest"})
-            request=urllib.request.Request(AJAX,data=urllib.parse.urlencode(fields).encode(),headers=headers)
-            try:
-                status, final, body=request_with_retry(request, timeout=12, attempts=8)
-                parser=Cards(); parser.feed(body)
-                ids=[c["number"].strip() for c in parser.cards]
-                print("MOF_AJAX " + json.dumps({"action":action,"page":page,"status":status,"bytes":len(body),"content_type_json":body.lstrip().startswith(("{","[")),"ids":ids,"body_start":body[:700]},ensure_ascii=False))
-            except Exception as exc:
-                print("MOF_AJAX_ERROR " + json.dumps({"action":action,"page":page,"error":str(exc)[:500]},ensure_ascii=False))
+    action = "mof_dpp_fetch"
+    def fetch_ajax_page(page):
+        fields={"action":action,"page":page,"search":"","ministry":"","order":"","order_by":"","language":"en"}
+        headers=dict(HEADERS)
+        headers.update({"Content-Type":"application/x-www-form-urlencoded; charset=UTF-8","Referer":final_url,"Origin":"https://mof.gov.ae","X-Requested-With":"XMLHttpRequest"})
+        request=urllib.request.Request(AJAX,data=urllib.parse.urlencode(fields).encode(),headers=headers)
+        return request_with_retry(request, timeout=12, attempts=8)
+    try:
+        status, final, first_body=fetch_ajax_page(1)
+        with open("mof-ajax-page1.html","w",encoding="utf-8") as output: output.write(first_body)
+        page_values=[int(value) for value in re.findall(r'data-page=["\\'](\\d+)',first_body,re.I)]
+        max_page=max(page_values or [1])
+        pager=re.findall(r'<[^>]+class=["\\'][^"\\']*page-link[^"\\']*["\\'][^>]*>',first_body,re.I)
+        print("MOF_AJAX_PAGINATION "+json.dumps({"max_page":max_page,"page_values":sorted(set(page_values)),"pager_links":pager[:30]},ensure_ascii=False))
+        if max_page<2:
+            print("MOF_AJAX_PAGINATION_WARNING "+json.dumps({"message":"No public pagination page numbers found in page-one AJAX response"}))
+        if max_page>30:
+            raise RuntimeError("Unexpected MoF public page count: "+str(max_page))
+        for page in range(1,max_page+1):
+            if page==1:
+                body=first_body; page_status=status
+            else:
+                page_status, final, body=fetch_ajax_page(page)
+                with open("mof-ajax-page"+str(page)+".html","w",encoding="utf-8") as output: output.write(body)
+            parser=Cards(); parser.feed(body)
+            ids=[c["number"].strip() for c in parser.cards]
+            print("MOF_AJAX "+json.dumps({"action":action,"page":page,"status":page_status,"bytes":len(body),"content_type_json":body.lstrip().startswith(("{","[")),"ids":ids,"card_count":len(parser.cards)},ensure_ascii=False))
+            if not parser.cards:
+                raise RuntimeError("MoF AJAX page "+str(page)+" returned no tender cards")
+    except Exception as exc:
+        print("MOF_AJAX_ERROR "+json.dumps({"action":action,"error":str(exc)[:500]},ensure_ascii=False))
 
 if __name__ == "__main__":
     main()
