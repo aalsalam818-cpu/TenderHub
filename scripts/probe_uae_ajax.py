@@ -160,8 +160,7 @@ def main():
         with open("mof-ajax-page1.html","w",encoding="utf-8") as output: output.write(first_body)
         page_values=[int(value) for value in re.findall(r"""data-page=["'](\d+)""",first_body,re.I)]
         max_page=max(page_values or [1])
-        pager=re.findall(r'<[^>]+class=["\\'][^"\\']*page-link[^"\\']*["\\'][^>]*>',first_body,re.I)
-        print("MOF_AJAX_PAGINATION "+json.dumps({"max_page":max_page,"page_values":sorted(set(page_values)),"pager_links":pager[:30]},ensure_ascii=False))
+        print("MOF_AJAX_PAGINATION "+json.dumps({"max_page":max_page,"page_values":sorted(set(page_values)),"page_number_count":len(page_values)},ensure_ascii=False))
         if max_page<2:
             print("MOF_AJAX_PAGINATION_WARNING "+json.dumps({"message":"No public pagination page numbers found in page-one AJAX response"}))
         if max_page>30:
