@@ -111,6 +111,37 @@ def inspect(source):
  except Exception as e:
   return {"source":name,"requested_url":url,"error":type(e).__name__,"message":str(e)[:500]}
 
+def probe_moei_api():
+ # The official MOEI tenders page calls this public JSON integration from its page script.
+ base="https://www.moei.gov.ae"
+ headers={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  "Accept":"application/json, text/plain, */*","Content-Type":"application/json; charset=UTF-8",
+  "Origin":base,"Referer":base+"/en/about-ministry/tenders"}
+ out={"endpoint":base+"/api/PublicApi/GeIntegrationResult","requests":[]}
+ for integration_id in (32,33):
+  payload={"integrationId":integration_id,"itemId":"English"}
+  try:
+   req=Request(out["endpoint"],data=json.dumps(payload).encode(),headers=headers,method="POST")
+   with urlopen(req,timeout=30) as r:
+    raw=r.read(8_000_000).decode("utf-8","replace")
+    parsed=json.loads(raw)
+    item={"integration_id":integration_id,"http_status":r.status,"content_type":r.headers.get("Content-Type",""),
+     "code":parsed.get("code"),"keys":list(parsed.keys()),"data_keys":list(parsed.get("data",{}).keys()) if isinstance(parsed.get("data"),dict) else [],
+     "records":parsed.get("data",{}).get("Data",[]) if isinstance(parsed.get("data"),dict) else parsed.get("data"),
+     "record_count":len(parsed.get("data",{}).get("Data",[])) if isinstance(parsed.get("data"),dict) and isinstance(parsed.get("data",{}).get("Data"),list) else None,
+     "raw_sample":raw[:1200]}
+    out["requests"].append(item)
+  except Exception as e:
+   out["requests"].append({"integration_id":integration_id,"error":type(e).__name__,"message":str(e)[:800]})
+ for path in ("/App_themes/fg21009/ajax-templates/pages/tenders_en.html",
+              "/App_themes/fg21009/ajax-templates/pages/tendersType_en.html"):
+  try:
+   with urlopen(Request(base+path,headers={"User-Agent":headers["User-Agent"]}),timeout=20) as r:
+    out.setdefault("templates",[]).append({"url":r.geturl(),"status":r.status,"body":r.read(200_000).decode("utf-8","replace")[:12000]})
+  except Exception as e:
+   out.setdefault("templates",[]).append({"url":base+path,"error":type(e).__name__,"message":str(e)[:400]})
+ return out
+
 def main():
  with ThreadPoolExecutor(max_workers=10) as pool:
   results=list(pool.map(inspect,SOURCES))
@@ -118,6 +149,7 @@ def main():
  dewa=next((x for x in results if x["source"]=="DEWA open tenders"),None)
  report={"checked_at":datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
          "read_only":True,"sources":results}
+ report["moei_public_api"]=probe_moei_api()
  uaeu=next((x for x in results if x["source"]=="UAE University public tenders"),None)
  if uaeu:
   report["uaeu_listing_audit"]={"http_status":uaeu.get("http_status"),
